@@ -1,0 +1,71 @@
+antigen chains passing the chain filters : 9358
+  (1) no UniProt accession               : 474   5.07%
+distinct accessions                      : 1148
+  (2) no PDBe mapping for the accession   : 174   of 1148 queried  15.2%
+accessions with candidates to walk       : 816
+
+walking 66 accessions, ceiling 50 candidates each
+  the sample accounts for 7888 of 9103 accession-chain pairs (86.7%)
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain A is discontinuous at line 13212.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain B is discontinuous at line 13245.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain C is discontinuous at line 13251.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain D is discontinuous at line 13272.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain E is discontinuous at line 13278.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain F is discontinuous at line 13283.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain G is discontinuous at line 13297.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain H is discontinuous at line 13304.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain A is discontinuous at line 13305.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain B is discontinuous at line 13609.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain C is discontinuous at line 13878.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain D is discontinuous at line 14203.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain E is discontinuous at line 14353.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain F is discontinuous at line 14513.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain G is discontinuous at line 14670.
+  warnings.warn(
+/usr/local/lib/python3.13/site-packages/Bio/PDB/StructureBuilder.py:100: PDBConstructionWarning: WARNING: Chain H is discontinuous at line 15017.
+  warnings.warn(
+    10/66  10.1 min  eta 57 min
+    20/66  11.2 min  eta 26 min
+    30/66  11.6 min  eta 14 min
+    40/66  12.1 min  eta 8 min
+    50/66  13.9 min  eta 4 min
+    60/66  15.1 min  eta 2 min
+
+=== where the first usable reference appears (816 accessions) ===
+found within the ceiling : 564  69.1%
+  as apo                 : 348
+  as homo_oligomer       : 216
+rank of the first usable candidate: median 1  mean 3.6  max 48
+  cap  1:  329 of 816 accessions resolved  40.3%   (cap 5 would miss 78)
+  cap  2:  391 of 816 accessions resolved  47.9%   (cap 5 would miss 78)
+  cap  3:  433 of 816 accessions resolved  53.1%   (cap 5 would miss 78)
+  cap  5:  486 of 816 accessions resolved  59.6%   (cap 5 would miss 78)
+  cap 10:  516 of 816 accessions resolved  63.2%   (cap 5 would miss 78)
+  cap 20:  550 of 816 accessions resolved  67.4%   (cap 5 would miss 78)
+  cap 50:  564 of 816 accessions resolved  69.1%   (cap 5 would miss 78)
+
+=== states of every candidate examined ===
+   2914  hetero
+    873  antibody
+    348  apo
+    216  homo_oligomer
+     38  unmapped
+  downloads spent: 4389
+
+=== (3) no reference within the ceiling ===
+accessions: 252
+antigen chains they account for: 1742

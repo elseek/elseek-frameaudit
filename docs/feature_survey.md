@@ -439,6 +439,103 @@ complex, once on an antibody-free structure of the same protein. The table
 reports the difference per feature, which is the answer to "how much of this
 feature's apparent signal comes from having scored it on the bound state".
 
+### What the bound state was worth, measured
+
+Of 816 antigen accessions with candidates to search, 564 (69.1%) have an
+antibody-free structure within fifty candidates, 348 of them apo and 216
+homo-oligomeric. Of the 1,122 antigens the features were built for, 526 have
+such a reference and 440 share enough positions with it to compare, 272
+against an apo reference and 168 against a homo-oligomer, over 118,845
+shared residues, a median of 214 per antigen. The remaining 86 are reported
+rather than dropped: 72 share no position with their reference, 8 have a
+reference that maps no residue of the antigen, and 6 share fewer than thirty.
+
+First, whether each feature means the same thing without the antibody. The
+rank correlation is between the two readings of the same residues.
+
+| Feature | antigens | mean rho | median rho | mean shift | shift / sd |
+|---|---|---|---|---|---|
+| parker | 440 | 0.984 | 0.991 | -0.0017 | -0.001 |
+| emini | 440 | 0.984 | 0.991 | +0.0001 | +0.001 |
+| kolaskar_tongaonkar | 440 | 0.982 | 0.991 | +0.0000 | +0.000 |
+| chou_fasman_turn | 440 | 0.981 | 0.989 | -0.0003 | -0.002 |
+| flexibility | 440 | 0.977 | 0.989 | -0.0000 | -0.001 |
+| cx | 440 | 0.880 | 0.924 | -0.1689 | -0.279 |
+| hse_discotope2 | 433 | 0.877 | 0.919 | +0.2105 | +0.063 |
+| hse_up | 433 | 0.861 | 0.902 | -0.3211 | -0.046 |
+| rsa | 440 | 0.840 | 0.889 | +0.0041 | +0.018 |
+| hse_down | 433 | 0.822 | 0.869 | -0.1997 | -0.037 |
+| ellipsoid_pi | 440 | 0.723 | 0.805 | -0.0030 | -0.005 |
+| bfactor_z | 414 | 0.454 | 0.514 | -0.0060 | -0.012 |
+
+The five sequence scales are the control, and they behave as one: they do not
+read coordinates, so their two readings should agree, and they do, at rho
+0.98 with a shift of a thousandth of a standard deviation. They are not
+exactly one because the window is taken over modelled residues and the two
+structures model different gaps, which is the size of that effect. Every
+structural quantity sits well below them, and the displacement parameter sits
+far below everything, at rho 0.454: it is the one feature in the list that
+genuinely does not survive removing the antibody.
+
+Second, what the bound coordinates appeared to add. Both label sets are
+scored from both coordinate sets, so the labels are held fixed and only the
+coordinates change. The sign test is over antigens, two-sided and exact.
+
+| Feature | AUC bound | AUC free | difference | bound wins | p |
+|---|---|---|---|---|---|
+| rsa | 0.678 | 0.664 | +0.0138 | 248/423 | 0.00045 |
+| cx | 0.674 | 0.667 | +0.0067 | 219/423 | 0.50 |
+| hse_discotope2 | 0.670 | 0.666 | +0.0043 | 209/416 | 0.96 |
+| hse_up | 0.660 | 0.653 | +0.0066 | 212/416 | 0.73 |
+| ellipsoid_pi | 0.639 | 0.632 | +0.0067 | 200/423 | 0.28 |
+| emini | 0.559 | 0.559 | +0.0005 | 202/423 | 0.45 |
+| flexibility | 0.550 | 0.550 | -0.0006 | 202/423 | 0.42 |
+| chou_fasman_turn | 0.549 | 0.549 | +0.0002 | 206/423 | 0.24 |
+| hse_down | 0.549 | 0.560 | -0.0112 | 181/416 | 0.011 |
+| parker | 0.548 | 0.548 | -0.0005 | 208/423 | 0.15 |
+| kolaskar_tongaonkar | 0.442 | 0.442 | +0.0009 | 195/423 | 1.00 |
+| bfactor_z | 0.437 | 0.608 | **-0.1713** | 81/397 | 1.1e-33 |
+
+Completed labels; the curated labels give the same picture with the same
+signs, RSA +0.0188 (p 1.5e-05) and the displacement parameter -0.2118
+(p 4.7e-34).
+
+Three results, and the third was not the expected one.
+
+**For the geometric terms the bound state is worth almost nothing.** CX,
+both half-sphere counts and the ellipsoid index move by 0.004 to 0.007 of
+AUC and no sign test reaches significance. Accessibility is the exception
+and it is a small one: +0.0138 of AUC, significant at p 0.00045 over 423
+antigens, which is a real bound-state advantage and a twentieth the size of
+the one the displacement parameter showed. A published figure read from
+complexes is therefore not materially inflated for these features, which is
+worth saying because it was not known and could have gone the other way.
+
+**The displacement parameter inverts.** Read from the complex it scores
+0.437, below chance and against Westhof's direction; read from an
+antibody-free structure of the same protein, on the same labels, it scores
+0.608, above chance and in Westhof's direction. The gap is 0.17 of AUC with
+the free reading better in 316 of 397 antigens at p 1.1e-33. So the +0.1456
+incremental AUC that `rsa + bfactor_z` showed on X-ray complexes was
+circularity and is withdrawn as a result: the antibody orders the interface,
+which makes the bound B-factor a strong marker of the interface and therefore
+of the answer. The lysozyme illustration in the design section, 14.7 against
+28.7, turns out to describe the whole set.
+
+**Westhof's claim survives the correction, and it is the only feature here
+that adds anything to accessibility.** At 0.608 against RSA's 0.664, measured
+on antibody-free coordinates over 397 antigens, segmental mobility separates
+epitope from non-epitope surface about as well as exposure does, and it is
+the one quantity in this survey that is not a restatement of exposure. That
+is a claim from 1984 that no predictor in the survey carries, confirmed on
+labels and at a scale that were not available when it was made. The
+incremental AUC over RSA has to be recomputed from the free coordinates
+before the size of what it adds can be stated, and until it is, only the
+single-feature figures above are results.
+
+*From* `analysis/feat/boundfree.py` and `analysis/feat/bftable.py`,
+tabulated in `analysis/feat/bftable.txt`.
+
 ### What counts as antibody-free
 
 An unbound structure is not the same thing as an isolated chain. A respiratory

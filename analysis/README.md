@@ -22,8 +22,13 @@ sensitivity runs were done.
 | `feat/` | the features: the 2x2, the four surface masks, the out-of-sample incremental AUC, and the bound-against-free comparison |
 | `gate/` | the published surface gate: the threshold sweep and what the gate drops |
 
-Two scripts are written but have not been run to completion:
-`feat/boundfree.py` and `feat/bftable.py`, which score the same labels from
-antibody-free coordinates. Until they have, the B-factor gain reported in
-`feat/score_v2.txt` is an upper bound and not a result, and it is labelled
-as such everywhere it appears.
+The B-factor figures in `feat/score_v2.txt` and `feat/increment.txt` are
+superseded. Both were read from complexes, where the antibody orders the
+interface, and `feat/bftable.txt` shows what that was worth: the feature
+inverts, scoring 0.437 from the complex and 0.608 from an antibody-free
+structure of the same protein on the same labels. The incremental gains those
+two files report for `rsa + bfactor_z`, +0.1456 on the X-ray subset and
++0.1087 over the whole set, are circularity and are not results. They are
+kept because the size of the gap between the bound and the free reading is
+itself the measurement, and because a file should show what the run actually
+printed.
