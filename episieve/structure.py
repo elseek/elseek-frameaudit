@@ -298,12 +298,25 @@ def list_structures(uniprot: str, *, timeout: int = 90) -> List[Dict[str, object
                                  float(e["resolution"] or 99.0)))
 
 
+def _require_sifts(pdb_id: str, text: str, required: bool) -> None:
+    if required and "_pdbx_sifts_xref_db." not in text:
+        raise StructureUnavailable(
+            f"{pdb_id}: PDBe returned a file without residue-level SIFTS")
+
+
 def fetch_cif(pdb_id: str, cache_dir: Optional[Path] = None, *,
-              timeout: int = 180) -> str:
+              timeout: int = 180, require_sifts: bool = True) -> str:
     """Download the PDBe ``_updated.cif`` for an entry, caching it on disk.
 
     The updated file is required rather than the deposited one: only it carries
     the residue-level SIFTS cross-reference used for UniProt numbering.
+
+    ``require_sifts`` may be turned off by a caller that numbers residues some
+    other way. The benchmark reconstruction is one: it indexes residues by
+    their position in the entity sequence, which the coordinates carry
+    themselves, so a missing cross-reference costs it nothing. Leaving the
+    check on for every caller discarded one entry in eight of a sample of the
+    antibody-antigen entries, for a reason that did not apply to them.
     """
     pdb_id = pdb_id.lower()
     if cache_dir is not None:
@@ -311,12 +324,16 @@ def fetch_cif(pdb_id: str, cache_dir: Optional[Path] = None, *,
         cache_dir.mkdir(parents=True, exist_ok=True)
         path = cache_dir / f"{pdb_id}_updated.cif"
         if path.exists() and path.stat().st_size > 1024:
-            return path.read_text()
+            cached = path.read_text()
+            # The cache is shared between callers that need the cross-reference
+            # and callers that do not, so a hit is checked like a download. A
+            # file put there by a caller that did not need SIFTS must not reach
+            # one that does, silently and under the same name.
+            _require_sifts(pdb_id, cached, require_sifts)
+            return cached
     text = http.get(f"{PDBE}/entry-files/download/{pdb_id}_updated.cif",
                     timeout=timeout).text
-    if "_pdbx_sifts_xref_db." not in text:
-        raise StructureUnavailable(
-            f"{pdb_id}: PDBe returned a file without residue-level SIFTS")
+    _require_sifts(pdb_id, text, require_sifts)
     if cache_dir is not None:
         (cache_dir / f"{pdb_id}_updated.cif").write_text(text)
     return text
