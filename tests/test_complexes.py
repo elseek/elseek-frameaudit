@@ -685,9 +685,11 @@ def test_the_harvest_marks_an_own_footprint_identical_throughout():
 
 
 def test_the_identity_floor_matches_the_published_redundancy_threshold():
-    # 0.70 is the CD-HIT threshold of doi:10.1093/bib/bbac567, cited in the
-    # constant's own comment. Pinned so a later tuning pass has to change the
-    # citation too.
+    # 0.70 is the 70 % CD-hit threshold of doi:10.1093/bib/bbac567 Methods
+    # 2.3, cited in the constant's own comment. There it deduplicates antigens
+    # and picks a representative structure per cluster; here it selects the
+    # relatives a footprint may be transferred from. Pinned so a later tuning
+    # pass has to change the citation too.
     assert cx.MIN_RELATIVE_IDENTITY == 0.70
     source = (Path(cx.__file__).read_text()
               if hasattr(cx, "__file__") else "")

@@ -412,3 +412,81 @@ def test_the_entry_map_composes_with_the_entry_sifts_block(monkeypatch):
     text = _cif("P00001", [39, 40, 41])
     m = residue_map(text, "P00001", homology=hom)
     assert m == {("A", "1"): 39, ("A", "2"): 40, ("A", "3"): 42}
+
+
+# --------------------------------------------------------------------------
+# The alignment parameters, against the published method they are compared to
+
+
+def _paper_aligner():
+    """Cia 2023 Methods 2.3: Biopython local, BLOSUM62, EMBOSS gap costs."""
+    from Bio.Align import PairwiseAligner, substitution_matrices
+
+    a = PairwiseAligner()
+    a.substitution_matrix = substitution_matrices.load("BLOSUM62")
+    a.mode = "local"
+    a.open_gap_score = -10.0
+    a.extend_gap_score = -0.5
+    return a
+
+
+def _offsets(aligner, template, reference):
+    aln = aligner.align(template, reference)[0]
+    out = {}
+    for (t0, t1), (r0, r1) in zip(*aln.aligned):
+        for k in range(t1 - t0):
+            out[int(t0) + k + 1] = int(r0) + k + 1
+    return out
+
+
+def test_the_aligner_parameters_are_pinned():
+    # Three of them differ from the published method a transferred label is
+    # compared against: mode, and both gap costs. The measured consequence is
+    # recorded in the test below and in data/footprints/limits.md, so a change
+    # here has to be argued rather than drifted into.
+    aligner = transfer._aligner()
+    assert aligner.mode == "global"
+    # Setting end_gap_score makes the uniform open_gap_score unreadable, so
+    # the internal costs are what there is to pin.
+    assert aligner.open_internal_gap_score == -11.0
+    assert aligner.extend_internal_gap_score == -1.0
+    assert aligner.end_gap_score == 0.0
+    assert aligner.substitution_matrix.alphabet.startswith("ARNDCQEGHILKMFPST")
+
+
+def test_above_the_identity_floor_the_two_parameter_sets_agree():
+    # Measured over the frozen label set: 50 (antigen, source) pairs, 27975
+    # aligned positions, one position placed differently, and no antigen whose
+    # transferred identical positions change at all. This reproduces the
+    # regime on a synthetic pair: a near-identical full-length relative is
+    # aligned identically by both.
+    reference = ("MKTIIALSYIFCLVFAQDLPGNDNSTATLCLGHHAVPNGTLVKTITDDQIEVTNATELV"
+                 "QSSSTGKICNNPHRILDGIDCTLIDALLGDPHCDVFQNETWDLFVERSKAFSNCYPYDV"
+                 "PDYASLRSLVASSGTLEFITEGFTWTGVTQNGGSNACKRGPGSGFFSRLNWLTKSGSTY")
+    relative = reference[:60] + "K" + reference[61:]
+    ours = _offsets(transfer._aligner(), relative, reference)
+    theirs = _offsets(_paper_aligner(), relative, reference)
+    assert ours == theirs
+    assert len(ours) == len(reference)
+
+
+def test_below_the_identity_floor_they_need_not_agree():
+    # The equivalence above is a consequence of the floor, not a property of
+    # the parameters. On the real pairs the floor excludes -- HPIV-2 against
+    # the parainfluenza virus 5 and mumps glycoproteins, 0.40 to 0.47 identity
+    # -- up to 30 positions are placed differently and the identical-position
+    # sets differ by 5 to 10. A synthetic pair of that distance shows the same.
+    import random
+
+    rng = random.Random(20261208)
+    alphabet = "ACDEFGHIKLMNPQRSTVWY"
+    reference = "".join(rng.choice(alphabet) for _ in range(300))
+    relative = list(reference)
+    for i in range(0, 300, 2):
+        relative[i] = rng.choice(alphabet)
+    # A deletion forces the gap costs to matter, which is where the parameters
+    # part company.
+    relative = "".join(relative[:140] + relative[150:])
+    ours = _offsets(transfer._aligner(), relative, reference)
+    theirs = _offsets(_paper_aligner(), relative, reference)
+    assert ours != theirs

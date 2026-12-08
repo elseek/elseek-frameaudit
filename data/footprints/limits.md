@@ -81,3 +81,51 @@ source shares with the antigen, falls to 0.133 for the single footprint
 transferred into the rotavirus polyprotein. Lowering the identity floor
 without raising the agreement floor would add labels of that quality. The two
 thresholds have to move together.
+
+## The alignment the transfer uses, against the published one
+
+A transferred label is placed by a sequence alignment, and the method it is
+compared against specifies its own. Cia, Pucci and Rooman (Methods 2.3 of
+doi:10.1093/bib/bbac567) map the epitope residues of every antigen in a
+cluster onto that cluster's representative structure, keeping a residue only
+where the aligned residues are identical, and align with Biopython in local
+mode, BLOSUM62, and the EMBOSS gap costs. This label set applies the same
+per-residue rule but not the same alignment parameters.
+
+| | this label set | Cia 2023 Methods 2.3 |
+| --- | --- | --- |
+| library | Biopython `PairwiseAligner` | Biopython |
+| mode | global, terminal gaps free | local |
+| matrix | BLOSUM62 | BLOSUM62 |
+| gap open | 11, the BLAST default | 10, the EMBOSS default |
+| gap extend | 1, the BLAST default | 0.5, the EMBOSS default |
+
+Three parameters differ, and over this label set they move almost nothing. On
+all 50 (antigen, source) pairs behind the 95 transferred footprints, 27 975
+template positions align under both; one of them is placed at a different
+reference position, three align only under one set and three only under the
+other, and the positions a source holds identically differ by one in total.
+Taking the union over each antigen's sources, as a label set does, none of
+the twelve antigens with a transferred footprint would carry a different set
+of identical positions. The primary set is the same table either way.
+
+That equivalence is a consequence of the 0.70 identity floor, not a property
+of the parameters. Below the floor they part company: on the four HPIV-2
+comparisons the floor excludes, at 0.396 to 0.474 identity, up to 30 positions
+are placed differently and the identical-position sets differ by 5 to 10.
+
+| pair | identity | positions moved | identical positions, symmetric difference |
+| --- | --- | --- | --- |
+| HPIV-2 HN against PIV5 HN | 0.468 | 10 | 5 |
+| HPIV-2 HN against mumps HN | 0.407 | 0 | 2 |
+| HPIV-2 F against PIV5 F | 0.474 | 0 | 0 |
+| HPIV-2 F against mumps F | 0.396 | 30 | 10 |
+
+So the parameters are left as they are, and the reason is recorded rather than
+assumed: a global alignment is what the rest of this package wants, because a
+local one reports a high identity over one well-conserved domain and the
+exposure tier reads a whole chain. The two tests
+`test_above_the_identity_floor_the_two_parameter_sets_agree` and
+`test_below_the_identity_floor_they_need_not_agree` pin both halves of the
+measurement, and `test_the_aligner_parameters_are_pinned` makes a change to
+the parameters deliberate.
