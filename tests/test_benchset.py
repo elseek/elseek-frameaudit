@@ -165,3 +165,70 @@ def test_the_surface_calculation_matches_the_one_used_elsewhere():
     sig = inspect.signature(structure.compute_tracks)
     assert bs.PROBE_RADIUS == sig.parameters["probe_radius"].default
     assert bs.SASA_POINTS == sig.parameters["n_points"].default
+
+
+def test_an_assembly_is_read_in_author_chains_and_unioned_over_its_rows():
+    """The entry's own assembly records say which chains form one molecule.
+
+    Two copies of a complex in one asymmetric unit touch each other without
+    being one molecule, so a contact across that boundary is a crystal
+    contact. The records name chains by label identifier, which has to be
+    translated, and one assembly may be spread over several rows.
+    """
+    cif = """data_test
+loop_
+_atom_site.group_PDB
+_atom_site.label_asym_id
+_atom_site.auth_asym_id
+_atom_site.label_seq_id
+ATOM A H 1
+ATOM B L 1
+ATOM C P 1
+ATOM D Q 1
+#
+loop_
+_pdbx_struct_assembly_gen.assembly_id
+_pdbx_struct_assembly_gen.oper_expression
+_pdbx_struct_assembly_gen.asym_id_list
+1 1 A,B
+1 1 C
+2 1 D
+#
+"""
+    sets, expanded = bs.assembly_chains(cif)
+    assert sets == (("H", "L", "P"), ("Q",))
+    assert expanded is False
+
+
+def test_an_assembly_built_by_a_symmetry_operator_is_flagged():
+    cif = """data_test
+loop_
+_atom_site.group_PDB
+_atom_site.label_asym_id
+_atom_site.auth_asym_id
+_atom_site.label_seq_id
+ATOM A H 1
+#
+loop_
+_pdbx_struct_assembly_gen.assembly_id
+_pdbx_struct_assembly_gen.oper_expression
+_pdbx_struct_assembly_gen.asym_id_list
+1 1,2 A
+#
+"""
+    sets, expanded = bs.assembly_chains(cif)
+    assert sets == (("H",),)
+    assert expanded is True, "the coordinates hold only part of this assembly"
+
+
+def test_an_entry_that_declares_no_assembly_imposes_no_restriction():
+    cif = """data_test
+loop_
+_atom_site.group_PDB
+_atom_site.label_asym_id
+_atom_site.auth_asym_id
+_atom_site.label_seq_id
+ATOM A H 1
+#
+"""
+    assert bs.assembly_chains(cif) == ((), False)
