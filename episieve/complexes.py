@@ -832,26 +832,77 @@ def unbound_candidates(accession: str, *,
             if str(e["pdb_id"]).lower() not in skip]
 
 
+#: States of one chain, from most usable as a free-antigen reference to least.
+#: Order matters: an entry is judged by its most usable chain, because a
+#: deposited file can hold a bound copy and a free copy in separate assemblies
+#: and the free one is still a sound reference.
+STATE_ORDER = ("apo", "homo_oligomer", "hetero", "antibody")
+
+#: The states of :func:`partner_state` that can stand in for the free antigen.
+#: Reported separately, never summed into one number.
+ANTIBODY_FREE_STATES = ("apo", "homo_oligomer")
+
+
+@dataclass(frozen=True)
+class PartnerState:
+    """What one entry offers as a reference for one protein.
+
+    ``chain`` is the chain the verdict belongs to and ``partners`` are the
+    chains in contact with it. A per-entry verdict alone would not say which
+    chain to measure, and measuring the wrong copy is how a bound surface gets
+    reported as a free one.
+    """
+
+    state: str
+    chain: str = ""
+    partners: Tuple[str, ...] = ()
+
+    @property
+    def usable(self) -> bool:
+        return self.state in ANTIBODY_FREE_STATES
+
+
 def partner_state(pdb_id: str, accession: str, *,
                   cache_dir: Optional[Path] = None,
                   cutoff: float = CONTACT_CUTOFF,
                   library: Optional[Path] = None,
-                  hmm_cpu: int = 2) -> Tuple[str, Tuple[str, ...]]:
+                  hmm_cpu: int = 2) -> PartnerState:
     """What, if anything, this entry has bound to the accession's chains.
 
-    Returns one of three states and the chains the verdict rests on:
+    Each chain carrying the accession is classified on its own, because the
+    unit that gets measured is one chain, and the entry is reported by its
+    most usable chain. One of four states:
 
-    ``antibody``    an immunoglobulin chain is in contact, so the entry is
-                    another complex and not a reference for the free state.
-    ``complexed``   a protein partner is in contact but none of it is
-                    immunoglobulin. The antigen is not free either: a receptor
-                    or an oligomeric neighbour restrains the surface just as an
-                    antibody does, and an analysis that wants the free state
-                    should say whether it accepted these.
-    ``apo``         no protein chain is in contact with the accession's chains.
+    ``antibody``       an immunoglobulin chain is in contact, so this chain is
+                       part of another antibody complex and no reference at all.
+    ``hetero``         a protein partner of a different sequence is in
+                       contact. A receptor or a heterologous subunit restrains
+                       the surface much as an antibody does, so this is a
+                       confound to be declared, not a free state.
+    ``homo_oligomer``  the only partners in contact are chains of the same
+                       sequence, within one declared assembly. This is the
+                       native state, not a confound: a respiratory
+                       glycoprotein such as RSV F, influenza haemagglutinin or
+                       neuraminidase, or the SARS-CoV-2 spike, has no monomeric
+                       form, and measuring its surface on an isolated chain
+                       would expose the subunit interface as though it faced
+                       solvent.
+    ``apo``            no protein chain is in contact.
+    ``unmapped``       the entry does not place this accession on a modelled
+                       chain, so it says nothing either way.
 
-    The scan is the same germline HMM used to pair antibodies elsewhere, so
-    "antibody" means the same thing here as it does in the benchmark.
+    ``homo_oligomer`` and ``apo`` are both usable as antibody-free references
+    and are reported separately, because which was used is part of the method
+    and not an implementation detail.
+
+    A contact that no declared assembly holds together is a contact between
+    crystallographic copies, and it classifies nothing: counting it would
+    disqualify a sound reference for a packing artefact. The same assembly
+    records are read here as in :func:`read_entry`.
+
+    Sequence identity is judged on the entity sequence rather than the entity
+    identifier, so two entities deposited with the same sequence are treated
+    as the same protein, which is what an oligomer of identical subunits is.
     """
     from . import structure as structure_mod
 
@@ -859,32 +910,57 @@ def partner_state(pdb_id: str, accession: str, *,
     sequences, chains = chain_sequences(cif)
     accessions = structure_mod.uniprot_only(
         structure_mod.declared_accessions(cif))
-    mine = [c for c, accs in accessions.items()
-            if accession in accs and c in chains]
+    mine = [c for c in sorted(chains)
+            if accession in (accessions.get(c) or ()) and heavy_atoms(chains[c])]
     if not mine:
-        return "unmapped", ()
-
-    own_atoms = [a for c in mine for a in heavy_atoms(chains[c])]
-    if not own_atoms:
-        return "unmapped", ()
-
-    partners = [c for c in sorted(sequences) if c not in mine and c in chains]
-    touching = tuple(c for c in partners
-                     if _contact_count(own_atoms, heavy_atoms(chains[c]),
-                                       cutoff))
-    if not touching:
-        return "apo", ()
+        return PartnerState("unmapped")
 
     entities = entity_sequences(cif)
-    scanned = scan_chains({c: entities.get(c) or sequences[c]
-                           for c in touching},
-                          library if library is not None else hmm_library(),
-                          cpu=hmm_cpu)
-    ig = tuple(c for c, v in sorted(scanned.items())
-               if v.locus in ANTIBODY_LOCI)
-    if ig:
-        return "antibody", ig
-    return "complexed", touching
+
+    def sequence_of(chain: str) -> str:
+        return entities.get(chain) or sequences.get(chain) or ""
+
+    assemblies, _ = structure_mod.assembly_chains(cif)
+    members = [frozenset(s) for s in assemblies]
+
+    def together(a: str, b: str) -> bool:
+        if not members:
+            return True
+        return any({a, b} <= s for s in members)
+
+    verdicts: List[PartnerState] = []
+    for own in mine:
+        own_atoms = heavy_atoms(chains[own])
+        own_sequence = sequence_of(own)
+        # Every other chain is a partner, including another copy of this same
+        # protein: a sibling subunit of a trimer is exactly what has to be
+        # recognised, and treating it as part of the subject would report a
+        # trimer as a free monomer.
+        touching = tuple(
+            other for other in sorted(chains)
+            if other != own and together(own, other)
+            and _contact_count(own_atoms, heavy_atoms(chains[other]), cutoff))
+        if not touching:
+            verdicts.append(PartnerState("apo", own))
+            continue
+
+        same = tuple(c for c in touching
+                     if own_sequence and sequence_of(c) == own_sequence)
+        different = tuple(c for c in touching if c not in same)
+        if not different:
+            verdicts.append(PartnerState("homo_oligomer", own, same))
+            continue
+
+        scanned = scan_chains({c: sequence_of(c) or sequences.get(c, "")
+                               for c in different},
+                              library if library is not None
+                              else hmm_library(), cpu=hmm_cpu)
+        ig = tuple(c for c in different
+                   if c in scanned and scanned[c].locus in ANTIBODY_LOCI)
+        verdicts.append(PartnerState("antibody", own, ig) if ig
+                        else PartnerState("hetero", own, different))
+
+    return min(verdicts, key=lambda v: STATE_ORDER.index(v.state))
 
 
 def harvest(uniprot: str, reference: str, *,

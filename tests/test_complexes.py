@@ -749,6 +749,143 @@ def test_an_accession_the_entry_does_not_carry_is_unmapped(monkeypatch):
                         lambda *a, **kw: "data_test\n#\n")
     monkeypatch.setattr(complexes, "chain_sequences",
                         lambda cif: ({"A": "AAA"}, {"A": object()}))
-    state, chains = complexes.partner_state("1tst", "P00698")
-    assert state == "unmapped"
-    assert chains == ()
+    verdict = complexes.partner_state("1tst", "P00698")
+    assert verdict.state == "unmapped"
+    assert verdict.partners == ()
+    assert not verdict.usable
+
+
+class _FakeAtom:
+    """Enough of an atom for NeighborSearch to build a tree over it."""
+
+    def __init__(self, xyz):
+        import numpy as np
+        self.coord = np.array(xyz, dtype=float)
+        self.element = "C"
+
+    def get_coord(self):
+        return self.coord
+
+
+class _FakeChain:
+    """A chain standing at one point, so contact is set by the distance."""
+
+    def __init__(self, chain_id, xyz):
+        self.id = chain_id
+        self._atoms = [_FakeAtom(xyz)]
+
+    def get_atoms(self):
+        return list(self._atoms)
+
+    def __iter__(self):
+        return iter([self])
+
+    def get_resname(self):
+        return "ALA"
+
+
+def _entry(monkeypatch, *, places, sequences, assemblies, accession="P00001"):
+    """Wire partner_state onto a made-up entry.
+
+    Geometry is reduced to one atom per chain so that the test is about the
+    classification and not about contact detection, which is tested elsewhere.
+    """
+    from episieve import complexes, structure
+
+    chains = {c: _FakeChain(c, xyz) for c, xyz in places.items()}
+    monkeypatch.setattr(structure, "fetch_cif", lambda *a, **kw: "data_x\n#\n")
+    monkeypatch.setattr(structure, "declared_accessions",
+                        lambda cif: {c: (accession,) for c in places
+                                     if c.startswith("ag")})
+    monkeypatch.setattr(structure, "uniprot_only", lambda d: d)
+    monkeypatch.setattr(structure, "assembly_chains",
+                        lambda cif: (assemblies, False))
+    monkeypatch.setattr(complexes, "chain_sequences",
+                        lambda cif: (dict(sequences), chains))
+    monkeypatch.setattr(complexes, "entity_sequences", lambda cif: dict(sequences))
+    monkeypatch.setattr(complexes, "heavy_atoms", lambda ch: ch.get_atoms())
+    return complexes
+
+
+def test_a_chain_touching_nothing_is_apo(monkeypatch):
+    c = _entry(monkeypatch,
+               places={"ag1": (0, 0, 0), "x": (80, 0, 0)},
+               sequences={"ag1": "AAAA", "x": "BBBB"},
+               assemblies=(("ag1", "x"),))
+    verdict = c.partner_state("1tst", "P00001")
+    assert (verdict.state, verdict.chain, verdict.partners) == ("apo", "ag1", ())
+    assert verdict.usable
+
+
+def test_a_trimer_of_identical_chains_is_its_native_state_not_a_confound(monkeypatch):
+    """RSV F, haemagglutinin, neuraminidase, spike: no monomeric form exists.
+
+    Measuring the surface on an isolated chain would expose the subunit
+    interface as though it faced solvent, so the oligomer is the reference.
+    """
+    c = _entry(monkeypatch,
+               places={"ag1": (0, 0, 0), "ag2": (3, 0, 0), "ag3": (0, 3, 0)},
+               sequences={"ag1": "AAAA", "ag2": "AAAA", "ag3": "AAAA"},
+               assemblies=(("ag1", "ag2", "ag3"),))
+    verdict = c.partner_state("1tst", "P00001")
+    assert verdict.state == "homo_oligomer"
+    assert verdict.partners == ("ag2", "ag3")
+    assert verdict.usable
+
+
+def test_a_partner_of_a_different_sequence_is_a_confound(monkeypatch):
+    c = _entry(monkeypatch,
+               places={"ag1": (0, 0, 0), "r": (3, 0, 0)},
+               sequences={"ag1": "AAAA", "r": "CCCC"},
+               assemblies=(("ag1", "r"),))
+    monkeypatch.setattr(c, "scan_chains", lambda seqs, lib, **kw: {})
+    monkeypatch.setattr(c, "hmm_library", lambda *a, **kw: None)
+    verdict = c.partner_state("1tst", "P00001")
+    assert verdict.state == "hetero"
+    assert verdict.partners == ("r",)
+    assert not verdict.usable
+
+
+def test_an_immunoglobulin_partner_outranks_every_other_verdict(monkeypatch):
+    from episieve.complexes import IgChain
+
+    c = _entry(monkeypatch,
+               places={"ag1": (0, 0, 0), "ag2": (3, 0, 0), "H": (0, 3, 0)},
+               sequences={"ag1": "AAAA", "ag2": "AAAA", "H": "HHHH"},
+               assemblies=(("ag1", "ag2", "H"),))
+    monkeypatch.setattr(c, "hmm_library", lambda *a, **kw: None)
+    monkeypatch.setattr(c, "scan_chains", lambda seqs, lib, **kw: {
+        "H": IgChain(chain="H", germline="human_H", bitscore=100.0,
+                     sequence="HHHH")})
+    verdict = c.partner_state("1tst", "P00001")
+    assert verdict.state == "antibody"
+    assert verdict.partners == ("H",)
+    assert not verdict.usable
+
+
+def test_a_contact_between_crystallographic_copies_classifies_nothing(monkeypatch):
+    """Otherwise a packing artefact would disqualify a sound reference."""
+    c = _entry(monkeypatch,
+               places={"ag1": (0, 0, 0), "other": (3, 0, 0)},
+               sequences={"ag1": "AAAA", "other": "CCCC"},
+               assemblies=(("ag1",), ("other",)))
+    verdict = c.partner_state("1tst", "P00001")
+    assert (verdict.state, verdict.chain, verdict.partners) == ("apo", "ag1", ())
+    assert verdict.usable
+
+
+def test_with_no_assembly_declared_the_contact_still_counts(monkeypatch):
+    c = _entry(monkeypatch,
+               places={"ag1": (0, 0, 0), "ag2": (3, 0, 0)},
+               sequences={"ag1": "AAAA", "ag2": "AAAA"},
+               assemblies=())
+    assert c.partner_state("1tst", "P00001").state == "homo_oligomer"
+
+
+def test_two_entities_sharing_a_sequence_are_one_protein(monkeypatch):
+    """An oligomer of identical subunits is sometimes deposited that way."""
+    c = _entry(monkeypatch,
+               places={"ag1": (0, 0, 0), "copy": (3, 0, 0)},
+               sequences={"ag1": "AAAA", "copy": "AAAA"},
+               assemblies=(("ag1", "copy"),))
+    assert c.partner_state("1tst", "P00001").state == "homo_oligomer"
