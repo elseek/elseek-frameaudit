@@ -253,25 +253,27 @@ without its own copies.
 The measurement separates into three findings, and they do not all point the
 same way.
 
-**The surface mask moves, and the movement is real burial.** Over 88 chains
-and 35,308 residues, 19.2% of the residues that are surface on the isolated
-chain are not surface on the particle. That is not an artefact of where the
-0.10 threshold sits: of the residues that cross out, only 6.5% land within one
-hundredth of the cut, 65.6% fall below half of it, 31.0% below 0.02 and 10.8%
-below 0.005, which is buried. They lose a median of 0.242 RSA, not a sliver.
-Moving the cut from 0.05 to 0.25 moves the share from 12.9% to 30.2% and never
-makes it small, so the finding is a property of the structures and not of the
-threshold. The loss scales with the number of copies, as it must: 6.2% for a
-dimer, 6.8% for a trimer, 23.0% at three to five copies, 40.3% at twelve or
-more.
+**The surface mask moves, and the movement is real burial.** Over 120 chains
+and 47,685 residues, 18.6% of the residues that are surface on the isolated
+chain are not surface on the particle: 72.5% of residues against 59.0%. That is
+not an artefact of where the 0.10 threshold sits. Of the residues that cross
+out, only 6.5% land within one hundredth of the cut, while 65.5% fall below
+half of it, 31.2% below 0.02 and 10.9% below 0.005, which is buried; they lose
+a median of 0.242 RSA and a mean of 0.279, not a sliver. Nor is it an artefact
+of the particular cut: moving it from 0.05 to 0.25 moves the share from 12.5%
+to 29.5% and never makes it small. The loss scales with the number of copies,
+as it must: 6.2% for a dimer, 6.8% for a trimer, 23.0% at three to five
+copies, 40.3% at twelve or more. Read at 88 chains and again at 120 the figures
+agree to within a percentage point, so the sample is adequate to them.
 
 **The epitope labels barely move.** The same comparison over 60 chains loses
 3.4% of the residues the published definition calls epitope (28 of 826), and
-42 of the 60 chains lose none at all. The few that do cross are genuinely
-borderline: their accessibility on the particle has a median of 0.075 against
-a cut of 0.10, and 17% sit within one hundredth of it. Epitope residues are
-the most exposed residues on the chain, so they sit furthest from the
-threshold.
+42 of the 60 chains lose none at all; over the 120-chain set the labelled
+residues that cross out are 2.6% of those on the isolated surface. The few
+that do cross are genuinely borderline: their accessibility on the particle
+has a median of 0.072 against a cut of 0.10, with 14.6% within one hundredth
+of it. Epitope residues are the most exposed residues on the chain, so they
+sit furthest from the threshold.
 
 Those two together say where the decision bites. It is consequential for the
 **stratification**, whose denominator changes by a fifth, and nearly
