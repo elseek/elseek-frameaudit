@@ -258,3 +258,29 @@ def test_an_isoform_accession_is_kept_whole():
     got, _ = structure.resolved_accessions(
         _cif_disagreeing(declared="Q9NYG8", sifts="Q9NYG8-2"))
     assert got["A"] == ("Q9NYG8-2",)
+
+
+def test_a_caller_holding_the_frame_is_not_made_to_parse_it_again():
+    # Merging footprints over the entries of one antigen needs the frame and
+    # the identity of every entry, and parsing the coordinate table is the
+    # whole cost of both. Over thousands of entries the second parse is the
+    # run, so a caller that has the frame passes it in, and the answer has to
+    # be the one the second parse would have given.
+    from episieve import structure
+
+    text = _cif_disagreeing()
+    frame = structure.sifts_entity_map(text)
+    calls = []
+    original = structure.sifts_entity_map
+
+    def spy(arg):
+        calls.append(arg)
+        return original(arg)
+
+    structure.sifts_entity_map = spy
+    try:
+        got, moved = structure.resolved_accessions(text, frame=frame)
+    finally:
+        structure.sifts_entity_map = original
+    assert calls == []
+    assert (got, moved) == structure.resolved_accessions(text)

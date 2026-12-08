@@ -493,7 +493,9 @@ def sifts_entity_map(cif_text: str) -> Dict[str, Dict[Tuple[str, int], int]]:
     return out
 
 
-def resolved_accessions(cif_text: str
+def resolved_accessions(cif_text: str, *,
+                        frame: Optional[Dict[str, Dict[Tuple[str, int], int]]]
+                        = None,
                         ) -> Tuple[Dict[str, Tuple[str, ...]],
                                    Dict[str, Tuple[str, ...]]]:
     """Author chain to the UniProt accessions, SIFTS preferred, and what moved.
@@ -512,9 +514,15 @@ def resolved_accessions(cif_text: str
     instead of silent. Chains SIFTS maps to nothing fall back to the declared
     accessions, which is better than dropping a protein for the age of its
     metadata; they appear in neither record as a disagreement.
+
+    A caller that already holds ``sifts_entity_map``'s result for this entry
+    passes it as ``frame``. Parsing the coordinate table is the whole cost of
+    this function, and a caller merging footprints needs the frame anyway, so
+    over a set of thousands of entries the saving is the run.
     """
     declared = uniprot_only(declared_accessions(cif_text))
-    frame = sifts_entity_map(cif_text)
+    if frame is None:
+        frame = sifts_entity_map(cif_text)
     by_chain: Dict[str, Set[str]] = {}
     for accession, table in frame.items():
         if not UNIPROT_ACCESSION.match(accession):

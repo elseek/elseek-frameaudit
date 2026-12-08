@@ -309,6 +309,19 @@ apart. The containment check `buried` is a subset of `surface` holds exactly,
 with zero exceptions in 128,159 residues, so this is a property of the
 definition and not of its implementation here.
 
+Nor does it scale with the number of copies in the file, which is what the
+assembly defect does: on entries declaring 1, 2, 3 and 4 or more assemblies the
+gate drops 8.76%, 9.14%, 11.82% and 10.27% of diffraction contacts, against the
+assembly rule's 0.00%, 22.15%, 33.24% and 37.49% on the same strata. It is also
+not confined to one method, 9.22% of diffraction contacts against 5.95% of
+reconstruction contacts, where the assembly defect is exactly zero for
+reconstructions; and it does not move with the unit, 7.96% per residue against
+a 7.69% median per antigen. The two defects are set side by side, with their
+units and denominators, in `../data/footprints/limits.md` under "Two defects of
+the published definition, opposite in sign": the assembly rule's error is a
+false positive and the gate's is a false negative, and a reader can discount
+the first by choosing structures but not the second.
+
 ## Cost of substituting the coordinates
 
 A structural feature is only usable where a structure exists. For each
@@ -463,6 +476,69 @@ that the discrepancy is on the record. It is higher because the antigens with
 the most solved chains are the ones with references, so it is not coverage of
 anything the averages are taken over and it is not used in the power
 statement.
+
+## Where the unit of counting changed the conclusion
+
+Three times in this work a figure reversed when the unit it was counted in
+changed, and in each case the first version had already been written down. They
+are collected here because the pattern is the same each time and because a
+reader checking any one of our numbers needs to know that the unit is part of
+the number. The first two change how much weight each object carries; the third
+changes what counts as one object at all.
+
+**The refusal rate moves opposite to both of its parts.** Pooled over the whole
+set, the share of antigen-antibody contacts refused for crossing an assembly
+boundary falls from 16.85% in 2016-2017 to 5.16% in 2024-2025, a factor of 3.3,
+and the obvious reading is that depositions are getting cleaner. Within
+diffraction the rate is flat to slightly rising over the same span, 17.00% to
+17.27%; within reconstructions it is 0.00% throughout. Neither subgroup
+declines. What declines is the diffraction share of the set, 99.5% to 45.2%,
+and that alone produces the pooled fall. The published benchmarks were
+assembled from holdings that were 97.8% diffraction, where the pooled and the
+diffraction figure were the same number. They are not the same number now.
+*From* `full/trend.py`, tabulated in `../data/footprints/limits.md` under "The
+pooled refusal rate measures the method mix, not the defect".
+
+**Completeness answers three different ways in three units.** How much of an
+antigen chain is absent from the coordinates was first counted per footprint,
+one row per antigen chain against one antibody, where reconstructions look
+clearly better: median 3.19% absent against 5.26% for diffraction. Counted per
+unique piece of coordinate the two are indistinguishable, 5.31% against 5.29%.
+Counted per antigen, which is the unit the averages in this design are taken
+over, the order reverses: 6.28% for reconstructions against 4.74% for
+diffraction. Reconstructions carry more antibodies per antigen chain and more
+chains per entry, so every coarsening of the unit takes weight away from them;
+the five largest antigens alone hold 27.9% of the unique antigen chains and
+33.8% of the footprints, and four of those five are solved almost entirely by
+reconstruction. The conclusion we had written from the footprint figure, that
+resolution and completeness cannot be held against reconstructions, does not
+survive the antigen unit and has been withdrawn. *From* `full/units.py`,
+tabulated in `../data/footprints/limits.md`.
+
+**One protein is one or two antigens depending on which cross-reference names
+it.** Two records name the UniProt entry on a chain: the depositor's
+`_struct_ref_seq`, fixed at deposition, and PDBe's SIFTS mapping, curated and
+re-run. They disagree for 242 of 1,148 antigens here, all of them depositions
+naming a TrEMBL accession that has since been superseded, and 78 of the 231
+substitutions point at an accession the set already holds under its own name.
+Under the depositor's naming, CFTR is two antigens, `Q20BJ8` and `P13569`,
+28 chains between them, each averaged once; under SIFTS it is one antigen
+averaged once. This is not a weighting artefact but a miscount: a per-antigen
+average over a list that contains one protein twice is not a per-antigen
+average. The identity is therefore taken from the cross-reference that also
+carries the residue frame (`structure.resolved_accessions`), so that the thing
+being counted and the numbering its residues are merged in are the same thing,
+and the substitutions are returned alongside the mapping rather than applied
+silently. *From* `structure.resolved_accessions` and `feat/build_features.py`.
+
+The rule this leaves is stated once rather than per figure: the antigen is the
+unit of every average, every coverage figure and every power statement in this
+design, because the antigen is what the averages are taken over. Chain-level
+and footprint-level figures appear only where the quantity is a property of a
+chain or of a footprint, and they are labelled as such. Where a finding holds
+at every unit, as the internal-break comparison does, that is reported too,
+since a finding that survives the change of unit and one that does not are
+different kinds of finding.
 
 ## Coverage has to be reported per feature
 

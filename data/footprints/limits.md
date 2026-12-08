@@ -236,41 +236,57 @@ covering every chain the pipeline reads. The zero is a property of the
 deposition, and it says nothing about anything else. On the measures that do
 bear on a label, reconstructions are the weaker of the two.
 
-Units matter here, and they reverse the answer, so the unit is stated with
-every figure. The benchmark averages over antigens, so the antigen is the unit;
-a chain-weighted figure is dominated by a handful of proteins, since the five
-most-solved antigens carry 36.7% of all passing chains.
+Units matter here, and they reverse the answer, so every figure carries its
+unit. Three are available and they are not interchangeable. A *footprint* is
+one antigen chain against one antibody, which is the row the label set has; a
+*chain* is one piece of coordinate, which is what completeness is a property
+of; an *antigen* is a UniProt accession, which is the unit the averages are
+taken over. Reconstructions carry more antibodies per antigen chain and more
+chains per entry, so each coarsening of the unit takes weight away from them:
 
-| | X-ray | EM |
-| --- | --- | --- |
-| absent residues, median, per passing chain | 5.26% | 3.19% |
-| absent residues, median, per antigen | **5.27%** | **6.72%** |
-| resolution, median, per passing chain | 2.50 A | 2.65 A |
-| resolution, median, per antigen | **2.41 A** | **2.80 A** |
+| | X-ray | EM | X-ray | EM | X-ray | EM |
+| --- | --- | --- | --- | --- | --- | --- |
+| | footprint | footprint | chain | chain | antigen | antigen |
+| rows | 4,909 | 4,449 | 4,117 | 2,976 | 878 | 329 |
+| absent residues, median | 5.26% | **3.19%** | 5.29% | 5.31% | **4.74%** | 6.28% |
+| absent residues, mean | 6.42% | 6.18% | 6.44% | 6.95% | 6.02% | 7.55% |
+| resolution, median | 2.50 A | 2.65 A | 2.50 A | 2.70 A | 2.41 A | 2.79 A |
 
-Per chain the reconstructions look more complete; per antigen they are less
-complete and lower in resolution. The chain figure is the artefact, and the
-antigen figure is the one that matches how the features are averaged.
+The same quantity reads "reconstructions are more complete" per footprint, "the
+two are indistinguishable" per chain, and "reconstructions are less complete"
+per antigen. Only the last is an answer to the question the design asks, since
+only the antigen is the unit the averages use. The chain figures are not wrong;
+they are answers to a different question, and quoting one of them as though it
+settled the method comparison is the error.
+
+An antigen solved by both methods has a representative in each column, so the
+two antigen columns sum to more than the 1,148 antigens. The representative is
+the chain that shows the most of the antigen with resolution breaking the tie,
+which is the rule the feature build uses to choose the coordinates a feature is
+read from, so the coverage figure and the scored object are the same object.
+Reproduced by `units.py`.
 
 Where the incompleteness sits matters more than how much there is, because a
 residue inside an internal hole is labelled neither epitope nor non-epitope,
 so the hole removes surface from the comparison without appearing in any
-count. Measured over every entry, one chain per antigen:
+count. In antigen units, one representative per antigen:
 
 | | X-ray | EM |
 | --- | --- | --- |
-| antigens | 861 | 264 |
-| residues clipped from the ends | 4.93% | 5.73% |
-| residues lost inside the modelled span | 1.66% | 2.26% |
-| breaks per chain | 0.66 | 0.94 |
-| median break length, residues | 6 | 8 |
-| longest break | 75 | 89 |
-| chains losing 5% or more of their span inside it | 12.8% | 18.6% |
+| antigens | 878 | 329 |
+| residues clipped from the ends, mean | 4.58% | 5.45% |
+| residues lost inside the modelled span, mean | 1.43% | 2.09% |
+| breaks per chain | 0.60 | 0.85 |
+| median break length, residues | 5 | 9 |
+| longest break | 68 | 85 |
+| chains losing 5% or more of their span inside it | 10.1% | 15.2% |
 
-The direction holds at every unit and is widest in antigen units, which is the
-unit the averages use. The chain-weighted version of the same table reads
-1.65% against 1.87% inside and 12.2% against 17.2%, closer together because
-the repeats pull both towards the few most-solved proteins.
+Here the direction is the same at all three units, which is what distinguishes
+it from the table above: per chain the same rows read 1.65% against 1.87%
+inside and 11.4% against 16.2% losing 5% or more, and per footprint 1.66%
+against 1.75% and 11.4% against 15.6%. A finding that survives the change of
+unit and one that does not are different kinds of finding, and the internal
+holes are the first kind.
 
 Finally, reconstructions carry into the kept label set more of exactly what the
 assembly rule was removing from diffraction entries, and the rule removes none
@@ -286,3 +302,38 @@ of it:
 So the sentence for Methods is that reconstructions are free of this defect and
 not of the others, with the figures above as its support, rather than that
 reconstructions are cleaner.
+
+## Two defects of the published definition, opposite in sign
+
+The two measurements above and the surface-gate measurement in
+`../../docs/feature_survey.md` are a pair, and reading either alone gives the
+wrong impression of what the published definition does. One admits labels that
+no particle presents; the other refuses labels the coordinates demonstrate.
+Their units and denominators are different, so both are stated.
+
+| | assembly rule | surface gate |
+| --- | --- | --- |
+| what the published definition does | takes any antigen-antibody contact in the deposited file | labels a residue only if its free RSA reaches 0.10 |
+| the error | **false positive**: a lattice contact becomes an epitope | **false negative**: a residue the antibody touches is labelled neither way |
+| unit | antigen-antibody chain contact in the asymmetric unit | antigen residue with a heavy atom within 4.5 A of the antibody |
+| denominator | 15,043 contacts (X-ray 8,537, EM 6,504) | 140,194 contact residues over 9,358 footprints |
+| events | 1,455 (X-ray 1,455, EM 0) | 11,159 (X-ray 7,945, EM 3,214) |
+| rate | 17.04% of X-ray contacts, 0.00% of EM | 9.22% of X-ray contacts, 5.95% of EM, 7.96% overall |
+| in words | about one diffraction contact in six is not an interface | about one touched residue in 12.6 is never labelled |
+| scales with copies in the file | yes: 0.00%, 22.15%, 33.24%, 37.49% at 1, 2, 3, 4+ assemblies | no: 8.76%, 9.14%, 11.82%, 10.27% on the same strata |
+| moves with the unit of counting | the rate is per contact; pooling over methods hides it entirely | no: 7.96% per residue, 7.69% median per antigen |
+| what it does to a score | rewards a method that marks lattice-facing surface | removes from the comparison the least exposed part of the epitope |
+
+The asymmetry in the last two rows is why they are not the same kind of
+problem. The assembly defect is a property of crystallography, with a
+dose-response in the number of copies in the file and a rate of exactly zero
+where there are no copies to confuse; pooling the two methods makes it look
+like it is disappearing when only the method mix is changing. The gate's loss
+has no dose-response, is present in reconstructions as well as in crystals, and
+reads the same whether residues or antigens are counted. A reader can discount
+the first by restricting to reconstructions. Nothing in the choice of
+structures discounts the second.
+
+Both are measured on the same 7,269 entries, from the coordinates rather than
+from a summary, and both are rates over what the published definition itself
+admits, not over a subset chosen here.
