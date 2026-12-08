@@ -202,6 +202,29 @@ features that fail. A feature that carries no signal is a result, and the
 only reason Blythe and Flower's paper is still useful is that they published
 the cells that came out near 0.5.
 
+### The scope of the claim
+
+What is measured here is a closed and nameable set: the hand-designed
+structural and sequence quantities that ElliPro, DiscoTope 2.0, BEpro and the
+propensity literature compute from coordinates by a stated formula. A result
+that these quantities are not separable from exposure is a claim about them
+and about the methods built on them. It is not a claim that structure carries
+no information beyond exposure, and it must not be written as one.
+
+The distinction matters because the two generations of method are built from
+different material. ElliPro scores an ellipsoid percentile; DiscoTope 2.0
+scores a half-sphere count and an accessibility; those are formulas, and this
+design can take them apart. BepiPred-3.0 and DiscoTope-3.0 score a learned
+representation, an ESM-2 or ESM-IF1 embedding, which is not a quantity with a
+formula but the state of a trained network. Whether such a representation
+carries structural information that exposure does not is a different question,
+asked of different material, and nothing measured here answers it.
+
+So the claim is stated at the width of the measurement: the hand-designed
+structural quantities these methods use behave as one measurement, and that
+measurement is accessibility. The learned representations are untested here
+and are recorded as such in the limitations.
+
 ### What counts as one antigen
 
 One antigen is one UniProt accession, not one chain of one entry. SARS-CoV-2
@@ -253,9 +276,13 @@ without its own copies.
 The measurement separates into three findings, and they do not all point the
 same way.
 
-**The surface mask moves, and the movement is real burial.** Over 120 chains
-and 47,685 residues, 18.6% of the residues that are surface on the isolated
-chain are not surface on the particle: 72.5% of residues against 59.0%. That is
+**The surface mask moves, and the movement is real burial.** Measured over
+120 chains and 47,685 residues, chosen because their declared assembly holds
+another copy of their own entity, 18.6% of the residues that are surface on
+the isolated chain are not surface on the particle: 72.5% of residues against
+59.0%. That population is the one where the question arises, so this figure
+is the size of the effect where it exists and not the size of it in the scored
+set; the scored set's own figure is below. That is
 not an artefact of where the 0.10 threshold sits. Of the residues that cross
 out, only 6.5% land within one hundredth of the cut, while 65.5% fall below
 half of it, 31.2% below 0.02 and 10.9% below 0.005, which is buried; they lose
@@ -276,10 +303,51 @@ of it. Epitope residues are the most exposed residues on the chain, so they
 sit furthest from the threshold.
 
 Those two together say where the decision bites. It is consequential for the
-**stratification**, whose denominator changes by a fifth, and nearly
-inconsequential for the labels. Every stratified figure in the 2x2 therefore
-depends on this choice and every unstratified one hardly does, which is worth
-stating in the results rather than leaving a reader to infer it.
+**stratification**, whose denominator it rebuilds, and nearly inconsequential
+for the labels. Every stratified figure in the 2x2 therefore depends on this
+choice and every unstratified one hardly does, which is worth stating in the
+results rather than leaving a reader to infer it.
+
+### How much the mask choice moves the answer
+
+The four masks were built because the choice had to be made and could not be
+made from the literature. What it costs was then open, and no argument
+settles it: a 2% change in a denominator can move an AUC by nothing or by a
+great deal depending on which residues change, and the residues that change
+here are the buried ones, which is the end of the scale the statistic is most
+sensitive at. So the stratified cell was recomputed under each mask.
+
+Two populations have to be separated, because the representative entries are
+much less oligomeric than the chains. Of 1,122 scored antigens, 882 have no
+second copy of their own entity in their representative's declared assembly
+at all, so for 78.6% of them the particle mask and the isolated mask are the
+same set of residues and they can only dilute the comparison. The figure
+quoted above, close to half, is per antigen chain, over a footprint
+population dominated by viral glycoproteins; per antigen it is 21.4%, and
+203 antigens (18.1%) actually lose surface. This is the same counting-unit
+effect recorded below, and it is why the comparison is run twice.
+
+| | denominator changed | largest AUC move | largest conditional-AUC move | largest partial-rho move |
+|---|---|---|---|---|
+| particle vs isolated, all 1,122 antigens | 2.02% (4,217 of 209,159) | 0.0069 | 0.0016 | 0.0018 |
+| particle vs isolated, the 203 it changes | 9.17% (4,217 of 46,011) | 0.0364 | 0.0084 | 0.0095 |
+| union-over-entries vs isolated, all 1,122 | 4.62% (9,668 of 209,159) | 0.0075 | 0.0017 | 0.0022 |
+| union-over-entries vs isolated, the 724 it changes | 7.04% (9,668 of 137,278) | 0.0113 | 0.0025 | 0.0032 |
+
+Across all four masks on the full set the stratified AUC of the leading
+features spans 0.570 to 0.585, a range of 0.015.
+
+Where the choice bites hardest the level does move: on the 203 antigens the
+particle mask changes, RSA falls from 0.626 to 0.590 and CX from 0.637 to
+0.602. That is a real dependence and an absolute AUC quoted from this design
+should be quoted with its mask. But every feature moves by the same amount
+and in the same direction, so the ranking is unchanged, and the two
+statistics the redundancy conclusion rests on barely move at all: the
+conditional AUC within RSA deciles shifts by at most 0.0084 and the partial
+rank correlation given RSA by at most 0.0095, on a subset built to maximise
+the disturbance. The conclusion that the geometric terms add nothing to
+exposure is therefore not a consequence of the mask, and that is a measured
+statement rather than an assumed one.
 
 **The coordinate definition does not move at all, and that is the point of
 including it.** A heavy atom within 4.5 A of an antibody atom reads no
@@ -479,12 +547,13 @@ statement.
 
 ## Where the unit of counting changed the conclusion
 
-Three times in this work a figure reversed when the unit it was counted in
-changed, and in each case the first version had already been written down. They
-are collected here because the pattern is the same each time and because a
-reader checking any one of our numbers needs to know that the unit is part of
-the number. The first two change how much weight each object carries; the third
-changes what counts as one object at all.
+Four times in this work a figure moved, or reversed, when the unit it was
+counted in changed, and in each case the first version had already been
+written down. They are collected here because the pattern is the same each
+time and because a reader checking any one of our numbers needs to know that
+the unit is part of the number. Two of them change how much weight each
+object carries, one changes what counts as one object at all, and one changes
+which population a measured effect is a measurement of.
 
 **Pooling reverses the sign of the refusal-rate trend.** Pooled over the whole
 set, the share of antigen-antibody contacts refused for crossing an assembly
@@ -538,6 +607,20 @@ being counted and the numbering its residues are merged in are the same thing,
 and the substitutions are returned alongside the mapping rather than applied
 silently. *From* `structure.resolved_accessions` and `feat/build_features.py`.
 
+**How often the oligomer question arises depends on whether chains or antigens
+are counted.** Close to half of the passing antigen chains in this set sit in
+a declared assembly holding another copy of their own entity, which is what
+made the surface-mask question worth four separate masks. Per antigen, over
+the representative entries the features are actually read from, it is 21.4%:
+882 of 1,122 have no second copy at all, and 203 lose any surface to one. The
+chain figure is not wrong, but it describes a footprint population dominated
+by viral glycoproteins, and the figure that governs how much the mask choice
+can move a per-antigen average is the other one. Quoting the chain figure
+beside a per-antigen AUC would overstate the exposure of that AUC to the
+choice by a factor of about two and a half, which is why the mask comparison
+above is reported both over all antigens and over the subset the choice
+changes. *From* `feat/maskcell.py`.
+
 The rule this leaves is stated once rather than per figure: the antigen is the
 unit of every average, every coverage figure and every power statement in this
 design, because the antigen is what the averages are taken over. Chain-level
@@ -577,3 +660,36 @@ from. They are candidates for extension, not omissions.
 Learned representations (ESM-2, ESM-IF1) are not features in this sense.
 They are the output of a trained model, so scoring them would reintroduce
 exactly the dependency on someone else's weights that this design avoids.
+Their exclusion is a design decision with a cost, and the cost is stated
+below rather than left in this section, because a reader deciding what the
+survey covers should not have to read the exclusions to find out what it
+does not.
+
+## Limitations
+
+**The learned representations are untested.** BepiPred-3.0 and
+DiscoTope-3.0, the two most recent methods in the survey, do not score a
+hand-designed quantity; they score an ESM-2 or ESM-IF1 embedding. Those
+embeddings were not measured here, for the reason given under deliberately
+excluded, and no result in this document bears on them. In particular, the
+finding that the geometric terms add nothing to accessibility out of sample
+cannot be extended to them: an embedding is not a protrusion index with more
+parameters, and whether it encodes something about the epitope surface that
+RSA does not remains open. Measuring it would need the weights, and with the
+weights the comparison stops being a comparison of materials and becomes one
+of trained models, which is the question the secondary analysis asks instead.
+
+**The predictors themselves are measured only in the secondary analysis.**
+Scoring the materials answers which of them carries signal. It does not say
+how well any published tool performs, because a tool is a fitted combination
+with thresholds and post-processing, and a feature is not.
+
+**One conformation per antigen.** Features come from one representative
+entry, so a residue cryptic in that entry is scored as cryptic. This is the
+same limitation the methods have and is not introduced by the design, but it
+bounds what any figure here can mean for an antigen that moves.
+
+**The B column is bound-state.** Every feature is read from coordinates
+refined with the antibody in place. For most features the effect of this is
+small and measured; for the displacement parameter it is not small, and the
+figure is reported only beside its antibody-free counterpart.
