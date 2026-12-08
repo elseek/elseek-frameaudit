@@ -298,7 +298,7 @@ down; its decline is a feature of the last decade only, which is exactly the
 decade a reader would be quoting it from.
 
 Deposition dates come from PDBe's search index, since the updated coordinate
-files are stripped of `_pdbx_database_status`. Reproduced by `trendtest.py`.
+files are stripped of `_pdbx_database_status`. Reproduced by `../../analysis/full/trendtest.py`.
 
 ## A rate of zero for reconstructions is not a claim about label quality
 
@@ -337,7 +337,7 @@ two antigen columns sum to more than the 1,148 antigens. The representative is
 the chain that shows the most of the antigen with resolution breaking the tie,
 which is the rule the feature build uses to choose the coordinates a feature is
 read from, so the coverage figure and the scored object are the same object.
-Reproduced by `units.py`.
+Reproduced by `../../analysis/full/units.py`.
 
 Where the incompleteness sits matters more than how much there is, because a
 residue inside an internal hole is labelled neither epitope nor non-epitope,

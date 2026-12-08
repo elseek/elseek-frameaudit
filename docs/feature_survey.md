@@ -571,7 +571,7 @@ the other stratum's rate is exactly zero. An earlier draft of this paragraph
 called the diffraction rate flat on the strength of two cells of a table, 17.00%
 against 17.27%; over the full span back to the 1990s it rises, +2.77 points per
 decade (CI +0.75 to +4.79). The defensible statement is that in no window does
-it fall. *From* `full/trendtest.py`, tabulated in
+it fall. *From* `analysis/full/trendtest.py`, tabulated in
 `../data/footprints/limits.md` under "The pooled refusal rate measures the
 method mix, not the defect".
 
@@ -588,7 +588,7 @@ the five largest antigens alone hold 27.9% of the unique antigen chains and
 33.8% of the footprints, and four of those five are solved almost entirely by
 reconstruction. The conclusion we had written from the footprint figure, that
 resolution and completeness cannot be held against reconstructions, does not
-survive the antigen unit and has been withdrawn. *From* `full/units.py`,
+survive the antigen unit and has been withdrawn. *From* `analysis/full/units.py`,
 tabulated in `../data/footprints/limits.md`.
 
 **One protein is one or two antigens depending on which cross-reference names
@@ -605,7 +605,7 @@ average. The identity is therefore taken from the cross-reference that also
 carries the residue frame (`structure.resolved_accessions`), so that the thing
 being counted and the numbering its residues are merged in are the same thing,
 and the substitutions are returned alongside the mapping rather than applied
-silently. *From* `structure.resolved_accessions` and `feat/build_features.py`.
+silently. *From* `structure.resolved_accessions` and `analysis/feat/build_features.py`.
 
 **How often the oligomer question arises depends on whether chains or antigens
 are counted.** Close to half of the passing antigen chains in this set sit in
@@ -619,7 +619,7 @@ can move a per-antigen average is the other one. Quoting the chain figure
 beside a per-antigen AUC would overstate the exposure of that AUC to the
 choice by a factor of about two and a half, which is why the mask comparison
 above is reported both over all antigens and over the subset the choice
-changes. *From* `feat/maskcell.py`.
+changes. *From* `analysis/feat/maskcell.py`.
 
 The rule this leaves is stated once rather than per figure: the antigen is the
 unit of every average, every coverage figure and every power statement in this

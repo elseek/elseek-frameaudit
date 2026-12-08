@@ -1,0 +1,87 @@
+entries read 7269   errors 0
+
+=== the number for the paper ===
+antigen-antibody contact pairs in the asymmetric units : 15043
+  inside one declared assembly (interfaces)            : 13588   90.3%
+  across an assembly boundary (not interfaces)         : 1455   9.67%
+entries with at least one such contact                 : 697   9.6%
+refused contact size, antigen residues: median 5  mean 5.9  max 27  >=10 residues: 292 (20.1%)
+
+=== 1-residue contacts that survive ===
+  0 contact residue(s): 1 pairs
+  1 contact residue(s): 327 pairs
+  2 contact residue(s): 361 pairs
+  3 contact residue(s): 391 pairs
+  4 contact residue(s): 405 pairs
+  5 contact residue(s): 302 pairs
+1-residue contacts, all           : 327  (2.41% of interfaces)
+<=3 residues and passing filters  : 674
+    11ha B contact=1 buried=1 entity=311
+    11lt B contact=3 buried=3 entity=212
+    10op F contact=3 buried=4 entity=122
+    10op D contact=3 buried=4 entity=122
+    10op B contact=3 buried=4 entity=122
+    10or F contact=3 buried=4 entity=122
+    10or D contact=3 buried=4 entity=122
+    10or B contact=3 buried=4 entity=122
+    11ov B contact=1 buried=2 entity=212
+    11yi B contact=3 buried=4 entity=237
+    12bt C contact=1 buried=1 entity=1317
+    12bt E contact=3 buried=4 entity=1317
+    1bj1 V contact=2 buried=2 entity=102
+    1bj1 W contact=2 buried=2 entity=102
+    1cz8 V contact=2 buried=3 entity=94
+    1cz8 W contact=2 buried=3 entity=94
+    1ott B contact=3 buried=3 entity=465
+    1ott A contact=3 buried=3 entity=465
+    1ots B contact=3 buried=3 entity=465
+    1ots A contact=3 buried=3 entity=465
+    1tzh W contact=3 buried=3 entity=102
+    21en E contact=1 buried=1 entity=153
+    21en F contact=1 buried=1 entity=153
+    21en D contact=1 buried=1 entity=153
+    23iu 1 contact=3 buried=3 entity=213
+    ... and 649 more
+
+=== assemblies and symmetry ===
+entries declaring no assembly : 34
+assemblies per entry: {0: 34, 1: 5022, 2: 1618, 3: 159, 4: 304, 5: 51, 6: 35, 8: 32, 9: 3, 10: 1}
+entries needing a symmetry operator : 420  5.8%
+  of those, giving no antigen       : 90
+
+=== experimental method, for the stratification ===
+   5585  X-ray diffraction
+   1682  Electron Microscopy
+      1  Electron crystallography
+      1  ?
+
+=== crossing rate by method ===
+  ?                        entries     1  pairs      2  refused     0    0.00%   entries affected   0.0%
+  Electron Microscopy      entries  1682  pairs   6504  refused     0    0.00%   entries affected   0.0%
+  Electron crystallography entries     1  pairs      0  refused     0    0.00%   entries affected   0.0%
+  X-ray diffraction        entries  5585  pairs   8537  refused  1455   17.04%   entries affected  12.5%
+
+=== resolution, the covariate for the B-factor control ===
+  ?                        n     1  median  1.63  IQR 1.63-1.63  range 1.63-1.63  missing 0
+  Electron Microscopy      n  1674  median  2.80  IQR 2.60-2.90  range 1.60-3.00  missing 8
+  Electron crystallography n     1  median  2.10  IQR 2.10-2.10  range 2.10-2.10  missing 0
+  X-ray diffraction        n  5585  median  2.24  IQR 1.90-2.60  range 0.92-3.00  missing 0
+
+=== what the B-factor exclusion costs ===
+  kept (X-ray)           entries  5585  antigen chains   7082  passing filters   4909
+  excluded (not X-ray)   entries  1684  antigen chains   6506  passing filters   4449
+
+=== is the zero real, or is nothing being restricted? ===
+  ?                        entries     1  no assembly     0  one     0  several     1  one covering every chain we use     0
+  Electron Microscopy      entries  1682  no assembly     7  one  1632  several    43  one covering every chain we use  1632
+  Electron crystallography entries     1  no assembly     0  one     1  several     0  one covering every chain we use     1
+  X-ray diffraction        entries  5585  no assembly    27  one  3389  several  2169  one covering every chain we use  3389
+
+=== the mechanism: copies in the asymmetric unit ===
+  X-ray diffraction        assemblies   1  entries  3389  pairs   3296  refused     0    0.00%
+  X-ray diffraction        assemblies   2  entries  1617  pairs   3228  refused   715   22.15%
+  X-ray diffraction        assemblies   3  entries   151  pairs    343  refused   114   33.24%
+  X-ray diffraction        assemblies >=4  entries   401  pairs   1670  refused   626   37.49%
+  Electron Microscopy      assemblies   1  entries  1632  pairs   6402  refused     0    0.00%
+  Electron Microscopy      assemblies   3  entries     8  pairs      9  refused     0    0.00%
+  Electron Microscopy      assemblies >=4  entries    35  pairs     93  refused     0    0.00%

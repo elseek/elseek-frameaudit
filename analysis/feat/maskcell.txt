@@ -1,0 +1,77 @@
+records parsed 1122
+
+=== surface_rep vs surface_particle, every antigen ===
+antigens 1122  scorable under surface_rep 1055, under surface_particle 1055
+mask size surface_rep 209159, surface_particle 204942; surface_particle drops 4217 and adds 0, so 2.02% of the surface_rep denominator is a different residue
+  feature                AUC a   AUC b    dAUC  cond a  cond b   rho a   rho b
+  cx                     0.578   0.571  -0.007   0.528   0.526   0.024   0.024
+  hse_discotope2         0.577   0.571  -0.006   0.532   0.531   0.028   0.027
+  rsa                    0.577   0.570  -0.007     nan     nan     nan     nan
+  hse_up                 0.569   0.562  -0.006   0.523   0.522   0.019   0.018
+  ellipsoid_pi           0.565   0.559  -0.006   0.527   0.526   0.022   0.021
+  emini                  0.537   0.535  -0.002   0.527   0.527   0.029   0.028
+  parker                 0.531   0.530  -0.002   0.519   0.520   0.019   0.019
+  flexibility            0.529   0.527  -0.002   0.516   0.516   0.016   0.016
+  hse_down               0.527   0.524  -0.003   0.514   0.514   0.013   0.013
+  chou_fasman_turn       0.522   0.521  -0.002   0.513   0.514   0.013   0.013
+  kolaskar_tongaonkar    0.461   0.462  +0.001   0.469   0.469  -0.033  -0.033
+  bfactor_z              0.354   0.349  -0.005   0.320   0.319  -0.225  -0.227
+  largest move: AUC 0.0069, conditional AUC 0.0016, partial rho 0.0018
+
+  antigens whose mask the choice changes: 203 of 1122 (18.1%)
+
+=== surface_rep vs surface_particle, only the antigens it changes ===
+antigens 203  scorable under surface_rep 199, under surface_particle 199
+mask size surface_rep 46011, surface_particle 41794; surface_particle drops 4217 and adds 0, so 9.17% of the surface_rep denominator is a different residue
+  feature                AUC a   AUC b    dAUC  cond a  cond b   rho a   rho b
+  cx                     0.637   0.602  -0.035   0.562   0.554   0.059   0.055
+  hse_discotope2         0.633   0.599  -0.034   0.558   0.551   0.059   0.053
+  rsa                    0.626   0.590  -0.036     nan     nan     nan     nan
+  ellipsoid_pi           0.622   0.589  -0.033   0.565   0.560   0.071   0.062
+  hse_up                 0.619   0.585  -0.034   0.539   0.532   0.040   0.034
+  hse_down               0.558   0.542  -0.015   0.531   0.527   0.030   0.029
+  parker                 0.540   0.531  -0.009   0.518   0.521   0.027   0.027
+  chou_fasman_turn       0.533   0.525  -0.008   0.517   0.519   0.023   0.021
+  emini                  0.526   0.518  -0.008   0.509   0.508   0.012   0.011
+  flexibility            0.525   0.515  -0.010   0.504   0.504   0.007   0.007
+  kolaskar_tongaonkar    0.451   0.457  +0.006   0.468   0.465  -0.038  -0.041
+  bfactor_z              0.424   0.396  -0.028   0.365   0.358  -0.164  -0.173
+  largest move: AUC 0.0364, conditional AUC 0.0084, partial rho 0.0095
+
+=== surface_rep vs surface_any, every antigen ===
+antigens 1122  scorable under surface_rep 1055, under surface_any 1056
+mask size surface_rep 209159, surface_any 218827; surface_any drops 0 and adds 9668, so 4.62% of the surface_rep denominator is a different residue
+  feature                AUC a   AUC b    dAUC  cond a  cond b   rho a   rho b
+  cx                     0.578   0.585  +0.007   0.528   0.529   0.024   0.024
+  hse_discotope2         0.577   0.583  +0.006   0.532   0.533   0.028   0.028
+  rsa                    0.577   0.584  +0.007     nan     nan     nan     nan
+  hse_up                 0.569   0.575  +0.006   0.523   0.523   0.019   0.019
+  ellipsoid_pi           0.565   0.570  +0.005   0.527   0.527   0.022   0.023
+  emini                  0.537   0.539  +0.002   0.527   0.527   0.029   0.029
+  parker                 0.531   0.534  +0.002   0.519   0.520   0.019   0.019
+  flexibility            0.529   0.531  +0.003   0.516   0.517   0.016   0.017
+  hse_down               0.527   0.527  +0.000   0.514   0.514   0.013   0.013
+  chou_fasman_turn       0.522   0.524  +0.002   0.513   0.515   0.013   0.014
+  kolaskar_tongaonkar    0.461   0.459  -0.001   0.469   0.469  -0.033  -0.033
+  bfactor_z              0.354   0.357  +0.003   0.320   0.321  -0.225  -0.223
+  largest move: AUC 0.0075, conditional AUC 0.0017, partial rho 0.0022
+
+  antigens whose mask the choice changes: 724 of 1122 (64.5%)
+
+=== surface_rep vs surface_any, only the antigens it changes ===
+antigens 724  scorable under surface_rep 698, under surface_any 699
+mask size surface_rep 137278, surface_any 146946; surface_any drops 0 and adds 9668, so 7.04% of the surface_rep denominator is a different residue
+  feature                AUC a   AUC b    dAUC  cond a  cond b   rho a   rho b
+  cx                     0.580   0.590  +0.010   0.529   0.530   0.028   0.028
+  hse_discotope2         0.580   0.590  +0.010   0.534   0.535   0.032   0.032
+  rsa                    0.578   0.589  +0.011     nan     nan     nan     nan
+  hse_up                 0.571   0.580  +0.010   0.522   0.522   0.021   0.021
+  ellipsoid_pi           0.569   0.576  +0.008   0.531   0.531   0.030   0.030
+  emini                  0.539   0.542  +0.003   0.528   0.528   0.032   0.033
+  parker                 0.534   0.537  +0.003   0.521   0.522   0.023   0.024
+  flexibility            0.533   0.537  +0.004   0.520   0.522   0.022   0.023
+  hse_down               0.531   0.532  +0.000   0.519   0.518   0.017   0.017
+  chou_fasman_turn       0.527   0.529  +0.002   0.518   0.521   0.021   0.022
+  kolaskar_tongaonkar    0.455   0.453  -0.002   0.463   0.463  -0.040  -0.040
+  bfactor_z              0.377   0.382  +0.005   0.341   0.342  -0.204  -0.201
+  largest move: AUC 0.0113, conditional AUC 0.0025, partial rho 0.0032

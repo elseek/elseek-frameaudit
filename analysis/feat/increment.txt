@@ -1,0 +1,5 @@
+antigens scorable 1055  label completed  mask surface_rep
+  rsa + hse_discotope2       base 0.577  with 0.580  gain +0.0037  sd 0.0501  median +0.0026  antigens 1055  improved 550/1055 (52.1%)  [771.8s]
+  rsa + cx                   base 0.577  with 0.578  gain +0.0009  sd 0.0065  median +0.0008  antigens 1055  improved 568/1055 (53.8%)  [778.4s]
+  rsa + hse_up               base 0.577  with 0.576  gain -0.0010  sd 0.0376  median -0.0013  antigens 1055  improved 508/1055 (48.2%)  [538.2s]
+  rsa + hse_down             base 0.577  with 0.578  gain +0.0017  sd 0.0191  median +0.0021  antigens 1055  improved 566/1055 (53.6%)  [544.1s]

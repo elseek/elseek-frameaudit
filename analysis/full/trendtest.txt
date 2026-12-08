@@ -1,0 +1,196 @@
+entries with at least one contact pair : 5205
+contact pairs                          : 15043
+refused                                : 1455
+years                                  : 1988-2026
+
+## Refusal rate by deposition period
+
+| deposited      | entries |  pairs | X-ray pairs |   pooled |    X-ray |      EM |    w x r |
+|----------------|---------|--------|-------------|----------|----------|---------|----------|
+| 1986-1999      |      72 |     99 |      100.0% |    5.05% |    5.05% |       - |    5.05% |
+| 2000-2003      |      95 |    159 |      100.0% |   13.21% |   13.21% |       - |   13.21% |
+| 2004-2007      |     179 |    274 |      100.0% |    8.76% |    8.76% |       - |    8.76% |
+| 2008-2011      |     219 |    502 |      100.0% |   17.93% |   17.93% |       - |   17.93% |
+| 2012-2013      |     224 |    492 |      100.0% |   21.75% |   21.75% |       - |   21.75% |
+| 2014-2015      |     257 |    621 |       99.8% |   16.43% |   16.45% |   0.00% |   16.43% |
+| 2016-2017      |     389 |    997 |       99.1% |   16.85% |   17.00% |   0.00% |   16.85% |
+| 2018-2019      |     421 |   1030 |       91.7% |   14.08% |   15.36% |   0.00% |   14.08% |
+| 2020-2021      |     827 |   2308 |       73.8% |   13.78% |   18.67% |   0.00% |   13.78% |
+| 2022-2023      |    1079 |   2976 |       49.9% |    8.97% |   17.98% |   0.00% |    8.97% |
+| 2024-2025      |    1304 |   3800 |       29.9% |    5.16% |   17.27% |   0.00% |    5.16% |
+| 2026 (partial) |     139 |   1785 |        7.6% |    0.67% |    8.82% |   0.00% |    0.67% |
+
+The last column is the first two multiplied. It equals the pooled rate
+in every period, exactly, because the reconstruction rate is exactly
+zero: the pooled rate IS the diffraction share times the diffraction
+rate. Nothing about the defect has to change for the pooled figure to
+fall; the share falling is sufficient, and it is what happened.
+
+The last row is incomplete: release lags deposition, so entries
+deposited in 2026 are a biased sample of 2026's depositions. It is
+shown because leaving it out silently would be worse, and it is kept
+out of every estimate below.
+
+## Does the rate move with deposition year
+
+Fitted on the pairs themselves, year centred, slope per decade.
+Entries deposited in 2026 excluded.
+
+  X-ray diffraction
+    entries 3485   pairs 8401   refusal 17.18%
+    log-odds slope per decade +0.1947   se naive 0.0530   se entry-clustered 0.0726
+    95% CI (clustered) +0.0524 to +0.3369   odds ratio 1.215 (1.054-1.401)   Wald p 0.0073
+    in rate terms +2.77 pp per decade (CI +0.75 to +4.79)
+    permutation p (entries relabelled, 2000 draws) 0.0045
+
+  every method pooled
+    entries 5066   pairs 13258   refusal 10.88%
+    log-odds slope per decade -0.4797   se naive 0.0449   se entry-clustered 0.0580
+    95% CI (clustered) -0.5934 to -0.3661   odds ratio 0.619 (0.552-0.693)   Wald p 0
+    in rate terms -4.65 pp per decade (CI -5.76 to -3.55)
+    permutation p (entries relabelled, 2000 draws) 0.0005
+
+The EM stratum has no refusals at all, so it has no slope to fit: the
+question does not arise for a deposition that holds one particle.
+
+## The same slope, adjusting for how many copies the file holds
+
+The refusal rate rises with the number of declared assemblies by
+construction: 0.00%, 22.15%, 33.24%, 37.49% at 1, 2, 3 and 4 or more.
+If files have come to hold more copies, a rise over time is a change in
+what gets crystallised and not a property of crystallography, so the
+year slope is refitted with assembly strata in the model.
+
+  X-ray pairs by declared assemblies: 1: 3220  2: 3176  3: 343  4+: 1662
+    deposited up to 2013   mean assemblies per pair 2.08   pairs in files with 2 or more 58.5%
+    deposited 2020 on      mean assemblies per pair 2.21   pairs in files with 2 or more 62.6%
+
+  X-ray, year alone
+    entries 3485   pairs 8401   refusal 17.18%
+    log-odds slope per decade +0.1947   se naive 0.0530   se entry-clustered 0.0726
+    95% CI (clustered) +0.0524 to +0.3369   odds ratio 1.215 (1.054-1.401)   Wald p 0.0073
+    in rate terms +2.77 pp per decade (CI +0.75 to +4.79)
+
+  X-ray, year with assembly strata
+    entries 3485   pairs 8401   refusal 17.18%
+    log-odds slope per decade +0.1438   se naive 0.0605   se entry-clustered 0.0696
+    95% CI (clustered) +0.0073 to +0.2803   odds ratio 1.155 (1.007-1.324)   Wald p 0.039
+    in rate terms +2.05 pp per decade (CI +0.10 to +3.99)
+    permutation p (entries relabelled, 2000 draws) 0.0115
+
+## The same question without a model: rank correlation over periods
+
+Periods as units, so a single large period cannot set the answer.
+  X-ray    periods 11   Spearman rho +0.591   Mann-Kendall S +23  z +1.71  p 0.0868
+           rates 5.1% 13.2% 8.8% 17.9% 21.7% 16.5% 17.0% 15.4% 18.7% 18.0% 17.3%
+  pooled   periods 11   Spearman rho +0.018   Mann-Kendall S -5  z -0.31  p 0.755
+           rates 5.1% 13.2% 8.8% 17.9% 21.7% 16.4% 16.9% 14.1% 13.8% 9.0% 5.2%
+
+## The population at risk, by period
+
+A file declaring one assembly cannot refuse anything, so a period's
+rate is partly a statement about how many files declare more than one.
+The rate among the files that can refuse is the rate of the defect
+itself, free of that mix.
+
+| deposited      | X-ray pairs | in 1 assembly | in 2 or more | rate, 2 or more |
+|----------------|-------------|---------------|--------------|-----------------|
+| 1986-1999      |          99 |     65 65.7% |    34 34.3% |          14.71% |
+| 2000-2003      |         159 |     81 50.9% |    78 49.1% |          26.92% |
+| 2004-2007      |         274 |    144 52.6% |   130 47.4% |          18.46% |
+| 2008-2011      |         502 |    161 32.1% |   341 67.9% |          26.39% |
+| 2012-2013      |         492 |    182 37.0% |   310 63.0% |          34.52% |
+| 2014-2015      |         620 |    239 38.5% |   381 61.5% |          26.77% |
+| 2016-2017      |         988 |    326 33.0% |   662 67.0% |          25.38% |
+| 2018-2019      |         944 |    406 43.0% |   538 57.0% |          26.95% |
+| 2020-2021      |        1703 |    596 35.0% |  1107 65.0% |          28.73% |
+| 2022-2023      |        1485 |    503 33.9% |   982 66.1% |          27.19% |
+| 2024-2025      |        1135 |    517 45.6% |   618 54.4% |          31.72% |
+
+  X-ray, files declaring 2 or more assemblies only
+    entries 1332   pairs 5181   refusal 27.85%
+    log-odds slope per decade +0.1536   se naive 0.0596   se entry-clustered 0.0731
+    95% CI (clustered) +0.0102 to +0.2969   odds ratio 1.166 (1.010-1.346)   Wald p 0.0357
+    in rate terms +3.09 pp per decade (CI +0.21 to +5.97)
+    permutation p (entries relabelled, 2000 draws) 0.0340
+
+## Is the slope the whole span or the first bin
+
+The earliest bin holds 99 diffraction pairs, 34 of them in a file that
+could refuse at all, and sits two decades from the centre of the span,
+so it carries leverage out of all proportion to its weight. The same
+slope is therefore refitted from several start years. A slope that
+survives is a trend; a slope that disappears was one bin.
+
+  X-ray, deposited 1986 onwards
+    entries 3485   pairs 8401   refusal 17.18%
+    log-odds slope per decade +0.1947   se naive 0.0530   se entry-clustered 0.0726
+    95% CI (clustered) +0.0524 to +0.3369   odds ratio 1.215 (1.054-1.401)   Wald p 0.0073
+    in rate terms +2.77 pp per decade (CI +0.75 to +4.79)
+    of those, files declaring 2 or more
+    entries 1332   pairs 5181   refusal 27.85%
+    log-odds slope per decade +0.1536   se naive 0.0596   se entry-clustered 0.0731
+    95% CI (clustered) +0.0102 to +0.2969   odds ratio 1.166 (1.010-1.346)   Wald p 0.0357
+    in rate terms +3.09 pp per decade (CI +0.21 to +5.97)
+
+  X-ray, deposited 2000 onwards
+    entries 3413   pairs 8302   refusal 17.32%
+    log-odds slope per decade +0.1446   se naive 0.0565   se entry-clustered 0.0790
+    95% CI (clustered) -0.0102 to +0.2994   odds ratio 1.156 (0.990-1.349)   Wald p 0.0672
+    in rate terms +2.07 pp per decade (CI -0.15 to +4.29)
+    of those, files declaring 2 or more
+    entries 1316   pairs 5147   refusal 27.94%
+    log-odds slope per decade +0.1308   se naive 0.0627   se entry-clustered 0.0777
+    95% CI (clustered) -0.0215 to +0.2831   odds ratio 1.140 (0.979-1.327)   Wald p 0.0924
+    in rate terms +2.63 pp per decade (CI -0.43 to +5.70)
+
+  X-ray, deposited 2004 onwards
+    entries 3318   pairs 8143   refusal 17.40%
+    log-odds slope per decade +0.1329   se naive 0.0623   se entry-clustered 0.0902
+    95% CI (clustered) -0.0439 to +0.3097   odds ratio 1.142 (0.957-1.363)   Wald p 0.141
+    in rate terms +1.91 pp per decade (CI -0.63 to +4.45)
+    of those, files declaring 2 or more
+    entries 1290   pairs 5069   refusal 27.95%
+    log-odds slope per decade +0.1481   se naive 0.0686   se entry-clustered 0.0880
+    95% CI (clustered) -0.0243 to +0.3206   odds ratio 1.160 (0.976-1.378)   Wald p 0.0922
+    in rate terms +2.98 pp per decade (CI -0.49 to +6.46)
+
+  X-ray, deposited 2008 onwards
+    entries 3139   pairs 7869   refusal 17.70%
+    log-odds slope per decade +0.0149   se naive 0.0702   se entry-clustered 0.1081
+    95% CI (clustered) -0.1971 to +0.2268   odds ratio 1.015 (0.821-1.255)   Wald p 0.891
+    in rate terms +0.22 pp per decade (CI -2.87 to +3.30)
+    of those, files declaring 2 or more
+    entries 1241   pairs 4939   refusal 28.20%
+    log-odds slope per decade +0.0896   se naive 0.0758   se entry-clustered 0.1013
+    95% CI (clustered) -0.1090 to +0.2881   odds ratio 1.094 (0.897-1.334)   Wald p 0.377
+    in rate terms +1.81 pp per decade (CI -2.21 to +5.83)
+
+  X-ray, deposited 2012 onwards
+    entries 2920   pairs 7367   refusal 17.69%
+    log-odds slope per decade +0.0132   se naive 0.0869   se entry-clustered 0.1323
+    95% CI (clustered) -0.2461 to +0.2725   odds ratio 1.013 (0.782-1.313)   Wald p 0.921
+    in rate terms +0.19 pp per decade (CI -3.58 to +3.97)
+    of those, files declaring 2 or more
+    entries 1150   pairs 4598   refusal 28.34%
+    log-odds slope per decade +0.0677   se naive 0.0950   se entry-clustered 0.1244
+    95% CI (clustered) -0.1760 to +0.3115   odds ratio 1.070 (0.839-1.365)   Wald p 0.586
+    in rate terms +1.38 pp per decade (CI -3.57 to +6.33)
+
+
+## The two strata from the same start year, side by side
+
+The comparison the method table makes is between the pooled series and
+the diffraction series over the same window, so both are refitted from
+each start year. A window in which the diffraction slope's interval
+excludes the pooled slope is a window in which pooling reverses the
+sign of what is happening.
+
+|  from |          pooled, pp/decade |           X-ray, pp/decade |
+|-------|----------------------------|----------------------------|
+|  1986 |  -4.65  ( -5.76 to  -3.55) |  +2.77  ( +0.75 to  +4.79) |
+|  2000 |  -5.86  ( -7.11 to  -4.61) |  +2.07  ( -0.15 to  +4.29) |
+|  2004 |  -6.96  ( -8.42 to  -5.50) |  +1.91  ( -0.63 to  +4.45) |
+|  2008 |  -9.42  (-11.21 to  -7.63) |  +0.22  ( -2.87 to  +3.30) |
+|  2012 | -11.71  (-13.89 to  -9.52) |  +0.19  ( -3.58 to  +3.97) |
+|  2016 | -14.15  (-17.10 to -11.20) |  +2.52  ( -2.43 to  +7.48) |

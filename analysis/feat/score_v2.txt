@@ -1,0 +1,180 @@
+
+=== curated / all residues ===
+antigens with a table 1122   scorable 1023
+  feature                 AUC     sd  AUC-PR   cond  rho|rsa  n_ag     pos
+  rsa                   0.671  0.076   0.171    nan      nan  1023   19266
+  cx                    0.666  0.097   0.175  0.532    0.019  1023   19266
+  hse_discotope2        0.662  0.101   0.176  0.537    0.023  1023   19266
+  hse_up                0.654  0.087   0.167  0.526    0.017  1023   19266
+  ellipsoid_pi          0.633  0.140   0.167  0.528    0.015  1023   19266
+  emini                 0.561  0.136   0.145  0.524    0.019  1023   19266
+  flexibility           0.557  0.144   0.146  0.512    0.009  1023   19266
+  parker                0.557  0.144   0.148  0.515    0.010  1023   19266
+  hse_down              0.544  0.121   0.134  0.518    0.011  1023   19266
+  chou_fasman_turn      0.543  0.148   0.142  0.513    0.008  1023   19266
+  kolaskar_tongaonkar   0.439  0.139   0.110  0.472   -0.021  1023   19266
+  bfactor_z             0.382  0.194   0.095  0.293   -0.224  1022   19250
+
+=== curated / surface stratum ===
+antigens with a table 1122   scorable 1022
+labelled residues outside the mask, dropped by the stratum: 1820 over 732 antigens
+  feature                 AUC     sd  AUC-PR   cond  rho|rsa  n_ag     pos
+  rsa                   0.579  0.085   0.175    nan      nan  1022   17442
+  cx                    0.578  0.109   0.180  0.524    0.016  1022   17442
+  hse_discotope2        0.577  0.113   0.182  0.530    0.022  1022   17442
+  hse_up                0.569  0.095   0.173  0.522    0.014  1022   17442
+  ellipsoid_pi          0.561  0.149   0.175  0.522    0.013  1022   17442
+  emini                 0.533  0.141   0.167  0.523    0.021  1022   17442
+  parker                0.526  0.150   0.168  0.513    0.010  1022   17442
+  hse_down              0.526  0.122   0.159  0.513    0.011  1022   17442
+  flexibility           0.524  0.151   0.166  0.511    0.008  1022   17442
+  chou_fasman_turn      0.520  0.152   0.165  0.511    0.008  1022   17442
+  kolaskar_tongaonkar   0.464  0.144   0.145  0.473   -0.024  1022   17442
+  bfactor_z             0.324  0.191   0.107  0.289   -0.244  1021   17427
+
+=== completed / all residues ===
+antigens with a table 1122   scorable 1058
+  feature                 AUC     sd  AUC-PR   cond  rho|rsa  n_ag     pos
+  rsa                   0.671  0.072   0.228    nan      nan  1058   31803
+  cx                    0.668  0.092   0.232  0.537    0.029  1058   31803
+  hse_discotope2        0.664  0.097   0.233  0.540    0.032  1058   31802
+  hse_up                0.655  0.082   0.225  0.527    0.023  1058   31802
+  ellipsoid_pi          0.638  0.129   0.223  0.534    0.026  1058   31803
+  emini                 0.565  0.126   0.195  0.528    0.026  1058   31803
+  parker                0.562  0.133   0.199  0.521    0.018  1058   31803
+  flexibility           0.562  0.133   0.197  0.517    0.016  1058   31803
+  chou_fasman_turn      0.546  0.136   0.191  0.516    0.014  1058   31803
+  hse_down              0.546  0.112   0.181  0.521    0.014  1058   31802
+  kolaskar_tongaonkar   0.436  0.127   0.148  0.469   -0.029  1058   31803
+  bfactor_z             0.415  0.187   0.148  0.326   -0.204  1057   31787
+
+=== completed / surface stratum ===
+antigens with a table 1122   scorable 1055
+labelled residues outside the mask, dropped by the stratum: 3433 over 845 antigens
+  feature                 AUC     sd  AUC-PR   cond  rho|rsa  n_ag     pos
+  cx                    0.578  0.104   0.237  0.528    0.024  1055   28229
+  hse_discotope2        0.577  0.109   0.239  0.532    0.028  1055   28228
+  rsa                   0.577  0.080   0.231    nan      nan  1055   28229
+  hse_up                0.569  0.091   0.231  0.523    0.019  1055   28228
+  ellipsoid_pi          0.565  0.138   0.233  0.527    0.022  1055   28229
+  emini                 0.537  0.132   0.224  0.527    0.029  1055   28229
+  parker                0.531  0.140   0.226  0.519    0.019  1055   28229
+  flexibility           0.529  0.141   0.223  0.516    0.016  1055   28229
+  hse_down              0.527  0.114   0.213  0.514    0.013  1055   28228
+  chou_fasman_turn      0.522  0.142   0.221  0.513    0.013  1055   28229
+  kolaskar_tongaonkar   0.461  0.133   0.193  0.469   -0.033  1055   28229
+  bfactor_z             0.354  0.186   0.164  0.320   -0.225  1054   28214
+
+
+=== the stratified cell under each of the four masks ===
+The mask decides which residues are 'the rest of the surface', so a
+figure that moves between masks is a figure about the mask.
+
+=== completed / surface_rep  (published: 0.10 gate on the isolated chain) ===
+antigens with a table 1122   scorable 1055
+labelled residues outside the mask, dropped by the stratum: 3433 over 845 antigens
+  feature                 AUC     sd  AUC-PR   cond  rho|rsa  n_ag     pos
+  cx                    0.578  0.104   0.237  0.528    0.024  1055   28229
+  hse_discotope2        0.577  0.109   0.239  0.532    0.028  1055   28228
+  rsa                   0.577  0.080   0.231    nan      nan  1055   28229
+  hse_up                0.569  0.091   0.231  0.523    0.019  1055   28228
+  ellipsoid_pi          0.565  0.138   0.233  0.527    0.022  1055   28229
+  emini                 0.537  0.132   0.224  0.527    0.029  1055   28229
+  parker                0.531  0.140   0.226  0.519    0.019  1055   28229
+  flexibility           0.529  0.141   0.223  0.516    0.016  1055   28229
+  hse_down              0.527  0.114   0.213  0.514    0.013  1055   28228
+  chou_fasman_turn      0.522  0.142   0.221  0.513    0.013  1055   28229
+  kolaskar_tongaonkar   0.461  0.133   0.193  0.469   -0.033  1055   28229
+  bfactor_z             0.354  0.186   0.164  0.320   -0.225  1054   28214
+
+=== completed / surface_any  (the same, union over every entry of the antigen) ===
+antigens with a table 1122   scorable 1056
+labelled residues outside the mask, dropped by the stratum: 2331 over 797 antigens
+  feature                 AUC     sd  AUC-PR   cond  rho|rsa  n_ag     pos
+  cx                    0.585  0.104   0.236  0.529    0.024  1056   29387
+  rsa                   0.584  0.080   0.231    nan      nan  1056   29387
+  hse_discotope2        0.583  0.109   0.238  0.533    0.028  1056   29386
+  hse_up                0.575  0.091   0.230  0.523    0.019  1056   29386
+  ellipsoid_pi          0.570  0.138   0.231  0.527    0.023  1056   29387
+  emini                 0.539  0.131   0.221  0.527    0.029  1056   29387
+  parker                0.534  0.140   0.223  0.520    0.019  1056   29387
+  flexibility           0.531  0.140   0.221  0.517    0.017  1056   29387
+  hse_down              0.527  0.113   0.208  0.514    0.013  1056   29386
+  chou_fasman_turn      0.524  0.141   0.218  0.515    0.014  1056   29387
+  kolaskar_tongaonkar   0.459  0.132   0.189  0.469   -0.033  1056   29387
+  bfactor_z             0.357  0.187   0.162  0.321   -0.223  1055   29372
+
+=== completed / surface_particle  (published mask and the 0.10 gate on the particle) ===
+antigens with a table 1122   scorable 1055
+labelled residues outside the mask, dropped by the stratum: 3580 over 857 antigens
+  feature                 AUC     sd  AUC-PR   cond  rho|rsa  n_ag     pos
+  cx                    0.571  0.101   0.237  0.526    0.024  1055   28082
+  hse_discotope2        0.571  0.107   0.239  0.531    0.027  1055   28081
+  rsa                   0.570  0.076   0.232    nan      nan  1055   28082
+  hse_up                0.562  0.087   0.231  0.522    0.018  1055   28081
+  ellipsoid_pi          0.559  0.137   0.233  0.526    0.021  1055   28082
+  emini                 0.535  0.132   0.226  0.527    0.028  1055   28082
+  parker                0.530  0.141   0.228  0.520    0.019  1055   28082
+  flexibility           0.527  0.142   0.226  0.516    0.016  1055   28082
+  hse_down              0.524  0.114   0.214  0.514    0.013  1055   28081
+  chou_fasman_turn      0.521  0.142   0.223  0.514    0.013  1055   28082
+  kolaskar_tongaonkar   0.462  0.133   0.196  0.469   -0.033  1055   28082
+  bfactor_z             0.349  0.184   0.165  0.319   -0.227  1054   28067
+
+=== completed / surface_particle_only  (0.10 gate on the declared particle alone) ===
+antigens with a table 1122   scorable 1055
+labelled residues outside the mask, dropped by the stratum: 3580 over 857 antigens
+  feature                 AUC     sd  AUC-PR   cond  rho|rsa  n_ag     pos
+  cx                    0.571  0.101   0.237  0.526    0.024  1055   28082
+  hse_discotope2        0.571  0.107   0.239  0.531    0.027  1055   28081
+  rsa                   0.570  0.076   0.232    nan      nan  1055   28082
+  hse_up                0.562  0.087   0.231  0.522    0.018  1055   28081
+  ellipsoid_pi          0.559  0.137   0.233  0.526    0.021  1055   28082
+  emini                 0.535  0.132   0.226  0.527    0.028  1055   28082
+  parker                0.530  0.141   0.228  0.520    0.019  1055   28082
+  flexibility           0.527  0.142   0.226  0.516    0.016  1055   28082
+  hse_down              0.524  0.114   0.214  0.514    0.013  1055   28081
+  chou_fasman_turn      0.521  0.142   0.223  0.514    0.013  1055   28082
+  kolaskar_tongaonkar   0.462  0.133   0.196  0.469   -0.033  1055   28082
+  bfactor_z             0.349  0.184   0.165  0.319   -0.227  1054   28067
+
+
+=== the B column, on the method it is a B column for ===
+Pooling a crystallographic temperature factor with a
+reconstruction's displacement parameter gives a figure for neither.
+
+=== completed / surface stratum / X-ray only ===
+antigens with a table 821   scorable 782
+labelled residues outside the mask, dropped by the stratum: 2562 over 649 antigens
+  feature                 AUC     sd  AUC-PR   cond  rho|rsa  n_ag     pos
+  rsa                   0.568  0.075   0.251    nan      nan   782   20494
+  cx                    0.566  0.097   0.255  0.521    0.018   782   20494
+  hse_discotope2        0.565  0.101   0.259  0.526    0.023   782   20493
+  hse_up                0.556  0.083   0.248  0.515    0.012   782   20493
+  ellipsoid_pi          0.547  0.122   0.247  0.511    0.006   782   20494
+  emini                 0.528  0.130   0.243  0.519    0.021   782   20494
+  hse_down              0.523  0.111   0.235  0.514    0.014   782   20493
+  parker                0.516  0.139   0.241  0.504    0.004   782   20494
+  flexibility           0.513  0.140   0.240  0.502   -0.000   782   20494
+  chou_fasman_turn      0.512  0.141   0.239  0.503    0.003   782   20494
+  kolaskar_tongaonkar   0.472  0.132   0.218  0.480   -0.022   782   20494
+  bfactor_z             0.318  0.162   0.169  0.286   -0.274   782   20494
+  rsa + bfactor_z (X-ray)  base 0.568  with 0.713  gain +0.1456  sd 0.1558  antigens 782  improved 647/782
+  This gain is measured on coordinates refined with the
+  antibody in place, where the interface is ordered by the
+  thing being predicted. feat/boundfree.py scores the same
+  labels from antibody-free coordinates; until that table
+  exists this number is an upper bound and not a result.
+
+=== how much a new surface measure adds to RSA ===
+  rsa + ellipsoid_pi     base 0.577  with 0.582  gain +0.0055  sd 0.0598  antigens 1055  improved 549/1055
+  rsa + cx               base 0.577  with 0.578  gain +0.0009  sd 0.0065  antigens 1055  improved 568/1055
+  rsa + hse_discotope2   base 0.577  with 0.580  gain +0.0037  sd 0.0501  antigens 1055  improved 550/1055
+  rsa + bfactor_z        base 0.577  with 0.685  gain +0.1087  sd 0.1666  antigens 1054  improved 811/1054
+
+=== correlation between the surface measures ===
+                     rsa    ellipsoid_pi              cx  hse_discotope2
+  rsa             1.000+-0.000   0.561+-0.149   0.840+-0.040   0.745+-0.056 
+  ellipsoid_pi    0.561+-0.149   1.000+-0.000   0.736+-0.157   0.731+-0.140 
+  cx              0.840+-0.040   0.736+-0.157   1.000+-0.000   0.898+-0.033 
+  hse_discotope2  0.745+-0.056   0.731+-0.140   0.898+-0.033   1.000+-0.000 
