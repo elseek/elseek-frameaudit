@@ -200,3 +200,86 @@ require, costs rather more than it sounds: 4,909 passing antigen chains come
 from X-ray entries and 4,449 from the rest, so that one feature is scored on
 52.5% of the set while every other feature is scored on all of it. The
 coverage is therefore reported per feature and not once for the table.
+
+## The pooled refusal rate measures the method mix, not the defect
+
+Reported over everything at once, the refusal rate falls year on year, and the
+obvious reading is that the defect is going away. It is not. What falls is the
+share of the set that is diffraction at all.
+
+| deposited | entries | X-ray share | pooled rate | X-ray rate | EM rate |
+| --- | --- | --- | --- | --- | --- |
+| 2012-2013 | 368 | 100.0% | 21.75% | 21.75% | - |
+| 2014-2015 | 413 | 99.8% | 16.43% | 16.45% | 0.00% |
+| 2016-2017 | 630 | 99.5% | 16.85% | 17.00% | 0.00% |
+| 2018-2019 | 639 | 95.6% | 14.08% | 15.36% | 0.00% |
+| 2020-2021 | 1,040 | 80.1% | 13.78% | 18.67% | 0.00% |
+| 2022-2023 | 1,306 | 60.3% | 8.97% | 17.98% | 0.00% |
+| 2024-2025 | 1,521 | 45.2% | 5.16% | 17.27% | 0.00% |
+
+The pooled rate falls by a factor of 3.3 from 2016-2017 to 2024-2025 while the
+diffraction rate is flat, 17.00% to 17.27%. The published benchmarks were
+assembled from holdings that were 97.8% diffraction, where the pooled and the
+diffraction figure were the same number; they are not the same number now, and
+quoting the pooled one understates what a diffraction entry carries by the
+share of the set that is no longer diffraction. Deposition dates come from
+PDBe's search index, since the updated coordinate files are stripped of
+`_pdbx_database_status`. Entries deposited in 2026 are omitted from the table:
+release lags deposition, so that period is not yet comparable.
+
+## A rate of zero for reconstructions is not a claim about label quality
+
+The rule asks whether two chains in contact belong to one declared assembly. A
+reconstruction deposits the particle, so the question has no opportunity to
+fail: 1,632 of the 1,682 reconstructions here, 97.0%, declare a single assembly
+covering every chain the pipeline reads. The zero is a property of the
+deposition, and it says nothing about anything else. On the measures that do
+bear on a label, reconstructions are the weaker of the two.
+
+Units matter here, and they reverse the answer, so the unit is stated with
+every figure. The benchmark averages over antigens, so the antigen is the unit;
+a chain-weighted figure is dominated by a handful of proteins, since the five
+most-solved antigens carry 36.7% of all passing chains.
+
+| | X-ray | EM |
+| --- | --- | --- |
+| absent residues, median, per passing chain | 5.26% | 3.19% |
+| absent residues, median, per antigen | **5.27%** | **6.72%** |
+| resolution, median, per passing chain | 2.50 A | 2.65 A |
+| resolution, median, per antigen | **2.41 A** | **2.80 A** |
+
+Per chain the reconstructions look more complete; per antigen they are less
+complete and lower in resolution. The chain figure is the artefact, and the
+antigen figure is the one that matches how the features are averaged.
+
+Where the incompleteness sits matters more than how much there is, because a
+residue inside an internal hole is labelled neither epitope nor non-epitope,
+so the hole removes surface from the comparison without appearing in any
+count. Over a random sample of 400 entries per method:
+
+| | X-ray | EM |
+| --- | --- | --- |
+| chains with an internal break | 39.2% | 38.5% |
+| breaks per chain | 0.65 | 1.08 |
+| median break length, residues | 7 | 11 |
+| longest break | 54 | 89 |
+| residues lost inside the modelled span, mean | 1.86% | 2.51% |
+| chains losing 5% or more of their span inside it | 12.9% | 22.4% |
+
+Terminal clipping is the same for both, 5.01% against 4.95%, so the whole of
+the difference is internal.
+
+Finally, reconstructions carry into the kept label set more of exactly what the
+assembly rule was removing from diffraction entries, and the rule removes none
+of it:
+
+| among the interfaces the rule keeps | X-ray | EM |
+| --- | --- | --- |
+| interfaces | 7,082 | 6,504 |
+| median contact size, residues | 16 | 11 |
+| single-residue contacts | 1.43% | 3.47% |
+| three residues or fewer | 4.96% | 11.21% |
+
+So the sentence for Methods is that reconstructions are free of this defect and
+not of the others, with the figures above as its support, rather than that
+reconstructions are cleaner.
