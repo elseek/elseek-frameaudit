@@ -43,6 +43,9 @@ dev = ["pytest>=7.0", "matplotlib>=3.5", "pyflakes>=3.0"]
 [project.scripts]
 episieve = "episieve.cli:main"
 
+[project.urls]
+Repository = "https://github.com/elseek/elseek-episieve"
+
 [tool.setuptools.packages.find]
 include = ["episieve*"]
 
