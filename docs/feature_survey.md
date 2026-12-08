@@ -202,6 +202,58 @@ features that fail. A feature that carries no signal is a result, and the
 only reason Blythe and Flower's paper is still useful is that they published
 the cells that came out near 0.5.
 
+### What counts as one antigen
+
+One antigen is one UniProt accession, not one chain of one entry. SARS-CoV-2
+spike carries several hundred antibody-bound chains in this set; counting
+each of them as an antigen would make the averages a statement about how
+often a protein has been crystallised rather than about the feature.
+
+Merging an antigen's entries needs a residue frame they share, and sequence
+identity does not supply one: a majority of this set's spike chains belong to
+constructs that differ from each other, since every variant and every
+stabilising substitution is a different entity sequence. The frame used is
+the depositor's own UniProt cross-reference, read out of the coordinate file
+(`structure.sifts_entity_map`), which survives internal deletions and
+substitutions where a constant offset would not. An entry with no
+cross-reference cannot join a merged label set, and is counted as such
+rather than aligned by guesswork.
+
+Features come from one representative entry per antigen: the entry showing
+the most of the antigen, with resolution breaking the tie. Coverage comes
+first because a feature cannot be scored at a position that is not modelled.
+The representative's identity, method and resolution are reported with every
+antigen, so a reader can see what the features were read from.
+
+The curated and completed label sets then differ in exactly one way. The
+curated set is the representative entry's own footprint, which is what a
+benchmark assembled from single entries sees. The completed set is the union
+over every entry of that antigen. Nothing else about the comparison changes
+between the two, which is what makes the difference between them readable as
+the cost of the single-entry habit.
+
+### Which chains are in the coordinate model
+
+The antibody is always removed before a feature is read; that is the whole
+point of the exercise. The antigen's own copies are a separate question, and
+the answer is not the same for every antigen. The footprint reader computes
+the free accessible area of the antigen chain in isolation, so a subunit of a
+trimer is measured as a monomer; `featurise.chain_features` takes the chains
+to keep as an argument and the driver passes the same-sequence chains of the
+antigen's declared assembly, so the particle measured is the one the
+depositor declared.
+
+This is not a detail that affects a handful of entries. Close to half of the
+passing antigen chains in this set sit in a declared assembly that holds
+another copy of their own entity, which is what a set dominated by viral
+glycoproteins looks like. The consequence is measured rather than asserted:
+`feat/oligomer.py` recomputes the exposure of the same chain with and without
+its own copies and counts the residues that change class, including residues
+the published definitions label as epitope that turn out to be buried under a
+neighbouring subunit. That count is reported, because a residue that is not
+accessible on the native particle cannot be an epitope on it, and a label
+that says otherwise is a label about a monomer that does not exist.
+
 ## Cost of substituting the coordinates
 
 A structural feature is only usable where a structure exists. For each
