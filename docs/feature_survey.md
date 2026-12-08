@@ -486,18 +486,25 @@ reader checking any one of our numbers needs to know that the unit is part of
 the number. The first two change how much weight each object carries; the third
 changes what counts as one object at all.
 
-**The refusal rate moves opposite to both of its parts.** Pooled over the whole
+**Pooling reverses the sign of the refusal-rate trend.** Pooled over the whole
 set, the share of antigen-antibody contacts refused for crossing an assembly
-boundary falls from 16.85% in 2016-2017 to 5.16% in 2024-2025, a factor of 3.3,
-and the obvious reading is that depositions are getting cleaner. Within
-diffraction the rate is flat to slightly rising over the same span, 17.00% to
-17.27%; within reconstructions it is 0.00% throughout. Neither subgroup
-declines. What declines is the diffraction share of the set, 99.5% to 45.2%,
-and that alone produces the pooled fall. The published benchmarks were
-assembled from holdings that were 97.8% diffraction, where the pooled and the
-diffraction figure were the same number. They are not the same number now.
-*From* `full/trend.py`, tabulated in `../data/footprints/limits.md` under "The
-pooled refusal rate measures the method mix, not the defect".
+boundary falls at 9.42 percentage points per decade over depositions from 2008
+onwards (entry-clustered 95% CI -11.21 to -7.63), and the obvious reading is
+that depositions are getting cleaner. Within diffraction, over the same window,
+the slope is +0.22 points per decade (CI -2.87 to +3.30); within
+reconstructions it is exactly zero, because a deposition holding one particle
+has nothing to refuse. The two intervals are disjoint in every window tested.
+The decline is not a dilution of a real trend; it is a trend of the opposite
+sign, and it is produced entirely by the diffraction share of contact pairs
+falling from 100% to 29.9%. That is an identity rather than an explanation: the
+pooled rate is the diffraction share times the diffraction rate, exactly, since
+the other stratum's rate is exactly zero. An earlier draft of this paragraph
+called the diffraction rate flat on the strength of two cells of a table, 17.00%
+against 17.27%; over the full span back to the 1990s it rises, +2.77 points per
+decade (CI +0.75 to +4.79). The defensible statement is that in no window does
+it fall. *From* `full/trendtest.py`, tabulated in
+`../data/footprints/limits.md` under "The pooled refusal rate measures the
+method mix, not the defect".
 
 **Completeness answers three different ways in three units.** How much of an
 antigen chain is absent from the coordinates was first counted per footprint,

@@ -203,29 +203,102 @@ coverage is therefore reported per feature and not once for the table.
 
 ## The pooled refusal rate measures the method mix, not the defect
 
-Reported over everything at once, the refusal rate falls year on year, and the
-obvious reading is that the defect is going away. It is not. What falls is the
-share of the set that is diffraction at all.
+Reported over everything at once, the refusal rate falls, and the obvious
+reading is that the defect is going away. It is not. The whole of the fall is
+arithmetic, and the arithmetic is exact rather than approximate.
 
-| deposited | entries | X-ray share | pooled rate | X-ray rate | EM rate |
-| --- | --- | --- | --- | --- | --- |
-| 2012-2013 | 368 | 100.0% | 21.75% | 21.75% | - |
-| 2014-2015 | 413 | 99.8% | 16.43% | 16.45% | 0.00% |
-| 2016-2017 | 630 | 99.5% | 16.85% | 17.00% | 0.00% |
-| 2018-2019 | 639 | 95.6% | 14.08% | 15.36% | 0.00% |
-| 2020-2021 | 1,040 | 80.1% | 13.78% | 18.67% | 0.00% |
-| 2022-2023 | 1,306 | 60.3% | 8.97% | 17.98% | 0.00% |
-| 2024-2025 | 1,521 | 45.2% | 5.16% | 17.27% | 0.00% |
+The rate is a pair-weighted mean of its two strata, and the reconstruction
+stratum's rate is exactly zero. So the pooled rate *is* the diffraction share
+of contact pairs multiplied by the diffraction rate, in every period, to the
+last digit. The last column below is the product of the third and the fifth:
 
-The pooled rate falls by a factor of 3.3 from 2016-2017 to 2024-2025 while the
-diffraction rate is flat, 17.00% to 17.27%. The published benchmarks were
-assembled from holdings that were 97.8% diffraction, where the pooled and the
-diffraction figure were the same number; they are not the same number now, and
-quoting the pooled one understates what a diffraction entry carries by the
-share of the set that is no longer diffraction. Deposition dates come from
-PDBe's search index, since the updated coordinate files are stripped of
-`_pdbx_database_status`. Entries deposited in 2026 are omitted from the table:
-release lags deposition, so that period is not yet comparable.
+| deposited | entries | pairs | X-ray pairs | pooled | X-ray | EM | share x rate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1986-1999 | 72 | 99 | 100.0% | 5.05% | 5.05% | - | 5.05% |
+| 2000-2003 | 95 | 159 | 100.0% | 13.21% | 13.21% | - | 13.21% |
+| 2004-2007 | 179 | 274 | 100.0% | 8.76% | 8.76% | - | 8.76% |
+| 2008-2011 | 219 | 502 | 100.0% | 17.93% | 17.93% | - | 17.93% |
+| 2012-2013 | 224 | 492 | 100.0% | 21.75% | 21.75% | - | 21.75% |
+| 2014-2015 | 257 | 621 | 99.8% | 16.43% | 16.45% | 0.00% | 16.43% |
+| 2016-2017 | 389 | 997 | 99.1% | 16.85% | 17.00% | 0.00% | 16.85% |
+| 2018-2019 | 421 | 1,030 | 91.7% | 14.08% | 15.36% | 0.00% | 14.08% |
+| 2020-2021 | 827 | 2,308 | 73.8% | 13.78% | 18.67% | 0.00% | 13.78% |
+| 2022-2023 | 1,079 | 2,976 | 49.9% | 8.97% | 17.98% | 0.00% | 8.97% |
+| 2024-2025 | 1,304 | 3,800 | 29.9% | 5.16% | 17.27% | 0.00% | 5.16% |
+| *2026* | *139* | *1,785* | *7.6%* | *0.67%* | *8.82%* | *0.00%* | *0.67%* |
+
+Nothing about the defect has to change for the pooled figure to fall. The
+share falling is sufficient, and the share is what fell: 100% to 29.9% of
+contact pairs. The 2026 row is italic because release lags deposition, so
+entries deposited in 2026 are not yet a sample of 2026's depositions; it is
+shown rather than dropped silently, and it is excluded from every estimate
+below. The early periods are in the table because the published benchmarks
+drew on those depositions, and a comparison that starts at 2012 would leave
+out the material they were built from. The weight column is the share of
+*contact pairs* that are diffraction, not the share of entries, because the
+pairs are what the rate is a mean over; by entries the same column reads
+100.0% to 36.6%.
+
+### The diffraction rate tested rather than eyeballed
+
+An earlier draft of this section said the diffraction rate was flat, from
+17.00% to 17.27%. That was two cells of a table read by eye, and it is not
+what the series does. The slope is fitted on the pairs themselves with the
+deposition year centred, and reported per decade. Pairs are clustered inside
+entries, one of which can contribute thirty refused or kept together, so the
+interval is an entry-clustered sandwich and the p is from a permutation in
+which whole entries are relabelled.
+
+Over the whole span the diffraction rate **rises**: +2.77 percentage points per
+decade (95% CI +0.75 to +4.79, permutation p 0.0045). The pooled rate falls,
+-4.65 points per decade (CI -5.76 to -3.55, p 0.0005). The reconstruction
+stratum has no slope to fit, having no refusals at all.
+
+The rise is one bin. The earliest period holds 99 diffraction pairs, 34 of them
+in a file that declares more than one assembly and could therefore refuse
+anything, and it sits two decades from the centre of the span, so its leverage
+is out of all proportion to its weight. Refitting from later start years:
+
+| from | pooled, points per decade | X-ray, points per decade |
+| --- | --- | --- |
+| 1986 | -4.65 (-5.76 to -3.55) | +2.77 (+0.75 to +4.79) |
+| 2000 | -5.86 (-7.11 to -4.61) | +2.07 (-0.15 to +4.29) |
+| 2004 | -6.96 (-8.42 to -5.50) | +1.91 (-0.63 to +4.45) |
+| 2008 | -9.42 (-11.21 to -7.63) | +0.22 (-2.87 to +3.30) |
+| 2012 | -11.71 (-13.89 to -9.52) | +0.19 (-3.58 to +3.97) |
+| 2016 | -14.15 (-17.10 to -11.20) | +2.52 (-2.43 to +7.48) |
+
+So the statement the method table can carry is not that the diffraction rate is
+flat in some absolute sense, and not that it has no trend. It is that **in no
+window does the diffraction rate fall, and in every window the two intervals
+are disjoint**. From 2008 onwards, which covers every published benchmark here,
+the diffraction slope is +0.22 points per decade with an interval that excludes
+a decline of even 2.9 points, while the pooled slope over the same window is
+-9.42. Pooling does not dilute the trend. It reverses its sign.
+
+A null result would not have carried that weight on its own: "no significant
+trend" is also what a steep decline measured with wide bounds looks like. The
+interval is what rules the decline out, which is why it is the interval and not
+the p that is quoted.
+
+Two things the trend is not. It is not a change in how many copies a file
+holds, which would make the rise a change in what gets crystallised rather
+than a property of crystallography: the rate rises with declared assemblies by
+construction, 0.00%, 22.15%, 33.24%, 37.49% at 1, 2, 3 and 4 or more, and
+putting assembly strata in the model moves the full-span slope only from +2.77
+to +2.05 points per decade (CI +0.10 to +3.99). Restricting instead to the
+files that can refuse at all gives a rate of 27.85% and a slope of +3.09 (CI
++0.21 to +5.97) over the whole span, +1.81 (CI -2.21 to +5.83) from 2008. And
+it is not an artefact of the fitting unit: with the eleven complete periods as
+the units, Mann-Kendall gives the diffraction series S +23, z +1.71, p 0.087,
+the same direction with the power eleven points allow. The pooled series, over
+the whole span, is not monotone at all by that test (S -5, p 0.755), because it
+climbs to 21.75% by 2012-2013 before the reconstructions arrive and pull it
+down; its decline is a feature of the last decade only, which is exactly the
+decade a reader would be quoting it from.
+
+Deposition dates come from PDBe's search index, since the updated coordinate
+files are stripped of `_pdbx_database_status`. Reproduced by `trendtest.py`.
 
 ## A rate of zero for reconstructions is not a claim about label quality
 
