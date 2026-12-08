@@ -169,6 +169,16 @@ def build_parser() -> argparse.ArgumentParser:
                         "fraction; the default, 0, keeps every one, because "
                         "the alignment places the footprint correctly "
                         "whatever the side chains there have done")
+    f.add_argument("--label-set", choices=("primary", "sensitivity"),
+                   default="sensitivity",
+                   help="which residues a transferred footprint contributes. "
+                        "primary keeps only the positions where the relative "
+                        "carries the same residue as the antigen, the "
+                        "redundancy convention of doi:10.1093/bib/bbac567 "
+                        "applied residue by residue; sensitivity, the "
+                        "default, keeps every position the antibody touched. "
+                        "Both are written with --out, the column reporting "
+                        "each; this chooses which the printed summary counts")
     f.add_argument("--antibodies", action="store_true",
                    help="list every footprint, not only the per-antigen count")
     f.add_argument("--out", type=Path, default=None, metavar="PATH",
@@ -756,15 +766,21 @@ def cmd_footprints(args: argparse.Namespace) -> int:
         return 1 if failures else 0
     print(f"\n{'antigen':22s} {'acc':10s} {'len':>5s} {'abs':>5s} "
           f"{'copies':>6s} {'entries':>7s} {'median':>6s} {'cover':>6s}")
+    primary = args.label_set == "primary"
+
+    def contributed(ab):
+        return ab.identical if primary else ab.residues
+
     for name, acc, length, found, unique in rows:
-        sizes = [len(ab.residues) for ab in unique]
-        covered = len({r for ab in unique for r in ab.residues})
-        print(f"{name[:22]:22s} {acc:10s} {length:5d} {len(unique):5d} "
+        sizes = [len(contributed(ab)) for ab in unique if contributed(ab)]
+        covered = len({r for ab in unique for r in contributed(ab)})
+        print(f"{name[:22]:22s} {acc:10s} {length:5d} {len(sizes):5d} "
               f"{len(found.copies):6d} {found.entries_used:7d} "
               f"{np.median(sizes) if sizes else float('nan'):6.1f} "
               f"{covered / length:6.3f}")
-    total = sum(len(u) for _, _, _, _, u in rows)
-    print(f"\n{total} footprint(s) over {len(rows)} antigen(s)")
+    total = sum(1 for _, _, _, _, u in rows for ab in u if contributed(ab))
+    print(f"\n{total} footprint(s) over {len(rows)} antigen(s), "
+          f"{args.label_set} label set")
 
     if args.out is not None:
         out = Path(args.out)
@@ -772,7 +788,7 @@ def cmd_footprints(args: argparse.Namespace) -> int:
         with out.open("w") as fh:
             fh.write("antigen\taccession\tantibody\tchains\tgermlines\t"
                      "pdb_ids\tsource\tagreement\tn_residues\t"
-                     "residues\n")
+                     "n_identical\tresidues\tidentical\n")
             for name, acc, _, found, unique in rows:
                 for ab in unique:
                     fh.write(f"{name}\t{acc}\t{ab.label}\t"
@@ -782,8 +798,30 @@ def cmd_footprints(args: argparse.Namespace) -> int:
                              f"{ab.source or acc}\t"
                              f"{ab.agreement:.3f}\t"
                              f"{len(ab.residues)}\t"
-                             f"{','.join(str(r) for r in ab.residues)}\n")
+                             f"{len(ab.identical)}\t"
+                             f"{','.join(str(r) for r in ab.residues)}\t"
+                             f"{','.join(str(r) for r in ab.identical)}\n")
         print(f"wrote {out}")
+        from . import manifest as manifest_mod
+
+        declared = manifest_mod.write(
+            out.with_suffix(out.suffix + ".manifest.json"),
+            run=out.stem, shards=[out],
+            parameters={
+                "antigens": [name for name, _, _, _, _ in rows],
+                "contact_cutoff": args.cutoff if args.cutoff is not None
+                else cx.CONTACT_CUTOFF,
+                "entry_limit": args.limit,
+                "find_relatives": bool(args.find_relatives),
+                "relative_identity": (args.relative_identity
+                                      if args.relative_identity is not None
+                                      else cx.MIN_RELATIVE_IDENTITY),
+                "min_agreement": args.min_agreement,
+                "label_set": args.label_set,
+                "germline_library": library.name,
+            })
+        print(f"wrote {out.with_suffix(out.suffix + '.manifest.json')} "
+              f"({declared['rows']} row(s) declared)")
     return 1 if failures else 0
 
 

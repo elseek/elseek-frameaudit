@@ -27,12 +27,57 @@ nanobody stays a footprint of its own.
 
 | file | what it holds |
 | --- | --- |
-| `footprints.tsv` | one row per distinct antibody, with the residues it touches |
+| `footprints_primary.tsv` | the primary label set: one row per distinct antibody |
+| `footprints_sensitivity.tsv` | the sensitivity label set, the same antibodies with every residue kept |
+| `manifest.json` | the thresholds these tables were built at, and the digests of the harvest shards behind them |
 | `provenance.tsv` | one row per (antigen, source accession): what that accession contributed |
 | `coverage.tsv` | one row per catalogued antigen, including those that gave nothing |
 | `limits.md` | what the coverage verdicts claim, checked against the published record |
 
-### `footprints.tsv`
+### The two label sets
+
+A footprint read from the antigen's own entry needs no decision: every residue
+is in contact and every residue is identical to itself. A footprint
+transferred from a relative does, because the alignment places it on the right
+positions whether or not the side chains there are the same.
+
+In the **primary** set a transferred footprint contributes only the positions
+where the relative carries the same residue as the antigen. The rule is per
+residue, not per footprint, which is what lets it avoid a threshold: a
+footprint half of whose positions are conserved contributes that half, where a
+floor on the footprint average would have had to keep or drop all of it. The
+0.70 identity floor on a relative and this per-residue rule are the same
+convention at two scales, and the scale is the one the critical review of
+conformational B-cell epitope prediction methods applies when it clusters
+antigens (doi:10.1093/bib/bbac567).
+
+In the **sensitivity** set every residue of every footprint is kept. A residue
+that differs is still a true statement about where an antibody bound, and it
+is the right label for a benchmark of exposure or protrusion; it is the wrong
+label for a question about escape. Reporting both says how much of a
+conclusion rests on the choice.
+
+What the rule costs, measured over this set:
+
+| | sensitivity | primary | kept |
+| --- | --- | --- | --- |
+| footprints | 1239 | 1239 | 100 % |
+| transferred footprints | 95 | 95 | 100 % |
+| residue positions of transferred footprints | 2177 | 1955 | 89.8 % |
+| residue positions of own-entry footprints | 26875 | 26875 | 100 % |
+| distinct positive residues | 2206 | 2126 | 96.4 % |
+
+No footprint loses every position, so the two sets hold the same 1239
+antibodies and differ only in which residues each contributes. The loss is
+concentrated: eight of the eighteen antigens are identical in both, and of the
+rest only the rotavirus polyprotein changes character, its single transferred
+footprint
+shrinking from 15 residues to the 2 the source holds identically. That
+footprint is the one whose transferred fraction is 0.133, and the per-residue
+rule reduces it to what it can support rather than deciding its fate with a
+number.
+
+### Columns of a label table
 
 `footprint` is a stable identifier within the antigen, ordered by decreasing
 footprint size. `entries` lists every PDB entry the antibody was seen in;
@@ -46,7 +91,9 @@ for an entry read in the antigen's own frame and below 1 for a footprint
 transferred from a relative.
 
 Of the 1239 footprints, 1144 come from the antigen's own entries and 95 are
-transferred from a relative.
+transferred from a relative. `residues` holds what that footprint contributes
+to the set the file names, so the same `footprint` identifier can list fewer
+residues in the primary table than in the sensitivity one.
 
 ### `provenance.tsv`
 
@@ -98,8 +145,10 @@ once in `relative_read` and once per relative in `relative_entries`. Every
 difference in this table is of that kind. For `sars2/S` the two columns are 34
 and 0 because its 2276 own entries were harvested without a relative search.
 
-`coverage` is the fraction of the antigen's residues covered by at least one
-footprint. It is highest for the antigens with the deepest structural record
+`footprints` and `residues` are the sensitivity set's; `footprints_primary`
+and `residues_primary` the primary set's. `coverage` is the fraction of the
+antigen's residues covered by at least one footprint, and `coverage_primary`
+the same under the per-residue rule. It is highest for the antigens with the deepest structural record
 (0.563 for the SARS-CoV-2 spike over 1060 antibodies) and reaches 0.371 and
 0.391 for the RSV and hMPV fusion proteins, neither of which has any curated
 contact to compare against.
@@ -108,10 +157,14 @@ contact to compare against.
 
 ```sh
 episieve footprints --viruses rsv --genes F --find-relatives \
-    --out data/footprints/footprints.tsv
+    --label-set primary --out footprints.tsv
 ```
 
 `--find-relatives` turns on the UniRef search; without it only the antigen's
-own entries are read. The scan needs HMMER on the path and the ANARCI profile
+own entries are read. `--out` writes both sets at once, the `residues` and
+`identical` columns holding each, and `--label-set` chooses only which the
+printed summary counts. A sibling `.manifest.json` records the thresholds the
+run used and the digest of the table, so a later stage names its inputs
+instead of matching them with a glob. The scan needs HMMER on the path and the ANARCI profile
 library, located through `EPISIEVE_IG_HMM`; `examples/run_footprints.sh`
 documents both installs.

@@ -173,6 +173,10 @@ class Antibody:
     # are the antigen's own and 1.0 unless the entry belongs to a relative.
     source: str = ""
     agreement: float = 1.0
+    # The subset of `residues` where the source carries the same residue as
+    # the antigen. Equal to `residues` for an entry of the antigen's own, and
+    # the primary label set's whole content for a transferred footprint.
+    identical: Tuple[int, ...] = ()
 
     @property
     def label(self) -> str:
@@ -540,10 +544,13 @@ class Harvest:
                 merged[ab.key] = Antibody(
                     pdb_id=ab.pdb_id, chains=ab.chains, residues=ab.residues,
                     germlines=ab.germlines, sequences=ab.sequences,
-                    source=ab.source, agreement=ab.agreement)
+                    source=ab.source, agreement=ab.agreement,
+                    identical=ab.identical)
             else:
                 held.residues = tuple(sorted(set(held.residues)
                                              | set(ab.residues)))
+                held.identical = tuple(sorted(set(held.identical)
+                                              | set(ab.identical)))
                 # The weakest copy sets the record's agreement: a footprint
                 # merged from the antigen itself and from a relative is only
                 # as well placed as its worst-aligned part.
@@ -589,6 +596,15 @@ class Harvest:
 # exposure transfer tier already uses, and unlike exposure a footprint
 # transfers residue by residue, so every footprint also carries the identity
 # over its own positions rather than the whole-chain figure.
+#
+# 0.70 is not chosen here. It is the redundancy threshold at which the
+# critical review of conformational B-cell epitope prediction methods
+# (Cia, Pucci and Rooman, Briefings in Bioinformatics 24(1):bbac567, 2023,
+# doi:10.1093/bib/bbac567) clusters its antigens with CD-HIT, so two antigens
+# that review treats as one are exactly the pair this module will transfer a
+# footprint between. Matching it keeps the label set's notion of a relative
+# the same as the benchmark literature's, which is what makes the two
+# comparable; it is held fixed for that reason rather than tuned.
 MIN_RELATIVE_IDENTITY = 0.70
 
 # A relative must also align over this much of the antigen. Identity in
@@ -736,11 +752,14 @@ def harvest(uniprot: str, reference: str, *,
                 report = EntryReport(
                     pdb_id=pdb_id,
                     skipped=f"{type(exc).__name__}: {str(exc)[:60]}")
-            if same is not None:
-                for ab in report.antibodies:
-                    ab.agreement = (
-                        sum(1 for r in ab.residues if same.get(r, False))
-                        / len(ab.residues)) if ab.residues else 0.0
+            for ab in report.antibodies:
+                if same is None:
+                    ab.identical = ab.residues
+                    continue
+                ab.identical = tuple(r for r in ab.residues
+                                     if same.get(r, False))
+                ab.agreement = (len(ab.identical) / len(ab.residues)
+                                if ab.residues else 0.0)
             reports.append(report)
             if on_entry is not None:
                 on_entry(report)
@@ -775,7 +794,8 @@ def harvest(uniprot: str, reference: str, *,
 
 
 def labels(found: Harvest, reference: str, *,
-           min_agreement: float = 0.0) -> ContactLabels:
+           min_agreement: float = 0.0,
+           identical_only: bool = False) -> ContactLabels:
     """Turn footprints into the label set the contact benchmark consumes.
 
     Every record carries offset 0: a contact read from coordinates mapped
@@ -789,14 +809,30 @@ def labels(found: Harvest, reference: str, *,
     than the whole-chain identity: a conserved epitope transfers at 1.0 from a
     90 %-identical relative, and a variable loop does not.
 
-    ``min_agreement`` drops footprints below a floor, and defaults to keeping
-    every one. The default is deliberate: the alignment places a transferred
-    footprint on the right positions whatever the side chains there have done,
-    so a low-agreement record is still a true statement about where an
-    antibody bound, and it is the right label for a benchmark of exposure or
-    protrusion. It is the wrong label for a question about escape, where
-    whether that residue changed is the whole point, so the floor is there to
-    be used rather than applied for the caller.
+    ``identical_only`` selects between the two label sets this module defines.
+
+    With it, a transferred footprint contributes only the positions where the
+    relative carries the same residue as the antigen, and a footprint left
+    with none is dropped. This is the primary set. The rule is per residue
+    rather than per footprint, which is the difference that matters: a
+    footprint half of whose positions are conserved contributes that half
+    instead of being kept or discarded whole, so no threshold on a footprint
+    average has to be chosen. Positions read from the antigen's own entries
+    are unaffected, every one of them being identical to itself.
+
+    Without it every residue of every footprint is kept, which is the
+    sensitivity set. Keeping them is defensible on its own terms: the
+    alignment places a transferred footprint on the right positions whatever
+    the side chains there have done, so a residue that differs is still a true
+    statement about where an antibody bound, and it is the right label for a
+    benchmark of exposure or protrusion. It is the wrong label for a question
+    about escape, where whether that residue changed is the whole point. Two
+    sets measured side by side say how much of any conclusion rests on the
+    choice.
+
+    ``min_agreement`` drops whole footprints whose transferred fraction falls
+    below a floor. It is left at zero for both sets, the per-residue rule
+    doing the same work without a number that would have to be justified.
     """
     n = len(reference)
     count = np.zeros(n, dtype=int)
@@ -807,11 +843,15 @@ def labels(found: Harvest, reference: str, *,
         if ab.agreement < min_agreement:
             dropped += 1
             continue
+        residues = ab.identical if identical_only else ab.residues
+        if not residues:
+            dropped += 1
+            continue
         kept.append(ContactEpitope(
-            residues=ab.residues, positive=True, antibody=ab.label,
+            residues=residues, positive=True, antibody=ab.label,
             pdb_ids=found.entries_of(ab), offset=0,
             agreement=ab.agreement))
-        idx = np.array(ab.residues, dtype=int) - 1
+        idx = np.array(residues, dtype=int) - 1
         touched[idx] = True
         count[idx] += 1
     if not kept:

@@ -49,8 +49,18 @@ episieve footprints \
 
 echo
 echo "The whole catalogue, written out one row per footprint."
+echo "--out writes both label sets in one table. A footprint transferred from"
+echo "a relative lands on the right positions whether or not the side chains"
+echo "there are the same, so the primary set takes only the positions where"
+echo "the relative carries the same residue, residue by residue rather than by"
+echo "a threshold on a footprint average, and the sensitivity set takes every"
+echo "position the antibody touched. The residues and identical columns hold"
+echo "them; --label-set chooses which the printed summary counts."
+echo "A sibling manifest records the thresholds and the table's digest, so the"
+echo "next stage names its inputs instead of matching them with a glob."
 episieve footprints \
   --find-relatives \
+  --label-set primary \
   --out footprints.tsv \
   --cache .episieve-cache \
   | tee footprints-all.txt

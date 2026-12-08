@@ -1,0 +1,79 @@
+{
+  "manifest_version": 1,
+  "parameters": {
+    "chain_link_cutoff_angstrom": 5.0,
+    "contact_cutoff_angstrom": 4.5,
+    "harvests": {
+      "catalog_footprints": {
+        "parameters": {
+          "antigens": "episieve.catalog, every virus except sars2/S",
+          "contact_cutoff": 4.5,
+          "find_relatives": true,
+          "germline_library": "ALL.hmm",
+          "relative_identity": 0.7,
+          "relative_search": "UniRef90, falling back to UniRef50",
+          "shard_key": "virus"
+        },
+        "rows": 902,
+        "shards": {
+          "catalog_footprints_2A.jsonl": "97af9eef8d711e7054ed7af68e033f8937b2b200371dcd1b49b23b34e883b031",
+          "catalog_footprints_2B.jsonl": "c5c34099b4dccc10d2b0946888cd2a89e3f4c846f062b6530d5103aedc49f0f8",
+          "catalog_footprints_2C.jsonl": "59a82be9d5ef0f5324184f4851de5a09cc6048ffb1ecbf7c4b6abb537a4297c7",
+          "catalog_footprints_2D.jsonl": "8790b879e454f4bb8da477472198f2d8f8fa8ffa4070b3eb8993e2336c255f33"
+        }
+      },
+      "spike_footprints": {
+        "parameters": {
+          "antigens": "sars2/S (P0DTC2)",
+          "contact_cutoff": 4.5,
+          "find_relatives": false,
+          "germline_library": "ALL.hmm",
+          "shard_key": "seeded shuffle, four ways"
+        },
+        "rows": 2276,
+        "shards": {
+          "spike_footprints_0.jsonl": "cf226a17b452a26e196f4ae111bdb0910d3e4bc66bed0501567e585c68437777",
+          "spike_footprints_1.jsonl": "c120ad2818bce38abb104a9becbcb8a9f1eecc786da3b5f24a4f2b96a55871b3",
+          "spike_footprints_2.jsonl": "9d2ae7d93e891c8aa76110b06afc0335704266959ab345838842b4a38fbedd5e",
+          "spike_footprints_3.jsonl": "2a0f6c264cec58d2609385d8a07c95b036a2456bf258de729facf38562061dac"
+        }
+      }
+    },
+    "ig_max_evalue": 1e-05,
+    "ig_min_bitscore": 80.0,
+    "min_agreement": 0.0,
+    "min_relative_aligned": 0.5,
+    "min_relative_identity": 0.7,
+    "primary_rule": "a transferred footprint contributes only the positions where the source carries the same residue as the antigen",
+    "primary_rule_reference": "doi:10.1093/bib/bbac567",
+    "relative_search_limit": 40
+  },
+  "rows": 2658,
+  "run": "footprints",
+  "shards": [
+    {
+      "bytes": 205762,
+      "name": "footprints_primary.tsv",
+      "rows": 1240,
+      "sha256": "6ae40cacfcf42855f3c964ca67b00ca87c333655e341dba9a1cf5e37fb7188b1"
+    },
+    {
+      "bytes": 206638,
+      "name": "footprints_sensitivity.tsv",
+      "rows": 1240,
+      "sha256": "bac8a5aeb7058f04d472f9210d283f21eb8c06ff63d6d7fe6a3dadf655862b38"
+    },
+    {
+      "bytes": 6583,
+      "name": "provenance.tsv",
+      "rows": 140,
+      "sha256": "aeb27d53a473a95cabb972c67b663d79f9909c34f65fa7f78817ec217d1adad4"
+    },
+    {
+      "bytes": 3722,
+      "name": "coverage.tsv",
+      "rows": 38,
+      "sha256": "81cfe177da37343e03f61bf238e79736eb48b1e7544a5f656806f3d40ae332ec"
+    }
+  ]
+}

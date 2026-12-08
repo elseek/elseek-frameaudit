@@ -1,38 +1,38 @@
-antigen	accession	length	status	own_entries	own_read	own_complexes	cluster	cluster_members	members_examined	relatives_with_entries	relative_entries	relative_read	relative_complexes	footprints	residues	coverage
-flua/HA	P03452	565	footprints	26	26	1	UniRef90_P03452	51	39	6	12	12	6	6	35	0.062
-flua/M1	P05777	252	no-complex-in-relatives	7	7	0	UniRef90_P03485	509	39	7	31	31	0	0	0	
-flua/M2	P06821	97	footprints	1	1	1	UniRef50_P06821	229	39	6	21	21	2	3	15	0.155
-flua/NA	P03468	454	footprints	2	2	0	UniRef50_P03470	528	39	18	61	61	16	15	105	0.231
-flua/NP	P03466	498	footprints	7	7	0	UniRef90_P03466	526	39	23	76	76	1	1	17	0.034
-flub/HA	P03460	584	footprints	4	4	1	UniRef90_P03460	330	39	20	36	32	21	20	162	0.277
-flub/M1	P03489	248	no-complex-in-relatives	0	0	0	UniRef90_P13879	55	40	1	1	1	0	0	0	
-flub/NA	P03474	466	footprints	7	7	0	UniRef90_P03474	266	39	9	24	24	8	8	78	0.167
-flub/NP	P04665	560	no-complex-in-relatives	0	0	0	UniRef90_P04665	71	40	4	6	6	0	0	0	
-hadv_c/fiber	P03275	582	no-complex-in-relatives	8	8	0	UniRef50_P03275	44	39	2	6	6	0	0	0	
-hadv_c/hexon	P03277	968	no-complex-in-relatives	1	1	0	UniRef90_P03277	174	39	1	4	4	0	0	0	
-hadv_c/penton	P03276	571	no-complex-in-relatives	6	6	0	UniRef90_P03276	24	23	1	4	4	0	0	0	
-hcov_229e/N	P15130	389	no-complex-in-own-entries	2	2	0	UniRef50_P15130	30	29	0	0	0	0	0	0	
-hcov_229e/S	P15423	1173	footprints	12	12	3	UniRef50_Q6Q1S2	144	39	3	5	5	3	4	62	0.053
-hcov_hku1/N	Q5MQC6	441	no-complex-in-relatives	1	1	0	UniRef50_P03416	200	39	1	1	1	0	0	0	
-hcov_hku1/S	Q5MQD0	1356	footprints	32	32	2	UniRef90_Q5MQD0	23	22	1	5	5	0	2	40	0.029
-hcov_nl63/N	Q6Q1R8	377	no-complex-in-own-entries	2	2	0	UniRef50_Q6Q1R8	40	39	0	0	0	0	0	0	
-hcov_nl63/S	Q6Q1S2	1356	no-complex-in-own-entries	7	7	0	UniRef50_Q6Q1S2	144	39	0	0	0	0	0	0	
-hcov_oc43/N	P33469	448	no-complex-in-relatives	7	7	0	UniRef50_P03416	200	39	1	1	1	0	0	0	
-hcov_oc43/S	P36334	1353	footprints	9	9	5	UniRef90_P36334	230	39	3	17	17	0	6	95	0.070
-hmpv/F	Q6WB98	539	footprints	4	4	2	UniRef90_Q6WB98	508	39	7	24	24	17	21	211	0.391
-hmpv/G	Q8QN55	236	no-coordinates-in-cluster	0	0	0	UniRef50_Q8QN55	106	40	0	0	0	0	0	0	
-hmpv/N	Q6WBA1	394	no-complex-in-relatives	8	8	0	UniRef90_Q6WBA1	298	39	1	2	2	0	0	0	
-piv1/F	F1SWG6	555	no-coordinates-in-cluster	0	0	0	UniRef50_P04855	29	29	0	0	0	0	0	0	
-piv1/HN	F1SWG5	575	no-coordinates-in-cluster	0	0	0	UniRef50_P04853	116	40	0	0	0	0	0	0	
-piv2/F	Q4R4G5	551	no-coordinates-in-cluster	0	0	0	UniRef50_P26629	22	22	0	0	0	0	0	0	
-piv2/HN	Q4R4G4	571	no-coordinates-in-cluster	0	0	0	UniRef50_P25465	36	36	0	0	0	0	0	0	
-piv3/F	A0A220QKJ4	539	footprints	0	0	0	UniRef90_P06828	27	27	3	18	18	6	6	106	0.197
-piv3/HN	O89237	574	footprints	0	0	0	UniRef90_P08492	129	40	5	19	19	6	10	112	0.195
-rsv/F	P03420	574	footprints	94	94	46	UniRef90_P03420	331	39	15	30	27	6	52	213	0.371
-rsv/G	P03423	298	footprints	8	8	8	UniRef90_P03423	27	26	1	2	2	0	6	32	0.107
-rsv/N	P03418	391	no-complex-in-relatives	16	16	0	UniRef90_P22677	180	39	2	2	2	0	0	0	
-rva/polyprotein	P07210	2164	footprints	3	3	0	UniRef50_P04936	509	39	4	39	37	1	1	15	0.007
-sars2/E	P0DTC4	75	no-complex-in-relatives	11	11	0	UniRef90_P0DTC4	61	39	1	5	5	0	0	0	
-sars2/M	P0DTC5	222	footprints	9	9	6	UniRef50_P0DTC5	14	13	0	0	0	0	6	37	0.167
-sars2/N	P0DTC9	419	footprints	154	154	11	UniRef90_P0DTC9	84	39	2	11	11	0	12	154	0.368
-sars2/S	P0DTC2	1273	footprints	2276	2276	1341	UniRef90_P0DTC2	81	39	12	34	0	0	1060	717	0.563
+antigen	accession	length	status	own_entries	own_read	own_complexes	cluster	cluster_members	members_examined	relatives_with_entries	relative_entries	relative_read	relative_complexes	footprints	footprints_primary	residues	residues_primary	coverage	coverage_primary
+flua/HA	P03452	565	footprints	26	26	1	UniRef90_P03452	51	39	6	12	12	6	6	6	35	33	0.062	0.058
+flua/M1	P05777	252	no-complex-in-relatives	7	7	0	UniRef90_P03485	509	39	7	31	31	0	0	0	0	0		
+flua/M2	P06821	97	footprints	1	1	1	UniRef50_P06821	229	39	6	21	21	2	3	3	15	15	0.155	0.155
+flua/NA	P03468	454	footprints	2	2	0	UniRef50_P03470	528	39	18	61	61	16	15	15	105	87	0.231	0.192
+flua/NP	P03466	498	footprints	7	7	0	UniRef90_P03466	526	39	23	76	76	1	1	1	17	16	0.034	0.032
+flub/HA	P03460	584	footprints	4	4	1	UniRef90_P03460	330	39	20	36	32	21	20	20	162	150	0.277	0.257
+flub/M1	P03489	248	no-complex-in-relatives	0	0	0	UniRef90_P13879	55	40	1	1	1	0	0	0	0	0		
+flub/NA	P03474	466	footprints	7	7	0	UniRef90_P03474	266	39	9	24	24	8	8	8	78	63	0.167	0.135
+flub/NP	P04665	560	no-complex-in-relatives	0	0	0	UniRef90_P04665	71	40	4	6	6	0	0	0	0	0		
+hadv_c/fiber	P03275	582	no-complex-in-relatives	8	8	0	UniRef50_P03275	44	39	2	6	6	0	0	0	0	0		
+hadv_c/hexon	P03277	968	no-complex-in-relatives	1	1	0	UniRef90_P03277	174	39	1	4	4	0	0	0	0	0		
+hadv_c/penton	P03276	571	no-complex-in-relatives	6	6	0	UniRef90_P03276	24	23	1	4	4	0	0	0	0	0		
+hcov_229e/N	P15130	389	no-complex-in-own-entries	2	2	0	UniRef50_P15130	30	29	0	0	0	0	0	0	0	0		
+hcov_229e/S	P15423	1173	footprints	12	12	3	UniRef50_Q6Q1S2	144	39	3	5	5	3	4	4	62	51	0.053	0.043
+hcov_hku1/N	Q5MQC6	441	no-complex-in-relatives	1	1	0	UniRef50_P03416	200	39	1	1	1	0	0	0	0	0		
+hcov_hku1/S	Q5MQD0	1356	footprints	32	32	2	UniRef90_Q5MQD0	23	22	1	5	5	0	2	2	40	40	0.029	0.029
+hcov_nl63/N	Q6Q1R8	377	no-complex-in-own-entries	2	2	0	UniRef50_Q6Q1R8	40	39	0	0	0	0	0	0	0	0		
+hcov_nl63/S	Q6Q1S2	1356	no-complex-in-own-entries	7	7	0	UniRef50_Q6Q1S2	144	39	0	0	0	0	0	0	0	0		
+hcov_oc43/N	P33469	448	no-complex-in-relatives	7	7	0	UniRef50_P03416	200	39	1	1	1	0	0	0	0	0		
+hcov_oc43/S	P36334	1353	footprints	9	9	5	UniRef90_P36334	230	39	3	17	17	0	6	6	95	95	0.070	0.070
+hmpv/F	Q6WB98	539	footprints	4	4	2	UniRef90_Q6WB98	508	39	7	24	24	17	21	21	211	210	0.391	0.390
+hmpv/G	Q8QN55	236	no-coordinates-in-cluster	0	0	0	UniRef50_Q8QN55	106	40	0	0	0	0	0	0	0	0		
+hmpv/N	Q6WBA1	394	no-complex-in-relatives	8	8	0	UniRef90_Q6WBA1	298	39	1	2	2	0	0	0	0	0		
+piv1/F	F1SWG6	555	no-coordinates-in-cluster	0	0	0	UniRef50_P04855	29	29	0	0	0	0	0	0	0	0		
+piv1/HN	F1SWG5	575	no-coordinates-in-cluster	0	0	0	UniRef50_P04853	116	40	0	0	0	0	0	0	0	0		
+piv2/F	Q4R4G5	551	no-coordinates-in-cluster	0	0	0	UniRef50_P26629	22	22	0	0	0	0	0	0	0	0		
+piv2/HN	Q4R4G4	571	no-coordinates-in-cluster	0	0	0	UniRef50_P25465	36	36	0	0	0	0	0	0	0	0		
+piv3/F	A0A220QKJ4	539	footprints	0	0	0	UniRef90_P06828	27	27	3	18	18	6	6	6	106	105	0.197	0.195
+piv3/HN	O89237	574	footprints	0	0	0	UniRef90_P08492	129	40	5	19	19	6	10	10	112	106	0.195	0.185
+rsv/F	P03420	574	footprints	94	94	46	UniRef90_P03420	331	39	15	30	27	6	52	52	213	213	0.371	0.371
+rsv/G	P03423	298	footprints	8	8	8	UniRef90_P03423	27	26	1	2	2	0	6	6	32	32	0.107	0.107
+rsv/N	P03418	391	no-complex-in-relatives	16	16	0	UniRef90_P22677	180	39	2	2	2	0	0	0	0	0		
+rva/polyprotein	P07210	2164	footprints	3	3	0	UniRef50_P04936	509	39	4	39	37	1	1	1	15	2	0.007	0.001
+sars2/E	P0DTC4	75	no-complex-in-relatives	11	11	0	UniRef90_P0DTC4	61	39	1	5	5	0	0	0	0	0		
+sars2/M	P0DTC5	222	footprints	9	9	6	UniRef50_P0DTC5	14	13	0	0	0	0	6	6	37	37	0.167	0.167
+sars2/N	P0DTC9	419	footprints	154	154	11	UniRef90_P0DTC9	84	39	2	11	11	0	12	12	154	154	0.368	0.368
+sars2/S	P0DTC2	1273	footprints	2276	2276	1341	UniRef90_P0DTC2	81	39	12	34	0	0	1060	1060	717	717	0.563	0.563

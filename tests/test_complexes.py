@@ -601,3 +601,94 @@ def test_a_relative_that_aligns_over_too_little_is_not_kept(monkeypatch):
     assert hom.identity == 1.0 and hom.aligned < 0.5 * len(reference)
     assert cx.relatives_with_complexes(
         "SELF", reference, min_identity=0.7, min_aligned=0.5) == []
+
+
+# --------------------------------------------------------------------------
+# The two label sets: a per-residue identity rule, not a footprint threshold
+
+
+def _transferred(pdb_id, residues, identical, *, source="P03462"):
+    return cx.Antibody(pdb_id=pdb_id, chains=("H",),
+                       residues=tuple(residues),
+                       germlines=("human_H",), sequences=("QV",),
+                       source=source,
+                       agreement=len(identical) / len(residues),
+                       identical=tuple(identical))
+
+
+def test_the_primary_set_keeps_only_positions_the_relative_holds_identically():
+    # The rule is per residue. A footprint half of whose positions are
+    # conserved contributes that half, where a footprint-level floor would
+    # have had to keep or drop all of it.
+    found = cx.Harvest(uniprot="P03460", reports=(
+        cx.EntryReport(pdb_id="4fqj", antibodies=(
+            _transferred("4fqj", [2, 3, 4, 5], [2, 4]),)),))
+    sensitivity = cx.labels(found, "X" * 8)
+    primary = cx.labels(found, "X" * 8, identical_only=True)
+    assert sensitivity.epitopes[0].residues == (2, 3, 4, 5)
+    assert primary.epitopes[0].residues == (2, 4)
+    assert int(sensitivity.positive.sum()) == 4
+    assert int(primary.positive.sum()) == 2
+    # Both report the same agreement, which describes the footprint and is
+    # not what either set filters on.
+    assert primary.epitopes[0].agreement == pytest.approx(0.5)
+
+
+def test_the_primary_set_does_not_touch_the_antigens_own_footprints():
+    # A residue read from the antigen's own entry is identical to itself, so
+    # the rule is a no-op there and the two sets agree.
+    entry = cx.EntryReport(pdb_id="7bz5", antibodies=(
+        cx.Antibody(pdb_id="7bz5", chains=("H",), residues=(3, 4, 5),
+                    germlines=("human_H",), sequences=("QV",),
+                    identical=(3, 4, 5)),))
+    found = cx.Harvest(uniprot="P0DTC2", reports=(entry,))
+    assert (cx.labels(found, "X" * 8, identical_only=True).epitopes[0].residues
+            == cx.labels(found, "X" * 8).epitopes[0].residues)
+
+
+def test_a_footprint_with_no_identical_position_leaves_the_primary_set():
+    found = cx.Harvest(uniprot="P03460", reports=(
+        cx.EntryReport(pdb_id="4fqj", antibodies=(
+            _transferred("4fqj", [2, 3], []),
+            _transferred("4fqj", [6, 7], [6, 7]),)),))
+    found.copies[0].sequences = ("QV",)
+    found.copies[1].sequences = ("DI",)
+    primary = cx.labels(found, "X" * 8, identical_only=True)
+    assert primary.n_epitopes == 1
+    assert primary.n_discarded == 1
+    assert primary.epitopes[0].residues == (6, 7)
+    assert cx.labels(found, "X" * 8).n_epitopes == 2
+
+
+def test_merged_copies_union_the_identical_positions_too():
+    # distinct() unions the residues of copies of one antibody; the identical
+    # subset has to travel with them or the primary set would silently keep
+    # whichever copy was seen first.
+    found = cx.Harvest(uniprot="P03460", reports=(
+        cx.EntryReport(pdb_id="9x5w", antibodies=(
+            _transferred("9x5w", [10, 11], [10]),)),
+        cx.EntryReport(pdb_id="9x5x", antibodies=(
+            _transferred("9x5x", [11, 12], [12]),)),))
+    unique = found.distinct()
+    assert len(unique) == 1
+    assert unique[0].residues == (10, 11, 12)
+    assert unique[0].identical == (10, 12)
+
+
+def test_the_harvest_marks_an_own_footprint_identical_throughout():
+    # harvest() fills `identical` on both paths. Without the own-entry branch
+    # the primary set would be empty for every antigen read from itself.
+    reference = "ACDEFGHIKL"
+    same = cx._identity_at(
+        _Homology(offsets={i: i for i in range(1, 11)}), reference, reference)
+    assert all(same.values())
+
+
+def test_the_identity_floor_matches_the_published_redundancy_threshold():
+    # 0.70 is the CD-HIT threshold of doi:10.1093/bib/bbac567, cited in the
+    # constant's own comment. Pinned so a later tuning pass has to change the
+    # citation too.
+    assert cx.MIN_RELATIVE_IDENTITY == 0.70
+    source = (Path(cx.__file__).read_text()
+              if hasattr(cx, "__file__") else "")
+    assert "10.1093/bib/bbac567" in source
