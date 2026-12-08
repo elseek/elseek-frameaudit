@@ -246,13 +246,66 @@ depositor declared.
 This is not a detail that affects a handful of entries. Close to half of the
 passing antigen chains in this set sit in a declared assembly that holds
 another copy of their own entity, which is what a set dominated by viral
-glycoproteins looks like. The consequence is measured rather than asserted:
-`feat/oligomer.py` recomputes the exposure of the same chain with and without
-its own copies and counts the residues that change class, including residues
-the published definitions label as epitope that turn out to be buried under a
-neighbouring subunit. That count is reported, because a residue that is not
-accessible on the native particle cannot be an epitope on it, and a label
-that says otherwise is a label about a monomer that does not exist.
+glycoproteins looks like. What follows was measured rather than asserted, by
+recomputing both label definitions and the exposure of the same chain with and
+without its own copies.
+
+The measurement separates into three findings, and they do not all point the
+same way.
+
+**The surface mask moves, and the movement is real burial.** Over 88 chains
+and 35,308 residues, 19.2% of the residues that are surface on the isolated
+chain are not surface on the particle. That is not an artefact of where the
+0.10 threshold sits: of the residues that cross out, only 6.5% land within one
+hundredth of the cut, 65.6% fall below half of it, 31.0% below 0.02 and 10.8%
+below 0.005, which is buried. They lose a median of 0.242 RSA, not a sliver.
+Moving the cut from 0.05 to 0.25 moves the share from 12.9% to 30.2% and never
+makes it small, so the finding is a property of the structures and not of the
+threshold. The loss scales with the number of copies, as it must: 6.2% for a
+dimer, 6.8% for a trimer, 23.0% at three to five copies, 40.3% at twelve or
+more.
+
+**The epitope labels barely move.** The same comparison over 60 chains loses
+3.4% of the residues the published definition calls epitope (28 of 826), and
+42 of the 60 chains lose none at all. The few that do cross are genuinely
+borderline: their accessibility on the particle has a median of 0.075 against
+a cut of 0.10, and 17% sit within one hundredth of it. Epitope residues are
+the most exposed residues on the chain, so they sit furthest from the
+threshold.
+
+Those two together say where the decision bites. It is consequential for the
+**stratification**, whose denominator changes by a fifth, and nearly
+inconsequential for the labels. Every stratified figure in the 2x2 therefore
+depends on this choice and every unstratified one hardly does, which is worth
+stating in the results rather than leaving a reader to infer it.
+
+**The coordinate definition does not move at all, and that is the point of
+including it.** A heavy atom within 4.5 A of an antibody atom reads no
+accessible area, so adding chains the calculation never looks at cannot change
+it. Measured anyway over 60 chains: 957 contact residues before, 957 after,
+none differing. This is a check on the implementation, not a discovery; a
+non-zero difference would have been a bug. Its value is as an invariant
+baseline against which the published definition's movement is read.
+
+### What the surface gate costs the published definition
+
+A side effect of the same measurement, and independent of the oligomer
+question. Of the 140,194 residues that an antibody heavy atom comes within
+4.5 A of, across every passing antigen chain, **8.0% are already below the
+published definition's own 0.10 surface gate on the isolated chain**, and 53.8%
+of chains have at least one such residue. Adding the antigen's own copies
+raises that to about 11.8%. So the gate itself, not the oligomer, accounts for
+two thirds of the discrepancy: the published definition declines to label one
+residue in twelve that the antibody demonstrably touches, because the antibody
+reaches into a cleft the gate calls buried.
+
+Notably, this does not scale with the number of copies, where the surface loss
+does: 12.9% for dimers, 10.0% for trimers, 5.1% for capsid-like assemblies.
+A capsid subunit loses much of its surface to its neighbours but its epitopes
+face outwards, so the two effects have different causes and are reported
+apart. The containment check `buried` is a subset of `surface` holds exactly,
+with zero exceptions in 128,159 residues, so this is a property of the
+definition and not of its implementation here.
 
 ## Cost of substituting the coordinates
 
