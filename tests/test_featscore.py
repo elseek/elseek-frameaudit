@@ -188,6 +188,23 @@ def test_every_feature_names_the_paper_it_came_from():
         assert introduced or carried, f"{name} names neither"
 
 
+def test_every_feature_the_tables_carry_has_a_declared_direction():
+    """The guard has to be on what is built, not on what is remembered.
+
+    ``DIRECTION`` is consulted by name at scoring time, and a feature absent
+    from it is scored as though its source claimed epitopes score higher. That
+    is a silent assumption about a published claim, so the feature table's own
+    output is the list that must be covered.
+    """
+    from episieve import featurise
+
+    produced = {"rsa", "ellipsoid_pi", "cx", "hse_up", "hse_down",
+                "hse_discotope2", "bfactor", "bfactor_z"}
+    produced |= set(featurise.PROPENSITY)
+    missing = sorted(produced - set(fs.DIRECTION))
+    assert not missing, f"no declared direction: {missing}"
+
+
 def test_rsa_is_in_the_surface_comparison_by_construction():
     """The incumbent measure cannot be left out of the matrix by accident."""
     assert fs.SURFACE_FEATURES[0] == "rsa"

@@ -48,7 +48,21 @@ SOURCES: Dict[str, Tuple[str, str]] = {
     "hse_discotope2": ("10.1002/prot.20379",
                        "10.1371/journal.pcbi.1002829"),
     "bfactor": ("10.1038/311123a0", ""),
+    # The same quantity standardised within the chain, which is the only form
+    # in which two entries' B columns are comparable: the absolute scale
+    # depends on the refinement program and the overall temperature factor.
+    "bfactor_z": ("10.1038/311123a0", ""),
     "conservation": ("", "10.1186/1471-2105-11-381"),
+    # The sequence propensities, carried here because the question is whether
+    # a structural feature beats them and that needs them in the same table.
+    # Blythe and Flower assessed 484 scales of this kind and found none of them
+    # useful (doi:10.1110/ps.041059505); the second field is left empty because
+    # no one predictor owns them.
+    "parker": ("10.1021/bi00367a013", ""),
+    "emini": ("10.1128/jvi.55.3.836-839.1985", ""),
+    "flexibility": ("10.1002/prot.340190207", ""),
+    "kolaskar_tongaonkar": ("10.1016/0014-5793(90)80535-q", ""),
+    "chou_fasman_turn": ("10.1002/9780470122921.ch2", ""),
 }
 
 #: +1 where the source paper's claim is that epitope residues score higher,
@@ -62,7 +76,13 @@ DIRECTION: Dict[str, int] = {
     "hse_down": -1,
     "hse_discotope2": +1,  # already negated in its published combination
     "bfactor": +1,         # Westhof: mobile segments carry determinants
+    "bfactor_z": +1,
     "conservation": 0,     # no direction is claimed either way
+    "parker": +1,          # hydrophilic stretches carry determinants
+    "emini": +1,
+    "flexibility": +1,
+    "kolaskar_tongaonkar": +1,
+    "chou_fasman_turn": +1,
 }
 
 #: The four surface measures, as one list, so that none can be left out of a
