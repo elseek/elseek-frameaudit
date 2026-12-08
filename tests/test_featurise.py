@@ -171,3 +171,35 @@ def test_the_scales_run_over_the_entity_sequence_and_not_the_modelled_part():
     assert len(f.values["parker"]) == len(f)
     direct = featurise.propensity_tracks("AAAAACCCCC")["parker"]
     assert f.values["parker"][0] == pytest.approx(direct[0])
+
+
+def _cif_with_sifts(offset=100):
+    """The same minimal entry, with a depositor cross-reference on chain A."""
+    base = _cif(chains=("A",))
+    rows = ["loop_",
+            "_pdbx_sifts_xref_db.asym_id",
+            "_pdbx_sifts_xref_db.seq_id",
+            "_pdbx_sifts_xref_db.unp_acc",
+            "_pdbx_sifts_xref_db.unp_num"]
+    for i in range(1, 6):
+        rows.append(f"A {i} P12345 {offset + i}")
+    return base + "\n".join(rows) + "\n"
+
+
+def test_the_entity_index_is_carried_to_the_depositor_s_frame():
+    # Two constructs of one protein are two different sequences, so merging
+    # their footprints needs the frame the depositor declared, not an offset.
+    from episieve import structure
+
+    got = structure.sifts_entity_map(_cif_with_sifts())
+    assert set(got) == {"P12345"}
+    assert got["P12345"][("A", 1)] == 101
+    assert got["P12345"][("A", 5)] == 105
+
+
+def test_an_entry_without_a_cross_reference_gives_an_empty_frame():
+    # A missing cross-reference is a fact about the entry, not an error: the
+    # entry simply cannot join a merged label set.
+    from episieve import structure
+
+    assert structure.sifts_entity_map(_cif(chains=("A",))) == {}

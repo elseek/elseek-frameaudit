@@ -444,6 +444,55 @@ def sifts_residue_map(cif_text: str, uniprot: str) -> Dict[Tuple[str, str], int]
     return mapping
 
 
+def sifts_entity_map(cif_text: str) -> Dict[str, Dict[Tuple[str, int], int]]:
+    """Map ``accession -> (auth_chain, entity position) -> UniProt residue``.
+
+    The footprint labels and the feature tables are indexed by ``label_seq_id``,
+    the residue's own position in the entity polymer, which is stable against
+    disorder but local to one construct. Merging footprints over the entries of
+    one antigen needs a frame common to all of them, and the depositor's own
+    cross-reference is that frame: it survives the internal deletions and the
+    stabilising substitutions that make two constructs of the same protein two
+    different sequences. Every accession in the entry is returned at once,
+    because an entry costs one parse and may carry several.
+    """
+    from Bio.PDB.MMCIF2Dict import MMCIF2Dict
+
+    d = MMCIF2Dict(io.StringIO(cif_text))
+    try:
+        label_asym = d["_atom_site.label_asym_id"]
+        label_seq = d["_atom_site.label_seq_id"]
+        auth_asym = d["_atom_site.auth_asym_id"]
+    except KeyError as exc:
+        raise StructureUnavailable(f"mmCIF lacks {exc}") from exc
+
+    chain_of: Dict[str, str] = {}
+    for i in range(len(label_asym)):
+        if label_seq[i] not in (".", "?"):
+            chain_of.setdefault(label_asym[i], auth_asym[i])
+
+    k = "_pdbx_sifts_xref_db."
+    if k + "asym_id" not in d:
+        return {}
+    asym = d[k + "asym_id"]
+    seq = d[k + "seq_id"]
+    unp_num = d[k + "unp_num"]
+    unp_acc = d[k + "unp_acc"]
+
+    out: Dict[str, Dict[Tuple[str, int], int]] = {}
+    for a, s, num, acc in zip(asym, seq, unp_num, unp_acc):
+        if num in (".", "?") or acc in (".", "?", ""):
+            continue
+        chain = chain_of.get(a)
+        if chain is None:
+            continue
+        try:
+            out.setdefault(acc, {})[(chain, int(s))] = int(num)
+        except ValueError:
+            continue
+    return out
+
+
 def _neighbour_counts(coords: np.ndarray, radius: float) -> np.ndarray:
     """Number of atoms within ``radius`` of each atom, itself included.
 
