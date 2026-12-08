@@ -49,9 +49,10 @@ env/
 
 # What the example scripts write. Each is the output of a documented command,
 # reproducible by running it, so the commands are committed and their results
-# are not.
-results/
-footprints.tsv
-footprints*.txt
-calibration-*.txt
-benchmark-*.txt
+# are not. Anchored to the repository root: the frozen label set under
+# data/footprints/ carries the same file names and is committed.
+/results/
+/footprints.tsv
+/footprints*.txt
+/calibration-*.txt
+/benchmark-*.txt
