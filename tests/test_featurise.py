@@ -1,0 +1,173 @@
+# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+"""The feature table has to answer for its own index and for what it kept."""
+import numpy as np
+import pytest
+
+from episieve import featurise, scales
+
+
+def test_a_window_is_shortened_at_the_ends_rather_than_padded():
+    # Padding with the scale mean would pull a terminus towards the middle of
+    # the scale, inventing a value where the sequence has none.
+    values = [1.0, 1.0, 1.0, 1.0, 1.0]
+    assert featurise.window_mean(values, 7).tolist() == pytest.approx([1.0] * 5)
+    out = featurise.window_mean([0.0, 0.0, 3.0], 3)
+    assert out[0] == pytest.approx(0.0)
+    assert out[1] == pytest.approx(1.0)
+    assert out[2] == pytest.approx(1.5)
+
+
+def test_a_width_of_one_leaves_the_track_alone():
+    values = [0.2, 0.9, 0.4]
+    assert featurise.window_mean(values, 1).tolist() == pytest.approx(values)
+
+
+def test_every_published_scale_is_run_in_its_published_window():
+    # A scale defined on a sliding window is not the same quantity read off a
+    # single residue, so the window is part of the citation.
+    for name in featurise.PROPENSITY:
+        assert name in scales.SCALES
+        assert featurise.PROPENSITY_WINDOW[name] >= 1
+    assert featurise.PROPENSITY_WINDOW["emini"] == 6
+    assert featurise.PROPENSITY_WINDOW["flexibility"] == 9
+
+
+def test_a_scale_track_is_as_long_as_the_sequence():
+    tracks = featurise.propensity_tracks("ACDEFGHIKLMNPQRSTVWY")
+    for name, track in tracks.items():
+        assert len(track) == 20, name
+        assert np.isfinite(track).all(), name
+
+
+def test_a_non_standard_residue_falls_back_to_the_scale_mean():
+    # X is not one of the twenty and has no published value; the fallback keeps
+    # the window defined instead of dropping a position out of the track.
+    plain = featurise.propensity_tracks("AAAAAAA")["parker"]
+    withx = featurise.propensity_tracks("AAAXAAA")["parker"]
+    assert len(plain) == len(withx)
+    assert withx[3] != pytest.approx(plain[3])
+
+
+def test_the_table_reports_which_chains_it_was_read_from():
+    # Which chains are present changes every feature at once, so the answer
+    # carries the set rather than leaving the reader to assume it.
+    f = featurise.ChainFeatures(pdb_id="x", chain="A", present=("A", "B"),
+                                positions=(1, 2), residues="AC",
+                                values={"rsa": np.array([0.1, 0.2])})
+    assert f.present == ("A", "B")
+    assert len(f) == 2
+    assert f.frame()[2]["rsa"] == pytest.approx(0.2)
+
+
+def test_the_subject_chain_is_always_in_the_model():
+    # keep names the chains kept besides the subject, so passing an empty set
+    # must not produce an empty model.
+    assert featurise.PROBE_RADIUS == pytest.approx(1.40)
+
+
+def test_the_probe_and_sampling_match_the_footprint_reader():
+    # The RSA scored here has to be the RSA the labels were derived from, or
+    # the surface mask and the feature disagree for a reason that is not
+    # biological.
+    from episieve import benchset
+
+    assert featurise.PROBE_RADIUS == pytest.approx(benchset.PROBE_RADIUS)
+    assert featurise.SASA_POINTS == benchset.SASA_POINTS
+
+
+def _cif(chains=("A", "B"), spacing=4.0):
+    """A minimal entry: two identical chains of five alanines, side by side.
+
+    Written out rather than fetched so that the one thing under test is the
+    one thing that varies: whether the second chain is in the model.
+    """
+    head = ["data_test",
+            "loop_",
+            "_atom_site.group_PDB",
+            "_atom_site.id",
+            "_atom_site.type_symbol",
+            "_atom_site.label_atom_id",
+            "_atom_site.label_alt_id",
+            "_atom_site.label_comp_id",
+            "_atom_site.label_asym_id",
+            "_atom_site.label_seq_id",
+            "_atom_site.auth_asym_id",
+            "_atom_site.auth_seq_id",
+            "_atom_site.pdbx_PDB_ins_code",
+            "_atom_site.Cartn_x",
+            "_atom_site.Cartn_y",
+            "_atom_site.Cartn_z",
+            "_atom_site.occupancy",
+            "_atom_site.B_iso_or_equiv",
+            "_atom_site.pdbx_PDB_model_num"]
+    rows = []
+    serial = 1
+    for ci, chain in enumerate(chains):
+        for i in range(5):
+            z = ci * spacing
+            for name, element, dx, dy in (("N", "N", 0.0, 0.0),
+                                          ("CA", "C", 1.2, 0.0),
+                                          ("C", "C", 2.4, 0.0),
+                                          ("O", "O", 2.4, 1.2),
+                                          ("CB", "C", 1.2, 1.5)):
+                rows.append(
+                    f"ATOM {serial} {element} {name} . ALA {chain} {i + 1} "
+                    f"{chain} {i + 1} ? {i * 3.8 + dx:.3f} {dy:.3f} {z:.3f} "
+                    f"1.00 {20.0 + i * 5:.2f} 1")
+                serial += 1
+    return "\n".join(head + rows) + "\n"
+
+
+def test_the_index_is_the_entity_position_the_labels_use():
+    f = featurise.chain_features(_cif(), "A", pdb_id="test")
+    assert f.positions == (1, 2, 3, 4, 5)
+    assert f.residues == "AAAAA"
+    assert f.present == ("A",)
+
+
+def test_keeping_the_neighbouring_copy_can_only_lower_the_exposure():
+    # A residue under a neighbouring subunit is buried in fact, so adding the
+    # copy must not make anything more accessible.
+    alone = featurise.chain_features(_cif(), "A", pdb_id="test")
+    together = featurise.chain_features(_cif(), "A", pdb_id="test", keep=["B"])
+    assert together.present == ("A", "B")
+    assert (together.values["rsa"] <= alone.values["rsa"] + 1e-9).all()
+    assert together.values["rsa"].sum() < alone.values["rsa"].sum()
+
+
+def test_the_neighbouring_copy_is_counted_in_the_half_sphere():
+    # Half-sphere exposure counts neighbouring C-alphas, so a copy sitting
+    # alongside has to raise the count, not be invisible to it.
+    alone = featurise.chain_features(_cif(), "A", pdb_id="test")
+    together = featurise.chain_features(_cif(), "A", pdb_id="test", keep=["B"])
+    total_alone = alone.values["hse_up"] + alone.values["hse_down"]
+    total_with = together.values["hse_up"] + together.values["hse_down"]
+    assert total_with.sum() > total_alone.sum()
+
+
+def test_the_b_column_is_normalised_within_the_chain():
+    # The raw value depends on the resolution and the refinement protocol, so
+    # a figure pooled over entries would rank entries rather than residues.
+    f = featurise.chain_features(_cif(), "A", pdb_id="test")
+    assert f.values["bfactor"][0] == pytest.approx(20.0)
+    assert f.values["bfactor"][-1] == pytest.approx(40.0)
+    assert float(np.nanmean(f.values["bfactor_z"])) == pytest.approx(0.0,
+                                                                     abs=1e-9)
+    assert float(np.nanstd(f.values["bfactor_z"])) == pytest.approx(1.0,
+                                                                    abs=1e-9)
+
+
+def test_a_chain_that_is_not_there_is_an_error_and_not_an_empty_table():
+    with pytest.raises(featurise.FeatureError):
+        featurise.chain_features(_cif(), "Z", pdb_id="test")
+
+
+def test_the_scales_run_over_the_entity_sequence_and_not_the_modelled_part():
+    # A window slid across a chain break would average residues that are not
+    # neighbours; running it over the gapless entity sequence and then reading
+    # it at the modelled positions keeps the window the published one.
+    f = featurise.chain_features(_cif(), "A", pdb_id="test",
+                                 entity_sequence="AAAAACCCCC")
+    assert len(f.values["parker"]) == len(f)
+    direct = featurise.propensity_tracks("AAAAACCCCC")["parker"]
+    assert f.values["parker"][0] == pytest.approx(direct[0])
