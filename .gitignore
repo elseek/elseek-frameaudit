@@ -1,0 +1,57 @@
+# Python build and import artefacts.
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Test and coverage artefacts.
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments.
+.venv/
+venv/
+env/
+
+# Editor and operating-system noise.
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Downloaded coordinates, alignments and sequences. Every structural read in
+# this package caches what it fetched so that a figure can be re-measured
+# without the network, and a single spike trimer runs to tens of megabytes.
+# The cache is reproducible from the accession, so it is never committed.
+.cache/
+.episieve-cache/
+*-cache/
+*.cif
+*.cif.gz
+*.pdb
+*.ent.gz
+*.mmtf
+*.fasta
+*.fa
+*.aln
+*.sto
+
+# The germline variable-domain HMM library is third-party data that ANARCI
+# ships, located at run time through EPISIEVE_IG_HMM or the installed package.
+# Committing a copy would fork it.
+*.hmm
+*.hmm.h3[fimp]
+
+# What the example scripts write. Each is the output of a documented command,
+# reproducible by running it, so the commands are committed and their results
+# are not.
+results/
+footprints.tsv
+footprints*.txt
+calibration-*.txt
+benchmark-*.txt

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "episieve"
+version = "0.3.0"
+description = "Automated epitope-centric antigen screening for respiratory viruses"
+readme = "README.md"
+authors = [{ name = "Kwangkook Lee", email = "k.lee@elseek.bio" }]
+maintainers = [{ name = "Kwangkook Lee", email = "k.lee@elseek.bio" }]
+requires-python = ">=3.9"
+license = { text = "MIT" }
+keywords = ["immunoinformatics", "epitope", "vaccine", "respiratory virus", "antigen"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+# Biopython is not optional in practice. The structural tier is the one
+# component this tool's own benchmark shows to carry information, and
+# the chemical-liability and local-alignment screens need it too, so an
+# install without it silently delivers a weaker tool than the one the
+# documentation describes.
+dependencies = ["numpy>=1.21", "requests>=2.25", "biopython>=1.80"]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.5"]
+# The footprint label set needs the germline variable-domain HMM library that
+# ANARCI ships, and HMMER's hmmscan to search it with. ANARCI is listed here
+# rather than as a core dependency because nothing else in the package uses
+# it and HMMER is not a Python package at all, so a plain `pip install
+# episieve` could not deliver a working detector in any case; EPISIEVE_IG_HMM
+# points at a copy of ALL.hmm where installing ANARCI is not wanted.
+complexes = ["anarci>=1.3"]
+dev = ["pytest>=7.0", "matplotlib>=3.5", "pyflakes>=3.0"]
+
+[project.scripts]
+episieve = "episieve.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["episieve*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

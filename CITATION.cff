@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "EpiSieve: automated epitope-centric antigen screening for respiratory viruses"
+abstract: >-
+  EpiSieve screens respiratory virus antigens for conserved, surface-accessible
+  linear B-cell epitopes. It retrieves sequences from public databases, aligns
+  them, computes per-residue conservation, scores antigenic propensity with five
+  published amino-acid scales, restricts candidates to antibody-accessible
+  regions using curated membrane topology, and optionally incorporates MHC class
+  I and class II binding predictions from the IEDB.
+type: software
+version: "0.3.0"
+license: MIT
+authors:
+  - family-names: Lee
+    given-names: Kwangkook
+    email: k.lee@elseek.bio
+keywords:
+  - immunoinformatics
+  - reverse vaccinology
+  - B-cell epitope
+  - antigen selection
+  - respiratory virus
+  - influenza
+  - SARS-CoV-2
+  - respiratory syncytial virus
