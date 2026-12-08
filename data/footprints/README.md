@@ -30,6 +30,7 @@ nanobody stays a footprint of its own.
 | `footprints.tsv` | one row per distinct antibody, with the residues it touches |
 | `provenance.tsv` | one row per (antigen, source accession): what that accession contributed |
 | `coverage.tsv` | one row per catalogued antigen, including those that gave nothing |
+| `limits.md` | what the coverage verdicts claim, checked against the published record |
 
 ### `footprints.tsv`
 
@@ -69,11 +70,19 @@ categories do not overlap:
 | `footprints` | at least one antibody complex was read |
 | `no-complex-in-relatives` | relatives carrying coordinates were found and their entries were read, and none held a paired antibody |
 | `no-complex-in-own-entries` | the antigen has deposited entries but no relative carries any, and none of its own entries held a paired antibody |
-| `no-coordinates` | neither the antigen nor any cluster member examined has a deposited entry |
+| `no-coordinates-in-cluster` | neither the antigen nor any cluster member examined has a deposited entry |
 
 The distribution over the 37 catalogued antigens is 18 `footprints`,
-11 `no-complex-in-relatives`, 5 `no-coordinates`, 3
+11 `no-complex-in-relatives`, 5 `no-coordinates-in-cluster`, 3
 `no-complex-in-own-entries`.
+
+Each verdict is scoped to the search that produced it: the antigen's own
+entries, plus the entries of cluster members aligning at 0.70 identity or
+better. A protein solved at a greater sequence distance is outside that scope,
+and `limits.md` records a check of the verdicts against the published record,
+including the sixteen parainfluenza virus 5 and mumps virus glycoprotein
+structures that lie outside the HPIV-2 clusters. None of the sixteen carries
+an antibody chain, so none would have added a label.
 
 `cluster` names the UniRef cluster the relative search used. UniRef90 is
 searched first and UniRef50 only if the narrower cluster yields nothing;

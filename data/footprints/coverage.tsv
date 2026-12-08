@@ -20,12 +20,12 @@ hcov_nl63/S	Q6Q1S2	1356	no-complex-in-own-entries	7	7	0	UniRef50_Q6Q1S2	144	39	0
 hcov_oc43/N	P33469	448	no-complex-in-relatives	7	7	0	UniRef50_P03416	200	39	1	1	1	0	0	0	
 hcov_oc43/S	P36334	1353	footprints	9	9	5	UniRef90_P36334	230	39	3	17	17	0	6	95	0.070
 hmpv/F	Q6WB98	539	footprints	4	4	2	UniRef90_Q6WB98	508	39	7	24	24	17	21	211	0.391
-hmpv/G	Q8QN55	236	no-coordinates	0	0	0	UniRef50_Q8QN55	106	40	0	0	0	0	0	0	
+hmpv/G	Q8QN55	236	no-coordinates-in-cluster	0	0	0	UniRef50_Q8QN55	106	40	0	0	0	0	0	0	
 hmpv/N	Q6WBA1	394	no-complex-in-relatives	8	8	0	UniRef90_Q6WBA1	298	39	1	2	2	0	0	0	
-piv1/F	F1SWG6	555	no-coordinates	0	0	0	UniRef50_P04855	29	29	0	0	0	0	0	0	
-piv1/HN	F1SWG5	575	no-coordinates	0	0	0	UniRef50_P04853	116	40	0	0	0	0	0	0	
-piv2/F	Q4R4G5	551	no-coordinates	0	0	0	UniRef50_P26629	22	22	0	0	0	0	0	0	
-piv2/HN	Q4R4G4	571	no-coordinates	0	0	0	UniRef50_P25465	36	36	0	0	0	0	0	0	
+piv1/F	F1SWG6	555	no-coordinates-in-cluster	0	0	0	UniRef50_P04855	29	29	0	0	0	0	0	0	
+piv1/HN	F1SWG5	575	no-coordinates-in-cluster	0	0	0	UniRef50_P04853	116	40	0	0	0	0	0	0	
+piv2/F	Q4R4G5	551	no-coordinates-in-cluster	0	0	0	UniRef50_P26629	22	22	0	0	0	0	0	0	
+piv2/HN	Q4R4G4	571	no-coordinates-in-cluster	0	0	0	UniRef50_P25465	36	36	0	0	0	0	0	0	
 piv3/F	A0A220QKJ4	539	footprints	0	0	0	UniRef90_P06828	27	27	3	18	18	6	6	106	0.197
 piv3/HN	O89237	574	footprints	0	0	0	UniRef90_P08492	129	40	5	19	19	6	10	112	0.195
 rsv/F	P03420	574	footprints	94	94	46	UniRef90_P03420	331	39	15	30	27	6	52	213	0.371
