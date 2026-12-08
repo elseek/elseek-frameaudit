@@ -268,3 +268,39 @@ def test_a_usable_entry_is_never_counted_as_inconclusive():
         _report("1aaa", usable=True, needs_symmetry=True),))
     assert harvest.inconclusive == ()
     assert harvest.conclusive_negatives == ()
+
+
+def test_the_depositor_s_reference_is_read_per_author_chain():
+    """``_struct_ref_seq`` names the author chain, so no coordinate join.
+
+    Needed because finding an unbound structure of the same protein has to be
+    done for every antigen of a large set, and reading the coordinate table a
+    second time for each would dominate the cost.
+    """
+    cif = """data_test
+loop_
+_struct_ref_seq.align_id
+_struct_ref_seq.ref_id
+_struct_ref_seq.pdbx_PDB_id_code
+_struct_ref_seq.pdbx_strand_id
+_struct_ref_seq.pdbx_db_accession
+1 1 1TST A P01635
+2 2 1TST B P00698
+3 3 1TST C 1TST
+4 4 1TST D AAB12345
+#
+"""
+    declared = structure.declared_accessions(cif)
+    assert declared == {"A": ("P01635",), "B": ("P00698",),
+                        "C": ("1TST",), "D": ("AAB12345",)}
+
+    # A chain with no database reference carries the entry's own identifier,
+    # and a GenBank accession is not a UniProt one. Neither names a protein
+    # an unbound-structure search could use.
+    assert structure.uniprot_only(declared) == {"A": ("P01635",),
+                                                "B": ("P00698",)}
+
+
+def test_an_entry_with_no_sequence_reference_gives_an_empty_mapping():
+    assert structure.declared_accessions("data_test\n#\n") == {}
+    assert structure.uniprot_only({}) == {}

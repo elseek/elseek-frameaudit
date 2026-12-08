@@ -694,3 +694,61 @@ def test_the_identity_floor_matches_the_published_redundancy_threshold():
     source = (Path(cx.__file__).read_text()
               if hasattr(cx, "__file__") else "")
     assert "10.1093/bib/bbac567" in source
+
+
+def test_a_known_antibody_entry_is_filtered_before_any_download(monkeypatch):
+    """Ruling an entry out must not cost a coordinate fetch.
+
+    The benchmark holds thousands of antigens; fetching every entry of every
+    accession to discover it is an antibody complex would dominate the cost of
+    the unbound comparison, and a curated list already says so.
+    """
+    from episieve import complexes, structure
+
+    listed = [
+        {"pdb_id": "1a2y", "coverage": 129, "n_chains": 3, "resolution": 1.5},
+        {"pdb_id": "1dpx", "coverage": 129, "n_chains": 1, "resolution": 1.6},
+        {"pdb_id": "2lzt", "coverage": 129, "n_chains": 1, "resolution": 1.9},
+    ]
+    calls = []
+
+    def fake_list(acc, **kw):
+        calls.append(acc)
+        return listed
+
+    def refuse(*a, **kw):
+        raise AssertionError("no entry may be fetched to filter it out")
+
+    monkeypatch.setattr(structure, "list_structures", fake_list)
+    monkeypatch.setattr(structure, "fetch_cif", refuse)
+
+    out = complexes.unbound_candidates("P00698", exclude=["1A2Y"])
+    assert [e["pdb_id"] for e in out] == ["1dpx", "2lzt"]
+    assert calls == ["P00698"]
+
+
+def test_the_widest_coverage_of_the_accession_is_offered_first():
+    from episieve import complexes, structure
+
+    listed = [{"pdb_id": "aaaa", "coverage": 200},
+              {"pdb_id": "bbbb", "coverage": 50}]
+    original = structure.list_structures
+    try:
+        structure.list_structures = lambda acc, **kw: listed
+        out = complexes.unbound_candidates("P00000")
+    finally:
+        structure.list_structures = original
+    assert [e["pdb_id"] for e in out] == ["aaaa", "bbbb"]
+
+
+def test_an_accession_the_entry_does_not_carry_is_unmapped(monkeypatch):
+    """Not "apo": the entry says nothing about this protein either way."""
+    from episieve import complexes, structure
+
+    monkeypatch.setattr(structure, "fetch_cif",
+                        lambda *a, **kw: "data_test\n#\n")
+    monkeypatch.setattr(complexes, "chain_sequences",
+                        lambda cif: ({"A": "AAA"}, {"A": object()}))
+    state, chains = complexes.partner_state("1tst", "P00698")
+    assert state == "unmapped"
+    assert chains == ()

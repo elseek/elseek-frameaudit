@@ -57,7 +57,7 @@ import re
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -482,6 +482,109 @@ def _cx_index(coords: np.ndarray, groups: Sequence[np.ndarray],
     v_int = np.maximum(counts, 1.0) * CX_ATOM_VOLUME
     cx_atom = np.maximum(v_sphere - v_int, 0.0) / v_int
     return np.array([float(cx_atom[g].mean()) if len(g) else np.nan for g in groups])
+
+
+#: Categories of the depositor's own sequence-database reference.
+_REF_SEQ = "_struct_ref_seq."
+
+#: UniProt's own accession pattern, as its documentation gives it. Needed
+#: because ``_struct_ref_seq`` also carries GenBank accessions and, for a chain
+#: with no database reference at all, the entry's own identifier as a
+#: placeholder, which would otherwise be read as the name of a protein.
+UNIPROT_ACCESSION = re.compile(
+    r"^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]"
+    r"|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$")
+
+
+def uniprot_only(accessions: Dict[str, Tuple[str, ...]]
+                 ) -> Dict[str, Tuple[str, ...]]:
+    """Keep only the UniProt accessions, dropping chains left with none."""
+    out = {}
+    for chain, accs in accessions.items():
+        keep = tuple(a for a in accs if UNIPROT_ACCESSION.match(a))
+        if keep:
+            out[chain] = keep
+    return out
+
+
+def declared_accessions(cif_text: str) -> Dict[str, Tuple[str, ...]]:
+    """Author chain to the database accessions the depositor declared.
+
+    Read from ``_struct_ref_seq``, which names the author chain directly in
+    ``pdbx_strand_id`` and so needs no join to ``_atom_site``. That makes it
+    cheap enough to run over every entry of a large set, where
+    ``sifts_accessions`` would mean parsing the coordinate table again.
+
+    The two do not always agree, and neither supersedes the other: this is
+    what the depositor said the chain is, SIFTS is what a later curation makes
+    of the coordinates. Where a chain is scored rather than counted, check it
+    against ``sifts_accessions``.
+
+    Accessions are returned as given, including non-UniProt ones, so a caller
+    that wants UniProt has to say so; silently dropping the rest would make an
+    entry referenced to GenBank look like an entry with no reference at all.
+    """
+    match = re.search(
+        r"loop_\n((?:" + re.escape(_REF_SEQ) + r"[A-Za-z_]+\n)+)"
+        r"((?:(?!#)(?!loop_)(?!_).*\n)+)", cif_text)
+    if match is None:
+        return {}
+    columns = [c.strip() for c in match.group(1).strip().split("\n")]
+    try:
+        i_chain = columns.index(_REF_SEQ + "pdbx_strand_id")
+        i_acc = columns.index(_REF_SEQ + "pdbx_db_accession")
+    except ValueError:
+        return {}
+
+    found: Dict[str, Set[str]] = {}
+    for line in match.group(2).strip().split("\n"):
+        fields = line.split()
+        if len(fields) <= max(i_chain, i_acc):
+            continue
+        chain, acc = fields[i_chain], fields[i_acc]
+        if acc in (".", "?", "") or chain in (".", "?", ""):
+            continue
+        found.setdefault(chain, set()).add(acc)
+    return {c: tuple(sorted(v)) for c, v in found.items()}
+
+
+def sifts_accessions(cif_text: str) -> Dict[str, Tuple[str, ...]]:
+    """Author chain to the UniProt accessions SIFTS places on it.
+
+    Read from ``_pdbx_sifts_xref_db``, which carries one accession per modelled
+    residue, so a chimeric or tagged chain comes back with every accession it
+    covers rather than one. The join to the author chain goes through
+    ``_atom_site``, because SIFTS names chains by label identifier.
+
+    Returns an empty mapping when the file carries no SIFTS rather than
+    raising, so a caller can ask of any entry and treat silence as "unknown".
+    """
+    from Bio.PDB.MMCIF2Dict import MMCIF2Dict
+
+    d = MMCIF2Dict(io.StringIO(cif_text))
+    label = d.get("_atom_site.label_asym_id")
+    auth = d.get("_atom_site.auth_asym_id")
+    if not label or not auth:
+        return {}
+    to_auth: Dict[str, str] = {}
+    for l, a in zip(label, auth):
+        to_auth.setdefault(l, a)
+
+    asym = d.get("_pdbx_sifts_xref_db.asym_id")
+    acc = d.get("_pdbx_sifts_xref_db.unp_acc")
+    if asym is None or acc is None:
+        return {}
+    if isinstance(asym, str):
+        asym, acc = [asym], [acc]
+
+    found: Dict[str, Set[str]] = {}
+    for a, u in zip(asym, acc):
+        if u in (".", "?", ""):
+            continue
+        chain = to_auth.get(a)
+        if chain is not None:
+            found.setdefault(chain, set()).add(u)
+    return {c: tuple(sorted(v)) for c, v in found.items()}
 
 
 def assembly_chains(cif_text: str) -> Tuple[Tuple[Tuple[str, ...], ...], bool]:

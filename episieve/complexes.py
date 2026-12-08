@@ -801,6 +801,92 @@ def relatives_with_complexes(accession: str, reference: str, *,
     return []
 
 
+def unbound_candidates(accession: str, *,
+                       exclude: Iterable[str] = (),
+                       timeout: int = 90) -> List[Dict[str, object]]:
+    """Entries for this accession that are not already known to hold antibody.
+
+    Every structural quantity read from an antibody-antigen complex is a
+    measurement of the bound state. Deleting the antibody chains does not undo
+    that: the antigen's own side chains are already rearranged, so solvent
+    accessibility, protrusion and half-sphere exposure all carry the same
+    circularity as the B-factor does, differing only in degree. Carroll et al.
+    (doi:10.3390/biom14080983) evaluated on 29 unbound antigen structures for
+    this reason; how much each feature is inflated by the bound state has not
+    been measured.
+
+    ``exclude`` is the set of entries already known to hold an antibody, which
+    is cheap to supply from a curated list and avoids fetching coordinates
+    merely to rule an entry out. It is a filter, not a verdict: an entry that
+    survives it has still only been shown to be absent from that list, so
+    :func:`partner_state` is what decides.
+
+    Entries are returned in :func:`structure.list_structures` order, which puts
+    the widest coverage of the accession first.
+    """
+    from . import structure as structure_mod
+
+    skip = {str(e).lower() for e in exclude}
+    return [e for e in structure_mod.list_structures(accession,
+                                                     timeout=timeout)
+            if str(e["pdb_id"]).lower() not in skip]
+
+
+def partner_state(pdb_id: str, accession: str, *,
+                  cache_dir: Optional[Path] = None,
+                  cutoff: float = CONTACT_CUTOFF,
+                  library: Optional[Path] = None,
+                  hmm_cpu: int = 2) -> Tuple[str, Tuple[str, ...]]:
+    """What, if anything, this entry has bound to the accession's chains.
+
+    Returns one of three states and the chains the verdict rests on:
+
+    ``antibody``    an immunoglobulin chain is in contact, so the entry is
+                    another complex and not a reference for the free state.
+    ``complexed``   a protein partner is in contact but none of it is
+                    immunoglobulin. The antigen is not free either: a receptor
+                    or an oligomeric neighbour restrains the surface just as an
+                    antibody does, and an analysis that wants the free state
+                    should say whether it accepted these.
+    ``apo``         no protein chain is in contact with the accession's chains.
+
+    The scan is the same germline HMM used to pair antibodies elsewhere, so
+    "antibody" means the same thing here as it does in the benchmark.
+    """
+    from . import structure as structure_mod
+
+    cif = structure_mod.fetch_cif(pdb_id, cache_dir, require_sifts=False)
+    sequences, chains = chain_sequences(cif)
+    accessions = structure_mod.uniprot_only(
+        structure_mod.declared_accessions(cif))
+    mine = [c for c, accs in accessions.items()
+            if accession in accs and c in chains]
+    if not mine:
+        return "unmapped", ()
+
+    own_atoms = [a for c in mine for a in heavy_atoms(chains[c])]
+    if not own_atoms:
+        return "unmapped", ()
+
+    partners = [c for c in sorted(sequences) if c not in mine and c in chains]
+    touching = tuple(c for c in partners
+                     if _contact_count(own_atoms, heavy_atoms(chains[c]),
+                                       cutoff))
+    if not touching:
+        return "apo", ()
+
+    entities = entity_sequences(cif)
+    scanned = scan_chains({c: entities.get(c) or sequences[c]
+                           for c in touching},
+                          library if library is not None else hmm_library(),
+                          cpu=hmm_cpu)
+    ig = tuple(c for c, v in sorted(scanned.items())
+               if v.locus in ANTIBODY_LOCI)
+    if ig:
+        return "antibody", ig
+    return "complexed", touching
+
+
 def harvest(uniprot: str, reference: str, *,
             cache_dir: Optional[Path] = None,
             cutoff: float = CONTACT_CUTOFF,
