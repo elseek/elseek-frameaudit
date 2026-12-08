@@ -255,19 +255,22 @@ antigen figure is the one that matches how the features are averaged.
 Where the incompleteness sits matters more than how much there is, because a
 residue inside an internal hole is labelled neither epitope nor non-epitope,
 so the hole removes surface from the comparison without appearing in any
-count. Over a random sample of 400 entries per method:
+count. Measured over every entry, one chain per antigen:
 
 | | X-ray | EM |
 | --- | --- | --- |
-| chains with an internal break | 39.2% | 38.5% |
-| breaks per chain | 0.65 | 1.08 |
-| median break length, residues | 7 | 11 |
-| longest break | 54 | 89 |
-| residues lost inside the modelled span, mean | 1.86% | 2.51% |
-| chains losing 5% or more of their span inside it | 12.9% | 22.4% |
+| antigens | 861 | 264 |
+| residues clipped from the ends | 4.93% | 5.73% |
+| residues lost inside the modelled span | 1.66% | 2.26% |
+| breaks per chain | 0.66 | 0.94 |
+| median break length, residues | 6 | 8 |
+| longest break | 75 | 89 |
+| chains losing 5% or more of their span inside it | 12.8% | 18.6% |
 
-Terminal clipping is the same for both, 5.01% against 4.95%, so the whole of
-the difference is internal.
+The direction holds at every unit and is widest in antigen units, which is the
+unit the averages use. The chain-weighted version of the same table reads
+1.65% against 1.87% inside and 12.2% against 17.2%, closer together because
+the repeats pull both towards the few most-solved proteins.
 
 Finally, reconstructions carry into the kept label set more of exactly what the
 assembly rule was removing from diffraction entries, and the rule removes none
