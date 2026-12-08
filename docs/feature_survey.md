@@ -231,6 +231,90 @@ that scores well and transfers badly is a different recommendation from one
 that scores moderately and transfers well, and neither is visible from a
 single predictor benchmark.
 
+## The bound state is a confound for every feature, not only for B-factor
+
+The B-factor control generalises. Every structural quantity in the table above
+is read from an antibody-antigen complex, and deleting the antibody chains does
+not undo that: the antigen's own side chains are already in their bound
+rotamers, loops are already ordered against the paratope, and an oligomer may
+already be held in the conformation the antibody selected. Accessibility,
+both protrusion indices and half-sphere exposure therefore carry the same
+circularity as the B-factor, differing in degree rather than in kind.
+
+The field knows this. Carroll et al. (doi:10.3390/biom14080983) evaluated on
+29 unbound antigen structures for exactly this reason. What has not been
+measured is how much each feature is inflated by the bound state, which is the
+measurement this section specifies.
+
+Each feature is computed twice for every antigen that allows it: once on the
+complex, once on an antibody-free structure of the same protein. The table
+reports the difference per feature, which is the answer to "how much of this
+feature's apparent signal comes from having scored it on the bound state".
+
+### What counts as antibody-free
+
+An unbound structure is not the same thing as an isolated chain. A respiratory
+glycoprotein has no monomeric form: RSV F, influenza haemagglutinin and
+neuraminidase and the SARS-CoV-2 spike are trimers and a tetramer, and
+measuring their surface on one chain would expose the subunit interface as
+though it faced solvent. The monomer is not a freer state, it is a state that
+does not exist. Discarding those antigens for being oligomeric would have lost
+most of the respiratory set.
+
+So a candidate entry is classified per chain into four states
+(`complexes.partner_state`):
+
+| state | what is in contact | usable as a reference |
+| --- | --- | --- |
+| `antibody` | an immunoglobulin chain | no: this is another complex |
+| `hetero` | a protein partner of a different sequence | no, and declared: a receptor or a heterologous subunit restrains a surface much as an antibody does |
+| `homo_oligomer` | only chains of the same sequence, inside one declared assembly | yes: this is the native state |
+| `apo` | no protein chain | yes |
+
+`apo` and `homo_oligomer` are both used and are reported separately, because
+which one a given antigen was measured on belongs in the methods.
+
+A contact that no declared assembly holds together is a contact between
+crystallographic copies and classifies nothing, so a packing artefact cannot
+disqualify a sound reference. Sequence identity is judged on the entity
+sequence rather than the entity identifier, because an oligomer of identical
+subunits is sometimes deposited as two entities.
+
+### How far to search, and why that number
+
+The number of candidate entries to examine per protein is not chosen. Each
+protein's candidates are walked in the order
+`structure.list_structures` returns them, widest coverage of the accession
+first, until one is usable, and the rank at which it was found is recorded.
+What any cap would have yielded is then a lookup rather than a second run, and
+the cap is set from the measured distribution with the fraction it loses
+reported beside it.
+
+The precedent is the protein-protein docking benchmark, which admits a complex
+only when unbound structures of its components exist, and which reports the
+bound-to-unbound conformational change rather than capping a search
+(doi:10.1002/prot.22830, doi:10.1016/j.jmb.2015.07.016). Its requirement is
+stricter than ours in one respect and so its yield is not ours to expect:
+it needs the unbound form of both partners, and Benchmark 4.0 reports finding
+no new antigen-antibody complexes meeting that. We need the unbound form of
+the antigen alone. The numeric thresholds that version's Methods applies are
+not readable from this environment, so the precedent is used for the principle
+and not for its constants.
+
+### Three different limits, reported separately
+
+An antigen can fail to get a reference for three unrelated reasons, and a
+single "not measurable" figure would hide which.
+
+| limit | what it means |
+| --- | --- |
+| no UniProt accession | the chain carries no database reference, so there is nothing to search on. Designed and synthetic antigens sit here |
+| no PDBe mapping | the accession is real but no entry maps to it beyond the complexes already in hand |
+| no reference within the ceiling | entries exist and none of those examined was `apo` or `homo_oligomer` |
+
+The first is a property of the deposition, the second of the structural record,
+the third of our search. They are counted apart.
+
 ## Coverage has to be reported per feature
 
 The features do not all apply to the same residues, and a mean taken over
