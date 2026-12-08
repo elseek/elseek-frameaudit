@@ -186,3 +186,19 @@ def test_every_feature_names_the_paper_it_came_from():
         assert name in fs.SOURCES, f"{name} has no source"
         introduced, carried = fs.SOURCES[name]
         assert introduced or carried, f"{name} names neither"
+
+
+def test_rsa_is_in_the_surface_comparison_by_construction():
+    """The incumbent measure cannot be left out of the matrix by accident."""
+    assert fs.SURFACE_FEATURES[0] == "rsa"
+    assert fs.CONTROL == "rsa"
+    for name in ("ellipsoid_pi", "cx", "hse_discotope2"):
+        assert name in fs.SURFACE_FEATURES
+    assert len(set(fs.SURFACE_FEATURES)) == 4
+
+
+def test_the_matrix_defaults_to_those_four_and_to_the_surface():
+    import inspect
+    sig = inspect.signature(fs.correlation_matrix)
+    assert sig.parameters["features"].default == fs.SURFACE_FEATURES
+    assert sig.parameters["stratified"].default is True

@@ -65,6 +65,19 @@ DIRECTION: Dict[str, int] = {
     "conservation": 0,     # no direction is claimed either way
 }
 
+#: The four surface measures, as one list, so that none can be left out of a
+#: comparison by accident. RSA belongs here as much as the other three: it is
+#: the measure the published predictors lean on hardest, and a correlation
+#: matrix without it would compare the newcomers to each other while leaving
+#: out the incumbent.
+SURFACE_FEATURES: Tuple[str, ...] = ("rsa", "ellipsoid_pi", "cx",
+                                     "hse_discotope2")
+
+#: The feature every other surface measure is controlled against. RSA, because
+#: it is the one already in use and the question a reader has is whether a new
+#: measure adds to it, not whether it correlates with it.
+CONTROL = "rsa"
+
 #: Number of strata the conditional analyses cut a covariate into.
 STRATA = 10
 
@@ -291,7 +304,8 @@ def incremental_auc(data: Sequence[AntigenFeatures], base: Sequence[str],
 
 
 def correlation_matrix(data: Sequence[AntigenFeatures],
-                       features: Sequence[str], *, stratified: bool
+                       features: Sequence[str] = SURFACE_FEATURES,
+                       *, stratified: bool = True
                        ) -> Tuple[np.ndarray, np.ndarray]:
     """Mean and spread of the per-antigen rank correlation between features.
 
