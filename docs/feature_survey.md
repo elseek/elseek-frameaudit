@@ -59,6 +59,13 @@ separately and under their own names, and the correlation between them is
 reported, because a reader who sees "protrusion index" in a table has no way
 of knowing which was meant.
 
+On hen lysozyme in 1a2y the two rank residues almost identically, rho = 0.94,
+and each correlates with DiscoTope 2.0's half-sphere combination at rho =
+0.92. If that holds across the benchmark then the three surface features are
+close to one measurement under three names, which would be the more useful
+result than any one of their AUCs. One antigen does not establish it, so the
+correlation matrix over all antigens is reported beside the AUC table.
+
 ### Which propensity scales, and why
 
 Three tiers, each with a stated reason.
@@ -96,21 +103,66 @@ recorded.
 ### B-factor is the one feature no predictor carries
 
 Westhof et al. reported in 1984 that segmental mobility correlates with the
-location of antigenic determinants, and the claim is still cited in the
-introductions of structure-based predictors, ElliPro's among them. No
-predictor in our survey uses the crystallographic B-factor as a feature.
-DiscoTope-3.0's Table 1 carries the AlphaFold pLDDT in a comparable slot,
-but pLDDT is a model-confidence score rather than a measurement of mobility,
-and it exists only for predicted structures. SEMA's feature set is ESM-1v
-and ESM-IF1 embeddings and contains neither.
+location of antigenic determinants (doi:10.1038/311123a0), and the claim is
+still cited in the introductions of structure-based predictors, ElliPro's
+among them. No predictor in our survey uses the crystallographic B-factor as
+a feature. DiscoTope-3.0's Table 1 carries the AlphaFold pLDDT in a
+comparable slot, but pLDDT is a model-confidence score rather than a
+measurement of mobility, and it exists only for predicted structures. SEMA's
+feature set is ESM-1v and ESM-IF1 embeddings and contains neither.
 
 So B-factor enters the list as a published antigenicity claim that the field
 cites and has not put into a model. That makes it the most informative
-feature to score, and it carries the sharpest caveat: the B-factor field of
-a cryo-EM entry is not a crystallographic temperature factor. With 1,682 of
-the 7,269 entries solved by electron microscopy, this feature cannot be
-reported without the experimental-method stratification, which is already
-part of the design.
+feature to score and the one that needs the most care. It is the only feature
+here that can produce a confident result for the wrong reason, so the
+controls below are part of the design rather than a robustness appendix, and
+the feature is not reported at all unless all of them are in place.
+
+**Electron microscopy entries are excluded, not stratified.** The B-factor
+field of an EM entry is not a crystallographic temperature factor; depending
+on the refinement it may hold a per-atom ADP, a map sharpening factor, or
+zero. Stratifying would put a quantity with a different meaning in the same
+column. 1,682 of the 7,269 entries are EM, and the number excluded is
+reported with the result. The other six features keep the EM entries and are
+stratified by method as already planned, so the exclusion is specific to
+this feature.
+
+**Values are standardised within the chain.** Raw B depends on resolution,
+on the refinement program, on whether TLS or anisotropic refinement was used,
+and on the overall scale the depositor chose. Only the ranking of residues
+within one chain is comparable across entries, so the feature is the
+within-chain z-score and the raw value is not scored.
+
+**Resolution is reported as a covariate.** A low-resolution structure has
+flatter, more restrained B-factors, and epitope residues are not uniformly
+distributed over resolution classes. If the discrimination tracks resolution,
+what has been measured is data quality and not mobility. The per-antigen AUC
+is therefore reported against resolution, and the result is stated as
+conditional on that relationship being flat.
+
+**The complex itself is a confound, and it is the one that would invalidate
+the measurement.** An antibody bound to its epitope restrains exactly those
+residues, so their displacement parameters fall. Reading B from the complex
+measures the consequence of binding and then reports it as a property that
+predicts binding. On hen lysozyme in 1a2y the mean B-factor of the D1.3
+epitope is 14.7 against 28.7 for the rest of the chain, so the feature
+discriminates strongly and in the direction opposite to Westhof's claim.
+That is the confound, not a finding. B-factor is therefore scored on an
+unbound structure of the same antigen where one exists, and the antigens with
+no apo structure are reported as not measurable for this feature rather than
+scored from the complex. The same reading from the complex is kept alongside,
+labelled as the confounded measurement, because the size of the gap between
+the two is itself worth reporting.
+
+**The Methods will say that crystallographic B is not mobility.** A single
+displacement parameter absorbs genuine thermal motion, static disorder over
+the molecules of the crystal, and model error, and refinement protocol
+choices redistribute all three. Westhof's claim is about segmental mobility;
+B is a proxy for it, and a lossy one. The comparison with DiscoTope-3.0 is
+recorded in the same place: that method puts pLDDT in the slot where a
+mobility feature would go, and pLDDT is a model's confidence in its own
+prediction, not a measurement of anything about the protein. Neither
+quantity is mobility, and they are not the same substitute for it.
 
 ## The design
 

@@ -5,6 +5,11 @@
 Every row of `coverage.tsv` is the result of one search: the antigen's own
 SIFTS-mapped entries, plus the entries of the members of its UniRef cluster
 that align to it at 0.70 identity or better over at least half its length.
+An entry whose coordinates hold only part of a declared assembly supports no
+negative verdict at all: the footprint may be in the part of the assembly the
+file does not contain. Those entries are reported as `inconclusive` and are
+not counted among the negatives.
+
 A `no-coordinates-in-cluster` or `no-complex-in-relatives` verdict is a
 statement about that neighbourhood, not about the whole structural record.
 

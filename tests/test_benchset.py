@@ -232,3 +232,39 @@ ATOM A H 1
 #
 """
     assert bs.assembly_chains(cif) == ((), False)
+
+
+def _report(pdb_id, *, usable=False, needs_symmetry=False, crossings=()):
+    from episieve.complexes import Antibody, EntryReport
+    ab = (Antibody(pdb_id=pdb_id, chains=("H", "L"), residues=(1,),
+                   germlines=("IGHV1-1",), sequences=("X",)),) if usable else ()
+    return EntryReport(pdb_id=pdb_id, antibodies=ab,
+                       needs_symmetry=needs_symmetry, crossings=crossings)
+
+
+def test_an_entry_holding_part_of_an_assembly_is_not_a_negative():
+    """A coverage verdict must not be drawn from an incomplete file.
+
+    Where the coordinates hold only part of an assembly, "no footprint here"
+    is a fact about the deposited file, not about the antigen.
+    """
+    from episieve.complexes import Harvest
+
+    harvest = Harvest(uniprot="P00001", reports=(
+        _report("1aaa", usable=True),
+        _report("2bbb"),
+        _report("3ccc", needs_symmetry=True),
+        _report("4ddd", crossings=(("K", ("G", "I"), 9),)),
+    ))
+    assert harvest.entries_used == 1
+    assert harvest.inconclusive == ("3ccc", "4ddd")
+    assert harvest.conclusive_negatives == ("2bbb",)
+
+
+def test_a_usable_entry_is_never_counted_as_inconclusive():
+    from episieve.complexes import Harvest
+
+    harvest = Harvest(uniprot="P00001", reports=(
+        _report("1aaa", usable=True, needs_symmetry=True),))
+    assert harvest.inconclusive == ()
+    assert harvest.conclusive_negatives == ()

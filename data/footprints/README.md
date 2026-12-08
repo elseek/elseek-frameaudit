@@ -109,19 +109,29 @@ label can be traced without re-running the harvest.
 
 ### `coverage.tsv`
 
-`status` is one of four values, ordered by how far the search got so that the
+`status` is one of five values, ordered by how far the search got so that the
 categories do not overlap:
 
 | status | meaning |
 | --- | --- |
 | `footprints` | at least one antibody complex was read |
+| `inconclusive` | entries were read and gave no footprint, but at least one of them cannot be read as a negative: see below |
 | `no-complex-in-relatives` | relatives carrying coordinates were found and their entries were read, and none held a paired antibody |
 | `no-complex-in-own-entries` | the antigen has deposited entries but no relative carries any, and none of its own entries held a paired antibody |
 | `no-coordinates-in-cluster` | neither the antigen nor any cluster member examined has a deposited entry |
 
-The distribution over the 37 catalogued antigens is 18 `footprints`,
-11 `no-complex-in-relatives`, 5 `no-coordinates-in-cluster`, 3
-`no-complex-in-own-entries`.
+`inconclusive` takes precedence over the three negative verdicts, because a
+negative verdict is a claim about the antigen and those entries do not support
+one. An entry is inconclusive when `_pdbx_struct_assembly_gen` declares an
+assembly that a symmetry operator generates, so the coordinates hold only part
+of it and a contact inside it may be absent from the file; or when a contact
+was refused for crossing an assembly boundary, so the entry does contain a
+touch, just not an interface. `Harvest.inconclusive` lists those entries and
+`Harvest.conclusive_negatives` lists the rest, so the two are never summed.
+
+The columns `entries_inconclusive` and `entries_conclusive_negative` carry
+those counts per antigen, and a row with `entries_inconclusive` above zero
+carries no negative verdict whatever the other columns say.
 
 Each verdict is scoped to the search that produced it: the antigen's own
 entries, plus the entries of cluster members aligning at 0.70 identity or
@@ -168,3 +178,13 @@ run used and the digest of the table, so a later stage names its inputs
 instead of matching them with a glob. The scan needs HMMER on the path and the ANARCI profile
 library, located through `EPISIEVE_IG_HMM`; `examples/run_footprints.sh`
 documents both installs.
+
+
+## The table predates the assembly rule
+
+The counts in `coverage.tsv` as published were produced before footprint
+reading was restricted to the deposited biological assembly, so they include
+contacts between crystallographic copies and they carry no `inconclusive`
+verdict. They are kept as they were measured rather than edited in place, and
+the table is regenerated from the current reader; until it is, read the
+distribution of `status` as superseded.
