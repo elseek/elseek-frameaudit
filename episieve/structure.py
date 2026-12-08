@@ -493,6 +493,49 @@ def sifts_entity_map(cif_text: str) -> Dict[str, Dict[Tuple[str, int], int]]:
     return out
 
 
+def resolved_accessions(cif_text: str
+                        ) -> Tuple[Dict[str, Tuple[str, ...]],
+                                   Dict[str, Tuple[str, ...]]]:
+    """Author chain to the UniProt accessions, SIFTS preferred, and what moved.
+
+    Two cross-references name the protein on a chain and they do not always
+    agree. The depositor's ``_struct_ref_seq`` is whatever was supplied at
+    deposition, which for many entries is a TrEMBL accession that UniProt has
+    since superseded; PDBe's SIFTS mapping is curated and re-run, and is also
+    the only one that carries a residue-level frame. Where they disagree the
+    SIFTS accession is taken, because the identity and the frame then agree:
+    keying an antigen on one accession while numbering its residues through
+    another would merge footprints across two numbering schemes.
+
+    The second return value records the disagreements, chain to the accessions
+    the depositor declared that SIFTS does not, so a substitution is auditable
+    instead of silent. Chains SIFTS maps to nothing fall back to the declared
+    accessions, which is better than dropping a protein for the age of its
+    metadata; they appear in neither record as a disagreement.
+    """
+    declared = uniprot_only(declared_accessions(cif_text))
+    frame = sifts_entity_map(cif_text)
+    by_chain: Dict[str, Set[str]] = {}
+    for accession, table in frame.items():
+        if not UNIPROT_ACCESSION.match(accession):
+            continue
+        for chain, _ in table:
+            by_chain.setdefault(chain, set()).add(accession)
+
+    out: Dict[str, Tuple[str, ...]] = {}
+    moved: Dict[str, Tuple[str, ...]] = {}
+    for chain in sorted(set(declared) | set(by_chain)):
+        sifts = by_chain.get(chain)
+        if sifts:
+            out[chain] = tuple(sorted(sifts))
+            dropped = tuple(sorted(set(declared.get(chain, ())) - sifts))
+            if dropped:
+                moved[chain] = dropped
+        elif declared.get(chain):
+            out[chain] = declared[chain]
+    return out, moved
+
+
 def _neighbour_counts(coords: np.ndarray, radius: float) -> np.ndarray:
     """Number of atoms within ``radius`` of each atom, itself included.
 
@@ -540,9 +583,13 @@ _REF_SEQ = "_struct_ref_seq."
 #: because ``_struct_ref_seq`` also carries GenBank accessions and, for a chain
 #: with no database reference at all, the entry's own identifier as a
 #: placeholder, which would otherwise be read as the name of a protein.
+#: A UniProt accession, with the optional isoform suffix UniProt appends when
+#: a cross-reference names one sequence of an entry rather than the entry. The
+#: suffix is kept rather than trimmed: ``Q9NYG8-2`` is a different sequence
+#: from ``Q9NYG8``, and merging them would average two proteins as one.
 UNIPROT_ACCESSION = re.compile(
     r"^(?:[OPQ][0-9][A-Z0-9]{3}[0-9]"
-    r"|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})$")
+    r"|[A-NR-Z][0-9](?:[A-Z][A-Z0-9]{2}[0-9]){1,2})(?:-[0-9]+)?$")
 
 
 def uniprot_only(accessions: Dict[str, Tuple[str, ...]]

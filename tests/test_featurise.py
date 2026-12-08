@@ -203,3 +203,58 @@ def test_an_entry_without_a_cross_reference_gives_an_empty_frame():
     from episieve import structure
 
     assert structure.sifts_entity_map(_cif(chains=("A",))) == {}
+
+
+def _cif_disagreeing(declared="Q20BJ8", sifts="P13569"):
+    """An entry whose own record and PDBe's mapping name different entries."""
+    base = _cif(chains=("A",))
+    rows = ["loop_",
+            "_struct_ref_seq.pdbx_strand_id",
+            "_struct_ref_seq.pdbx_db_accession",
+            f"A {declared}",
+            "loop_",
+            "_pdbx_sifts_xref_db.asym_id",
+            "_pdbx_sifts_xref_db.seq_id",
+            "_pdbx_sifts_xref_db.unp_acc",
+            "_pdbx_sifts_xref_db.unp_num"]
+    for i in range(1, 6):
+        rows.append(f"A {i} {sifts} {100 + i}")
+    return base + "\n".join(rows) + "\n"
+
+
+def test_the_curated_mapping_wins_a_disagreement_and_the_move_is_recorded():
+    # The depositor's record is whatever was supplied at deposition, and for
+    # many entries that is a TrEMBL accession UniProt has since superseded.
+    # Keying an antigen on one accession while numbering its residues through
+    # another would merge footprints across two numbering schemes, so the
+    # accession that carries the frame wins, and the substitution is recorded
+    # rather than made silently.
+    from episieve import structure
+
+    got, moved = structure.resolved_accessions(_cif_disagreeing())
+    assert got["A"] == ("P13569",)
+    assert moved["A"] == ("Q20BJ8",)
+
+
+def test_a_chain_the_curated_mapping_misses_keeps_the_declared_accession():
+    # Dropping a protein because its entry is old is the failure this avoids.
+    from episieve import structure
+
+    got, moved = structure.resolved_accessions(_cif(chains=("A",))
+                                               + "loop_\n"
+                                               "_struct_ref_seq.pdbx_strand_id\n"
+                                               "_struct_ref_seq.pdbx_db_accession\n"
+                                               "A P13569\n")
+    assert got["A"] == ("P13569",)
+    assert moved == {}
+
+
+def test_an_isoform_accession_is_kept_whole():
+    # Q9NYG8-2 is a different sequence from Q9NYG8. Trimming the suffix would
+    # average two proteins as one.
+    from episieve import structure
+
+    assert structure.UNIPROT_ACCESSION.match("Q9NYG8-2")
+    got, _ = structure.resolved_accessions(
+        _cif_disagreeing(declared="Q9NYG8", sifts="Q9NYG8-2"))
+    assert got["A"] == ("Q9NYG8-2",)
