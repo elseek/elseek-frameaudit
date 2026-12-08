@@ -960,3 +960,11 @@ def test_an_accession_neither_reference_places_is_still_unmapped(monkeypatch):
     assert got.state == "unmapped"
     assert not got.usable
     assert got.source == ""
+
+
+def test_the_candidate_ceiling_is_the_measured_one():
+    # The ceiling is a measurement, not a preference: at 5 the search finds
+    # 52% of the antigens that have a reference and at 50 it finds 70%, and
+    # the curve is still rising at 50. A change to this number should be a
+    # change to that measurement, which is why it is pinned.
+    assert cx.CANDIDATE_CEILING == 50

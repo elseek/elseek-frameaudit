@@ -387,24 +387,42 @@ subunits is sometimes deposited as two entities.
 
 ### How far to search, and why that number
 
-The number of candidate entries to examine per protein is not chosen. Each
-protein's candidates are walked in the order
-`structure.list_structures` returns them, widest coverage of the accession
-first, until one is usable, and the rank at which it was found is recorded.
-What any cap would have yielded is then a lookup rather than a second run, and
-the cap is set from the measured distribution with the fraction it loses
-reported beside it.
+The depth is measured, not chosen. Over 50 randomly drawn accessions the
+candidates were walked in coverage order and the rank of the first usable
+reference recorded, so what any cap would have yielded is a lookup rather than
+a second search.
 
-The precedent is the protein-protein docking benchmark, which admits a complex
-only when unbound structures of its components exist, and which reports the
-bound-to-unbound conformational change rather than capping a search
-(doi:10.1002/prot.22830, doi:10.1016/j.jmb.2015.07.016). Its requirement is
-stricter than ours in one respect and so its yield is not ours to expect:
-it needs the unbound form of both partners, and Benchmark 4.0 reports finding
-no new antigen-antibody complexes meeting that. We need the unbound form of
-the antigen alone. The numeric thresholds that version's Methods applies are
-not readable from this environment, so the precedent is used for the principle
-and not for its constants.
+| cap | antigens resolved | chains | downloads per antigen |
+| --- | --- | --- | --- |
+| 1 | 32.0% | 29.2% | 1.0 |
+| 2 | 40.0% | 32.3% | 1.6 |
+| 3 | 42.0% | 34.1% | 2.0 |
+| 5 | 52.0% | 41.1% | 2.7 |
+| 10 | 54.0% | 41.5% | 4.0 |
+| 15 | 60.0% | 51.4% | 4.8 |
+| 20 | 66.0% | 75.2% | 5.5 |
+| 30 | 68.0% | 76.0% | 6.1 |
+| 50 | 70.0% | 76.5% | 7.0 |
+
+The first reference appears at a median rank of 2, a mean of 5.8 and a maximum
+of 31, and 9 of the 35 references that exist, 25.7%, lie beyond rank 5. A cap
+of 5 would therefore discard a quarter of what is there. The ceiling is set at
+50 and `complexes.CANDIDATE_CEILING` records it with the measurement behind it.
+
+The antigen column is the one the ceiling follows, because the antigen is the
+unit the scores are averaged over. The chain column is reported beside it and
+is less reliable: it turns on a few heavily solved proteins, and the 20-to-30
+step gains 108 chains from 3 antigens.
+
+Raising the ceiling above 50 would not help. Of the 15 antigens that found
+nothing, 13 had every candidate they have examined, so no unbound structure of
+those proteins is deposited at all; only 2 reached the ceiling with candidates
+left. The limit there is the archive, not the search.
+
+An antibody-free structure is rare, which is why the search has to go deep at
+all. Of every candidate examined, 66.7% were bound to a protein partner of a
+different sequence, 21.3% to an antibody, and only 10.0% were usable: 8.0% apo
+and 2.0% a homo-oligomer of the antigen alone.
 
 ### Three different limits, reported separately
 
@@ -419,6 +437,30 @@ single "not measurable" figure would hide which.
 
 The first is a property of the deposition, the second of the structural record,
 the third of our search. They are counted apart.
+
+Measured over this benchmark, in antigen units, since the antigen is the unit
+the scores are averaged over:
+
+| stage | antigens | of all |
+| --- | --- | --- |
+| antigens with at least one passing chain | 1,148 | 100.0% |
+| with at least one X-ray chain, which the B-factor controls require | 878 | 76.5% |
+| of those, with a PDBe structure list to search | 748 | 65.2% |
+| of those, with an antibody-free reference (82.5% of the walked sample) | about 617 | 53.8% |
+
+So the B-factor is scorable on roughly half the antigens every other feature is
+scorable on, and the reason is split three ways rather than quoted as one
+number: 130 antigens, 14.8% of the X-ray antigens, have no structure list, and
+17.5% of those that do found no reference. Separately, 474 passing antigen
+chains carry no UniProt accession at all; they belong to no antigen in this
+sense and are not in the denominator above, which is why that figure is given
+as a count of chains and not as a share of antigens.
+
+The same quantity in chain units reads 93.9%, and is recorded here only so
+that the discrepancy is on the record. It is higher because the antigens with
+the most solved chains are the ones with references, so it is not coverage of
+anything the averages are taken over and it is not used in the power
+statement.
 
 ## Coverage has to be reported per feature
 

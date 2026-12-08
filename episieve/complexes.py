@@ -801,6 +801,21 @@ def relatives_with_complexes(accession: str, reference: str, *,
     return []
 
 
+#: How many candidate entries to examine for one protein before giving up on
+#: finding an antibody-free reference. Measured, not chosen: over 50 randomly
+#: drawn accessions, walking the candidates in coverage order and stopping at
+#: the first usable one, the rank of that first reference had a median of 2 and
+#: a maximum of 31, and 9 of the 35 references that exist, 25.7%, lay beyond
+#: rank 5. Yield by cap, per antigen, was 52.0% at 5, 66.0% at 20 and 70.0% at
+#: 50, for 2.7, 5.5 and 7.0 downloads per antigen; the antigen is the unit the
+#: scores are averaged over, so the antigen curve is the one this follows, and
+#: it is still rising at 50. Raising it further would not help: 13 of the 15
+#: antigens that found nothing had every candidate they have examined, so no
+#: unbound structure of those proteins is deposited at all, and only 2 reached
+#: the ceiling with candidates left.
+CANDIDATE_CEILING = 50
+
+
 def unbound_candidates(accession: str, *,
                        exclude: Iterable[str] = (),
                        timeout: int = 90) -> List[Dict[str, object]]:
