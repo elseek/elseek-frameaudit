@@ -134,3 +134,69 @@ exposure tier reads a whole chain. The two tests
 `test_below_the_identity_floor_they_need_not_agree` pin both halves of the
 measurement, and `test_the_aligner_parameters_are_pinned` makes a change to
 the parameters deliberate.
+
+## How many deposited antigen-antibody contacts are not interfaces
+
+The restriction to the declared biological assembly was measured over every
+antibody-containing entry the search reaches, 7,269 of them, read from the
+asymmetric unit each deposition supplies. Of the 15,043 antigen-antibody
+chain contacts in those files, 13,588 (90.3%) lie inside one declared
+assembly and 1,455 (9.67%) cross an assembly boundary; 697 entries (9.6%)
+hold at least one of the latter.
+
+That pooled figure mixes two experiments which do not share the problem, and
+the split is the honest form of the number:
+
+| method | entries | contacts | not interfaces | |
+| --- | --- | --- | --- | --- |
+| X-ray diffraction | 5,585 | 8,537 | 1,455 | 17.04% |
+| electron microscopy | 1,682 | 6,504 | 0 | 0.00% |
+
+The zero is not an absence of restriction. Of the 1,682 reconstructions,
+1,632 declare a single assembly covering every chain the pipeline reads, so
+the rule applies and nothing crosses it; only 7 declare no assembly at all,
+against 27 X-ray entries. A reconstruction deposits the particle, and there
+are no crystallographic copies to confuse with it.
+
+Within X-ray the rate follows the number of copies in the file, which is the
+mechanism rather than a correlate of it:
+
+| assemblies declared | entries | contacts | not interfaces | |
+| --- | --- | --- | --- | --- |
+| 1 | 3,389 | 3,296 | 0 | 0.00% |
+| 2 | 1,617 | 3,228 | 715 | 22.15% |
+| 3 | 151 | 343 | 114 | 33.24% |
+| 4 or more | 401 | 1,670 | 626 | 37.49% |
+
+The 43 reconstructions that declare several assemblies refuse nothing, which
+is what separate complete particles in one file look like.
+
+A refused contact is not a brush. The median is 5 antigen residues, the mean
+5.9 and the maximum 27, and 292 of them (20.1%) involve 10 residues or more.
+A rule that only removed incidental one-residue touches would be a different
+rule with a different justification; this one removes interfaces that are
+large enough to have been described.
+
+For comparison, 327 single-residue contacts survive the rule, 2.41% of the
+interfaces it keeps, and 674 contacts of three residues or fewer survive it
+while passing the chain filters. Both are reported because a reader
+discounting small contacts should know how many there are on each side of
+the rule.
+
+Entries needing a symmetry operator to build an assembly: 420 (5.8%), of
+which 90 yield no antigen at all. These carry `needs_symmetry` and are
+excluded from negative conclusions, because the file holds only part of the
+assembly and a contact inside it can be absent from the coordinates.
+
+The experimental method and the resolution behind these tables are read from
+each file's own `_exptl` and refinement records rather than from a secondary
+summary, since the claim they support is about what a given file contains.
+Resolution, the covariate the B-factor control needs: X-ray median 2.24 A
+(IQR 1.90-2.60, range 0.92-3.00, none missing); reconstructions median 2.80 A
+(IQR 2.60-2.90, 8 missing).
+
+Excluding reconstructions from the B-factor analysis, as its controls
+require, costs rather more than it sounds: 4,909 passing antigen chains come
+from X-ray entries and 4,449 from the rest, so that one feature is scored on
+52.5% of the set while every other feature is scored on all of it. The
+coverage is therefore reported per feature and not once for the table.
