@@ -889,3 +889,74 @@ def test_two_entities_sharing_a_sequence_are_one_protein(monkeypatch):
                sequences={"ag1": "AAAA", "copy": "AAAA"},
                assemblies=(("ag1", "copy"),))
     assert c.partner_state("1tst", "P00001").state == "homo_oligomer"
+
+
+def test_an_entry_with_no_depositor_reference_falls_back_to_sifts(monkeypatch):
+    # Entries deposited before _struct_ref_seq was required carry none at all,
+    # and PDBe's own mapping does name the accession. Dropping them would
+    # discard a reference for the age of its metadata rather than its
+    # contents: a fifth of the candidates examined in the first search came
+    # back unmapped for this reason alone.
+    from episieve import structure as structure_mod
+
+    monkeypatch.setattr(structure_mod, "fetch_cif",
+                        lambda *a, **k: "data_x")
+    monkeypatch.setattr(cx, "chain_sequences",
+                        lambda cif: ({"A": "AAAA"}, {"A": _FakeChain("A", [])}))
+    monkeypatch.setattr(cx, "heavy_atoms", lambda chain: [object()])
+    monkeypatch.setattr(cx, "entity_sequences", lambda cif: {"A": "AAAA"})
+    monkeypatch.setattr(structure_mod, "assembly_chains",
+                        lambda cif: ((("A",),), False))
+    monkeypatch.setattr(structure_mod, "declared_accessions", lambda cif: {})
+    monkeypatch.setattr(structure_mod, "sifts_accessions",
+                        lambda cif: {"A": ("P05112",)})
+
+    got = cx.partner_state("1bbn", "P05112", hmm_cpu=1)
+    assert got.state == "apo"
+    assert got.usable
+    assert got.source == "sifts"
+
+
+def test_the_depositor_s_own_reference_is_preferred_and_recorded(monkeypatch):
+    # The fast path has to stay the fast path: when the entry's own record
+    # places the accession, SIFTS is not consulted at all.
+    from episieve import structure as structure_mod
+
+    monkeypatch.setattr(structure_mod, "fetch_cif", lambda *a, **k: "data_x")
+    monkeypatch.setattr(cx, "chain_sequences",
+                        lambda cif: ({"A": "AAAA"}, {"A": _FakeChain("A", [])}))
+    monkeypatch.setattr(cx, "heavy_atoms", lambda chain: [object()])
+    monkeypatch.setattr(cx, "entity_sequences", lambda cif: {"A": "AAAA"})
+    monkeypatch.setattr(structure_mod, "assembly_chains",
+                        lambda cif: ((("A",),), False))
+    monkeypatch.setattr(structure_mod, "declared_accessions",
+                        lambda cif: {"A": ("P05112",)})
+
+    def refuse(cif):
+        raise AssertionError("SIFTS was read although the depositor's record "
+                             "placed the accession")
+
+    monkeypatch.setattr(structure_mod, "sifts_accessions", refuse)
+    got = cx.partner_state("1bbn", "P05112", hmm_cpu=1)
+    assert got.state == "apo"
+    assert got.source == "depositor"
+
+
+def test_an_accession_neither_reference_places_is_still_unmapped(monkeypatch):
+    # The fallback must widen the search, not remove the verdict: an entry
+    # that holds none of the protein says nothing either way.
+    from episieve import structure as structure_mod
+
+    monkeypatch.setattr(structure_mod, "fetch_cif", lambda *a, **k: "data_x")
+    monkeypatch.setattr(cx, "chain_sequences",
+                        lambda cif: ({"A": "AAAA"}, {"A": _FakeChain("A", [])}))
+    monkeypatch.setattr(cx, "heavy_atoms", lambda chain: [object()])
+    monkeypatch.setattr(structure_mod, "declared_accessions",
+                        lambda cif: {"A": ("Q99999",)})
+    monkeypatch.setattr(structure_mod, "sifts_accessions",
+                        lambda cif: {"A": ("Q88888",)})
+
+    got = cx.partner_state("1bbn", "P05112", hmm_cpu=1)
+    assert got.state == "unmapped"
+    assert not got.usable
+    assert got.source == ""

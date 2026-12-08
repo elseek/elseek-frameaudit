@@ -856,6 +856,13 @@ class PartnerState:
     state: str
     chain: str = ""
     partners: Tuple[str, ...] = ()
+    #: Which cross-reference placed the accession on the chain: ``depositor``
+    #: for the entry's own ``_struct_ref_seq``, ``sifts`` for PDBe's mapping
+    #: where the entry carries no usable record of its own, ``""`` when
+    #: nothing placed it. Recorded because the two can disagree, and a
+    #: reference admitted on the strength of the secondary mapping should be
+    #: identifiable afterwards rather than indistinguishable.
+    source: str = ""
 
     @property
     def usable(self) -> bool:
@@ -908,10 +915,26 @@ def partner_state(pdb_id: str, accession: str, *,
 
     cif = structure_mod.fetch_cif(pdb_id, cache_dir, require_sifts=False)
     sequences, chains = chain_sequences(cif)
-    accessions = structure_mod.uniprot_only(
-        structure_mod.declared_accessions(cif))
-    mine = [c for c in sorted(chains)
-            if accession in (accessions.get(c) or ()) and heavy_atoms(chains[c])]
+
+    # The depositor's own record is read first because it costs no join to the
+    # coordinates. It is not always there: entries deposited before
+    # _struct_ref_seq was required carry none at all, and a few name a
+    # different UniProt entry for the same protein than PDBe's mapping does.
+    # Falling back to SIFTS only when the first reading places the accession
+    # nowhere keeps the fast path fast and stops an entry being discarded for
+    # the age of its metadata rather than for its contents.
+    def placed(table: Dict[str, Tuple[str, ...]]) -> List[str]:
+        return [c for c in sorted(chains)
+                if accession in (table.get(c) or ())
+                and heavy_atoms(chains[c])]
+
+    source = "depositor"
+    mine = placed(structure_mod.uniprot_only(
+        structure_mod.declared_accessions(cif)))
+    if not mine:
+        source = "sifts"
+        mine = placed(structure_mod.uniprot_only(
+            structure_mod.sifts_accessions(cif)))
     if not mine:
         return PartnerState("unmapped")
 
@@ -941,14 +964,15 @@ def partner_state(pdb_id: str, accession: str, *,
             if other != own and together(own, other)
             and _contact_count(own_atoms, heavy_atoms(chains[other]), cutoff))
         if not touching:
-            verdicts.append(PartnerState("apo", own))
+            verdicts.append(PartnerState("apo", own, source=source))
             continue
 
         same = tuple(c for c in touching
                      if own_sequence and sequence_of(c) == own_sequence)
         different = tuple(c for c in touching if c not in same)
         if not different:
-            verdicts.append(PartnerState("homo_oligomer", own, same))
+            verdicts.append(PartnerState("homo_oligomer", own, same,
+                                     source=source))
             continue
 
         scanned = scan_chains({c: sequence_of(c) or sequences.get(c, "")
@@ -957,8 +981,9 @@ def partner_state(pdb_id: str, accession: str, *,
                               else hmm_library(), cpu=hmm_cpu)
         ig = tuple(c for c in different
                    if c in scanned and scanned[c].locus in ANTIBODY_LOCI)
-        verdicts.append(PartnerState("antibody", own, ig) if ig
-                        else PartnerState("hetero", own, different))
+        verdicts.append(PartnerState("antibody", own, ig, source)
+                        if ig else
+                        PartnerState("hetero", own, different, source))
 
     return min(verdicts, key=lambda v: STATE_ORDER.index(v.state))
 
