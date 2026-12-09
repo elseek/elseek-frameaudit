@@ -12,17 +12,82 @@ for how many chains the displacement parameter does not exist.
 import argparse
 import collections
 import csv
+import io
 import os
+import sys
+import warnings
 from pathlib import Path
 
 from Bio.Data import IUPACData
+from Bio.PDB.PDBParser import PDBParser
 
 ROOT = Path(os.environ.get("EPISIEVE_WORK")
             or Path(__file__).resolve().parents[2] / "work")
 HERE = Path(__file__).resolve().parent
 
+sys.path.insert(0, str(HERE))
+
+from features import without_tail                              # noqa: E402
+
 PROTEIN_ELEMENTS = {"C", "N", "O", "S", "SE"}
 VALID_ELEMENTS = {e.upper() for e in IUPACData.atom_weights}
+
+
+def elements_of(structure):
+    """The element a parser assigned to every atom, by where the atom is."""
+    out = {}
+    for model in structure:
+        for chain in model:
+            for res in chain:
+                for atom in res:
+                    out[(model.id, chain.id, res.id, res.get_resname(),
+                         atom.get_id(), atom.get_altloc())] = atom.element
+    return out
+
+
+def disagreements(path):
+    """Where the element field and the atom name do not give the same answer.
+
+    The same parser reads the same file twice. The only difference is that
+    the second reading has columns 73-80 blanked, which is the route
+    `features.py` takes, so the element can only come from the atom name.
+    An atom the two readings type differently is counted, and counted in
+    the direction that applies to it, because the two directions are
+    different facts about the archive:
+
+    `wrong` holds the atoms where the atom name yields a real element and
+    the field contradicts it. These are the atoms the distributed file
+    makes a parser type wrongly; the pre-1996 tail is a valid element
+    symbol by accident.
+
+    `lost` holds the atoms where the atom name yields nothing a parser can
+    resolve, so blanking the field is what removes the element. These are a
+    cost of the correction rather than a defect of the file.
+
+    Each is split by whether the residue is one of the standard residues a
+    chain is built from or a heteroatom group, since the surface
+    calculation here is run on the former alone.
+    """
+    text = path.read_text()
+    parser = PDBParser(QUIET=True)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        given = elements_of(parser.get_structure(
+            path.stem, io.StringIO(text)))
+        named = elements_of(parser.get_structure(
+            path.stem, io.StringIO(without_tail(text))))
+    wrong, lost = [], []
+    for key in sorted(set(given) & set(named),
+                      key=lambda k: (str(k[1]), k[2][1], str(k[4]))):
+        if given[key] == named[key]:
+            continue
+        standard = key[2][0] == " "
+        entry = (key, given[key], named[key], standard)
+        if named[key] in VALID_ELEMENTS:
+            wrong.append(entry)
+        else:
+            lost.append(entry)
+    return wrong, lost, len(given), len(set(given) ^ set(named))
 
 
 def main():
@@ -70,7 +135,7 @@ def main():
           "distributed.")
     print()
 
-    pre96, mislabelled, hydrogens = [], [], []
+    pre96, hydrogens = [], []
     hetatm = glx = 0
     blank_chain, chains = [], 0
     flat_b = []
@@ -104,17 +169,6 @@ def main():
         wrong = {e for e in elems if e and e not in PROTEIN_ELEMENTS}
         if wrong:
             pre96.append(path.name)
-            taken = wrong & VALID_ELEMENTS
-            if taken:
-                # A symbol a parser accepts is used as given, so count the
-                # atoms it is given for and the residues they belong to: the
-                # rest of the file warns and falls back on the atom name.
-                hit = [line for line in text.splitlines()
-                       if line.startswith("ATOM")
-                       and line[76:78].strip() in taken]
-                where = sorted({(line[21], line[22:27].strip(), line[17:20])
-                                for line in hit})
-                mislabelled.append((path.name, sorted(taken), len(hit), where))
         if names:
             hydrogens.append((path.name, names))
         if " " in letters:
@@ -124,6 +178,27 @@ def main():
             if len(set(values)) <= 1:
                 flat_b.append((path.stem, chain, len(values), values[0]))
 
+    # Every file is read twice and the two readings compared atom by atom,
+    # so what follows counts atoms a parser does type wrongly rather than
+    # files whose element field could make it.
+    audited = {path.name: disagreements(path) for path in coords}
+    atoms_total = sum(got[2] for got in audited.values())
+    unmatched = sum(got[3] for got in audited.values())
+    pre96_set = set(pre96)
+    bad = {name: got[0] for name, got in audited.items() if got[0]}
+    lost = {name: got[1] for name, got in audited.items() if got[1]}
+
+    def tally(entries):
+        atoms = [e for e in entries if e[3]]
+        residues = {(e[0][1], e[0][2]) for e in atoms}
+        return len(atoms), len(residues), {e[0][1] for e in atoms}
+
+    wrong_atoms = wrong_res = 0
+    for name, entries in bad.items():
+        n_atoms, n_res, _ = tally(entries)
+        wrong_atoms += n_atoms
+        wrong_res += n_res
+
     print("== how a parser reads the files ==")
     print(f"  files whose columns 73-80 hold something that is not an "
           f"element  {len(pre96):4d}")
@@ -132,21 +207,88 @@ def main():
     print("    footnote number there, which overlaps the element column of "
           "the format")
     print("    that replaced it")
-    print(f"  of those, files where that text is a valid element symbol      "
-          f"    {len(mislabelled):4d}")
-    for name, what, n_atoms, where in mislabelled:
-        plural = "residue" if len(where) == 1 else "residues"
-        print(f"    {name}  reads as {','.join(what)} for {n_atoms} atoms of "
-              f"{len(where)} {plural}:")
-        for chain, number, resname in where:
-            print(f"      {resname} {number} of chain {chain!r}")
-        print("      a parser accepts the symbol and does not warn, where it "
-              "warns on")
-        print("      every atom it corrects. Dropping hydrogens leaves the "
-              "residue with no")
-        print("      atoms and no accessibility; keeping them gives heavy "
-              "atoms the")
-        print("      hydrogen radius in a surface calculation")
+    print(f"  files read twice, as distributed and with those columns blank  "
+          f"  {len(audited):4d}")
+    print(f"  atoms read, over the whole archive                            "
+          f"{atoms_total:7d}")
+    print(f"  atoms the two readings do not place alike                     "
+          f"  {unmatched:5d}")
+    print()
+    print("  where the field contradicts the atom name and the atom name is "
+          "right")
+    print(f"    files                                                       "
+          f"  {len(bad):4d}")
+    print(f"      of them, files in the group above                         "
+          f"  {len(set(bad) & pre96_set):4d}")
+    print(f"    atoms of standard residues typed wrongly                    "
+          f"  {wrong_atoms:4d}")
+    print(f"    standard residues holding at least one of them              "
+          f"  {wrong_res:4d}")
+    for name in sorted(bad):
+        n_atoms, n_res, spread = tally(bad[name])
+        hetero = len(bad[name]) - n_atoms
+        pairs = collections.Counter(
+            (e[1], e[2]) for e in bad[name] if e[3])
+        plural = "residue" if n_res == 1 else "residues"
+        group = "pre-1996" if name in pre96_set else "modern"
+        print(f"    {name} ({group})  {n_atoms} atoms of {n_res} {plural} "
+              f"in {len(spread)} chain(s)"
+              + (f", and {hetero} heteroatoms" if hetero else ""))
+        for (field, name_says), n in sorted(pairs.items()):
+            print(f"      the field says {field!r} where the atom name gives "
+                  f"{name_says!r}: {n} atoms")
+        for chain, rid, resname in sorted(
+                {(e[0][1], e[0][2], e[0][3]) for e in bad[name] if e[3]}):
+            print(f"      {resname} {rid[1]}{rid[2].strip()} of chain "
+                  f"{chain!r}")
+    print("    a parser accepts a symbol it can resolve and does not warn, "
+          "where it")
+    print("    warns on every atom it corrects, so it is silent exactly "
+          "where it is")
+    print("    wrong. What follows from it depends on the symbol. Hydrogen "
+          "is dropped")
+    print("    with the hydrogens, which leaves the residue with no atoms "
+          "and so no")
+    print("    accessibility, or, if hydrogens are kept, gives heavy atoms "
+          "the hydrogen")
+    print("    radius. Carbon in place of nitrogen or oxygen keeps the atom "
+          "and gives it")
+    print("    a radius 0.15 to 0.18 A too large in the surface "
+          "calculation")
+    spread_files = [name for name, entries in bad.items()
+                    if len(tally(entries)[2]) > 1]
+    if spread_files:
+        print(f"    the mistyping reaches more than one chain in: "
+              f"{' '.join(sorted(spread_files))}")
+    else:
+        print("    in no file does it reach a second chain: the atoms typed "
+              "wrongly")
+        print("    lie in one chain of the file that holds them")
+    print()
+    print("  where the atom name yields nothing and blanking the field is "
+          "what loses it")
+    lost_std = sum(len([e for e in v if e[3]]) for v in lost.values())
+    lost_het = sum(len([e for e in v if not e[3]]) for v in lost.values())
+    print(f"    files                                                       "
+          f"  {len(lost):4d}")
+    print(f"    atoms of standard residues                                  "
+          f"  {lost_std:4d}")
+    print(f"    heteroatoms, which this analysis drops before any surface "
+          f"is run  {lost_het:4d}")
+    for name in sorted(lost):
+        groups = sorted({e[0][3].strip() for e in lost[name]})
+        n_groups = len({(e[0][1], e[0][2]) for e in lost[name]})
+        print(f"    {name}  {len(lost[name])} atoms of {n_groups} "
+              f"{'group' if n_groups == 1 else 'groups'} "
+              f"({', '.join(groups)})")
+    print("    this is the cost of the correction, not a defect of the "
+          "distribution:")
+    print("    the field is right in these files and the atom name cannot "
+          "stand in for")
+    print("    it. None of these atoms belongs to a standard residue, so "
+          "none enters")
+    print("    the accessibility this analysis measures")
+    print()
     print(f"  files holding a hydrogen by atom name                          "
           f"    {len(hydrogens):4d}")
     print(f"  files with a blank chain identifier                            "

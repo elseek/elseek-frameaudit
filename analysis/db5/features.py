@@ -80,16 +80,25 @@ def without_tail(text):
     the PDB used before 1996, where those columns hold the entry identifier and
     a footnote number rather than the element and the formal charge. A parser
     that reads the element from columns 77-78 then reads something that is not
-    an element. In eighty-one of the files it is never a valid element symbol,
-    so the parser falls back to the atom name and is right. In `1VFB_l_u.pdb`
-    the field reads "8LYZ" and a footnote number for 1,084 of its 1,092 atoms
-    and "8LYZH" for the other eight, which are the whole of ASN 103, so those
-    eight are read as hydrogen in a lysozyme that holds none. Dropping
-    hydrogens then leaves that residue with no atoms and so no accessibility,
-    and keeping them would give those eight the hydrogen radius in the surface
-    calculation. The parser warns on each atom it corrects and is silent on
-    the eight it gets wrong. Blanking the field makes every file take the same
-    route, the atom name, which all of them spell by the convention.
+    an element. Reading all 1,084 files twice, once as distributed and once
+    with those columns blanked, and comparing the 2,301,348 atoms the two
+    readings share, two of the eighty-two carry a footnote a parser resolves
+    as an element and so types sixteen atoms of three standard residues
+    wrongly; in the other eighty it never resolves, so the parser falls back
+    to the atom name and is right. In `1VFB_l_u.pdb` the field reads "8LYZ"
+    and a footnote number for 1,084 of its 1,092 atoms and "8LYZH" for the
+    other eight, which are the whole of ASN 103, so those eight are read as
+    hydrogen in a lysozyme that holds none; dropping hydrogens then leaves
+    that residue with no atoms and so no accessibility, and keeping them
+    would give those eight the hydrogen radius. In `1D6R_r_u.pdb` seventeen
+    lines carry the footnote "C", and eight of them are nitrogens and oxygens
+    of ASP 165 and GLU 186, which take a radius 0.15 to 0.18 A too large. The
+    parser warns on each atom it corrects and is silent on the sixteen it
+    gets wrong. In neither file does the mistyping reach a second chain.
+    Blanking the field makes every file take the same route, the atom name,
+    which all of them spell by the convention; its cost is 292 heteroatoms
+    in ten files whose names a parser cannot resolve, none of them in a
+    standard residue and so none of them in any surface measured here.
     """
     out = []
     for line in text.splitlines():

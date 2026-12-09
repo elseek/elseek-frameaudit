@@ -16,13 +16,54 @@
     the format the PDB used before 1996 puts the entry identifier and a
     footnote number there, which overlaps the element column of the format
     that replaced it
-  of those, files where that text is a valid element symbol             1
-    1VFB_l_u.pdb  reads as H for 8 atoms of 1 residue:
+  files read twice, as distributed and with those columns blank    1084
+  atoms read, over the whole archive                            2301348
+  atoms the two readings do not place alike                           0
+
+  where the field contradicts the atom name and the atom name is right
+    files                                                            2
+      of them, files in the group above                              2
+    atoms of standard residues typed wrongly                        16
+    standard residues holding at least one of them                   3
+    1D6R_r_u.pdb (pre-1996)  8 atoms of 2 residues in 1 chain(s)
+      the field says 'C' where the atom name gives 'N': 2 atoms
+      the field says 'C' where the atom name gives 'O': 6 atoms
+      ASP 165 of chain ' '
+      GLU 186 of chain ' '
+    1VFB_l_u.pdb (pre-1996)  8 atoms of 1 residue in 1 chain(s)
+      the field says 'H' where the atom name gives 'C': 4 atoms
+      the field says 'H' where the atom name gives 'N': 2 atoms
+      the field says 'H' where the atom name gives 'O': 2 atoms
       ASN 103 of chain ' '
-      a parser accepts the symbol and does not warn, where it warns on
-      every atom it corrects. Dropping hydrogens leaves the residue with no
-      atoms and no accessibility; keeping them gives heavy atoms the
-      hydrogen radius in a surface calculation
+    a parser accepts a symbol it can resolve and does not warn, where it
+    warns on every atom it corrects, so it is silent exactly where it is
+    wrong. What follows from it depends on the symbol. Hydrogen is dropped
+    with the hydrogens, which leaves the residue with no atoms and so no
+    accessibility, or, if hydrogens are kept, gives heavy atoms the hydrogen
+    radius. Carbon in place of nitrogen or oxygen keeps the atom and gives it
+    a radius 0.15 to 0.18 A too large in the surface calculation
+    in no file does it reach a second chain: the atoms typed wrongly
+    lie in one chain of the file that holds them
+
+  where the atom name yields nothing and blanking the field is what loses it
+    files                                                           10
+    atoms of standard residues                                       0
+    heteroatoms, which this analysis drops before any surface is run   292
+    1E6E_r_b.pdb  22 atoms of 1 group (FAD)
+    1E6E_r_u.pdb  22 atoms of 1 group (FAD)
+    1EWY_r_b.pdb  44 atoms of 2 groups (FAD)
+    1EWY_r_u.pdb  22 atoms of 1 group (FAD)
+    1IB1_l_b.pdb  132 atoms of 4 groups (COT)
+    1IB1_l_u.pdb  33 atoms of 1 group (COT)
+    1WEJ_l_b.pdb  4 atoms of 1 group (HEM)
+    2OOR_l_b.pdb  9 atoms of 1 group (TXP)
+    2YVJ_l_b.pdb  2 atoms of 1 group (FES)
+    2YVJ_l_u.pdb  2 atoms of 1 group (FES)
+    this is the cost of the correction, not a defect of the distribution:
+    the field is right in these files and the atom name cannot stand in for
+    it. None of these atoms belongs to a standard residue, so none enters
+    the accessibility this analysis measures
+
   files holding a hydrogen by atom name                                 0
   files with a blank chain identifier                                  51
   HETATM lines, kept by the benchmark and dropped here               5530
