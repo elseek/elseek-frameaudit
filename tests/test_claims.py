@@ -122,6 +122,12 @@ def test_the_audit_reads_neither_of_its_own_files(own):
     assert own not in outputs()
 
 
+@pytest.mark.skipif(
+    subprocess.run(["git", "-C", str(ROOT), "rev-parse",
+                    "--is-inside-work-tree"],
+                   capture_output=True).returncode != 0,
+    reason="no history here: these files are an archive of the tracked "
+           "set, and the check ran in the repository it came from")
 def test_only_committed_files_count_as_outputs():
     """A reviewer gets what the repository holds.
 
