@@ -3,10 +3,16 @@
 Every figure in `../docs/feature_survey.md` and
 `../data/footprints/limits.md` was produced by one of the scripts here,
 and those documents cite them by the paths they have in this directory:
-`feat/maskcell.py`, `full/trendtest.py`, `full/units.py`,
-`feat/build_features.py`. The text output each one produced is kept beside
-it, so a figure in a document can be traced to the run that produced it
-rather than to a rerun that may differ.
+`feat/maskcell.py`, `feat/cells.py`, `full/trendtest.py`,
+`feat/build_features.py`, `labelcost.py`. Each is cited only where its
+output is committed beside it, so a figure in a document can be traced to
+the run that produced it rather than to a rerun that may differ.
+
+A script here whose output was never committed cites nothing and is cited by
+nothing. `full/units.py`, `full/gaps.py` and `full/emquality.py` are in that
+position: they read `full/entries.jsonl`, which no committed script can
+build, and the figures they once produced have been removed from the
+documents rather than left standing on a run nobody can repeat.
 
 These are analysis scripts, not part of the package. They read the label set
 and the coordinate caches, both large and neither kept here, so a rerun from
@@ -100,16 +106,28 @@ What follows from it, for anyone rebuilding:
 - `analysis/claims.py` checks every number asserted in a docstring, a
   comment or a document against the numbers the committed outputs hold, and
   exits non-zero while any unmatched one is not written down in
-  `analysis/claims_accounted.tsv` with what it is. `tests/test_claims.py`
-  runs it with the suite, so an unread number cannot reach a draft.
-- The numbers these two inputs were supposed to account for have been
+  `analysis/claims_accounted.tsv` with what it is. It checks a rate
+  separately and differently: a rate is derived from two counts, so its own
+  value matching an output proves nothing, and what has to be traceable is
+  the count it is a rate of. `tests/test_claims.py` runs both with the
+  suite, so an unread number cannot reach a draft.
+- `analysis/labelcost.py` prints what the per-residue identity rule costs,
+  from the two label tables in `../data/footprints/` and nothing else. It is
+  the one script here that needs no work directory, no network and no cache,
+  which is why its output is committed beside it: the figure was in
+  `../data/footprints/README.md` with no output behind it, and a row count
+  is not written in the file it counts, so the audit had no way to see it.
+- The numbers the two missing inputs were supposed to account for have been
   **deleted from the documents** rather than left standing: the peptide-assay
   counts for spike, the surface-gate rate, the footprint residue counts, the
   sequence-harvest totals. Twelve sentences, one cause. The surface-gate
   write-up in `../docs/feature_survey.md` went whole, and the paired-defect
   table in `../data/footprints/limits.md` became a single-defect table.
-  Whoever commits the two inputs can measure them again and write them back;
-  until then the repository asserts nothing it cannot show.
+  The completeness-by-unit tables, the internal-break table and the
+  kept-contact sizes went the same way, from `full/units.py`, `full/gaps.py`
+  and `full/emquality.py`, when the rate rule found them. Whoever commits
+  the two inputs can measure them again and write them back; until then the
+  repository asserts nothing it cannot show.
 
 Every other script states its inputs at the top and takes its settings from
 the environment, which is how the sensitivity runs were done. Each is resumable
@@ -118,7 +136,7 @@ interrupted.
 
 | Directory | What it measures |
 |---|---|
-| `full/` | the label set itself: completeness, resolution, counting units, the refusal-rate trend, and the walk for antibody-free references |
+| `full/` | the label set itself: the assembly-boundary correction, resolution, the refusal-rate trend, and the walk for antibody-free references. Its completeness and counting-unit scripts have no committed output and nothing in the documents rests on them |
 | `feat/` | the features: the 2x2, the four surface masks, the out-of-sample incremental AUC, and the bound-against-free comparison |
 | `gate/` | the published surface gate: the threshold sweep and what the gate drops. **Written, never run**, and nothing in the documents rests on it: its input is one of the two missing above |
 | `db5/` | Docking Benchmark 5.5: the state of every unbound reference, and the bound-against-free comparison on a benchmark built by other people |

@@ -923,10 +923,13 @@ a second search.
 | 30 | 68.0% | 76.0% | 6.1 |
 | 50 | 70.0% | 76.5% | 7.0 |
 
-The first reference appears at a median rank of 2, a mean of 5.8 and a maximum
-of 31, and 9 of the 35 references that exist, 25.7%, lie beyond rank 5. A cap
-of 5 would therefore discard a quarter of what is there. The ceiling is set at
-50 and `complexes.CANDIDATE_CEILING` records it with the measurement behind it.
+On the pilot of 50 randomly drawn accessions that set the ceiling, the first
+reference appears at a median rank of 2, a mean of 5.8 and a maximum of 31,
+and 9 of the 35 references that exist, 25.7%, lie beyond rank 5. A cap of 5
+would therefore discard a quarter of what is there. The ceiling is set at 50
+and `complexes.CANDIDATE_CEILING` records it with that measurement. The full
+walk reported below is a different and larger sample, so its rank figures are
+not these; both are given, and neither is quoted as the other.
 
 The antigen column is the one the ceiling follows, because the antigen is the
 unit the scores are averaged over. The chain column is reported beside it and
@@ -939,9 +942,20 @@ those proteins is deposited at all; only 2 reached the ceiling with candidates
 left. The limit there is the archive, not the search.
 
 An antibody-free structure is rare, which is why the search has to go deep at
-all. Of every candidate examined, 66.7% were bound to a protein partner of a
-different sequence, 21.3% to an antibody, and only 10.0% were usable: 8.0% apo
-and 2.0% a homo-oligomer of the antigen alone.
+all. Of the 4,389 candidates the walk examined, 2,914 were bound to a protein
+partner of a different sequence, 873 to an antibody, 38 were unmapped, and 564
+were usable: 348 apo and 216 a homo-oligomer of the antigen alone. As shares
+of that denominator, 66.4%, 19.9%, 0.9% and 12.8%. From
+`../analysis/full/walk_resume.txt`.
+
+An earlier draft of this paragraph gave those shares as 66.7%, 21.3% and
+10.0% usable, split 8.0% apo and 2.0% homo-oligomer. Four of the five were
+wrong and the homo-oligomer share was wrong by a factor of two and a half.
+They were written without the denominator beside them, and a share with no
+denominator is a number no reader and no check can test: the audit matched
+each of them against some committed output, every match an arithmetic
+accident in a corpus of that size, and the figures went uncorrected for as
+long as the check was looking at the shares instead of at the counts.
 
 ### Three different limits, reported separately
 
@@ -975,11 +989,11 @@ chains carry no UniProt accession at all; they belong to no antigen in this
 sense and are not in the denominator above, which is why that figure is given
 as a count of chains and not as a share of antigens.
 
-The same quantity in chain units reads 93.9%, and is recorded here only so
-that the discrepancy is on the record. It is higher because the antigens with
-the most solved chains are the ones with references, so it is not coverage of
-anything the averages are taken over and it is not used in the power
-statement.
+The same quantity read in chain units came out higher, because the antigens
+with the most solved chains are the ones with references. The figure is not
+recorded here: it came from the same arm as the completeness tables above,
+which cannot be rebuilt. It would not have been used either way, being
+coverage of something the averages are not taken over.
 
 ## The evaluation procedure, as a package
 
@@ -1034,21 +1048,15 @@ it fall. *From* `analysis/full/trendtest.py`, tabulated in
 `../data/footprints/limits.md` under "The pooled refusal rate measures the
 method mix, not the defect".
 
-**Completeness answers three different ways in three units.** How much of an
-antigen chain is absent from the coordinates was first counted per footprint,
-one row per antigen chain against one antibody, where reconstructions look
-clearly better: median 3.19% absent against 5.26% for diffraction. Counted per
-unique piece of coordinate the two are indistinguishable, 5.31% against 5.29%.
-Counted per antigen, which is the unit the averages in this design are taken
-over, the order reverses: 6.28% for reconstructions against 4.74% for
-diffraction. Reconstructions carry more antibodies per antigen chain and more
-chains per entry, so every coarsening of the unit takes weight away from them;
-the five largest antigens alone hold 27.9% of the unique antigen chains and
-33.8% of the footprints, and four of those five are solved almost entirely by
-reconstruction. The conclusion we had written from the footprint figure, that
-resolution and completeness cannot be held against reconstructions, does not
-survive the antigen unit and has been withdrawn. *From* `analysis/full/units.py`,
-tabulated in `../data/footprints/limits.md`.
+**Which unit a completeness figure is counted in changed its answer, and the
+measurement is withdrawn.** It came from `analysis/full/units.py`, whose input
+no committed script can build and whose output was never committed, so the
+figures are not recorded in this document or in
+`../data/footprints/limits.md`. What the measurement had been used for was to
+withdraw an earlier conclusion -- that resolution and completeness cannot be
+held against reconstructions -- and that conclusion stays withdrawn: it was
+read off the footprint unit alone, which is not the unit this design averages
+over, and nothing has been measured since that would reinstate it.
 
 **One protein is one or two antigens depending on which cross-reference names
 it.** Two records name the UniProt entry on a chain: the depositor's

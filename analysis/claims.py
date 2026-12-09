@@ -54,7 +54,18 @@ FLOOR = 100
 #: A decimal with at least this many places is a measurement, whatever
 #: its size, so the floor does not apply to it.
 PLACES = 3
-NUMBER = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![\w])")
+#: A number, with the characters that mean it is part of a longer token
+#: excluded -- and those spelled out in ASCII on purpose. `\w` is
+#: Unicode-aware, so the guard it gave rejected every number a Korean
+#: particle follows: in the Korean overview `481개` was invisible and
+#: `0.25는` was read as the integer 0, because the match backtracked off
+#: the decimal to find a position the guard allowed. One document was
+#: therefore checked on a sixth fewer numbers than it states, and the
+#: decimals it states were checked as zero. A guard against identifiers
+#: only ever needed to name ASCII, since identifiers are ASCII.
+NUMBER = re.compile(
+    r"(?<![0-9A-Za-z_.])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?"
+    r"(?![0-9A-Za-z_])")
 #: Years, and the small round numbers that turn up in every prose sentence.
 IGNORE = {str(y) for y in range(1900, 2051)} | {
     "100", "1000", "10000", "100000", "1000000"}
@@ -74,6 +85,44 @@ DOI = re.compile(r"\b10\.\d{4,9}/")
 #: slashed name (HPIV-3 strain Wash/47885/57). Reading table cells brought
 #: these in, and no accounting file should have to carry them one by one.
 IDENTIFIER = re.compile(r"(?:[A-Za-z]-|/)$")
+#: What a rate is a rate of, written out: "292 of them", "1,632 of the 1,682
+#: reconstructions", "eight out of eighteen", "Of the 15,043 contacts", and
+#: the Korean "481개 중". The capture is the denominator, which is the number
+#: that has to be traceable.
+DENOMINATOR = re.compile(
+    r"\b(?:out\s+of|of)\s+(?:the\s+|those\s+|its\s+|all\s+)*"
+    r"(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?(?![0-9A-Za-z_])"
+    r"|(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*(?:개|명|건|곳|쌍)?\s*중",
+    re.IGNORECASE)
+#: A number asserted as a rate rather than as a count: a percentage, or a
+#: Korean multiple ("1.35배"). Its value is derived from two others, so
+#: finding it in an output says nothing about it -- with six figures' worth
+#: of distinct numbers in the outputs, a short rate matches one of them by
+#: arithmetic accident almost always. The denominator carries the
+#: provenance, so the denominator is what gets checked.
+#:
+#: A decimal place is required, and that is a deliberate limit rather than
+#: an oversight. In this repository a round percentage is a parameter -- a
+#: 0.70 identity floor written as 70 %, a 5 % step, a 90 % ellipsoid -- and
+#: a measured rate is written to at least one place. Asking every round
+#: percentage for a denominator reported twenty-five thresholds and
+#: fourteen measurements, and the remedy for that would have been to admit
+#: each threshold into the ledger by value, which would then have excused a
+#: measured rate that happened to share the value. The cost of the limit is
+#: that a measurement rounded to a round percentage is not checked here.
+RATE = re.compile(
+    r"(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)\s*"
+    r"(?:%|per\s?cent\b|percent\b|배(?![0-9A-Za-z_]))",
+    re.IGNORECASE)
+#: A block saying this is quoting a figure in order to withdraw it. The
+#: quotation is not an assertion, and it cannot be asked for a denominator,
+#: because the figure it corrects never had one -- that is usually why it
+#: was wrong. The numbers in it are still claims and the main pass still
+#: checks them; what this exempts is only the demand for a denominator.
+RETRACTED = ("an earlier draft", "was wrong", "were wrong",
+             "has been withdrawn",
+             "stays withdrawn", "is withdrawn", "wrongly grouped",
+             "does not survive", "uncorrected", "retracted")
 #: The suffixes a run writes its record in.
 OUTPUT_SUFFIXES = (".txt", ".tsv", ".json", ".jsonl")
 #: One line per number a reader has already accounted for, so that the
@@ -89,6 +138,17 @@ OWN = (REPORT, ACCOUNTS)
 #: committed output carries. It is listed, not excused: the run that would
 #: account for it needs a cache the repository does not hold.
 AWAITING = "awaiting:"
+
+
+def named(path):
+    """How the ledger names a file: its path inside the repository.
+
+    A path from outside keeps its own spelling rather than raising. Both
+    passes accept paths from `--prose`, so a file anywhere has to be
+    readable; it simply has no accounts, which is right.
+    """
+    full = path.resolve()
+    return str(full.relative_to(ROOT) if full.is_relative_to(ROOT) else full)
 
 
 def tracked(*globs):
@@ -143,6 +203,12 @@ def every_number(text):
             for whole, frac in NUMBER.findall(text)}
 
 
+def value(whole, frac):
+    """One match of `NUMBER` as the single string the comparison uses."""
+    plain = whole.replace(",", "")
+    return canonical(plain, frac) if frac else plain
+
+
 def numbers(text):
     """The numbers in a piece of prose that count as a claim.
 
@@ -166,7 +232,7 @@ def numbers(text):
         whole, frac = m.group(1), m.group(2)
         plain = whole.replace(",", "")
         if frac:
-            out.add(canonical(plain, frac))
+            out.add(value(whole, frac))
             continue
         if len(plain) < len(str(FLOOR)) or plain in IGNORE:
             continue
@@ -201,6 +267,40 @@ def prose_of_python(path):
 RULE = re.compile(r"^\|[\s:|-]*\|?$")
 
 
+def blocks_of_markdown(path):
+    """One document as blocks: a paragraph, or a whole table, at a time.
+
+    A block is what a reader reads at once, and it is the unit the rate
+    check needs. A table states its denominator in one row and its rate in
+    another, so a check scoped to the cell or the sentence would report
+    every well-documented table here as undocumented.
+    """
+    out, block, fenced = [], [], False
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        if not line.strip():
+            if block:
+                out.append(block)
+                block = []
+            continue
+        stripped = line.strip()
+        if stripped.startswith("|"):
+            if RULE.match(stripped):
+                continue
+            block += [(n, cell.strip())
+                      for cell in stripped.strip("|").split("|")
+                      if cell.strip()]
+            continue
+        block.append((n, stripped))
+    if block:
+        out.append(block)
+    return out
+
+
 def prose_of_markdown(path):
     """The prose of one document, and its table cells, code blocks left out.
 
@@ -218,23 +318,7 @@ def prose_of_markdown(path):
     A fenced block is still skipped: it is a transcript of a run, quoted as
     a run, and not a sentence anyone asserts.
     """
-    out, fenced = [], False
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if line.lstrip().startswith("```"):
-            fenced = not fenced
-            continue
-        if fenced or not line.strip():
-            continue
-        stripped = line.strip()
-        if stripped.startswith("|"):
-            if RULE.match(stripped):
-                continue
-            for cell in stripped.strip("|").split("|"):
-                if cell.strip():
-                    out.append((n, cell.strip()))
-            continue
-        out.append((n, stripped))
-    return out
+    return [chunk for block in blocks_of_markdown(path) for chunk in block]
 
 
 def sentences(line):
@@ -299,7 +383,7 @@ def audit(outputs, prose):
     for path in prose:
         if not path.exists():
             continue
-        rel = str(path.resolve().relative_to(ROOT))
+        rel = named(path)
         chunks = (prose_of_python(path) if path.suffix == ".py"
                   else prose_of_markdown(path))
         for line, text in chunks:
@@ -329,6 +413,124 @@ def audit(outputs, prose):
     return known, claims, unmatched, awaiting, stale
 
 
+def blocks(path):
+    """One file as blocks, whichever kind of file it is.
+
+    A docstring is one block already, since `prose_of_python` joins it into
+    a single string. A run of comment lines is one block too: a comment
+    that runs to eight lines is a paragraph, and the first draft of this
+    gave each line a block of its own, which reported a rate on one line
+    for want of the denominator two lines above it.
+    """
+    if path.suffix != ".py":
+        return blocks_of_markdown(path)
+    chunks = sorted(prose_of_python(path))
+    out, run = [], []
+    for chunk in chunks:
+        if run and chunk[0] == run[-1][0] + 1:
+            run.append(chunk)
+            continue
+        if run:
+            out.append(run)
+        run = [chunk]
+    if run:
+        out.append(run)
+    return out
+
+
+def rates(known, ledger, prose, outputs):
+    """The rates whose denominator no committed output carries.
+
+    A rate is checked by its denominator, never by its own value. The
+    developability enrichment is why: its ratio matched a committed output
+    to the digit, by arithmetic accident, while the catalogue count it was
+    a ratio of appeared in no output at all, and only reading the sentence
+    caught it. A check that passes a rate because the rate itself matches
+    is checking the wrong number, and with six figures' worth of distinct
+    numbers in the outputs it will pass almost any rate ever written.
+
+    Three ways a block of prose fails. It states a denominator in words
+    ("of the 1,682 reconstructions") that no output carries. Or it states a
+    rate and no other number at all, so there is nothing to check. Or it
+    states other numbers and none of them is traceable, which is the
+    developability case exactly.
+
+    A block that states a traceable denominator passes whatever its rates
+    are, because a reader can divide. That is the point: the check asks for
+    the two counts and leaves the arithmetic alone.
+
+    Returns the findings and the accounts they consumed, so that an account
+    written for a rate is not then reported as matching no claim.
+    """
+    out, used = collections.defaultdict(list), set()
+    #: Naming the committed output a figure came from is the strongest form
+    #: of traceability there is, and it is the convention these documents
+    #: already follow ("Reproduced by ..."). A block that cites one is
+    #: pointing at its own denominators, so it is not asked to restate them.
+    #: The script beside an output counts as naming it: a document cites
+    #: `full/trendtest.py` where the figures are in `full/trendtest.txt`.
+    cited = {name for path in outputs
+             for name in (path.name, path.stem + ".py")}
+    for path in prose:
+        if not path.exists():
+            continue
+        rel = named(path)
+
+        def traceable(number):
+            return number in known or (rel, number) in ledger
+
+        for block in blocks(path):
+            text = " ".join(chunk for _, chunk in block)
+            if (any(mark in text for mark in BIBLIOGRAPHIC)
+                    or VOLUME.search(text) or DOI.search(text)):
+                continue
+            lowered = text.lower()
+            if any(mark in lowered for mark in RETRACTED):
+                continue
+            if any(name in text for name in cited):
+                continue
+            shown = {value(m.group(1), m.group(2))
+                     for m in RATE.finditer(text)}
+            if not shown:
+                continue
+            if all((rel, number) in ledger for number in shown):
+                used |= {(rel, number) for number in shown}
+                continue
+            line = block[0][0]
+            stated = {value(m.group(1) or m.group(3), m.group(2) or m.group(4))
+                      for m in DENOMINATOR.finditer(text)}
+            loose = {n for n in stated if n in numbers(text)
+                     and not traceable(n)}
+            if loose:
+                out[path].append(
+                    (line, "denominator " + " ".join(sorted(loose)), text))
+                continue
+            if stated & known:
+                continue
+            rest = numbers(text) - shown
+            if not rest:
+                out[path].append((line, "no denominator stated", text))
+            elif not any(traceable(n) for n in rest):
+                out[path].append((line, "no traceable denominator", text))
+    return out, used
+
+
+#: Everything one run of the check found. Named so that `main` and
+#: `tests/test_claims.py` read the same result: the two drifted once, when
+#: an account written for a rate was consumed by the rate pass and the test,
+#: which only knew about the first pass, called it stale.
+Findings = collections.namedtuple(
+    "Findings", "known claims unmatched awaiting stale loose")
+
+
+def findings(outputs, prose):
+    """Both passes over one set of outputs, and the accounts each consumed."""
+    known, claims, unmatched, awaiting, stale = audit(outputs, prose)
+    loose, spent = rates(known, accounts(), prose, outputs)
+    return Findings(known, claims, unmatched, awaiting,
+                    [key for key in stale if key not in spent], loose)
+
+
 def report(heading, found):
     """One block per file, with the sentence each number was asserted in."""
     if not found:
@@ -342,7 +544,8 @@ def report(heading, found):
         for line, missing, sentence in sorted(found[path]):
             short = (sentence if len(sentence) <= 150
                      else sentence[:147] + "...")
-            print(f"  {rel}:{line}  {' '.join(missing)}")
+            label = missing if isinstance(missing, str) else " ".join(missing)
+            print(f"  {rel}:{line}  {label}")
             print(f"    {short}")
         print()
 
@@ -365,7 +568,7 @@ def main():
                     help="counts only, without the list")
     args = ap.parse_args()
 
-    known, claims, unmatched, awaiting, stale = audit(
+    known, claims, unmatched, awaiting, stale, loose = findings(
         args.outputs, args.prose)
     print(f"{len(args.outputs)} committed output files hold {len(known)} "
           f"distinct numbers")
@@ -380,18 +583,22 @@ def main():
     print(f"{fresh} assert one that no committed output carries and that "
           f"{ACCOUNTS.name} does not account for")
     print(f"{held} assert one that file records as awaiting a run")
+    print(f"{sum(len(v) for v in loose.values())} blocks state a rate whose "
+          f"denominator no committed output carries")
     if stale:
         print(f"{len(stale)} accounts no longer match any claim")
     if not args.quiet:
         report("no committed output carries these, and nothing accounts "
                "for them", unmatched)
         report("accounted for as awaiting a run", awaiting)
+        report("a rate is checked by its denominator, and these have none "
+               "a committed output carries", loose)
         if stale:
             print("== accounts that no longer match any claim ==")
             for where, number in stale:
                 print(f"  {where}  {number}")
             print()
-    return 1 if fresh else 0
+    return 1 if fresh or loose else 0
 
 
 if __name__ == "__main__":

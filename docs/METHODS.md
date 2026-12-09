@@ -888,9 +888,12 @@ Topology assignments were verified against UniProt annotations for type-I,
 type-II and soluble antigens; the soluble controls SARS-CoV-2 N and influenza NP
 were correctly reported as fully accessible with no membrane features. Feature
 transfer from UniProt is by alignment rather than by assumed equal length, and
-requires 95 % identity: a length-only check had accepted an H3 accession for an
-H1 reference at 44.2 % identity and an unrelated accession for human
-metapneumovirus G at 35.7 %, both of which the identity floor now rejects.
+requires 95 % identity: a length-only check had accepted an H3 accession for
+an H1 reference and an unrelated accession for human metapneumovirus G, both
+of which the identity floor now rejects. How far below the floor those two
+alignments fell was recorded in an earlier draft of this paragraph and is not
+repeated, because no committed output carries either figure; what can be
+checked is the floor itself, in `episieve.transfer`.
 
 Structural tracks were checked against known biology. The most exposed and most
 protruding region of spike is the HR2 stem helix (relative solvent accessibility

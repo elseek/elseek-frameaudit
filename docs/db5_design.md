@@ -184,8 +184,9 @@ property is inferred from the absence of a trend.
 ## Sensitivity analyses, specified now
 
 1. **Hetero sides excluded**, and the dose-response recomputed, because the
-   hetero fraction rises with difficulty in the main arm, 1.7% of rigid-body
-   sides against 9.4% of difficult ones. That is confounded with difficulty by
+   hetero fraction rises with difficulty in the main arm: 4 of 236 rigid-body
+   sides against 6 of 64 difficult ones, 1.7% against 9.4%
+   (`../analysis/db5/crosstab.txt`). That is confounded with difficulty by
    construction: a case is difficult because the structure changes a lot, and
    a reference bound to another protein is one reason it would. The rise is
    recorded as a limitation of the benchmark, not offered as a trend of its

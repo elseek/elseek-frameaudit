@@ -1,0 +1,15 @@
+what the per-residue identity rule costs, from data/footprints/footprints_{sensitivity,primary}.tsv
+                                              sensitivity    primary     kept
+footprints                                           1239       1239   100.0%
+transferred footprints                                 95         95   100.0%
+residue positions of transferred footprints          2177       1955    89.8%
+distinct positive residues                           2206       2126    96.4%
+
+footprints read in the antigen's own frame: 1144
+transferred footprints losing every position: 0
+antigens in the set: 18, with a transferred footprint: 12
+antigens whose residue set is identical in both: 8 (2 of them transferred into, wholly conserved)
+  flua/M2, hcov_hku1/S, hcov_oc43/S, rsv/F, rsv/G, sars2/M, sars2/N, sars2/S
+
+the transferred footprints the rule cuts hardest:
+  rva/polyprotein          P07210-001    15 ->   2 residues   agreement 0.133

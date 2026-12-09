@@ -307,74 +307,25 @@ The rule asks whether two chains in contact belong to one declared assembly. A
 reconstruction deposits the particle, so the question has no opportunity to
 fail: 1,632 of the 1,682 reconstructions here, 97.0%, declare a single assembly
 covering every chain the pipeline reads. The zero is a property of the
-deposition, and it says nothing about anything else. On the measures that do
-bear on a label, reconstructions are the weaker of the two.
+deposition, and it says nothing about anything else.
 
-Units matter here, and they reverse the answer, so every figure carries its
-unit. Three are available and they are not interchangeable. A *footprint* is
-one antigen chain against one antibody, which is the row the label set has; a
-*chain* is one piece of coordinate, which is what completeness is a property
-of; an *antigen* is a UniProt accession, which is the unit the averages are
-taken over. Reconstructions carry more antibodies per antigen chain and more
-chains per entry, so each coarsening of the unit takes weight away from them:
+What would bear on label quality is not recorded here. Three measurements
+were written up in this section -- how complete a chain is by each method and
+in which of three units, where the incompleteness sits, and how large the
+contacts are that each method contributes to the kept label set -- and all
+three came from `full/units.py`, `full/gaps.py` and `full/emquality.py`,
+which read a work directory no committed script can build. Their figures are
+removed rather than left standing on runs nobody can repeat, and they are not
+restated in words: a sentence that loses its figures loses its claim.
 
-| | X-ray | EM | X-ray | EM | X-ray | EM |
-| --- | --- | --- | --- | --- | --- | --- |
-| | footprint | footprint | chain | chain | antigen | antigen |
-| absent residues, median | 5.26% | **3.19%** | 5.29% | 5.31% | **4.74%** | 6.28% |
-| absent residues, mean | 6.42% | 6.18% | 6.44% | 6.95% | 6.02% | 7.55% |
-| resolution, median | 2.50 A | 2.65 A | 2.50 A | 2.70 A | 2.41 A | 2.79 A |
+What survives of the comparison is the arithmetic of the rule itself, from
+`full/assembly_boundary.txt`. Of the 8,537 diffraction contact pairs the rule
+judges, 1,455 are refused and 7,082 kept; of the 6,504 from reconstructions,
+none is refused and all are kept.
 
-The same quantity reads "reconstructions are more complete" per footprint, "the
-two are indistinguishable" per chain, and "reconstructions are less complete"
-per antigen. Only the last is an answer to the question the design asks, since
-only the antigen is the unit the averages use. The chain figures are not wrong;
-they are answers to a different question, and quoting one of them as though it
-settled the method comparison is the error.
-
-An antigen solved by both methods has a representative in each column, so the
-two antigen columns sum to more than the 1,148 antigens. The representative is
-the chain that shows the most of the antigen with resolution breaking the tie,
-which is the rule the feature build uses to choose the coordinates a feature is
-read from, so the coverage figure and the scored object are the same object.
-Reproduced by `../../analysis/full/units.py`.
-
-Where the incompleteness sits matters more than how much there is, because a
-residue inside an internal hole is labelled neither epitope nor non-epitope,
-so the hole removes surface from the comparison without appearing in any
-count. In antigen units, one representative per antigen:
-
-| | X-ray | EM |
-| --- | --- | --- |
-| antigens | 878 | 329 |
-| residues clipped from the ends, mean | 4.58% | 5.45% |
-| residues lost inside the modelled span, mean | 1.43% | 2.09% |
-| breaks per chain | 0.60 | 0.85 |
-| median break length, residues | 5 | 9 |
-| longest break | 68 | 85 |
-| chains losing 5% or more of their span inside it | 10.1% | 15.2% |
-
-Here the direction is the same at all three units, which is what distinguishes
-it from the table above: per chain the same rows read 1.65% against 1.87%
-inside and 11.4% against 16.2% losing 5% or more, and per footprint 1.66%
-against 1.75% and 11.4% against 15.6%. A finding that survives the change of
-unit and one that does not are different kinds of finding, and the internal
-holes are the first kind.
-
-Finally, reconstructions carry into the kept label set more of exactly what the
-assembly rule was removing from diffraction entries, and the rule removes none
-of it:
-
-| among the interfaces the rule keeps | X-ray | EM |
-| --- | --- | --- |
-| interfaces | 7,082 | 6,504 |
-| median contact size, residues | 16 | 11 |
-| single-residue contacts | 1.43% | 3.47% |
-| three residues or fewer | 4.96% | 11.21% |
-
-So the sentence for Methods is that reconstructions are free of this defect and
-not of the others, with the figures above as its support, rather than that
-reconstructions are cleaner.
+So the sentence for Methods is the narrow one: reconstructions are free of
+this defect, and this section says nothing about whether they are free of any
+other.
 
 ## The assembly rule's defect, stated with its unit and denominator
 

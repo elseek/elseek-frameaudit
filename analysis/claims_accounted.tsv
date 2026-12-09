@@ -23,6 +23,8 @@ episieve/scales.py	5425	citation: Biochemistry 25, 5425-5432, first page
 episieve/scales.py	5432	citation: Biochemistry 25, 5425-5432, last page
 README.md	4000	design constant: ESCAPE_DRAWS in episieve/benchmark.py
 docs/BENCHMARK.md	4000	design constant: ESCAPE_DRAWS in episieve/benchmark.py
-data/footprints/README.md	217.8	rounded in prose from 217.75 in analysis/feat/freestrat.jsonl.gz
+docs/OVERVIEW.md	4000	design constant: ESCAPE_DRAWS in episieve/benchmark.py
+episieve/structure.py	99.5	design constant: the display boundary in TransferResult.describe, which prints one decimal place above 99 % so that 99.5 % is not shown as 100 %
 # a row no longer needed
 docs/predictor_survey.md	6000	external specification: the sequence length a surveyed web server accepts
+data/footprints/README.md	217.8	rounded in prose from 217.75 in analysis/feat/freestrat.jsonl.gz

@@ -70,11 +70,11 @@ No footprint loses every position, so the two sets hold the same 1239
 antibodies and differ only in which residues each contributes. The loss is
 concentrated: eight of the eighteen antigens are identical in both, and of the
 rest only the rotavirus polyprotein changes character, its single transferred
-footprint
-shrinking from 15 residues to the 2 the source holds identically. That
+footprint shrinking from 15 residues to the 2 the source holds identically. That
 footprint is the one whose transferred fraction is 0.133, and the per-residue
 rule reduces it to what it can support rather than deciding its fate with a
-number.
+number. Reproduced by `../../analysis/labelcost.py`, which needs nothing but
+the two tables beside this file.
 
 ### Columns of a label table
 

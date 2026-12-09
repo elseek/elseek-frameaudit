@@ -158,10 +158,15 @@ def one(job):
     path = CIF / f"{best['pdb']}_updated.cif"
     # Twice: once on the particle the depositor declared and once on the
     # isolated chain. The particle is the primary, because for a trimeric
-    # glycoprotein the monomer does not occur, but the surface mask moves by
-    # 18.6% between the two while the labels move by 2.6%, so the stratified
-    # cells of the design turn on this choice and it cannot be fixed silently.
-    # Both are carried so the sensitivity is a lookup rather than a rerun.
+    # glycoprotein the monomer does not occur, but the two masks are not the
+    # same set: of the 209159 residues the representative mask holds, 4217
+    # are not in the particle mask, and the labelled residues inside the mask
+    # go from 28551 to 28404 with the choice (analysis/feat/cells.txt, "what
+    # the four masks disagree about"). The stratified cells of the design turn
+    # on this choice and it cannot be fixed silently, so both are carried and
+    # the sensitivity is a lookup rather than a rerun. An earlier version of
+    # this comment put the mask movement at 18.6% and the label movement at
+    # 2.6%, neither of which the committed measurement supports.
     try:
         text = path.read_text()
         feats = featurise.chain_features(text, best["chain"],

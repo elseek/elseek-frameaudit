@@ -95,9 +95,9 @@ What the current list says:
   with them when this section was first written: 17.04%, 22.15%, 33.24% and
   37.49% all appear in `../analysis/full/assembly_boundary.txt`, which is
   committed.
-- **Two blind spots in the rule hid more than the rule caught, and both are
-  closed.** Both were found by reading the passages the flagged integers
-  pointed into, not by the check itself.
+- **Three blind spots in the rule hid more than the rule caught, and all
+  three are closed.** Each was found by reading the passages the flagged
+  integers pointed into, not by the check itself.
 
   The first: table cells were skipped. A cell is usually a figure copied
   from an output, which was the reason given -- true, and beside the point,
@@ -119,15 +119,68 @@ What the current list says:
   weight, the Jaccard thresholds, the permutation draws -- are named in the
   ledger, which is where an exception belongs.
 
-  Closing both took the sentences checked from about seven hundred to about
-  two and a half thousand, and it immediately found a number that had
+  The third: the guard that keeps a digit run inside an identifier from
+  counting as a quantity was written with `\w`, which in Python is
+  Unicode-aware. It therefore rejected every number a Korean particle
+  follows. In the Korean overview `481개` was invisible, and `0.25는` was
+  read as the integer 0, because the match backtracked off the decimal to
+  find a position the guard allowed and the floor then dropped what was
+  left. One document was being checked on a sixth fewer numbers than it
+  states, and the decimals it states were checked as zero. A guard against
+  identifiers only ever needed to name ASCII, since identifiers are ASCII.
+
+  Closing all three took the sentences checked from about seven hundred to
+  about two and a half thousand, and the first run found a number that had
   already been deleted once: the sequence-harvest totals were removed from
   two documents and survived in a third, in a table cell, where nothing
   could see them. That is the argument for closing it before the manuscript
   is written rather than after, since a manuscript's numbers are mostly in
   tables.
+- **A rate is checked by its denominator, not by its own value.** A rate is
+  derived from two counts, so finding its value in an output says nothing
+  about it: in a corpus of this size almost any short rate matches
+  something by arithmetic accident. The developability enrichment showed
+  what that costs. Its ratio matched a committed output to the digit while
+  the catalogue count it was a ratio of appeared in no output at all, the
+  check passed it, and it was caught by reading.
+
+  So a block of prose that states a rate must also state a count the
+  outputs carry, or cite the output the figures came from, or be quoting
+  the rate in order to withdraw it. The unit is the block -- a paragraph,
+  or a whole table -- because a table states its denominator in one row and
+  its rate in another, and a check scoped to the cell would report every
+  well-documented table here as undocumented.
+
+  Two limits are deliberate. A rate must carry a decimal place to be
+  checked, because in this repository a round percentage is a parameter: a
+  0.70 identity floor written as 70 %, a 5 % step, a 90 % ellipsoid.
+  Demanding a denominator for every round percentage reported twenty-five
+  thresholds against fourteen measurements, and the remedy would have been
+  to admit each threshold into the ledger by value, which would then have
+  excused a measurement that happened to share it. The cost is that a
+  measurement rounded to a round percentage is not checked. And a block
+  that states a traceable count passes whatever its rates are, because a
+  reader can divide: the check asks for the two counts and leaves the
+  arithmetic alone.
+
+  The rule found the rest of the unrunnable arm on its first run. The
+  completeness-by-unit tables, the internal-break table and the kept-contact
+  sizes in `../data/footprints/limits.md`, and the two passages reading them
+  in `feature_survey.md`, all came from `full/units.py`, `full/gaps.py` and
+  `full/emquality.py`, none of which has a committed output or an input any
+  committed script can build. They are deleted on the same ground as the
+  gate, and this time by the rule rather than by judgement.
+
+  It also found a figure that was simply wrong. The candidate-state shares
+  of the reference walk were given as 66.7 %, 21.3 % and 10.0 % usable,
+  split 8.0 % apo and 2.0 % homo-oligomer. The committed
+  `full/walk_resume.txt` gives the counts: 2,914, 873, 348 and 216 of 4,389
+  examined. Four of the five shares were wrong and the homo-oligomer share
+  was wrong by a factor of two and a half. The one-place percentage the
+  second blind spot had hidden was among them, and it was wrong.
 - **A small integer matches by chance, so a clean report is weaker than it
-  looks.** The committed outputs hold more than 100,000 distinct numbers,
+  looks.** This is the same fact the denominator rule turns on. The
+  committed outputs hold more than 100,000 distinct numbers,
   and almost any three- or four-digit integer appears somewhere among them. When
   the gate's figures were checked one by one, most of its percentages were
   found "in a committed output" -- every one of them in a per-residue

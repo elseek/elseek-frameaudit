@@ -188,10 +188,122 @@ def test_a_bare_doi_is_bibliographic():
 
 # --- the condition --------------------------------------------------------
 
+# --- a rate is checked by its denominator ---------------------------------
+
+def test_a_rate_needs_a_decimal_place_to_count():
+    """A round percentage in this repository is a parameter, not a result.
+
+    The limit is deliberate: asking every round percentage for a denominator
+    reported twenty-five thresholds against fourteen measurements.
+    """
+    assert claims.RATE.search("66.7% were bound to a protein partner")
+    assert claims.RATE.search("1.35배 높다")
+    assert not claims.RATE.search("a template below 60 % identity")
+    assert not claims.RATE.search("the 90% ellipsoid")
+
+
+def test_a_denominator_is_read_in_either_language():
+    """The Korean overview states its denominators as "N개 중"."""
+    def found(text):
+        return {m.group(1) or m.group(3)
+                for m in claims.DENOMINATOR.finditer(text)}
+
+    assert found("1,632 of the 1,682 reconstructions") == {"1,682"}
+    assert found("292 out of 1455 refused") == {"1455"}
+    assert found("스파이크 잔기 481개 중") == {"481"}
+
+
+def test_a_number_a_korean_particle_follows_is_still_a_number():
+    r"""``\w`` is Unicode-aware, so the guard against identifiers rejected
+    every number a particle follows, and backtracked off a decimal to a
+    position it allowed: ``0.25는`` was read as the integer 0."""
+    assert claims.numbers("잔기 481개 중") == {"481"}
+    # 42 is an integer below the floor, so only the decimal is a claim --
+    # and before the fix the decimal was read as 0 and dropped as well.
+    assert claims.numbers("RSA 0.25는 42%만 남긴다") == {"0.25"}
+    assert claims.numbers("항원 1,122개를") == {"1122"}
+    assert claims.numbers("AF-0000000365760093") == set()
+    assert claims.numbers("strain Wash/47885/57") == set()
+
+
+def test_consecutive_comment_lines_are_one_block():
+    """A comment that runs to several lines is a paragraph, so a rate on one
+    line may have its denominator two lines above it."""
+    source = ROOT / "episieve" / "complexes.py"
+    runs = [b for b in claims.blocks(source) if len(b) > 1]
+    assert runs, "no multi-line comment run found in episieve/complexes.py"
+    assert max(len(b) for b in runs) > 3
+
+
+def one_block(tmp_path, text):
+    """One throwaway document, read with nothing traceable in it."""
+    doc = tmp_path / "d.md"
+    doc.write_text(text, encoding="utf-8")
+    found, _ = claims.rates(set(), {}, [doc], outputs())
+    return [why for _, why, _ in found.get(doc, [])]
+
+
+def test_a_rate_whose_denominator_is_stated_and_traceable_passes(tmp_path):
+    doc = tmp_path / "d.md"
+    doc.write_text("Of the 15043 contacts, 1455 (9.67%) cross a boundary.")
+    found, _ = claims.rates({"15043"}, {}, [doc], outputs())
+    assert not found
+
+
+def test_a_rate_whose_stated_denominator_is_untraceable_is_reported(tmp_path):
+    assert one_block(
+        tmp_path,
+        "Of the 15043 contacts, 1455 (9.67%) cross a boundary.") == [
+            "denominator 15043"]
+
+
+def test_a_rate_with_no_other_number_beside_it_is_reported(tmp_path):
+    assert one_block(tmp_path, "Only 10.0% of candidates were usable.") == [
+        "no denominator stated"]
+
+
+def test_the_rate_itself_never_answers_for_the_denominator(tmp_path):
+    """The defect this exists for. The rate matches a committed output and
+    the count it is a rate of appears in none, which is the developability
+    enrichment exactly."""
+    doc = tmp_path / "d.md"
+    doc.write_text("Enrichment over the catalogue of 4949 sequences: 1.35배.")
+    found, _ = claims.rates({"1.35"}, {}, [doc], outputs())
+    assert [why for _, why, _ in found[doc]] == ["denominator 4949"]
+
+
+def test_a_block_that_cites_its_output_is_not_asked_to_restate_it(tmp_path):
+    """Naming the committed output is the strongest traceability there is,
+    and it is the convention these documents already follow. The script
+    beside an output counts: the documents cite `trendtest.py` for figures
+    that are in `trendtest.txt`."""
+    assert one_block(tmp_path, "The rate is 9.67%.") == ["no denominator "
+                                                        "stated"]
+    assert one_block(
+        tmp_path,
+        "The rate is 9.67%. From `analysis/full/trendtest.py`.") == []
+    assert one_block(
+        tmp_path,
+        "The rate is 9.67%. See `assembly_boundary.txt`.") == []
+
+
+def test_a_figure_quoted_in_order_to_withdraw_it_is_not_a_rate_claim(
+        tmp_path):
+    """A retraction cannot be asked for a denominator: the figure it
+    corrects never had one, which is usually why it was wrong."""
+    assert one_block(tmp_path, "The share is 10.0%.") == [
+        "no denominator stated"]
+    assert one_block(
+        tmp_path,
+        "An earlier draft gave the share as 10.0%; it was wrong.") == []
+
+
+# --- the condition --------------------------------------------------------
+
 def test_every_unmatched_number_is_accounted_for():
     """The one that matters. A claim no committed output carries has to be
     written down in `claims_accounted.tsv`, with what it is."""
-    _, _, unmatched, _, _ = claims.audit(outputs(), prose())
+    unmatched = claims.findings(outputs(), prose()).unmatched
     listing = [f"  {path.relative_to(ROOT)}:{line}  {' '.join(missing)}\n"
                f"    {sentence[:120]}"
                for path, rows in sorted(unmatched.items(), key=lambda kv:
@@ -203,9 +315,23 @@ def test_every_unmatched_number_is_accounted_for():
         "analysis/claims_accounted.tsv:\n" + "\n".join(listing))
 
 
+def test_no_rate_is_left_without_a_traceable_denominator():
+    """The second condition. A rate's value is derived, so matching it
+    proves nothing; the count it is a rate of is what has to be traceable."""
+    loose = claims.findings(outputs(), prose()).loose
+    listing = [f"  {path.relative_to(ROOT)}:{line}  {why}\n    {text[:120]}"
+               for path, rows in sorted(loose.items(), key=lambda kv:
+                                        str(kv[0]))
+               for line, why, text in sorted(rows)]
+    assert not listing, (
+        "rates whose denominator no committed output carries; state the "
+        "counts beside the rate, cite the output, or delete the claim:\n"
+        + "\n".join(listing))
+
+
 def test_the_accounts_all_still_match_a_claim():
     """A stale account is an account nobody can check."""
-    _, _, _, _, stale = claims.audit(outputs(), prose())
+    stale = claims.findings(outputs(), prose()).stale
     assert not stale, (
         "accounts in analysis/claims_accounted.tsv that no claim now "
         "asserts; delete them:\n"
