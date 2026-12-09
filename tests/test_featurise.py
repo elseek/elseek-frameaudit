@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from episieve import featurise, scales
+from episieve import benchset, featurise, scales
 
 
 def test_a_window_is_shortened_at_the_ends_rather_than_padded():
@@ -284,3 +284,36 @@ def test_a_caller_holding_the_frame_is_not_made_to_parse_it_again():
         structure.sifts_entity_map = original
     assert calls == []
     assert (got, moved) == structure.resolved_accessions(text)
+
+
+def test_the_model_entry_point_reproduces_the_entry_entry_point():
+    # One implementation serves an mmCIF entry and coordinates that arrive
+    # some other way. A caller that reduces the model and supplies the index
+    # itself has to get the same numbers, or a difference between two
+    # measurements could come from the route rather than the coordinates.
+    cif = _cif()
+    through_entry = featurise.chain_features(cif, "A", pdb_id="test",
+                                             keep=["B"])
+    model = featurise._model_of(cif, "test", ("A", "B"))
+    index = benchset.entity_positions(cif)["A"]
+    through_model = featurise.model_features(model, "A", index=index,
+                                             pdb_id="test",
+                                             present=("A", "B"))
+    assert through_model.positions == through_entry.positions
+    assert through_model.residues == through_entry.residues
+    assert through_model.present == through_entry.present
+    for name, values in through_entry.values.items():
+        np.testing.assert_allclose(through_model.values[name], values,
+                                   equal_nan=True)
+
+
+def test_the_model_entry_point_takes_the_index_it_is_given():
+    # With coordinates that carry no entity record the caller indexes by the
+    # chain's own modelled order, and the table has to come back on that
+    # index rather than on anything read from the file.
+    cif = _cif()
+    model = featurise._model_of(cif, "test", ("A",))
+    own = {(res.id[1], res.id[2]): i + 1
+           for i, res in enumerate(model["A"])}
+    out = featurise.model_features(model, "A", index=own, pdb_id="test")
+    assert out.positions == tuple(range(1, len(own) + 1))

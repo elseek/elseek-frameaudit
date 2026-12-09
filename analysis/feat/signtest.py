@@ -19,7 +19,7 @@ assumption, which these features do not satisfy.
 What counts as a small gain is not decided here. An earlier draft called
 0.01 of AUC the line, which is a number of our own and settles the question
 by assuming it. The scale used instead is external and published: in Rahman
-et al. 2016 (doi:10.1074/jbc.M116.738312), over twelve antigen-antibody
+et al. 2016 (doi:10.1074/jbc.M116.729020), over twelve antigen-antibody
 pairs, the first-placed predictor and the second were separated by 0.05 of
 AUC, 0.75 against 0.70. That is what one method beating another looked like
 in the literature these features come from, so each gain is also reported as
@@ -28,12 +28,14 @@ place is not a feature a user would notice.
 """
 import math
 import os
-from fractions import Fraction
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from episieve.featscore import binom_two_sided, holm      # noqa: E402
 
 IN = Path(sys.argv[1]) if len(sys.argv) > 1 else \
     Path(__file__).with_name("increment_gains.tsv")
@@ -41,35 +43,6 @@ ALPHA = float(os.environ.get("ST_ALPHA", "0.05"))
 #: The gap between the first- and second-placed predictor in Rahman et al.
 #: 2016, in AUC. An external yardstick, not a threshold of ours.
 YARDSTICK = 0.05
-
-
-def binom_two_sided(k, n):
-    """Exact two-sided binomial p against p=0.5, by the method of small
-    likelihoods: every outcome at most as likely as the observed one."""
-    if n == 0:
-        return float("nan")
-    obs = math.comb(n, k)
-    total = 0
-    for i in range(n + 1):
-        c = math.comb(n, i)
-        if c <= obs:
-            total += c
-    # Fraction, not a float division: 2**1051 overflows a double and the
-    # p values of interest here are far below what that loses.
-    return min(1.0, float(Fraction(total, 2 ** n)))
-
-
-def holm(pairs):
-    """Holm-Bonferroni adjusted p values, order preserved on return."""
-    order = sorted(range(len(pairs)), key=lambda i: pairs[i][1])
-    m = len(pairs)
-    adj = [0.0] * m
-    running = 0.0
-    for rank, i in enumerate(order):
-        a = min(1.0, (m - rank) * pairs[i][1])
-        running = max(running, a)
-        adj[i] = running
-    return adj
 
 
 def main():

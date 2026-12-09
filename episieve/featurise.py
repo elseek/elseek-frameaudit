@@ -141,24 +141,60 @@ def chain_features(cif_text: str, chain_id: str, *,
                    hse_radius: float = structure_mod.HSE_RADIUS,
                    cx_radius: float = structure_mod.CX_RADIUS,
                    ) -> ChainFeatures:
-    """Every feature for one antigen chain, read off one coordinate model.
+    """Every feature for one antigen chain, read off one mmCIF entry.
 
     ``keep`` names the chains the model retains besides ``chain_id``; pass the
     antigen's own copies within its declared assembly to measure the native
     particle, or nothing to measure the isolated chain. The shape features and
     the neighbour counts see all of them, because a residue under a neighbouring
     subunit is buried in fact; the values returned are the subject chain's.
-    """
-    from Bio.PDB.SASA import ShrakeRupley
 
+    The residue index and the coordinate model are taken from the entry; the
+    measurement itself is :func:`model_features`, which a caller holding
+    coordinates in another format can reach directly.
+    """
     keep = tuple(dict.fromkeys([chain_id, *keep]))
     model = _model_of(cif_text, pdb_id, keep)
-    if chain_id not in [c.id for c in model]:
-        raise FeatureError(f"{pdb_id} has no chain {chain_id} in the model")
-
     index = entity_positions(cif_text).get(chain_id, {})
     if not index:
         raise FeatureError(f"{pdb_id} chain {chain_id} has no entity index")
+    return model_features(model, chain_id, index=index, pdb_id=pdb_id,
+                          present=keep, entity_sequence=entity_sequence,
+                          probe_radius=probe_radius, n_points=n_points,
+                          hse_radius=hse_radius, cx_radius=cx_radius)
+
+
+def model_features(model, chain_id: str, *,
+                   index: Dict[Tuple[int, str], int],
+                   pdb_id: str = "x",
+                   present: Sequence[str] = (),
+                   entity_sequence: Optional[str] = None,
+                   probe_radius: float = PROBE_RADIUS,
+                   n_points: int = SASA_POINTS,
+                   hse_radius: float = structure_mod.HSE_RADIUS,
+                   cx_radius: float = structure_mod.CX_RADIUS,
+                   ) -> ChainFeatures:
+    """Every feature for one chain of a model the caller has already reduced.
+
+    The model must hold exactly the chains that are to be seen, with its
+    non-polymer residues and its hydrogens already removed, because what the
+    model contains is what the shape features and the neighbour counts
+    measure. ``index`` maps a residue's (number, insertion code) to its
+    position in the sequence the features are reported on; with coordinates
+    that carry no entity record, the chain's own modelled order will do, and
+    ``entity_sequence`` is then left out so the propensity windows run over
+    the residues that exist.
+
+    Separated from :func:`chain_features` so that one implementation serves
+    both an mmCIF entry and coordinates that arrive some other way, such as
+    the PDB files a published benchmark distributes. A second implementation
+    would make a difference between two measurements impossible to attribute.
+    """
+    from Bio.PDB.SASA import ShrakeRupley
+
+    present = tuple(dict.fromkeys([chain_id, *present]))
+    if chain_id not in [c.id for c in model]:
+        raise FeatureError(f"{pdb_id} has no chain {chain_id} in the model")
 
     ShrakeRupley(probe_radius=probe_radius, n_points=n_points).compute(
         model, level="R")
@@ -253,6 +289,6 @@ def chain_features(cif_text: str, chain_id: str, *,
         for name, track in propensity_tracks(observed).items():
             values[name] = track
 
-    return ChainFeatures(pdb_id=pdb_id, chain=chain_id, present=keep,
+    return ChainFeatures(pdb_id=pdb_id, chain=chain_id, present=present,
                          positions=positions, residues=observed,
                          values=values)

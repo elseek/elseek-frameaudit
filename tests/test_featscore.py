@@ -7,6 +7,8 @@ as adding nothing, and that a feature carrying signal beyond the first is not
 hidden by the control.
 """
 
+import math
+
 import numpy as np
 import pytest
 
@@ -219,3 +221,50 @@ def test_the_matrix_defaults_to_those_four_and_to_the_surface():
     sig = inspect.signature(fs.correlation_matrix)
     assert sig.parameters["features"].default == fs.SURFACE_FEATURES
     assert sig.parameters["stratified"].default is True
+
+
+def test_the_two_sided_sign_test_is_exact_at_small_counts():
+    # 1 of 10 in one direction: the two-sided p is the sum of every outcome
+    # at most as likely as 1 or 9, which is 2 * (1 + 10) / 1024.
+    assert fs.binom_two_sided(1, 10) == pytest.approx(22 / 1024)
+    assert fs.binom_two_sided(5, 10) == pytest.approx(1.0)
+    assert fs.binom_two_sided(0, 1) == pytest.approx(1.0)
+    assert math.isnan(fs.binom_two_sided(0, 0))
+
+
+def test_holm_is_monotone_and_never_below_bonferroni_at_the_smallest():
+    pairs = [("a", 0.001), ("b", 0.02), ("c", 0.04), ("d", 0.5)]
+    adj = fs.holm(pairs)
+    assert adj[0] == pytest.approx(0.004)
+    assert adj == sorted(adj)
+    assert all(a >= p for a, (_, p) in zip(adj, pairs))
+
+
+def test_the_cluster_mean_counts_a_case_once_however_many_sides_it_has():
+    # Two cases, one with two sides and one with one. The unweighted mean over
+    # sides would be 8/3; counting each case once gives 2.5.
+    out = fs.cluster_mean([1.0, 5.0, 2.0], ["x", "x", "y"])
+    assert out["mean"] == pytest.approx(2.5)
+    assert out["clusters"] == 2
+    assert out["n"] == 3
+
+
+def test_the_cluster_mean_follows_the_clustering_not_the_values():
+    # The same six numbers, clustered two ways, giving the same mean and two
+    # different intervals. Where each case holds one high and one low value
+    # the case means agree and nothing is left to vary; where a case holds two
+    # values alike, the disagreement is between cases and the interval shows
+    # it. A variance computed over sides could not tell the two apart.
+    values = [0.0, 0.0, 0.0, 1.0, 1.0, 1.0]
+    balanced = fs.cluster_mean(values, ["a", "b", "c", "a", "b", "c"])
+    separated = fs.cluster_mean(values, ["a", "a", "b", "b", "c", "c"])
+    assert balanced["mean"] == pytest.approx(separated["mean"])
+    assert balanced["se"] == pytest.approx(0.0)
+    assert separated["se"] == pytest.approx(0.2886751, rel=1e-5)
+
+
+def test_the_cluster_mean_reports_no_interval_for_one_case():
+    out = fs.cluster_mean([1.0, 2.0], ["only", "only"])
+    assert out["mean"] == pytest.approx(1.5)
+    assert out["clusters"] == 1
+    assert math.isnan(out["se"])

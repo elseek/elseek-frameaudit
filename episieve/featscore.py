@@ -27,7 +27,9 @@ feature.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
+from fractions import Fraction
 from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -100,6 +102,81 @@ CONTROL = "rsa"
 
 #: Number of strata the conditional analyses cut a covariate into.
 STRATA = 10
+
+
+def binom_two_sided(k: int, n: int) -> float:
+    """Exact two-sided binomial p against p=0.5, by the method of small
+    likelihoods: every outcome at most as likely as the observed one.
+
+    Exact rather than normal-approximate because the counts here run from a
+    dozen cases to a few hundred, and because the sign test is the only
+    statement made about whether a gain exists at all.
+    """
+    if n == 0:
+        return float("nan")
+    obs = math.comb(n, k)
+    total = 0
+    for i in range(n + 1):
+        c = math.comb(n, i)
+        if c <= obs:
+            total += c
+    # Fraction, not a float division: 2**1051 overflows a double and the
+    # p values of interest here are far below what that loses.
+    return min(1.0, float(Fraction(total, 2 ** n)))
+
+
+def holm(pairs: Sequence[Tuple[str, float]]) -> List[float]:
+    """Holm-Bonferroni adjusted p values, order preserved on return.
+
+    Holm rather than Bonferroni because it is uniformly more powerful and
+    assumes no independence, which a set of features read off one coordinate
+    model does not satisfy.
+    """
+    order = sorted(range(len(pairs)), key=lambda i: pairs[i][1])
+    m = len(pairs)
+    adj = [0.0] * m
+    running = 0.0
+    for rank, i in enumerate(order):
+        a = min(1.0, (m - rank) * pairs[i][1])
+        running = max(running, a)
+        adj[i] = running
+    return adj
+
+
+def cluster_mean(values: Sequence[float], clusters: Sequence,
+                 *, z: float = 1.959963985) -> Dict[str, float]:
+    """Mean of ``values`` with a cluster-robust standard error.
+
+    The sandwich estimator for an intercept-only weighted regression, each
+    observation weighted by the reciprocal of its cluster's size, so that a
+    cluster contributing two observations does not count twice. With that
+    weighting the sandwich reduces to the sample variance of the cluster
+    means, which is the form a reader can check by hand, and the small-sample
+    factor G/(G-1) is the usual one for a cluster count this size.
+
+    Clustering is on the case, because the two sides of one docking case share
+    a bound complex and a label set and are not independent observations.
+    """
+    v = np.asarray(values, dtype=float)
+    keep = np.isfinite(v)
+    v, c = v[keep], [k for k, ok in zip(clusters, keep) if ok]
+    if not len(v):
+        return {"mean": float("nan"), "se": float("nan"),
+                "lo": float("nan"), "hi": float("nan"), "n": 0, "clusters": 0}
+    groups: Dict[object, List[float]] = {}
+    for key, value in zip(c, v):
+        groups.setdefault(key, []).append(float(value))
+    means = np.array([float(np.mean(g)) for g in groups.values()])
+    g = len(means)
+    mu = float(means.mean())
+    if g < 2:
+        return {"mean": mu, "se": float("nan"), "lo": float("nan"),
+                "hi": float("nan"), "n": int(len(v)), "clusters": g}
+    resid = means - mu
+    var = float((resid ** 2).sum()) / (g * (g - 1))
+    se = float(np.sqrt(var))
+    return {"mean": mu, "se": se, "lo": mu - z * se, "hi": mu + z * se,
+            "n": int(len(v)), "clusters": g}
 
 
 def deciles(values: Sequence[float], bins: int = STRATA) -> np.ndarray:
