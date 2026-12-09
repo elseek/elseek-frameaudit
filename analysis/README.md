@@ -68,7 +68,8 @@ Three files are derived data rather than output, and are kept because the
 coordinates they came from are not: `feat/freestrat.jsonl.gz` holds the bound
 and free values of every shared position, `feat/boundfree.jsonl.gz` the
 per-antigen agreement summary, and `feat/freetable_per_antigen.tsv` the
-per-antigen result of the controlled comparison. Rebuilding them needs the
-9 GB reference cache, which means walking and downloading the references
-again; everything in `feat/bftable.txt` and `feat/freetable.txt` can be
+per-antigen result of the controlled comparison. The two archives are written
+with `gzip -n`, so neither carries a build time nor a local file name.
+Rebuilding them needs the 9 GB reference cache, which means walking and
+downloading the references again; everything in `feat/bftable.txt` and `feat/freetable.txt` can be
 recomputed from these three without touching the network.

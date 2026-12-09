@@ -1,0 +1,191 @@
+# Measuring the same circularity at protein-protein interfaces
+
+Kwangkook Lee
+
+This document fixes the design before the measurement is made. Every choice
+below was settled from the cross-table of the benchmark's unbound structures
+and from the antibody-antigen study that precedes it, and none of it may be
+changed once the numbers are in. It is committed first for that reason.
+
+## What is being asked
+
+The antibody-antigen study found that a feature read from a bound complex
+measures the consequence of binding and not its cause: holding the antigens,
+the residues and the labels fixed and changing only the coordinates, the
+incremental AUC of the displacement parameter over accessibility fell from
++0.0997 to +0.0031. A reader may grant that and still object that it is a
+fact about antibodies, or about that label set, rather than about interface
+prediction. This measurement answers that objection or fails to: the same
+comparison, on a benchmark built by other people for another purpose, where
+the unbound structure of each partner is curated rather than searched for.
+
+## Data
+
+Protein-Protein Docking Benchmark 5.5, from Guest et al., Structure
+29(6):606-621.e5 (2021), doi:10.1016/j.str.2021.01.005, which extends the 5.0
+set of Vreven et al., J Mol Biol 427(19):3031-41 (2015),
+doi:10.1016/j.jmb.2015.07.016. Distributed under CC BY 4.0; the terms, the
+attribution they require and what is and is not redistributable are recorded
+in `limits.md`. The version is stated as 5.5 wherever a figure from it is
+reported, because 5.0 and 5.5 differ in both membership and classification.
+
+The benchmark's own category codes, difficulty classes and pairings are used
+as published. None of them is re-derived here. Its difficulty classes are
+interface RMSD bands: rigid-body, medium, difficult.
+
+## Arms
+
+| Arm | Cases | Sides | Role |
+|---|---|---|---|
+| main, categories other than antibody | 190 | 380 | the analysis |
+| antibody, categories AA and AS | 67 | 134 | comparison with the antibody-antigen study only |
+
+The split follows the benchmark's own categories. The main arm is the point
+of the exercise: it is where the claim stops being about antibodies. The
+antibody arm is reported beside it so that the two studies can be compared on
+one benchmark, and no dose-response is claimed within it, because it holds
+three difficult cases.
+
+## Labels
+
+A residue of one partner is an interface residue when a heavy atom of it lies
+within 4.5 A of a heavy atom of the other partner **in the bound complex**.
+This is the same definition the antibody-antigen study uses for its contact
+labels, and it is chosen for one property: it reads no solvent accessibility,
+so it does not change when the coordinates the features are read from change.
+The labels therefore come from one place, the bound complex, for both arms of
+the comparison. Hydrogens are excluded, so a neutron structure is not
+measured on a different scale.
+
+Transfer to the unbound structure is by sequence alignment between the bound
+chain and the unbound chain, and nothing else. A residue the alignment does
+not place is **recorded, not discarded**: the per-case mapping loss is
+reported, and the sensitivity analysis below repeats the measurement without
+the cases that lose most.
+
+## Strata
+
+From the cross-table of 514 sides, already committed as
+`../analysis/db5/crosstab.txt`:
+
+| Stratum | Sides (all arms) | Sides (main) | Use |
+|---|---|---|---|
+| apo: no protein chain in contact in the deposited entry | 432 | 311 | stratum |
+| homo-oligomer: only chains of the same sequence in contact | 63 | 54 | stratum |
+| hetero: a protein of a different sequence in contact | 17 | 14 | listed case by case, not a stratum |
+| not retrievable from PDBe | 2 | 1 | excluded, named |
+
+The apo against homo-oligomer contrast is the same one the antibody-antigen
+study used, where it gave +0.1217 against +0.0622, so the two are directly
+comparable. The hetero sides are too few to carry a stratum: fourteen cases
+in the main arm cannot support an interval, and reporting them as a third
+level would invite a reader to read a trend off three points, one of which is
+noise. They are listed individually with what they are bound to.
+
+## Exclusions, declared in advance
+
+**The sixteen cases whose unbound coordinates the benchmark generated
+itself** are excluded from the main analysis. The benchmark's own table marks
+them, with notes such as "Receptor Dimer Created": the deposited entry is a
+monomer and the unbound file is an oligomer built from it. For those the
+unbound coordinates are partly a model, so a bound-against-unbound difference
+cannot be attributed to the change of binding state rather than to the
+modelling. They are measured and reported as their own set. If the difference
+is larger there, that supports the assembly result of the antibody-antigen
+study rather than contradicting this one, and it is reported either way.
+
+**Two entries, 1ERK and 4ZAI**, return 404 from PDBe and are excluded unless
+a replacement entry is found whose coordinates match what the benchmark
+distributes. Whether a replacement exists is checked before the measurement
+and the outcome recorded here.
+
+## Features
+
+The twelve quantities of the antibody-antigen study that are defined on a
+single chain: `rsa`, `ellipsoid_pi`, `cx`, `hse_up`, `hse_down`,
+`hse_discotope2`, `bfactor_z`, `parker`, `emini`, `flexibility`,
+`kolaskar_tongaonkar`, `chou_fasman_turn`. The code is reused from
+`../analysis/feat/`; nothing is reimplemented, so a difference between the two
+studies cannot come from a difference in the implementation.
+
+Each feature is computed twice for every side:
+
+- **bound**: the component's chains taken out of the bound complex.
+- **unbound**: the coordinates the benchmark distributes for that side.
+
+The main analysis reads both on the **isolated chain**: each chain of a
+component is read on its own, as in the antibody-antigen study, so that a
+partner chain of the same component does not bury part of the surface on one
+side of the comparison and not the other. As an addition, the unbound side is
+also read **as the benchmark distributes it**, assembly and all, and the
+difference between the two readings is reported separately rather than folded
+in. That difference is the cost of the coordinate convention, and it is the
+kind of thing that is usually left unstated.
+
+**Direction is not chosen here.** The constants are those already fixed in
+`episieve.featscore.DIRECTION` from each source paper's own claim: +1 for
+`rsa`, `ellipsoid_pi`, `cx`, `hse_discotope2`, `bfactor_z`, `parker`,
+`emini`, `flexibility`, `kolaskar_tongaonkar`, `chou_fasman_turn`; -1 for
+`hse_up` and `hse_down`, where a buried residue has more neighbours on the
+side in question. A feature that scores below 0.5 is reported below 0.5 and
+not reversed.
+
+## Statistics
+
+**Primary: out-of-fold incremental AUC over accessibility.** `rsa + feature`
+is fitted with the scored case held out, so a gain cannot come from fitting
+the case it is read on. One value per side, averaged over cases. The unit of
+analysis is the case, not the residue: pooling residues would let the largest
+interfaces set the result.
+
+**Variance: cluster-robust sandwich, clustered on the case.** The two sides of
+one case share a bound complex and a label set, so they are not independent.
+The benchmark is already non-redundant at the level of SCOP superfamily
+pairs, with three cases marked by the benchmark itself as exceptions, and
+those three are flagged where they fall.
+
+**Secondary: partial Spearman given RSA, and conditional AUC within deciles
+of RSA.** Reported for every feature, as in the antibody-antigen study, so
+the two sets of figures sit in the same frame.
+
+**Test: sign test over cases, exact and two-sided, ties excluded**, with a
+Holm correction across the features tested. The test comes after the effect
+size, never instead of it.
+
+**Dose-response across the three difficulty classes.** Interface RMSD is the
+benchmark's own measure of how much the structure changes on binding, so if
+the bound-unbound difference is caused by binding it should grow with it. If
+it does not grow, that is reported as it comes out, with intervals, and no
+property is inferred from the absence of a trend.
+
+## Sensitivity analyses, specified now
+
+1. **Hetero sides excluded**, and the dose-response recomputed, because the
+   hetero fraction rises with difficulty in the main arm, 1.7% of rigid-body
+   sides against 9.4% of difficult ones. That is confounded with difficulty by
+   construction: a case is difficult because the structure changes a lot, and
+   a reference bound to another protein is one reason it would. The rise is
+   recorded as a limitation of the benchmark, not offered as a trend of its
+   own, and the dose-response is shown to survive without those sides.
+2. **The decile of cases with the greatest mapping loss excluded.**
+3. **The generated-assembly cases**, reported as their own set as above.
+
+## Reporting
+
+One table in `BENCHMARK.md`: feature by (bound incremental AUC, unbound
+incremental AUC, difference, 95% CI, sign test, n). One table by difficulty
+class. One table by stratum. Derived per-case tables to `../analysis/db5/`,
+because the coordinate caches do not survive the container and the numbers
+have to be recomputable without them.
+
+Effect size is reported first, and beside it the gain as a percentage of
+0.05 of AUC, the measured distance between the first- and second-placed
+predictor over twelve pairs in Rahman et al. 2016
+(doi:10.1074/jbc.M116.738312). That scale is external and published. No
+threshold of our own is used, here or anywhere in this work.
+
+## What is not permitted in this measurement
+
+No weight or threshold is tuned to improve any figure. No negative result is
+dropped. The benchmark's classification and pairings are not redefined. No
+unpublished manuscript is cited.
