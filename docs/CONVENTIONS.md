@@ -225,6 +225,7 @@ What the current list says:
   carrying two. No pair of hyphens standing in for a dash.
 - A comment says why, not what. A comment that restates the line below it is
   deleted rather than reworded.
+
 ## Local configuration
 
 Per-machine settings, environment files and notebook checkpoints are ignored

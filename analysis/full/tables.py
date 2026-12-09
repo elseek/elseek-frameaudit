@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
-"""The tables for the manuscript: refusal by method, by copy count, by era.
+"""The refusal tables: by method, by copy count, by era.
 
 The pooled refusal rate is not reported as a body number. It averages two
 experiments that do not share the problem: a reconstruction deposits the

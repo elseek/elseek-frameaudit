@@ -166,3 +166,21 @@ which means walking and downloading the references again; everything in
 `feat/bftable.txt` and `feat/freetable.txt` can be recomputed from them
 without touching the network. Every archive here is written with no file name
 and no modification time in its gzip header, so none carries a build time.
+
+## What produced the committed outputs
+
+Python 3.13.18, NumPy 2.5.3 and Biopython 1.88 wrote every output committed
+here. A rerun should match those before a difference in the last decimal
+place is read as a difference in the measurement.
+
+Every draw in this repository is seeded from a constant written beside it:
+`20260101` for the shuffles in `feat/oligomer.py`, `feat/oligomer2.py`,
+`feat/labels_oligomer.py`, `full/gaps.py` and `full/apo2.py`, `20260102` for
+`gate/sweep.py`, `20260103` for the permutation p of `full/trendtest.py`, and
+`11` for the subset draws of `db5/subset_power.py`; inside the package,
+`benchmark.AP_TIE_SEED` for the tie-breaking orderings and 0 for the escape
+draws. None reads a clock or an environment variable, so a rerun on the same
+inputs returns the same number rather than a number from the same
+distribution. The one tolerance anywhere is in `db5/minimal/reproduce.py`,
+which allows 1e-4 of AUC against the committed figure because a different
+BLAS orders its sums differently.

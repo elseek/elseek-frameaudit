@@ -66,8 +66,8 @@ PLACES = 3
 #: The exponent is part of the number, which it was not at first. The `e`
 #: of an exponent tripped the trailing guard, so every p-value this
 #: project reports in scientific notation -- the sign tests in the headline
-#: tables of `feature_survey.md` and `BENCHMARK.md`, which
-#: are the figures a referee reads first -- was invisible to the check. A
+#: tables of `feature_survey.md` and `BENCHMARK.md`, which are the figures
+#: a referee reads first -- was invisible to the check. A
 #: hex colour and an accession survive the change on the guards they had
 #: already: `#1f4e79` has a letter before its digits and `A0A0E3Y` has one
 #: on both sides.

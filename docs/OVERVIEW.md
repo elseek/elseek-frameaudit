@@ -101,7 +101,7 @@ identity-to-reference, gap fraction을 담는다. 변이 감시, antigenic drift
 
 ### 5. 논문 작성
 
-`docs/METHODS.md`는 투고용 Methods 초안이며, 매 실행마다 생성되는 `methods.txt`가
+`docs/METHODS.md`는 파이프라인 절차 기술이며, 매 실행마다 생성되는 `methods.txt`가
 그 실행에 실제로 사용된 파라미터, 정렬 방법, topology 출처를 기록한다. 재현성
 요구사항(Nature/Cell의 Reporting Summary 등)에 그대로 대응된다.
 
