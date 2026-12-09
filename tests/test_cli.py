@@ -60,7 +60,11 @@ def test_a_fasta_run_writes_every_output(tmp_path):
         assert (out / name).exists(), name
     assert (out / "tracks").is_dir()
     assert (out / "report.html").stat().st_size > 2000
-    assert "YP_009724390.1" in (out / "report.html").read_text()
+    page = (out / "report.html").read_text()
+    assert "YP_009724390.1" in page
+    # The page names its author in the head as well as in the visible
+    # sub-line, so a file served or saved on its own still carries it.
+    assert "<meta name='author' content='Kwangkook Lee'>" in page
 
 
 def test_the_epitope_table_has_rows_and_a_full_header(tmp_path):

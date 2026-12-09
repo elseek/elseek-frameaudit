@@ -305,6 +305,29 @@ _ZONE_COLOURS = {
 }
 
 
+# Every file this package writes carries the author in its own metadata, so
+# that a figure or a page separated from the run directory still names who
+# produced it. The key a writer accepts is not the same everywhere: the PNG
+# writer takes arbitrary tEXt keywords, the PDF and PostScript writers take
+# the entries of the document information dictionary, and the SVG writer
+# takes Dublin Core terms and raises on anything outside them. A new output
+# format is given its key here rather than at the call site, so that adding
+# one does not mean remembering this.
+_AUTHOR_KEY = {".png": "Author", ".pdf": "Author", ".ps": "Creator",
+               ".eps": "Creator", ".svg": "Creator"}
+
+
+def file_metadata(path: Path) -> Dict[str, str]:
+    """The author of a file about to be written, keyed as its writer wants.
+
+    Empty for a format with no metadata of its own, and the caller then
+    passes no metadata at all: several writers raise on the keyword rather
+    than ignore an empty mapping.
+    """
+    key = _AUTHOR_KEY.get(path.suffix.lower())
+    return {key: __author__} if key else {}
+
+
 def plot_antigen(run: AntigenRun, path: Path, dpi: int = 150) -> bool:
     """Four-panel figure: topology, combined propensity with calls,
     conservation, and T-cell promiscuity. Returns False if matplotlib is
@@ -399,7 +422,9 @@ def plot_antigen(run: AntigenRun, path: Path, dpi: int = 150) -> bool:
         fontsize=11, y=0.985,
     )
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=dpi, bbox_inches="tight")
+    meta = file_metadata(path)
+    extra = {"metadata": meta} if meta else {}
+    fig.savefig(path, dpi=dpi, bbox_inches="tight", **extra)
     plt.close(fig)
     return True
 
@@ -438,6 +463,7 @@ def write_html(
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     out: List[str] = [
         "<!doctype html><html><head><meta charset='utf-8'>",
+        f"<meta name='author' content='{html.escape(__author__)}'>",
         "<title>EpiSieve report</title>", f"<style>{_CSS}</style></head><body>",
         "<h1>EpiSieve: respiratory virus epitope screen</h1>",
         f"<div class='sub'>EpiSieve {html.escape(__version__)} &middot; {now} &middot; "
