@@ -487,6 +487,13 @@ had no citation at all; both are fixed.
 
 ### Other
 
+- Every file a run writes now names its author in its own metadata: the
+  `Author` key for PNG and PDF, the Dublin Core `Creator` for SVG, and a
+  `meta` element in the head of `report.html`. A figure leaves the run
+  directory as soon as it goes into a manuscript, and the page is served on
+  its own, so the attribution has to be inside the file. The key each writer
+  accepts is held in one place, `report.file_metadata`, because a key a writer
+  does not know is either dropped in silence or raised on.
 - `epitopes.tsv` now carries the quantities the report describes in prose and
   the table had been leaving out: measured relative solvent accessibility, CX
   protrusion and which tier they came from, glycan shielding with the number of
