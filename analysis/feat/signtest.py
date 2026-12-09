@@ -1,0 +1,125 @@
+# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+"""Effect size first, then the test, then the correction for eleven of them.
+
+"Indistinguishable from a coin toss" was the wrong way to report these gains
+and it was not tested. With a thousand antigens a mean gain of a thousandth
+of an AUC is separable from zero, so some of these features do beat chance
+and the honest statement is that the effect is too small to matter, not that
+it is absent. The two claims need different evidence and both are below: a
+mean gain with its interval, which says how much, and a sign test, which says
+whether.
+
+The sign test is exact and two-sided, over antigens, on the per-antigen gains
+with ties set aside, since an antigen whose gain is exactly zero is evidence
+for neither direction. Eleven features are tested against the same base, so
+the p values carry a Holm correction across the eleven; Holm rather than
+Bonferroni because it is uniformly more powerful and needs no independence
+assumption, which these features do not satisfy.
+"""
+import math
+import os
+from fractions import Fraction
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2] / "work"
+IN = ROOT / "feat" / "increment_gains.tsv"
+ALPHA = float(os.environ.get("ST_ALPHA", "0.05"))
+
+
+def binom_two_sided(k, n):
+    """Exact two-sided binomial p against p=0.5, by the method of small
+    likelihoods: every outcome at most as likely as the observed one."""
+    if n == 0:
+        return float("nan")
+    obs = math.comb(n, k)
+    total = 0
+    for i in range(n + 1):
+        c = math.comb(n, i)
+        if c <= obs:
+            total += c
+    # Fraction, not a float division: 2**1051 overflows a double and the
+    # p values of interest here are far below what that loses.
+    return min(1.0, float(Fraction(total, 2 ** n)))
+
+
+def holm(pairs):
+    """Holm-Bonferroni adjusted p values, order preserved on return."""
+    order = sorted(range(len(pairs)), key=lambda i: pairs[i][1])
+    m = len(pairs)
+    adj = [0.0] * m
+    running = 0.0
+    for rank, i in enumerate(order):
+        a = min(1.0, (m - rank) * pairs[i][1])
+        running = max(running, a)
+        adj[i] = running
+    return adj
+
+
+def main():
+    gains = defaultdict(list)
+    for line in IN.open():
+        if line.startswith("feature\t"):
+            continue
+        f, _ag, _b, _w, g = line.rstrip("\n").split("\t")
+        gains[f].append(float(g))
+
+    rows = []
+    for f, g in gains.items():
+        a = np.asarray(g)
+        n = len(a)
+        pos = int((a > 0).sum())
+        neg = int((a < 0).sum())
+        tie = int((a == 0).sum())
+        eff = pos + neg
+        se = a.std(ddof=1) / math.sqrt(n)
+        lo, hi = a.mean() - 1.96 * se, a.mean() + 1.96 * se
+        z = ((pos - eff / 2.0) / math.sqrt(eff / 4.0)) if eff else float("nan")
+        p = binom_two_sided(pos, eff)
+        rows.append({"feature": f, "n": n, "mean": a.mean(),
+                     "lo": lo, "hi": hi, "median": float(np.median(a)),
+                     "pos": pos, "neg": neg, "tie": tie, "eff": eff,
+                     "z": z, "p": p})
+
+    adj = holm([(r["feature"], r["p"]) for r in rows])
+    for r, a in zip(rows, adj):
+        r["p_holm"] = a
+    rows.sort(key=lambda r: -r["mean"])
+
+    print(f"out-of-sample incremental AUC over RSA, completed labels, "
+          f"surface stratum")
+    print(f"sign test exact and two-sided over antigens, ties excluded; "
+          f"Holm correction across {len(rows)} features; alpha {ALPHA}")
+    print()
+    print(f"  {'feature':20} {'mean gain':>10} {'95% CI':>19} "
+          f"{'median':>9} {'+/-/tie':>15} {'z':>7} {'p':>10} "
+          f"{'p Holm':>10} {'':>4}")
+    for r in rows:
+        mark = ""
+        if r["p_holm"] < ALPHA:
+            mark = "*"
+        print(f"  {r['feature']:20} {r['mean']:+10.4f} "
+              f"[{r['lo']:+.4f},{r['hi']:+.4f}] {r['median']:+9.4f} "
+              f"{r['pos']:5d}/{r['neg']:4d}/{r['tie']:3d} "
+              f"{r['z']:+7.2f} {r['p']:10.2e} {r['p_holm']:10.2e} {mark:>4}")
+    print()
+    print("  * survives the Holm correction at the stated alpha.")
+    big = [r for r in rows if abs(r["mean"]) >= 0.01]
+    print(f"  features whose mean gain reaches 0.01 of AUC: "
+          f"{len(big)} ({', '.join(r['feature'] for r in big) or 'none'})")
+    sig = [r for r in rows if r["p_holm"] < ALPHA]
+    print(f"  features whose sign test survives correction: "
+          f"{len(sig)} ({', '.join(r['feature'] for r in sig) or 'none'})")
+    nom = [r for r in rows if r["p"] < ALPHA and r["p_holm"] >= ALPHA]
+    print(f"  nominally significant but not after correction: "
+          f"{len(nom)} ({', '.join(r['feature'] for r in nom) or 'none'})")
+    ci = [r for r in rows if r["lo"] > 0 or r["hi"] < 0]
+    print(f"  features whose 95% CI on the mean excludes zero: "
+          f"{len(ci)} ({', '.join(r['feature'] for r in ci) or 'none'})")
+
+
+if __name__ == "__main__":
+    main()

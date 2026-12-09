@@ -1,0 +1,258 @@
+case	category	difficulty	arm
+2FJG_HL:VW	AA	Difficult	antibody
+4DW2_HL:U	AA	Difficult	antibody
+5C7X_HL:A	AA	Difficult	antibody
+1ACB_E:I	EI	Difficult	main
+1PXV_A:C	EI	Difficult	main
+1ZLI_A:B	EI	Difficult	main
+2O3B_A:B	EI	Difficult	main
+1JMO_A:HL	ER	Difficult	main
+1JZD_AB:C	ER	Difficult	main
+2OT3_B:A	ER	Difficult	main
+3FN1_B:A	ER	Difficult	main
+3H11_BC:A	ER	Difficult	main
+4GAM_AFBGCH:D	ER	Difficult	main
+1F6M_A:C	ES	Difficult	main
+1FQ1_A:B	ES	Difficult	main
+1JK9_B:A	ES	Difficult	main
+2IDO_A:B	ES	Difficult	main
+1BKD_R:S	OG	Difficult	main
+1IBR_A:B	OG	Difficult	main
+1R8S_A:E	OG	Difficult	main
+1E4K_AB:C	OR	Difficult	main
+1EER_A:BC	OR	Difficult	main
+1FAK_HL:T	OR	Difficult	main
+1IRA_Y:X	OR	Difficult	main
+2I9B_E:A	OR	Difficult	main
+3L89_ABC:M	OR	Difficult	main
+1ATN_A:D	OX	Difficult	main
+1DE4_AB:CF	OX	Difficult	main
+1H1V_A:G	OX	Difficult	main
+1RKE_A:B	OX	Difficult	main
+1Y64_A:B	OX	Difficult	main
+2C0L_A:B	OX	Difficult	main
+2J7P_A:D	OX	Difficult	main
+3AAD_A:B	OX	Difficult	main
+3F1P_A:B	OX	Difficult	main
+2DD8_HL:S	AA	Medium Difficulty	antibody
+3EO1_AB:CF	AA	Medium Difficulty	antibody
+3G6D_LH:A	AA	Medium Difficulty	antibody
+3HI6_XY:B	AA	Medium Difficulty	antibody
+3L5W_LH:I	AA	Medium Difficulty	antibody
+3RJQ_B:A	AA	Medium Difficulty	antibody
+3V6Z_AB:F	AA	Medium Difficulty	antibody
+4ETQ_HL:C	AA	Medium Difficulty	antibody
+5CBA_AB:E	AA	Medium Difficulty	antibody
+5HYS_CD:JK	AA	Medium Difficulty	antibody
+5KOV_C:AB	AA	Medium Difficulty	antibody
+5WHK_HL:AB	AA	Medium Difficulty	antibody
+6A0Z_HL:A	AA	Medium Difficulty	antibody
+6AL0_HL:A	AA	Medium Difficulty	antibody
+4M3K_B:A	AS	Medium Difficulty	antibody
+4POU_B:A	AS	Medium Difficulty	antibody
+5E5M_B:A	AS	Medium Difficulty	antibody
+5HGG_T:A	AS	Medium Difficulty	antibody
+5VNW_D:A	AS	Medium Difficulty	antibody
+6EY6_I:AB	AS	Medium Difficulty	antibody
+1CGI_E:I	EI	Medium Difficulty	main
+1JIW_P:I	EI	Medium Difficulty	main
+4IZ7_A:B	EI	Medium Difficulty	main
+1IJK_A:BC	ER	Medium Difficulty	main
+1M10_A:B	ER	Medium Difficulty	main
+1NW9_B:A	ER	Medium Difficulty	main
+1R6Q_A:C	ER	Medium Difficulty	main
+2NZ8_A:B	ER	Medium Difficulty	main
+2Z0E_A:B	ER	Medium Difficulty	main
+4FZA_A:B	ER	Medium Difficulty	main
+1KKL_ABC:H	ES	Medium Difficulty	main
+1ZM4_A:B	ES	Medium Difficulty	main
+4LW4_AB:C	ES	Medium Difficulty	main
+1GP2_A:BG	OG	Medium Difficulty	main
+1GRN_A:B *	OG	Medium Difficulty	main
+1HE8_B:A	OG	Medium Difficulty	main
+1I2M_A:B	OG	Medium Difficulty	main
+1K5D_AB:C	OG	Medium Difficulty	main
+1LFD_B:A	OG	Medium Difficulty	main
+1WQ1_R:G *	OG	Medium Difficulty	main
+2H7V_A:C	OG	Medium Difficulty	main
+3CPH_G:A	OG	Medium Difficulty	main
+3R9A_AC:B	OR	Medium Difficulty	main
+3S9D_B:A	OR	Medium Difficulty	main
+1B6C_A:B	OX	Medium Difficulty	main
+1FC2_C:D	OX	Medium Difficulty	main
+1IB1_AB:E	OX	Medium Difficulty	main
+1MQ8_A:B	OX	Medium Difficulty	main
+1N2C_ABCD:EF	OX	Medium Difficulty	main
+1SYX_A:B	OX	Medium Difficulty	main
+1XQS_A:C	OX	Medium Difficulty	main
+2CFH_A:C	OX	Medium Difficulty	main
+2HRK_A:B	OX	Medium Difficulty	main
+2OZA_B:A	OX	Medium Difficulty	main
+3AAA_AB:C	OX	Medium Difficulty	main
+3AAD_A:D	OX	Medium Difficulty	main
+3BX7_A:C	OX	Medium Difficulty	main
+3DAW_A:B	OX	Medium Difficulty	main
+3SZK_DE:F	OX	Medium Difficulty	main
+4JCV_ADBC:E	OX	Medium Difficulty	main
+1AHW_AB:C	AA	Rigid-body	antibody
+1DQJ_AB:C	AA	Rigid-body	antibody
+1E6J_HL:P	AA	Rigid-body	antibody
+1JPS_HL:T	AA	Rigid-body	antibody
+1MLC_AB:E	AA	Rigid-body	antibody
+1S78_DC:A	AA	Rigid-body	antibody
+1VFB_AB:C	AA	Rigid-body	antibody
+1WEJ_HL:F	AA	Rigid-body	antibody
+2FD6_HL:U	AA	Rigid-body	antibody
+2VIS_AB:C	AA	Rigid-body	antibody
+2VXT_HL:I	AA	Rigid-body	antibody
+2W9E_HL:A	AA	Rigid-body	antibody
+3EOA_LH:I	AA	Rigid-body	antibody
+3HMX_LH:AB	AA	Rigid-body	antibody
+3MJ9_HL:A	AA	Rigid-body	antibody
+3MXW_LH:A	AA	Rigid-body	antibody
+3RVW_CD:A	AA	Rigid-body	antibody
+3SE8_HL:G	AA	Rigid-body	antibody
+3U7Y_HL:G	AA	Rigid-body	antibody
+3WD5_HL:ABC	AA	Rigid-body	antibody
+4DN4_LH:M	AA	Rigid-body	antibody
+4FP8_HL:A	AA	Rigid-body	antibody
+4FQI_HL:ABEFCD	AA	Rigid-body	antibody
+4G6J_HL:A	AA	Rigid-body	antibody
+4G6M_HL:A	AA	Rigid-body	antibody
+4GXU_MN:ABEFCD	AA	Rigid-body	antibody
+4M5Z_HL:A	AA	Rigid-body	antibody
+5GRJ_HL:A	AA	Rigid-body	antibody
+5O14_HL:A	AA	Rigid-body	antibody
+5O1R_HL:A	AA	Rigid-body	antibody
+5WK3_WV:D	AA	Rigid-body	antibody
+5WUX_HL:EFG	AA	Rigid-body	antibody
+5X0T_AB:E	AA	Rigid-body	antibody
+5Y9J_HL:ABC	AA	Rigid-body	antibody
+6A77_HL:A	AA	Rigid-body	antibody
+6B0S_HL:C	AA	Rigid-body	antibody
+6BPC_EF:D	AA	Rigid-body	antibody
+6OC3_AB:F	AA	Rigid-body	antibody
+2I25_N:L	AS	Rigid-body	antibody
+4Y7M_A:C	AS	Rigid-body	antibody
+5JMO_D:B	AS	Rigid-body	antibody
+5SV3_C:D	AS	Rigid-body	antibody
+6CWG_B:A	AS	Rigid-body	antibody
+6DBG_C:B	AS	Rigid-body	antibody
+1AVX_A:B	EI	Rigid-body	main
+1AY7_A:B	EI	Rigid-body	main
+1BUH_A:B	EI	Rigid-body	main
+1BVN_P:T	EI	Rigid-body	main
+1CLV_A:I	EI	Rigid-body	main
+1D6R_A:I	EI	Rigid-body	main
+1DFJ_E:I	EI	Rigid-body	main
+1EAW_A:B	EI	Rigid-body	main
+1EZU_C:AB *	EI	Rigid-body	main
+1F34_A:B	EI	Rigid-body	main
+1FLE_E:I	EI	Rigid-body	main
+1GL1_A:I	EI	Rigid-body	main
+1GXD_A:C	EI	Rigid-body	main
+1HIA_AB:I	EI	Rigid-body	main
+1JTD_B:A	EI	Rigid-body	main
+1JTG_B:A	EI	Rigid-body	main
+1MAH_A:F	EI	Rigid-body	main
+1OPH_A:B	EI	Rigid-body	main
+1OYV_A:I	EI	Rigid-body	main
+1OYV_B:I	EI	Rigid-body	main
+1PPE_E:I	EI	Rigid-body	main
+1R0R_E:I	EI	Rigid-body	main
+1TMQ_A:B	EI	Rigid-body	main
+1UDI_E:I	EI	Rigid-body	main
+1YVB_A:I	EI	Rigid-body	main
+2ABZ_B:E	EI	Rigid-body	main
+2B42_B:A	EI	Rigid-body	main
+2J0T_A:D	EI	Rigid-body	main
+2OUL_A:B	EI	Rigid-body	main
+2SIC_E:I	EI	Rigid-body	main
+2SNI_E:I	EI	Rigid-body	main
+2UUY_A:B	EI	Rigid-body	main
+3A4S_A:D	EI	Rigid-body	main
+3SGQ_E:I	EI	Rigid-body	main
+3VLB_A:B	EI	Rigid-body	main
+4CPA_A:I	EI	Rigid-body	main
+4HX3_BD:A	EI	Rigid-body	main
+7CEI_A:B	EI	Rigid-body	main
+1F51_AB:E	ER	Rigid-body	main
+1GLA_G:F	ER	Rigid-body	main
+1JWH_CD:A	ER	Rigid-body	main
+1OC0_A:B	ER	Rigid-body	main
+1US7_A:B	ER	Rigid-body	main
+1WDW_BD:A	ER	Rigid-body	main
+2AYO_A:B	ER	Rigid-body	main
+2GAF_D:A	ER	Rigid-body	main
+2OOR_AB:C	ER	Rigid-body	main
+2YVJ_A:B	ER	Rigid-body	main
+3K75_D:B	ER	Rigid-body	main
+3LVK_AC:B	ER	Rigid-body	main
+3PC8_A:C	ER	Rigid-body	main
+1E6E_A:B	ES	Rigid-body	main
+1EWY_A:C	ES	Rigid-body	main
+1Z5Y_D:E	ES	Rigid-body	main
+2A1A_B:A	ES	Rigid-body	main
+2A9K_A:B	ES	Rigid-body	main
+2MTA_HL:A	ES	Rigid-body	main
+2O8V_A:B	ES	Rigid-body	main
+2OOB_A:B	ES	Rigid-body	main
+2PCC_A:B	ES	Rigid-body	main
+4H03_A:B	ES	Rigid-body	main
+1A2K_C:AB	OG	Rigid-body	main
+1AZS_AB:C	OG	Rigid-body	main
+1E96_A:B	OG	Rigid-body	main
+1FQJ_A:B	OG	Rigid-body	main
+1HE1_C:A	OG	Rigid-body	main
+1I4D_D:AB	OG	Rigid-body	main
+1J2J_A:B	OG	Rigid-body	main
+1Z0K_A:B	OG	Rigid-body	main
+2FJU_B:A	OG	Rigid-body	main
+2G77_A:B	OG	Rigid-body	main
+2GTP_A:D	OG	Rigid-body	main
+1GHQ_A:B	OR	Rigid-body	main
+1HCF_AB:X	OR	Rigid-body	main
+1K74_AB:DE	OR	Rigid-body	main
+1KAC_A:B	OR	Rigid-body	main
+1KTZ_A:B	OR	Rigid-body	main
+1ML0_AB:D	OR	Rigid-body	main
+1PVH_A:B	OR	Rigid-body	main
+1RV6_VW:X	OR	Rigid-body	main
+1SBB_A:B	OR	Rigid-body	main
+1T6B_X:Y	OR	Rigid-body	main
+1XU1_ABD:T	OR	Rigid-body	main
+1ZHH_A:B	OR	Rigid-body	main
+2AJF_A:E	OR	Rigid-body	main
+2HLE_A:B	OR	Rigid-body	main
+2X9A_D:C	OR	Rigid-body	main
+4M76_A:B	OR	Rigid-body	main
+1AK4_A:D	OX	Rigid-body	main
+1AKJ_AB:DE	OX	Rigid-body	main
+1EFN_B:A	OX	Rigid-body	main
+1EXB_ABDC:EGFH	OX	Rigid-body	main
+1FCC_AB:C	OX	Rigid-body	main
+1FFW_A:B	OX	Rigid-body	main
+1GCQ_B:C	OX	Rigid-body	main
+1GPW_A:B	OX	Rigid-body	main
+1H9D_A:B	OX	Rigid-body	main
+1KLU_AB:D	OX	Rigid-body	main
+1KXP_A:D	OX	Rigid-body	main
+1M27_AB:C	OX	Rigid-body	main
+1OFU_XY:A	OX	Rigid-body	main
+1QA9_A:B	OX	Rigid-body	main
+1RLB_ABCD:E	OX	Rigid-body	main
+1S1Q_A:B	OX	Rigid-body	main
+1XD3_A:B	OX	Rigid-body	main
+1ZHI_A:B	OX	Rigid-body	main
+2A5T_A:B	OX	Rigid-body	main
+2B4J_AB:C	OX	Rigid-body	main
+2BTF_A:P	OX	Rigid-body	main
+2HQS_A:H	OX	Rigid-body	main
+2VDB_A:B	OX	Rigid-body	main
+3BIW_A:E	OX	Rigid-body	main
+3BP8_AB:C	OX	Rigid-body	main
+3D5S_A:C	OX	Rigid-body	main
+3H2V_A:E	OX	Rigid-body	main
+3P57_AB:P	OX	Rigid-body	main
+3P57_CD:P	OX	Rigid-body	main
+3P57_IJ:P	OX	Rigid-body	main

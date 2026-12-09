@@ -1,0 +1,18 @@
+antigens 1055   label completed   mask surface_rep
+residues in the mask 200468
+  the five largest antigens hold 4466 of them (2.2%): A0A024V5I6 1135, P01024 957, K9N5Q8 808, P0DTC2 785, A0A2R4KP93 781
+  effective number of antigens if residues are pooled: 744.9 of 1055 (inverse Simpson index of the residue shares)
+
+  feature               per-antigen   pooled  difference  spread sd
+  rsa                        0.5767   0.5717     -0.0050     0.0800
+  cx                         0.5780   0.5757     -0.0023     0.1041
+  hse_discotope2             0.5770   0.5754     -0.0016     0.1092
+  ellipsoid_pi               0.5651   0.5557     -0.0094     0.1381
+  hse_up                     0.5687   0.5698     +0.0010     0.0906
+  emini                      0.5368   0.5407     +0.0039     0.1319
+  parker                     0.5315   0.5420     +0.0106     0.1403
+  flexibility                0.5286   0.5402     +0.0116     0.1410
+  chou_fasman_turn           0.5224   0.5372     +0.0148     0.1416
+  kolaskar_tongaonkar        0.4606   0.4568     -0.0038     0.1327
+  hse_down                   0.5268   0.5255     -0.0013     0.1140
+  bfactor_z                  0.3540   0.3897     +0.0357     0.1862
