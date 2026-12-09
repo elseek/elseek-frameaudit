@@ -14,12 +14,23 @@ appears in any of them, then collects every number asserted in prose, in the
 docstrings and comments of the package and the analysis scripts and in the
 documents, and reports the prose numbers that appear in no output.
 
-An unmatched number is a candidate, not a verdict. Three kinds of number are
-unmatched for good reasons: a number that is quoted from someone else's
-paper, a number that is part of a method rather than a result, and a number
-a document derives from two outputs by arithmetic. So the report is a list
-to read, and the numbers it does not list are the ones that need no reading,
-which is the point: it turns a document-wide reread into a short list.
+An unmatched number is a candidate, not a verdict. Several kinds of number
+are unmatched for good reasons: a page range in a citation, a parameter the
+design chose rather than a run measured, a figure rounded for a column, a
+figure a document derives from two outputs by arithmetic. So each one is
+read once and written down in `claims_accounted.tsv`, with what it is, and
+the report then holds what nobody has read yet. That file is also where a
+result no committed output carries is admitted as such, under `awaiting:`,
+naming the run that would carry it: those are listed apart and are work
+still to do, not excuses.
+
+This exits non-zero while any number is neither matched nor accounted for,
+so `tests/test_claims.py` can make reading a condition of the build. The
+comparison is by value and over committed outputs only. Both were learned:
+comparing the spelling reported thirty-one correct figures as unaccounted
+for, because a document writes 0.680 where the run wrote 0.68, and counting
+uncommitted files let a scratch table of seven thousand residues stand in
+as evidence a reviewer would never receive.
 
 What it cannot do is check a claim whose number is right and whose sentence
 is wrong. For that there is no substitute for reading, and the retracted
@@ -30,10 +41,14 @@ import ast
 import collections
 import gzip
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+#: This script's own report. It holds every number it quoted from prose, so
+#: counting it as an output would let the report silence its own findings.
+REPORT = Path(__file__).resolve().with_suffix(".txt")
 #: Numbers below this are too common to be evidence of anything.
 FLOOR = 100
 #: A decimal with at least this many places is a measurement, whatever
@@ -51,20 +66,86 @@ BIBLIOGRAPHIC = ("doi:", "doi.org", "PMID", "PMC", "AAindex", "arXiv",
 #: A bold number is a journal volume in this project's citation style, so
 #: the numbers beside it are a page range.
 VOLUME = re.compile(r"\*\*\d+\*\*")
+#: The suffixes a run writes its record in.
+OUTPUT_SUFFIXES = (".txt", ".tsv", ".json", ".jsonl")
+#: One line per number a reader has already accounted for, so that the
+#: report holds what has not been looked at rather than what has.
+ACCOUNTS = Path(__file__).resolve().parent / "claims_accounted.tsv"
+#: An account opening with this word admits the number is a result that no
+#: committed output carries. It is listed, not excused: the run that would
+#: account for it needs a cache the repository does not hold.
+AWAITING = "awaiting:"
+
+
+def tracked(*globs):
+    """The files git has, among those matching `globs`.
+
+    Restricted to tracked files on purpose. A reviewer gets what the
+    repository holds, so a number is traceable only if a committed output
+    carries it. An uncommitted file would otherwise account for a claim
+    nobody else can check: running the minimal example writes a feature
+    table of seven thousand residues beside itself, and leaving it in the
+    set let tens of thousands of values stand in as evidence.
+    """
+    want = set()
+    for pattern in globs:
+        want |= {p.resolve() for p in ROOT.glob(pattern)}
+    try:
+        listed = subprocess.run(
+            ["git", "-C", str(ROOT), "ls-files", "-z"],
+            capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return sorted(want)
+    have = {(ROOT / name).resolve()
+            for name in listed.split("\0") if name}
+    return sorted(want & have)
+
+
+def canonical(whole, frac):
+    """One number written one way, so that two spellings of it agree.
+
+    A decimal is compared by its value, not by its spelling. A document
+    writes a third place to keep a column even -- 0.680 beside 0.776 --
+    where the run that measured it wrote 0.68, and comparing the strings
+    made every such figure look unaccounted for. Trailing zeros carry no
+    value, so they are dropped from both sides.
+    """
+    if not frac:
+        return whole
+    kept = frac.rstrip("0")
+    return whole if kept == "." else whole + kept
+
+
+def every_number(text):
+    """Every number in a piece of text, by value.
+
+    What a run wrote is collected without a threshold. The thresholds
+    below say which prose numbers are worth checking, not which measured
+    ones may answer them: a claim of 0.430 is answered by an output's
+    0.43, and filtering the output side by the same rule would have
+    discarded the answer and left the claim looking unaccounted for.
+    """
+    return {canonical(whole.replace(",", ""), frac)
+            for whole, frac in NUMBER.findall(text)}
 
 
 def numbers(text):
-    """Every number in a piece of text, as it is written and normalised."""
+    """The numbers in a piece of prose that count as a claim.
+
+    A number qualifies by how it is written: at least `PLACES` decimal
+    places makes it a measurement whatever its size, and otherwise it has
+    to reach `FLOOR`. Both are then returned by value, so that a figure
+    quoted as 0.500 meets the 0.5 a run wrote.
+    """
     out = set()
     for whole, frac in NUMBER.findall(text):
         plain = whole.replace(",", "")
-        if frac:
-            out.add(plain + frac)
-            if len(frac) - 1 >= PLACES:
-                continue
-        elif len(plain) < len(str(FLOOR)) or plain in IGNORE:
+        if frac and len(frac) - 1 >= PLACES:
+            out.add(canonical(plain, frac))
             continue
-        out.add(plain)
+        if len(plain) < len(str(FLOOR)) or plain in IGNORE:
+            continue
+        out.add(canonical(plain, frac) if frac else plain)
     return out
 
 
@@ -127,44 +208,52 @@ def measured(paths):
         if path.suffix == ".gz":
             with gzip.open(path, "rt", encoding="utf-8",
                            errors="replace") as fh:
-                out |= numbers(fh.read())
+                out |= every_number(fh.read())
         else:
-            out |= numbers(path.read_text(encoding="utf-8", errors="replace"))
+            out |= every_number(
+                path.read_text(encoding="utf-8", errors="replace"))
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--outputs", type=Path, nargs="*",
-                    default=[p for p in sorted(ROOT.glob("analysis/**/*"))
-                             + sorted(ROOT.glob("data/**/*"))
-                             if p.suffix in (".txt", ".tsv", ".json",
-                                             ".jsonl")
-                             or p.suffixes[-2:] in ([".tsv", ".gz"],
-                                                    [".jsonl", ".gz"])])
-    ap.add_argument("--prose", type=Path, nargs="*",
-                    default=sorted(ROOT.glob("episieve/**/*.py"))
-                    + sorted(ROOT.glob("analysis/**/*.py"))
-                    + sorted(ROOT.glob("docs/*.md"))
-                    + sorted(ROOT.glob("data/footprints/*.md"))
-                    + [ROOT / "README.md"])
-    ap.add_argument("--quiet", action="store_true",
-                    help="counts only, without the list")
-    args = ap.parse_args()
+def accounts(path=ACCOUNTS):
+    """What each already-read number is, keyed by file and value.
 
-    known = measured(args.outputs)
-    print(f"{len(args.outputs)} output files hold {len(known)} distinct "
-          f"numbers")
-    print(f"{len(args.prose)} files of prose checked against them")
-    print(f"a number counts as a claim if it has {PLACES} or more decimal "
-          f"places, or is at least {FLOOR}")
-    print()
+    Keyed by value rather than by line so that editing a document around a
+    figure does not invalidate the account of the figure.
+    """
+    out = {}
+    if not path.exists():
+        return out
+    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = line.split("\t")
+        if len(parts) != 3:
+            raise SystemExit(f"{path.name}:{n}: expected three columns")
+        where, number, why = (s.strip() for s in parts)
+        if where == "file":
+            continue
+        out[(where, number)] = why
+    return out
 
+
+def audit(outputs, prose):
+    """The claims checked, and the ones no committed run accounts for.
+
+    Returned rather than printed so that `tests/test_claims.py` can hold the
+    count to a baseline. A number here is a sentence to read, not a defect:
+    what the test guards against is the count growing unnoticed.
+    """
+    known = measured(outputs)
+    ledger = accounts()
     unmatched = collections.defaultdict(list)
+    awaiting = collections.defaultdict(list)
     claims = 0
-    for path in args.prose:
+    used = set()
+    for path in prose:
         if not path.exists():
             continue
+        rel = str(path.resolve().relative_to(ROOT))
         chunks = (prose_of_python(path) if path.suffix == ".py"
                   else prose_of_markdown(path))
         for line, text in chunks:
@@ -176,27 +265,86 @@ def main():
                 if not got:
                     continue
                 claims += 1
-                missing = sorted(got - known)
-                if missing:
-                    unmatched[path].append((line, missing, sentence))
+                held, fresh = [], []
+                for number in sorted(got - known):
+                    why = ledger.get((rel, number))
+                    if why is None:
+                        fresh.append(number)
+                        continue
+                    used.add((rel, number))
+                    if why.startswith(AWAITING):
+                        held.append(number)
+                if fresh:
+                    unmatched[path].append((line, fresh, sentence))
+                if held:
+                    awaiting[path].append((line, held, sentence))
+    stale = sorted(set(ledger) - used)
+    return known, claims, unmatched, awaiting, stale
 
-    total = sum(len(v) for v in unmatched.values())
-    print(f"{claims} sentences assert a number; {total} of them assert one "
-          f"no run wrote")
-    if args.quiet:
-        return 0
+
+def report(heading, found):
+    """One block per file, with the sentence each number was asserted in."""
+    if not found:
+        return
+    print(f"== {heading} ==")
     print()
-    for path in sorted(unmatched, key=lambda p: str(p)):
+    for path in sorted(found, key=lambda p: str(p)):
         full = path.resolve()
         rel = full.relative_to(ROOT) if full.is_relative_to(ROOT) else path
-        print(f"== {rel} ({len(unmatched[path])}) ==")
-        for line, missing, sentence in sorted(unmatched[path]):
+        print(f"-- {rel} ({len(found[path])}) --")
+        for line, missing, sentence in sorted(found[path]):
             short = (sentence if len(sentence) <= 150
                      else sentence[:147] + "...")
             print(f"  {rel}:{line}  {' '.join(missing)}")
             print(f"    {short}")
         print()
-    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--outputs", type=Path, nargs="*",
+                    default=[p for p in tracked("analysis/**/*", "data/**/*")
+                             if p != REPORT
+                             and (p.suffix in OUTPUT_SUFFIXES
+                                  or (p.suffix == ".gz"
+                                      and p.suffixes[-2] in OUTPUT_SUFFIXES))])
+    ap.add_argument("--prose", type=Path, nargs="*",
+                    default=sorted(ROOT.glob("episieve/**/*.py"))
+                    + sorted(ROOT.glob("analysis/**/*.py"))
+                    + sorted(ROOT.glob("docs/*.md"))
+                    + sorted(ROOT.glob("data/footprints/*.md"))
+                    + [ROOT / "README.md"])
+    ap.add_argument("--quiet", action="store_true",
+                    help="counts only, without the list")
+    args = ap.parse_args()
+
+    known, claims, unmatched, awaiting, stale = audit(
+        args.outputs, args.prose)
+    print(f"{len(args.outputs)} committed output files hold {len(known)} "
+          f"distinct numbers")
+    print(f"{len(args.prose)} files of prose checked against them")
+    print(f"a number counts as a claim if it has {PLACES} or more decimal "
+          f"places, or is at least {FLOOR}")
+    print()
+
+    fresh = sum(len(v) for v in unmatched.values())
+    held = sum(len(v) for v in awaiting.values())
+    print(f"{claims} sentences assert a number")
+    print(f"{fresh} assert one that no committed output carries and that "
+          f"{ACCOUNTS.name} does not account for")
+    print(f"{held} assert one that file records as awaiting a run")
+    if stale:
+        print(f"{len(stale)} accounts no longer match any claim")
+    if not args.quiet:
+        report("no committed output carries these, and nothing accounts "
+               "for them", unmatched)
+        report("accounted for as awaiting a run", awaiting)
+        if stale:
+            print("== accounts that no longer match any claim ==")
+            for where, number in stale:
+                print(f"  {where}  {number}")
+            print()
+    return 1 if fresh else 0
 
 
 if __name__ == "__main__":

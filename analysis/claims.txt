@@ -1,32 +1,17 @@
-44 output files hold 185377 distinct numbers
+42 committed output files hold 183258 distinct numbers
 95 files of prose checked against them
 a number counts as a claim if it has 3 or more decimal places, or is at least 100
 
-1068 sentences assert a number; 57 of them assert one no run wrote
+697 sentences assert a number
+0 assert one that no committed output carries and that claims_accounted.tsv does not account for
+12 assert one that file records as awaiting a run
+== accounted for as awaiting a run ==
 
-== README.md (4) ==
-  README.md:346  0.30
-    Conservation carries the largest single weight, 0.30, and the two label sets
-  README.md:362  4000
-    epitopes, 461 residues, 4000 permutation draws each), the default shortlist is
-  README.md:368  0.30
-    The effect the design intends is absent either way: a 0.30 weight does not
-  README.md:390  0.30
-    Ranking them (199 patches, hit at Jaccard ≥ 0.30, stratified by seed position):
-
-== analysis/feat/hse_radius.py (1) ==
-  analysis/feat/hse_radius.py:1  7270
-    The published increment of +0.0037 is over 1,055 antigens, with the completed label set and the `surface_rep` stratum, and both of those live in `f...
-
-== analysis/gate/sweep.py (1) ==
+-- analysis/gate/sweep.py (1) --
   analysis/gate/sweep.py:1  11159 140194
     Over the whole set 11,159 of 140,194 contact residues (7.96%) are dropped this way.
 
-== data/footprints/README.md (1) ==
-  data/footprints/README.md:17  217.8
-    measured antibody heavy chain scores 211.1 bits and a camelid nanobody 217.8,
-
-== docs/BENCHMARK.md (19) ==
+-- docs/BENCHMARK.md (5) --
   docs/BENCHMARK.md:50  4465
     For spike, 4465 linear epitopes carry a B-cell
   docs/BENCHMARK.md:51  3317
@@ -35,80 +20,18 @@ a number counts as a claim if it has 3 or more decimal places, or is at least 10
     sequences leaves 4460, none recorded with both outcomes, and 4345 of those could
   docs/BENCHMARK.md:53  3221
     be located in the reference by exact match: 3221 positive and 1124 negative,
-  docs/BENCHMARK.md:395  0.30
-    prevalence is 0.30 and the expected average precision 0.34, so reporting a gain
-  docs/BENCHMARK.md:469  0.30
-    way.** 199 patches, a hit counted at Jaccard ≥ 0.30 against some footprint,
-  docs/BENCHMARK.md:497  0.20
-    The figures are stable across hit thresholds: at Jaccard ≥ 0.20 (91 hits) the
-  docs/BENCHMARK.md:498  0.690
-    patch score is 0.658 stratified against 0.345 for conservation and 0.690 for
-  docs/BENCHMARK.md:499  0.40
-    protrusion; at ≥ 0.40 (36 hits), 0.541 against 0.361 and 0.582.
-  docs/BENCHMARK.md:748  0.680
-    to 0.776, on HCoV-229E spike from 0.593 to 0.703, on HKU1 spike from 0.680 to
-  docs/BENCHMARK.md:753  0.430
-    adenovirus C hexon at 0.430 — the only two below 0.59, and the gate rescues
-  docs/BENCHMARK.md:760  0.680
-    one-copy entries agree at a median 0.822, two copies at 0.779, three at 0.680,
   docs/BENCHMARK.md:878  5087
     212 in the 5087 residues of the ten antigens.
-  docs/BENCHMARK.md:982  0.490
-    contact at a stratified ROC-AUC of 0.501 over the whole chain and 0.490 among
-  docs/BENCHMARK.md:1063  0.30
-    Conservation carries the largest single weight in the composite, 0.30, and
-  docs/BENCHMARK.md:1113  0.500
-    stratified, against a 0.500 null — so conservation separates the two classes
-  docs/BENCHMARK.md:1135  4000
-    Pooled over the four antigens, 40 epitopes and 461 residues, 4000 draws each:
-  docs/BENCHMARK.md:1171  0.30
-    A 0.30 weight on conservation
-  docs/BENCHMARK.md:1571  0.40
-    0.40.
 
-== docs/CHANGELOG.md (6) ==
-  docs/CHANGELOG.md:115  0.620
-    0.409 and not 0.407, and the shipped composite's unstratified figure 0.620
-  docs/CHANGELOG.md:156  0.680
-    0.776, on HCoV-229E spike from 0.593 to 0.703, on HKU1 spike from 0.680 to
-  docs/CHANGELOG.md:160  0.430
-    adenovirus C hexon (0.430).
-  docs/CHANGELOG.md:187  0.430
-    adenovirus C hexon (0.430) are the only two antigens below 0.59.
+-- docs/CHANGELOG.md (1) --
   docs/CHANGELOG.md:469  4949 5470
     unique sequences rise from 4,949 to 5,470, and no antigen is left under five
-  docs/CHANGELOG.md:495  47885
-    HPIV-3 Wash/47885/57, not bovine respirovirus 3.
 
-== docs/METHODS.md (6) ==
-  docs/METHODS.md:417  0.40
-    with patch size at *r* = −0.40 and the top decile of a 240-patch spike set
-  docs/METHODS.md:761  0.30
-    Components are combined as a weighted geometric mean (conservation 0.30,
-  docs/METHODS.md:762  0.20 0.30
-    antigenicity 0.30, accessibility 0.20, MHC promiscuity 0.20; weights
-  docs/METHODS.md:785  0.30
-    carries the largest single weight, 0.30, yet a weighted geometric mean lets an
-  docs/METHODS.md:914  0.30
-    components (199 patches, hit at Jaccard ≥ 0.30, 61 positive; stratified in
-  docs/METHODS.md:939  0.20 0.30 0.40
-    conclusion is stable across hit thresholds of 0.20, 0.30 and 0.40.
-
-== docs/OVERVIEW.md (6) ==
-  docs/OVERVIEW.md:271  0.680
-    0.593 → 0.703, HKU1 spike는 0.680 → 0.832로 올라간다. 이 표 전체는 `episieve
-  docs/OVERVIEW.md:275  0.430
-    hexon(0.430)이다. 조립이 원인이라는 가정에는 방향이 있어 검정할 수 있었다 —
+-- docs/OVERVIEW.md (1) --
   docs/OVERVIEW.md:511  4949 5470
     깊어졌고, 얕아진 것은 **0개**, 고유 서열 합계는 4,949 → 5,470, 5건 미만인
-  docs/OVERVIEW.md:583  0.620
-    0.849, CX 돌출 0.664, 접근성 0.639, 기본 패치 점수 0.620, 그리고 **보존도 단독은
-  docs/OVERVIEW.md:602  0.30
-    보존도는 복합 점수에서 단일 최대 가중치(0.30)를 갖는데, 위의 두 라벨 집합은
-  docs/OVERVIEW.md:637  0.20
-    내부 최적점 없이 단조 증가한다(0.20→0.80에서 전체 사슬 0.579→0.675). 이를
 
-== docs/feature_survey.md (4) ==
+-- docs/feature_survey.md (4) --
   docs/feature_survey.md:282  47685
     120 chains and 47,685 residues, chosen because their declared assembly holds
   docs/feature_survey.md:365  140194
@@ -117,40 +40,4 @@ a number counts as a claim if it has 3 or more decimal places, or is at least 10
     with zero exceptions in 128,159 residues, so this is a property of the
   docs/feature_survey.md:464  12537
     the curation adds 12,537 labelled residues, 65% more, and moves no feature's
-
-== episieve/acquire/uniprot.py (1) ==
-  episieve/acquire/uniprot.py:197  5988
-    UniProt paginates with an RFC-5988 Link header: <url>; rel="next".
-
-== episieve/align.py (1) ==
-  episieve/align.py:1  10915 10919
-    PNAS 89, 10915-10919.
-
-== episieve/benchmark.py (1) ==
-  episieve/benchmark.py:777  0.30
-    For thirty positives among a hundred the prevalence is 0.30 while the expectation is 0.34, so reporting a gain against the prevalence would credit ...
-
-== episieve/developability.py (1) ==
-  episieve/developability.py:1  3174 3180
-    Nucleic Acids Res. 22, 3174-3180.
-
-== episieve/escape.py (1) ==
-  episieve/escape.py:1  0.30
-    The reason is not subtle: escape mapping and this tool both aim at the exposed, protruding, immunogenic surface, and a 0.30 weight on conservation ...
-
-== episieve/glycan.py (1) ==
-  episieve/glycan.py:1  14991
-    Rep. 10, 14991.
-
-== episieve/patch.py (1) ==
-  episieve/patch.py:100  0.40
-    patches were admitted, score correlated with patch size at r = -0.40 and the
-
-== episieve/scales.py (1) ==
-  episieve/scales.py:1  5425 5432
-    Biochemistry 25, 5425-5432.
-
-== episieve/score.py (1) ==
-  episieve/score.py:84  0.490
-    modelled sequon is 0.490 on spike and 0.501 on HA, and including the penalty
 

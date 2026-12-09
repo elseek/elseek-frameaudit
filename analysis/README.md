@@ -65,8 +65,51 @@ four times with `--shards 4 --shard 0..3`, then `db5/score.py`, and
 `db5/archive.py` for the counts about the archive itself. `db5/classify.py`
 and `db5/obsolete.py` need the network and are what `db5/cif/` is for.
 
-Every script states its inputs at the top and takes its settings from the
-environment, which is how the sensitivity runs were done. Each is resumable
+## Two inputs no script here writes
+
+The `full/` arm cannot be run from a clean checkout, and the two reasons are
+recorded here rather than discovered by whoever tries.
+
+`full/build.py` reads `bench/funnel_entries.json` and takes its entry pool
+from that file's `b_literal` list. No script in this repository writes that
+file, and `b_literal` appears nowhere else in it. The name refers to the
+literal reading of the published R-factor filter, the one
+`episieve.benchset.EntryMetadata.passes(require_r_factor=False)` implements,
+so the file is the entry pool under that reading; but the step that built it
+was not committed.
+
+`full/sabdab.py` reads `abdb/sabdab_summary_all.csv`. The table above says
+that script fetches it. It does not: the script only opens it. And the
+download it would have used is no longer served. The bulk summary endpoint
+under `opig.stats.ox.ac.uk/webapps/` now answers 404 or redirects to
+`sabdab.opig.stats.ox.ac.uk`, where SAbDab2 is a single-page application and
+every path under `/sabdab/` returns the same 2 kB HTML shell rather than a
+table. So even a correct fetching script would not reproduce the summary the
+label set was built from.
+
+What follows from it, for anyone rebuilding:
+
+- The arm's outputs that are committed (`full/assembly_boundary.txt`,
+  `full/tables.md`, `full/trendtest.txt`, `full/trend.md`,
+  `full/accession_walk.json`, `full/walk_resume.txt`) are the record of the
+  run that produced the figures. They are readable; they are not rerunnable.
+- The two missing inputs are small, a JSON list of entry identifiers and an
+  18 MB CSV, so committing them is the repair, not rebuilding the 9 GB cache.
+  Until they are committed, `gate/sweep.py` cannot run either, because it
+  reads `full/entries.jsonl`, which `full/build.py` writes.
+- `analysis/claims.py` checks every number asserted in a docstring, a
+  comment or a document against the numbers the committed outputs hold, and
+  exits non-zero while any unmatched one is not written down in
+  `analysis/claims_accounted.tsv` with what it is. `tests/test_claims.py`
+  runs it with the suite, so an unread number cannot reach a draft.
+- The numbers these two inputs were supposed to account for and cannot are
+  recorded there as `awaiting:`: the peptide-assay counts for spike, the
+  surface-gate rate, the footprint residue counts, the sequence-harvest
+  totals. Twelve sentences, one cause. Whoever commits the two inputs can
+  clear them by rerunning and then deleting those lines.
+
+Every other script states its inputs at the top and takes its settings from
+the environment, which is how the sensitivity runs were done. Each is resumable
 from what is already on disk, because the walks take hours and were in fact
 interrupted.
 
@@ -74,7 +117,7 @@ interrupted.
 |---|---|
 | `full/` | the label set itself: completeness, resolution, counting units, the refusal-rate trend, and the walk for antibody-free references |
 | `feat/` | the features: the 2x2, the four surface masks, the out-of-sample incremental AUC, and the bound-against-free comparison |
-| `gate/` | the published surface gate: the threshold sweep and what the gate drops |
+| `gate/` | the published surface gate: the threshold sweep and what the gate drops. Written, never run: its input is one of the two missing above |
 | `db5/` | Docking Benchmark 5.5: the state of every unbound reference, and the bound-against-free comparison on a benchmark built by other people |
 
 The B-factor figures in `feat/score_v2.txt` and `feat/increment.txt` are

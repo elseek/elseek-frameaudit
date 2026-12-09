@@ -12,9 +12,9 @@ to be measured.
 What this script can and cannot re-derive. The published increment of
 +0.0037 is over 1,055 antigens, with the completed label set and the
 `surface_rep` stratum, and both of those live in `feat/antigens.jsonl`, which
-is built from a 9 GB coordinate cache of 7,270 entries that does not outlive
-a container. What the repository does hold is `freestrat.jsonl.gz`: for every
-antigen with an unbound reference, the shared positions in the antigen's own
+is built from a 9 GB coordinate cache that does not outlive a container.
+What the repository does hold is `freestrat.jsonl.gz`: for every antigen
+with an unbound reference, the shared positions in the antigen's own
 UniProt numbering, both label sets, and the bound and free accessibility, all
 frozen. From those positions and the two entry identifiers the coordinates
 can be fetched again and any feature recomputed, which is what happens here.

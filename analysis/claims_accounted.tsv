@@ -1,0 +1,45 @@
+# Numbers that `claims.py` reports and that have been read.
+#
+# Three columns, tab separated: the file the number is asserted in, the
+# number as the matcher normalises it, and what it is. Keyed by value and
+# not by line, so that editing the prose around a figure does not
+# invalidate the account of the figure.
+#
+# An account opening with `awaiting:` is not an excuse. It records a result
+# that no committed output carries, names the run that would carry it, and
+# says why that run cannot be made here. Those are listed separately and
+# are the work still to do. Every other account says the number is not a
+# measured result at all, or names the output it was rounded from.
+#
+# A number this file does not mention is a failure, which is the point: a
+# claim nobody has read cannot reach the manuscript unnoticed.
+file	number	account
+episieve/acquire/uniprot.py	5988	standard: RFC 5988, which defines the Link header
+episieve/align.py	10915	citation: PNAS 89, 10915-10919, first page
+episieve/align.py	10919	citation: PNAS 89, 10915-10919, last page
+episieve/developability.py	3174	citation: Nucleic Acids Res. 22, 3174-3180, first page
+episieve/developability.py	3180	citation: Nucleic Acids Res. 22, 3174-3180, last page
+episieve/glycan.py	14991	citation: Sci. Rep. 10, 14991, article number
+episieve/scales.py	5425	citation: Biochemistry 25, 5425-5432, first page
+episieve/scales.py	5432	citation: Biochemistry 25, 5425-5432, last page
+README.md	4000	design constant: ESCAPE_DRAWS in episieve/benchmark.py
+docs/BENCHMARK.md	4000	design constant: ESCAPE_DRAWS in episieve/benchmark.py
+docs/CONVENTIONS.md	4000	design constant: ESCAPE_DRAWS in episieve/benchmark.py
+docs/CHANGELOG.md	47885	identifier: part of the strain name HPIV-3 Wash/47885/57
+data/footprints/README.md	217.8	rounded in prose from 217.75 in analysis/feat/freestrat.jsonl.gz
+analysis/gate/sweep.py	11159	awaiting: analysis/gate/sweep.py, which needs work/full/entries.jsonl and work/bench/cif; the sweep has never been run and neither input survives a container
+analysis/gate/sweep.py	140194	awaiting: analysis/gate/sweep.py, as above; the same contact-residue count as docs/feature_survey.md asserts
+docs/feature_survey.md	140194	awaiting: the footprint label build, whose coordinate cache does not survive a container
+docs/feature_survey.md	128159	awaiting: the footprint label build, as above
+docs/feature_survey.md	47685	awaiting: the footprint label build, as above
+docs/feature_survey.md	12537	awaiting: the footprint label build, as above
+docs/BENCHMARK.md	4465	awaiting: the IEDB linear-epitope benchmark, whose export cache does not survive a container
+docs/BENCHMARK.md	3317	awaiting: the IEDB linear-epitope benchmark, as above
+docs/BENCHMARK.md	4460	awaiting: the IEDB linear-epitope benchmark, as above
+docs/BENCHMARK.md	4345	awaiting: the IEDB linear-epitope benchmark, as above
+docs/BENCHMARK.md	3221	awaiting: the IEDB linear-epitope benchmark, as above
+docs/BENCHMARK.md	5087	awaiting: the developability panel over the ten antigens, whose cache does not survive a container
+docs/CHANGELOG.md	4949	awaiting: the sequence harvest, whose cache does not survive a container
+docs/CHANGELOG.md	5470	awaiting: the sequence harvest, as above
+docs/OVERVIEW.md	4949	awaiting: the sequence harvest, as above
+docs/OVERVIEW.md	5470	awaiting: the sequence harvest, as above

@@ -48,26 +48,65 @@ re-measured and the document corrected, because nothing connected the
 docstring to the measurement. The corrected version now carries the counts
 from the run, and the run is named.
 
-`../analysis/claims.py` makes the connection mechanical. It collects every
-number any committed output holds, then every number asserted in a sentence
-of a docstring, a comment or a document, and reports the sentences asserting
-a number that no output holds. `../analysis/claims.txt` is its current
-output. Run it before a draft goes out, and again after.
+`../analysis/claims.py` makes the connection mechanical, and
+`tests/test_claims.py` makes it a condition of the build. The script
+collects every number any committed output holds, then every number
+asserted in a sentence of a docstring, a comment or a document, and reports
+the sentences asserting a number that no output holds and that nobody has
+yet written down. It exits non-zero while any such sentence remains, so the
+check runs with the tests rather than from memory before a draft.
 
-What its list means, from reading the current one:
+**Each unmatched number is read once and recorded in
+`../analysis/claims_accounted.tsv`, with what it is.** A number no run
+produced is not by itself a defect: a page range in a citation, a parameter
+the design chose, a figure rounded for a column are all untraceable and all
+correct. What is a defect is a number nobody has looked at. So the file
+carries one line per number -- the file it is asserted in, its value, and
+the account -- and the report then holds only what has not been read.
+Keying on the value rather than the line means editing the prose around a
+figure does not invalidate the account of the figure.
 
-- 1,068 sentences in the repository assert a number and 57 assert one no
-  committed run wrote. The 57 are a list to read, not 57 errors.
-- Most are design constants rather than results: the composite's 0.30
-  conservation weight, the 0.20, 0.30 and 0.40 Jaccard thresholds of the
-  patch comparison, the 4,000 permutation draws, the 0.500 null. A parameter
-  is a choice, and a choice has no run behind it.
-- The rest are the real finding, and it is a gap in the record rather than an
-  error in a number: the peptide-assay counts for spike, the assembly and
-  gate figures, and the footprint residue counts are asserted in documents
-  whose runs left no committed output, so a reader cannot trace them. Those
-  arms need their output files committed the way `analysis/db5/` and
-  `analysis/feat/` committed theirs.
+An account opening with `awaiting:` is the one kind that is not a
+resolution. It admits the number is a result that no committed output
+carries, and names the run that would carry it. Those are listed apart, and
+they are the work still to do.
+
+What the current list says:
+
+- Of the sentences in the repository that assert a number, none is unread.
+  Twelve assert a result no committed output carries, and all twelve are
+  recorded as awaiting a run. The script prints the totals; this section
+  does not repeat them, because a section that states its own count
+  changes it.
+- The twelve are a gap in the record rather than an error in a number: the
+  peptide-assay counts for spike, the surface-gate rate, the footprint
+  residue counts and the sequence-harvest totals. They share one cause.
+  Every one descends from `work/full/entries.jsonl`, and `full/build.py`
+  builds that from `bench/funnel_entries.json`, which no committed script
+  writes, so the arm cannot be run from a clean checkout at all --
+  `../analysis/README.md` records the two missing inputs. Compute is not
+  the obstacle: the set's membership is.
+- The assembly-boundary figures are not among them and were wrongly grouped
+  with them when this section was first written: 17.04%, 22.15%, 33.24% and
+  37.49% all appear in `../analysis/full/assembly_boundary.txt`, which is
+  committed, which is why `../data/footprints/limits.md` raises no flag at
+  all.
+- Design constants no longer appear. A two-place decimal below a hundred is
+  a parameter rather than a measurement -- the composite's 0.30
+  conservation weight, the Jaccard thresholds -- and the rule the script
+  documents, at least three decimal places or a value of a hundred, now
+  excludes them. The 4,000 permutation draws clear the threshold and are
+  accounted for by naming `ESCAPE_DRAWS` in `../episieve/benchmark.py`.
+- Two defects in the check itself were worth more than the list it
+  produced, and both inflated it. It compared the spelling of a decimal
+  rather than its value, so a document writing 0.680 to keep a column even
+  never met the 0.68 its run wrote: thirty-one correct figures were
+  reported as unaccounted for. And it counted every file on disk, so a
+  scratch table of seven thousand residues written by running the minimal
+  example could stand in as evidence a reviewer would never receive. The
+  comparison is now by value and the outputs are the committed ones only.
+  A count falling is not the same as a record improving, which is why both
+  are named here.
 - The check cannot catch a sentence whose number is right and whose claim is
   wrong. The `without_tail` docstring was of exactly that kind until it was
   quantified, which is the argument for quantifying a claim rather than
