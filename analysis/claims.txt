@@ -2,7 +2,7 @@
 96 files of prose checked against them
 a number counts as a claim if it has 3 or more decimal places, or is at least 100
 
-697 sentences assert a number
+703 sentences assert a number
 0 assert one that no committed output carries and that claims_accounted.tsv does not account for
 12 assert one that file records as awaiting a run
 == accounted for as awaiting a run ==

@@ -591,6 +591,71 @@ transfer to an antigen nobody has scored.
 `analysis/feat/concentrate.txt`. The per-antigen gains the last two are
 computed from are kept in `analysis/feat/increment_gains.tsv`.
 
+### The half-sphere radius: what the published value would have changed
+
+The half-sphere feature as computed is not the feature as published, and the
+gap is in one parameter. DiscoTope 2.0's Table S3 reports a per-fold optimum
+of k = 12-14 A for the upper count alone and k = 16-18 A for the combination
+its Table S2 defines, which is the quantity `hse_discotope2` implements. This
+package uses 13 A, the midpoint of the wrong row. A reviewer is entitled to
+ask whether the conclusion rests on that mistake, and the answer has to be a
+measurement rather than an argument.
+
+The measurement rebuilds the feature at 13, 16 and 18 A on the same antigens,
+the same frozen positions, the same labels and the same stratum, with one
+exact control: the accessibility column recomputed from the refetched
+coordinates has to equal the frozen one residue by residue. It does, at
+237,689 of 237,690 positions, the one exception a position the entry no longer
+maps. So the radius is the only thing that moved. That control is necessary
+and it is not the answer; it establishes what the comparison is, not what it
+says.
+
+| `hse_discotope2`, bound reading | mean increment over accessibility | 95% CI | sign test |
+|---|---|---|---|
+| 13 A, as the package computes it | +0.0031 | [-0.0020, +0.0081] | 221+/192-, p 0.17 |
+| 16 A | -0.0016 | [-0.0079, +0.0048] | 192+/223-, p 0.14 |
+| 18 A, the published radius | -0.0037 | [-0.0110, +0.0036] | 186+/228-, p 0.044 |
+
+| The drop, bound minus free, per antigen | mean | 95% CI | sign test |
+|---|---|---|---|
+| 13 A | -0.0047 | [-0.0098, +0.0004] | 183+/223-, p 0.053 |
+| 16 A | -0.0080 | [-0.0145, -0.0015] | 171+/235-, p 0.0017 |
+| 18 A | -0.0081 | [-0.0153, -0.0009] | 168+/237-, p 0.00071 |
+
+Read down the first table and the published radius does not rescue the
+feature from the bound reading; it costs it more. At 13 A the increment is
+positive and its interval covers zero. At 16 A it is negative. At 18 A it is
+more negative still, and the sign test reaches 0.05 while the interval on the
+mean does not -- the disagreement the section above explains, and here it
+cuts against the feature rather than for it.
+
+Read down the second and the comparison the argument rests on is unmoved in
+sign and strengthened in size: the drop holds its direction at every radius,
+grows from -0.0047 to -0.0081, and its p-value falls by two orders of
+magnitude. **So 13 A is the radius least favourable to the finding.**
+Reporting the main analysis there is conservative, not convenient, which is
+why it is left at 13 A with this table beside it rather than rebuilt at 18 A.
+
+Four hundred and forty antigens enter this, not the 1,122 the features were
+built for, and the reduction is availability rather than selection. The
+comparison needs two readings of one residue, so an antigen enters only if a
+structure of it without an antibody exists and the two structures share
+positions: 526 of 1,122 have such a reference, and 440 of those share enough
+of it. Both conditions are about what the PDB holds, neither was evaluated
+against any feature's performance, and the walk that found the references ran
+before any radius was computed, taking the first antibody-free entry within
+fifty candidates by a fixed ranking. The 86 antigens with a reference but too
+little overlap are itemised in *What the bound state was worth, measured*
+below. Each row falls further, to 415 and 406, where a reading has fewer than
+five labelled or twenty unlabelled residues in the stratum for its own AUC to
+be a measurement; that threshold is a property of the labels, is applied
+identically at every radius, and so leaves the three rows of a reading on one
+set of antigens and comparable with each other.
+
+*From* `analysis/feat/hse_radius.py`, tabulated in
+`analysis/feat/hse_radius.txt`, with the same sensitivity on Docking
+Benchmark 5.5 in `analysis/db5/hse_radius.txt`.
+
 ## Changing only the coordinates changes the answer thirty-two fold
 
 This result is about the design of the field's benchmarks and not about any

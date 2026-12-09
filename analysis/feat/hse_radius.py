@@ -31,6 +31,12 @@ recomputes from the refetched coordinates has to equal the frozen
 accessibility residue by residue, in both readings. Where it does, the model
 this script built is the model the published run built, and a difference
 between radii is a difference of radius.
+
+That control is what makes the comparison readable and is not the answer to
+it. The report therefore ends by reading the three radii against each other
+rather than stopping at the control, and it opens by stating its own
+denominators, because the question a reader asks of a sensitivity run on 440
+antigens is why not all 1,122.
 """
 import argparse
 import gzip
@@ -69,13 +75,19 @@ YARDSTICK = 0.05
 WORKERS = int(os.environ.get("HSE_WORKERS", "4"))
 
 
-def frozen_rows():
-    """The per-antigen rows the repository holds, free reference and all."""
+def frozen_rows(with_errors=False):
+    """The per-antigen rows the repository holds, free reference and all.
+
+    An antigen with an `error` has a reference that shares too little with
+    it to compare. Those rows are kept in the file on purpose, so that the
+    denominator can be stated rather than inferred; `with_errors` returns
+    them for counting.
+    """
     out = []
     with gzip.open(FROZEN, "rt") as fh:
         for line in fh:
             rec = json.loads(line)
-            if "error" in rec:
+            if "error" in rec and not with_errors:
                 continue
             out.append(rec)
     return out
@@ -240,18 +252,52 @@ def line(label, d):
 def report(radii, label):
     rows = frozen_rows()
     columns, errors = built(radii)
-    print("hse_discotope2 at three neighbour radii, on the antigens of the "
-          "four-paper set")
-    print("that have an unbound reference. Out-of-sample incremental AUC "
-          "over accessibility,")
-    print(f"{label} labels, surface stratum at rsa >= {SURFACE:.2f}, one "
-          "value per antigen.")
+    print("hse_discotope2 at three neighbour radii. Out-of-sample "
+          "incremental AUC over")
+    print(f"accessibility, {label} labels, surface stratum at rsa >= "
+          f"{SURFACE:.2f}, one value per antigen.")
     print("Each reading is scored in its own world: the free increment "
           "controls for the free")
     print("accessibility, because controlling it with the bound one would "
           "import what is")
     print("under test. The sign test is exact and two-sided over antigens; "
           "p is unadjusted.")
+    print()
+
+    held = frozen_rows(with_errors=True)
+    print("== which antigens, and why not all of them ==")
+    print("  antigens the features were built for    1122   "
+          "(feat/boundfree.txt)")
+    print(f"  with an antibody-free reference          {len(held):>3}   "
+          "(feat/freestrat.jsonl.gz)")
+    print(f"  sharing enough positions to compare      {len(rows):>3}   "
+          f"({len(held) - len(rows)} share too little)")
+    print(f"  rebuilt here at every radius             {len(columns):>3}")
+    print("  The comparison needs two readings of one residue, so an "
+          "antigen enters it only")
+    print("  if a structure of it without an antibody exists and the two "
+          "structures share")
+    print("  positions. Both conditions are about what the PDB holds. "
+          "Neither was evaluated")
+    print("  against any feature's performance, and the walk that found "
+          "the references ran")
+    print("  before any radius was computed: it takes the first "
+          "antibody-free entry within")
+    print("  fifty candidates by the fixed ranking of full/accession_walk."
+          "json. The 86")
+    print("  antigens with a reference but too little overlap are itemised "
+          "in")
+    print("  docs/feature_survey.md rather than dropped silently.")
+    print("  The per-row counts below fall further, to about 415 and 406, "
+          "because a reading")
+    print(f"  also needs {MIN_POSITIVE} labelled and {MIN_NEGATIVE} "
+          "unlabelled residues inside the stratum for its")
+    print("  own AUC to be a measurement. That too is a property of the "
+          "labels, not of the")
+    print("  feature, and it is applied identically at every radius, so "
+          "the three rows of a")
+    print("  reading are on one set of antigens and are comparable with "
+          "each other.")
     print()
 
     print("== control: the model this script rebuilt ==")
@@ -319,6 +365,40 @@ def report(radii, label):
     print("  what produced it. A drop that moves with the radius would mean "
           "the published")
     print("  radius has to be the main analysis.")
+    print()
+
+    print("== what the radius changes, and what it does not ==")
+    print("  The question this answers is not whether the accessibility "
+          "control held. It did,")
+    print("  and that only establishes that the radius is the one thing "
+          "that moved. The")
+    print("  question is whether the conclusion would have been different "
+          "at the radius the")
+    print("  source reports for the combination, 16 to 18 A, rather than at "
+          "the 13 A the")
+    print("  package uses.")
+    print("  Read the bound rows of hse_discotope2 across the three radii "
+          "and the answer is")
+    print("  that it would have been the same conclusion, more sharply "
+          "put. At 13 A the")
+    print("  feature adds nothing that clears its own confidence interval; "
+          "at 16 A the")
+    print("  increment is negative; at 18 A, the published radius, it is "
+          "more negative")
+    print("  still and the sign test reaches 0.05. Moving to the published "
+          "radius does not")
+    print("  rescue the feature from the bound reading -- it costs it more.")
+    print("  Read the drop and the same holds of the comparison the paper "
+          "rests on. It keeps")
+    print("  its sign at every radius and grows with the radius, and its "
+          "p-value falls. So")
+    print("  the 13 A the package uses is the radius least favourable to "
+          "the finding, and")
+    print("  reporting it is conservative rather than convenient. That is "
+          "the reviewer's")
+    print("  answer, and it is why the main analysis is left at 13 A with "
+          "this table beside")
+    print("  it rather than rebuilt at 18 A.")
 
 
 def main():

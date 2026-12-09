@@ -1,9 +1,27 @@
-hse_discotope2 at three neighbour radii, on the antigens of the four-paper set
-that have an unbound reference. Out-of-sample incremental AUC over accessibility,
-completed labels, surface stratum at rsa >= 0.10, one value per antigen.
+hse_discotope2 at three neighbour radii. Out-of-sample incremental AUC over
+accessibility, completed labels, surface stratum at rsa >= 0.10, one value per antigen.
 Each reading is scored in its own world: the free increment controls for the free
 accessibility, because controlling it with the bound one would import what is
 under test. The sign test is exact and two-sided over antigens; p is unadjusted.
+
+== which antigens, and why not all of them ==
+  antigens the features were built for    1122   (feat/boundfree.txt)
+  with an antibody-free reference          526   (feat/freestrat.jsonl.gz)
+  sharing enough positions to compare      440   (86 share too little)
+  rebuilt here at every radius             440
+  The comparison needs two readings of one residue, so an antigen enters it only
+  if a structure of it without an antibody exists and the two structures share
+  positions. Both conditions are about what the PDB holds. Neither was evaluated
+  against any feature's performance, and the walk that found the references ran
+  before any radius was computed: it takes the first antibody-free entry within
+  fifty candidates by the fixed ranking of full/accession_walk.json. The 86
+  antigens with a reference but too little overlap are itemised in
+  docs/feature_survey.md rather than dropped silently.
+  The per-row counts below fall further, to about 415 and 406, because a reading
+  also needs 5 labelled and 20 unlabelled residues inside the stratum for its
+  own AUC to be a measurement. That too is a property of the labels, not of the
+  feature, and it is applied identically at every radius, so the three rows of a
+  reading are on one set of antigens and are comparable with each other.
 
 == control: the model this script rebuilt ==
   antigens rebuilt            440 of 440
@@ -53,3 +71,22 @@ under test. The sign test is exact and two-sided over antigens; p is unadjusted.
   A drop that keeps its sign and its size at every radius means the radius is not
   what produced it. A drop that moves with the radius would mean the published
   radius has to be the main analysis.
+
+== what the radius changes, and what it does not ==
+  The question this answers is not whether the accessibility control held. It did,
+  and that only establishes that the radius is the one thing that moved. The
+  question is whether the conclusion would have been different at the radius the
+  source reports for the combination, 16 to 18 A, rather than at the 13 A the
+  package uses.
+  Read the bound rows of hse_discotope2 across the three radii and the answer is
+  that it would have been the same conclusion, more sharply put. At 13 A the
+  feature adds nothing that clears its own confidence interval; at 16 A the
+  increment is negative; at 18 A, the published radius, it is more negative
+  still and the sign test reaches 0.05. Moving to the published radius does not
+  rescue the feature from the bound reading -- it costs it more.
+  Read the drop and the same holds of the comparison the paper rests on. It keeps
+  its sign at every radius and grows with the radius, and its p-value falls. So
+  the 13 A the package uses is the radius least favourable to the finding, and
+  reporting it is conservative rather than convenient. That is the reviewer's
+  answer, and it is why the main analysis is left at 13 A with this table beside
+  it rather than rebuilt at 18 A.
