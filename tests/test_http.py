@@ -111,13 +111,15 @@ def test_the_user_agent_identifies_the_tool_and_nothing_else():
     assert "@" not in agent
 
 
-def test_the_entrez_contact_is_a_placeholder_not_a_person():
-    # NCBI asks automated clients to identify themselves. It is identified as
-    # the tool, at an address that reaches no one, because whoever is running
-    # it is not NCBI's business.
+def test_the_entrez_contact_is_an_organisation_not_a_person():
+    # NCBI asks automated clients to identify themselves and wants an address
+    # it can reach if a run misbehaves, so the tool gives its maintainer's
+    # role address. What it must never give is the address of whoever happens
+    # to be running it, which is not NCBI's business.
     params = ncbi._common_params(None)
     assert params["tool"] == "episieve"
-    assert params["email"].endswith("@users.noreply.github.com")
+    assert params["email"] == "contact@elseek.bio"
+    assert not params["email"].startswith(("k.lee@", "kwangkook"))
     assert "api_key" not in params
 
 

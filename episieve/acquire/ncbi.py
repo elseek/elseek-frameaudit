@@ -29,7 +29,10 @@ EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 
 
 def _common_params(api_key: Optional[str]) -> dict:
-    params = {"tool": "episieve", "email": "episieve@users.noreply.github.com"}
+    # NCBI asks an automated client for an address it can reach if a run
+    # misbehaves, so this is the maintaining organisation's role address
+    # and not the person running the tool, whose address is not sent.
+    params = {"tool": "episieve", "email": "contact@elseek.bio"}
     key = api_key or os.environ.get("NCBI_API_KEY")
     if key:
         params["api_key"] = key
