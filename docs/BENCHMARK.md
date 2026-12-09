@@ -1291,7 +1291,7 @@ studies can be compared on one benchmark.
 The archive holds 1,084 coordinate files for 271 cases, of which the published
 5.5 table lists 257. Only the 257 listed cases are used. Of the 472 reference
 entries behind them, 430 are X-ray and 42 are NMR structures; 55 were released
-before 1996. Every count in this section and the next comes from
+before 1996. Every count in this section comes from
 `../analysis/db5/archive.py` and can be regenerated from the archive.
 
 Chain identifiers are not shared between a case's two files. `1AHW_r_b` names
@@ -1304,68 +1304,19 @@ modelled residues against reference chains of 241 and 1, and ranking by fraction
 gives the single residue a perfect score and lets it claim the long chain's
 partner.
 
-### Three defects in the distributed archive, and what each one breaks
-
-The archive has been maintained for two decades and this measurement is
-possible only because it exists. Three of its properties nonetheless change
-what a standard parser returns, and each one breaks a different calculation
-without raising an error. They are reported here as results, each with a
-statement of what it breaks and a way to reproduce it.
-
-**The element columns are occupied by a footnote number.** Eighty-two of the
-1,084 coordinate files are in the format the PDB used before 1996, which puts
-the entry identifier in columns 73 to 76 and a footnote number in columns 77
-and 78 — the two columns the format that replaced it gives to the element
-symbol. *This breaks every calculation that needs an atomic radius:
-solvent-accessible surface, relative accessibility, protrusion, half-sphere
-exposure. It breaks them with no error and no warning.* In eighty-one of the
-eighty-two files what stands in those columns is never a valid element symbol
-— a footnote number, or a bare letter such as `A` or `X` — so Biopython rejects
-it, falls back on the atom name, and gets the right answer. In `1VFB_l_u.pdb`
-the footnote field of one record group reads `H`, which is a valid symbol,
-so it is taken at face value and the eight atoms of ASN 103 of that lysozyme
-are all typed hydrogen. The parser emits a warning for each of the 992 atoms it
-corrects and none for the eight it gets wrong. Dropping hydrogens then leaves a
-residue with no atoms, which has no accessibility and nothing to compute one
-from; keeping them gives eight heavy atoms the hydrogen radius. To reproduce,
-on the file as distributed:
-
-```python
-from Bio.PDB import PDBParser
-s = PDBParser(QUIET=True).get_structure("x", "1VFB_l_u.pdb")
-[(a.get_parent().get_resname(), a.get_parent().id[1], a.get_id())
- for a in s.get_atoms() if a.element == "H"]
-# eight atoms, all of ASN 103, in a lysozyme that holds no hydrogen
-```
-
-The loader here blanks columns 73 to 80 of every file, so all 1,084 take the
-atom-name route and no file is a special case. Fifty-five of the 472 reference
-entries were released before 1996, so the hazard is a property of the era the
-benchmark reaches back into rather than of its curation.
-
-**Forty-seven chains carry no spread of temperature factors.** Of the 1,429
-chains in the archive, 47 hold a single value throughout the CA
-temperature-factor column, 37 of them 0.00, and 40 of the 47 are in unbound
-files. *This breaks `bfactor_z` outright, because a within-chain z score needs a
-spread.* A within-chain normalisation of the kind the published B-factor
-features use returns either a constant zero or a division by zero on such a
-chain, and nothing in the file announces it: any B-factor feature computed on
-this benchmark computed a zero for those chains unless its author checked.
-Here they leave that one comparison and stay in every other, which is why
-`bfactor_z` below is measured on 177 cases where the other ten features have
-180. The 42 NMR entries among the references have no crystallographic
-displacement parameter at all.
-
-**The case set does not match the documentation.** The archive distributes
-files for 271 cases and the published 5.5 table lists 257. The difference is
-the former `AB` category, antibody-antigen complexes without unbound
-antibodies, removed along with 1BVK and 1BGX; the files of all fourteen retired
-cases are still distributed. *This breaks no calculation, but a case set
-assembled by reading the directory is 5% larger than the one the documentation
-describes, and the extra cases belong to a category the benchmark withdrew.*
-Little weight is put on it: the table's own revision note records the removal,
-so a reader who consults the table is not misled, and only one who takes the
-directory for the benchmark is.
+**Why `bfactor_z` is measured on 177 cases and the other ten on 180.** A
+within-chain z score of the temperature factor needs the factors within a
+chain to differ. Of the 1,429 chains in the archive, 47 hold a single value
+throughout the CA temperature-factor column, 37 of them 0.00, and 40 of the 47
+are in unbound files; the 42 NMR entries among the 472 references carry no
+crystallographic displacement parameter at all. On such a chain a within-chain
+normalisation of the kind the published B-factor features use returns a
+constant zero or divides by zero, so the quantity is undefined rather than
+small, and nothing in the file announces it. The three cases those chains fall
+in are dropped from that one comparison and kept in every other, which is the
+whole of the difference between the two denominators. The choice is to drop
+them rather than to substitute a zero, because a zero is a value the feature
+did not measure.
 
 ### A check on the labels before anything is concluded from them
 
@@ -1648,6 +1599,24 @@ measurement of escape risk. Three biases run through it: annotations exist where
 people looked, an unannotated position is almost always an untested one, and the
 records pooled here are the positives, so a variant that abolished binding is
 counted the same way as one that merely altered it.
+
+Three properties of the distributed benchmark archive remain, and each is
+smaller than it first looked. Reading all 1,084 coordinate files twice, once as
+distributed and once with columns 73 to 80 blanked, and comparing the element
+assigned to each of the 2,301,348 atoms the two readings share, the pre-1996
+footnote field resolves to an element and contradicts the atom name in two
+files only, costing 16 atoms of 3 standard residues, so the hazard is real and
+the loader's blanking of those columns absorbs it. The archive distributes
+files for 271 cases where the published 5.5 table lists 257, the difference
+being the fourteen cases of the withdrawn `AB` category whose files are still
+served, so a case set assembled by reading the directory is 5% larger than the
+one the documentation describes. Two of the 472 reference entries, 1ERK and
+4ZAI, are obsolete, and the temperature-factor test above shows that neither
+successor is the refinement the benchmark used, so both sides are excluded and
+named rather than repaired. None of the three changes a number reported here,
+and they are recorded because each would change one silently in a pipeline
+that did not check: every count comes from `../analysis/db5/archive.py` and can
+be regenerated from the archive.
 
 The contact benchmark now rests on **one** antigen. SARS-CoV-2 spike supports it
 well; after the provenance filter, no other catalogued antigen does — influenza
