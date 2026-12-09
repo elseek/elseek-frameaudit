@@ -813,7 +813,11 @@ def ellipsoid_protrusion(coords: np.ndarray,
 # (doi:10.1093/bioinformatics/btn199) brought the measure into epitope
 # prediction and DiscoTope 2.0 (doi:10.1371/journal.pcbi.1002829) adopted it as
 # a surface measure, combining the two counts in its Table S2 as
-# HSE = -0.5*UHS - 0.25*DHS. DiscoTope 2.0's per-fold radius was 12 to 14 A.
+# HSE = -0.5*UHS - 0.25*DHS. 13 A is the midpoint of the per-fold optimum
+# their Table S3 reports for the upper half-sphere count alone, k = 12 to 14 A;
+# for the combination above the same table reports k = 16 to 18 A, so this
+# radius is at the lower end of what they used and is stated rather than
+# tuned.
 HSE_RADIUS = 13.0
 
 

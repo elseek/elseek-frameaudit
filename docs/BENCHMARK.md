@@ -2,9 +2,10 @@
 
 Kwangkook Lee
 
-Blythe & Flower (2005) benchmarked 484 combinations of the classical linear
-B-cell propensity scales and found them to perform at an area under the ROC
-curve close to 0.5. Any claim that a screen improves on them therefore has to
+Blythe & Flower (2005) assessed 484 classical linear B-cell propensity
+scales, over more than a million combinations of scale and plotting parameter,
+and found that the best of them performed "only marginally better than
+random". Any claim that a screen improves on them therefore has to
 be measured. This document records how EpiSieve is measured, what the
 measurement supports, the four places where it returned a negative result that
 changed the software, and the five defects in its own inputs that checking
@@ -870,7 +871,7 @@ a peptide shorter than eighty residues, rather than as a pass. Goodman et al.
 ### The candidate set is biased towards chemically fragile peptides
 
 Thirty-four of 57 candidates carry at least one high-severity liability motif
-from the Chomicz et al. (2024) table, 7 more reach only medium and 4 only low;
+from the Satława et al. (2024) table, 7 more reach only medium and 4 only low;
 12 are clean at every grade. Measured per residue against the rate over the
 whole antigen and pooled over the panel, the candidate set is enriched
 1.75-fold in high-severity motifs — 50 hits in 686 candidate residues against
@@ -1406,9 +1407,10 @@ excluded in advance, 180 cases.
 | `hse_discotope2` | -0.0113 | -0.0093 | -0.0020 | -0.0036, -0.0003 | -3.9% | 72/108 | 0.08 |
 
 "Of gap" is the drop as a percentage of 0.05 of AUC, the measured distance
-between the first- and second-placed predictor over twelve antigen-antibody
-pairs in Rahman et al. (2016). That scale is theirs and published; no threshold
-of ours is used.
+between the best-discriminating algorithm and the next best in Rahman et al.
+(2016): "AUC = 0.75 for IUPred-L", "highly significantly better than Bepipred
+(AUC = 0.70), the next-best algorithm". That scale is theirs and published; no
+threshold of ours is used.
 
 The denominators are not the same for every row, and the difference is the
 constant-B chains above. `bfactor_z` is measured on 177 of the 180 cases, 328
@@ -1659,10 +1661,10 @@ in full so that its stability can be judged rather than taken on trust.
 Blythe, M.J. & Flower, D.R. (2005) Benchmarking B cell epitope prediction:
 underperformance of existing methods. *Protein Sci.* **14**, 246-248.
 
-Chomicz, D., Kondziela, M., Debowski, M. et al. (2024) Liability antibody
-profiling: in silico identification of chemical liability motifs in
-therapeutic peptides and antibodies. *Comput. Struct. Biotechnol. J.* (LAP
-motif table and severity tiers.)
+Satława, T., Tarkowski, M., Wróbel, S. et al. (2024) LAP: Liability Antibody
+Profiler by sequence & structural mapping of natural and therapeutic
+antibodies. *PLoS Comput. Biol.* **20**, e1011881.
+doi:10.1371/journal.pcbi.1011881 (motif table and severity tiers.)
 
 Codex Alimentarius Commission (2003) *Guideline for the Conduct of Food Safety
 Assessment of Foods Derived from Recombinant-DNA Plants.* CAC/GL 45-2003.
@@ -1676,7 +1678,7 @@ assessment of genetically modified crops - what makes sense? *Nat. Biotechnol.*
 
 Greaney, A.J., Starr, T.N., Gilchuk, P. et al. (2021a) Complete mapping of
 mutations to the SARS-CoV-2 spike receptor-binding domain that escape antibody
-recognition. *Cell Host Microbe* **29**, 44-57.
+recognition. *Cell Host Microbe* **29**, 44-57.e9.
 
 Greaney, A.J., Starr, T.N., Barnes, C.O. et al. (2021b) Mapping mutations to the
 SARS-CoV-2 RBD that escape binding by different classes of antibodies. *Nat.

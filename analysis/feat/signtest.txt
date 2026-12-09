@@ -16,8 +16,8 @@ sign test exact and two-sided over antigens, ties excluded; Holm correction acro
 
   * survives the Holm correction at the stated alpha.
   'of gap' is the mean gain as a percentage of 0.05 of AUC, the measured distance
-  between the first- and second-placed predictor in Rahman et al. 2016 (12 pairs,
-  IUPred-L 0.75 against BepiPred 0.70). It is their scale, not a threshold of ours.
+  between the best and the next-best algorithm in Rahman et al. 2016
+  (IUPred-L 0.75 against BepiPred 0.70). It is their scale, not a threshold of ours.
   features reaching half that gap: 1 (bfactor_z)
   features whose sign test survives correction: 2 (bfactor_z, cx)
   nominally significant but not after correction: 1 (hse_down)

@@ -607,12 +607,12 @@ Benchmarks and structural biology the design is held against:
 - Blythe & Flower (2005) *Protein Sci.* **14**, 246–248. Propensity scales at chance.
 - Watanabe et al. (2020) *Science* **369**, 330–333. Spike glycan sites.
 - McLellan et al. (2013) *Science* **340**, 1113–1117. Prefusion RSV F, site Ø.
-- Das et al. (2011) *PLoS Pathog.* **7**, e1002278. HA glycan accumulation.
+- Das et al. (2011) *PNAS* **108**, E1417–E1422. HA glycan accumulation.
 
 Services and resources used:
 
 - Sayers et al. (2024) *Nucleic Acids Res.* **52**, D33–D43. NCBI.
-- UniProt Consortium (2024) *Nucleic Acids Res.* **52**, D609–D617.
+- UniProt Consortium (2025) *Nucleic Acids Res.* **53**, D609–D617.
 - Katoh & Standley (2013) *Mol. Biol. Evol.* **30**, 772–780. MAFFT.
 - Madeira et al. (2024) *Nucleic Acids Res.* **52**, W521–W525. EBI Job Dispatcher.
 - Vita et al. (2019) *Nucleic Acids Res.* **47**, D339–D343. IEDB.

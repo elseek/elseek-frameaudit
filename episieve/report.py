@@ -963,7 +963,7 @@ def methods_text(cfg: RunConfig, runs: Sequence[AntigenRun]) -> str:
         enr = [x for x in enr if x == x]
         parts.append(
             "Each candidate was profiled for chemical liabilities using the "
-            "motif table and severity tiers of Chomicz et al. (2024): Asn "
+            "motif table and severity tiers of Satława et al. (2024): Asn "
             "deamidation (NG, NS at high severity; NA, NH, NN, NT at medium; "
             "SN, TN, KN at low), Asp isomerisation (DD, DG, DH, DS, DT), "
             "Asp-Pro cleavage, Thr-Ser cleavage, Met and Trp oxidation, "

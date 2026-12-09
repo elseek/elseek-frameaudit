@@ -17,7 +17,7 @@ intervals: cluster-robust on the case; sign test exact and two-sided over cases,
   hse_up                  -0.0110  -0.0093  -0.0017  [ -0.0035, +0.0002]    -3.3%    81/  99/   0   2.05e-01   1.00e+00    180    359     83968
   hse_discotope2          -0.0113  -0.0093  -0.0020  [ -0.0036, -0.0003]    -3.9%    72/ 108/   0   8.90e-03   8.01e-02    180    359     83968
   'of gap' is the drop as a percentage of 0.05 of AUC, the measured distance between the
-  first- and second-placed predictor over twelve pairs in Rahman et al. 2016. Their scale,
+  best-discriminating algorithm and the next best in Rahman et al. 2016. Their scale,
   not a threshold of ours. * survives the Holm correction at alpha 0.05.
   Denominators differ by feature: a chain whose B column holds one value throughout
   yields no within-chain z score, so `bfactor_z` is measured on fewer cases than the rest.
@@ -36,7 +36,7 @@ intervals: cluster-robust on the case; sign test exact and two-sided over cases,
   hse_up                  -0.0139  -0.0120  -0.0019  [ -0.0041, +0.0002]    -3.8%    81/  99/   0   2.05e-01   1.00e+00    180    359     83968
   hse_discotope2          -0.0160  -0.0138  -0.0022  [ -0.0043, -0.0001]    -4.4%    76/ 104/   0   4.39e-02   3.95e-01    180    359     83968
   'of gap' is the drop as a percentage of 0.05 of AUC, the measured distance between the
-  first- and second-placed predictor over twelve pairs in Rahman et al. 2016. Their scale,
+  best-discriminating algorithm and the next best in Rahman et al. 2016. Their scale,
   not a threshold of ours. * survives the Holm correction at alpha 0.05.
   Denominators differ by feature: a chain whose B column holds one value throughout
   yields no within-chain z score, so `bfactor_z` is measured on fewer cases than the rest.

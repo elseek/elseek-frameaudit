@@ -18,7 +18,7 @@ with the antigen it came from*, which is a question these data can answer.
 Chemical liabilities
 --------------------
 The motif table is taken unchanged from the Liability Antibody Profiler
-(Chomicz et al. 2024), which collects the motifs and their severity tiers from
+(Satława et al. 2024), which collects the motifs and their severity tiers from
 the primary degradation literature and, importantly, reports that about 60 % of
 motif hits in clinical-stage antibodies are not modified under pH stress. A
 motif is therefore a place to look, not a defect. Severity is reproduced as
@@ -49,7 +49,7 @@ References
 Bjellqvist, B. et al. (1993) The focusing positions of polypeptides in
     immobilized pH gradients can be predicted from their amino acid sequences.
     Electrophoresis 14, 1023-1031.
-Chomicz, D. et al. (2024) LAP: Liability Antibody Profiler by sequence and
+Satława, T. et al. (2024) LAP: Liability Antibody Profiler by sequence and
     structural mapping of natural and therapeutic antibodies. PLoS Comput.
     Biol. 20, e1011881.
 Kyte, J. & Doolittle, R.F. (1982) A simple method for displaying the

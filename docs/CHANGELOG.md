@@ -6,6 +6,58 @@ cited here are reproduced in full in `docs/BENCHMARK.md`.
 
 ## 0.3.0
 
+### Every citation in the repository was looked up, and six were wrong
+
+Each DOI, bibliographic entry and number attributed to a source was resolved
+one by one, against PubMed, Europe PMC and, where a publisher serves no full
+text, the cited paper's own supplementary files or another paper's reference
+list. Thirty DOIs resolve to the work the text claims. Six citations did not,
+and each is corrected from the lookup rather than from memory.
+
+- **The Liability Antibody Profiler was cited to an author, a title and a
+  journal it does not have.** The reference read "Chomicz, D., Kondziela, M.,
+  Debowski, M. et al. (2024) Liability antibody profiling: in silico
+  identification of chemical liability motifs in therapeutic peptides and
+  antibodies. *Comput. Struct. Biotechnol. J.*". No such title exists in
+  PubMed or Europe PMC. The paper is Satława, T., Tarkowski, M., Wróbel, S.
+  et al. (2024) *PLoS Comput. Biol.* **20**, e1011881,
+  doi:10.1371/journal.pcbi.1011881. Its Table 1 does carry the motifs and the
+  three severity tiers this tool reproduces — N[GS] high, N[AHNT] medium,
+  [STK]N low, DP, D[DGHST], N[^P][ST], NP, TS, W, M — so what the code does was
+  right and only the attribution was wrong.
+- **Das et al. (2011), "Fitness costs limit influenza A virus hemagglutinin
+  glycosylation as an immune evasion strategy", was cited as *PLoS Pathog.*
+  **7**, e1002278.** Those coordinates belong to an unrelated paper on herpes
+  simplex virus ICP4 and neovascularisation. The paper is *Proc. Natl. Acad.
+  Sci. USA* **108**, E1417–E1422, doi:10.1073/pnas.1108754108.
+- **Das et al., "Glycosylation focuses sequence variation in the influenza A
+  virus H1 hemagglutinin globular domain", was dated 2011.** It is 2010,
+  *PLoS Pathog.* **6**, e1001211, doi:10.1371/journal.ppat.1001211.
+- **The UniProt Consortium was cited as (2024) *Nucleic Acids Res.* **52**,
+  D609–D617.** Pages D609–D617 are volume **53** (2025).
+- **The half-sphere radius was sourced from the wrong row of DiscoTope 2.0's
+  table.** Its Table S2 defines the combination this feature computes,
+  HSE = -0.5·UHS - 0.25·DHS, and 13 Å was taken from "DiscoTope 2.0's per-fold
+  radius, 12 to 14 Å". In their Table S3 that range is the per-fold optimum for
+  the upper half-sphere count alone; for the combination itself they report
+  k = 16 to 18 Å. The radius is unchanged, because changing it would change a
+  completed measurement, and is now stated as what it is: the midpoint of their
+  UHS range, at the lower end of what they used for the combination.
+- **Blythe & Flower were said to have benchmarked "484 combinations".** They
+  assessed 484 propensity scales over more than a million combinations of scale
+  and plotting parameter, and report that the best performed "only marginally
+  better than random" rather than giving an AUC.
+
+Four further corrections are smaller. The yardstick taken from Rahman et al.
+2016 was glossed as the gap "over twelve antigen-antibody pairs"; the quoted
+figures are verbatim in that paper, but no such count is, so the gloss is gone
+and the quotation stands on its own. Lo Conte et al.'s interface area is now
+given in their units, 1,600 ± 400 Å² buried in total over 52 of their 75
+complexes. Three titles truncated at a colon are restored in full. SEMA's
+feature set was attributed to "SEMA" where it is version 1.0's, and the method
+had no citation at all; both are fixed.
+
+
 ### Exposure for antigens with no structure of their own
 
 - A transfer tier reads exposure from a curated close relative when nothing is

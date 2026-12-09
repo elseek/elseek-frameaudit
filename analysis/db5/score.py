@@ -56,10 +56,10 @@ TESTED = tuple(f for f in FEATURES if f != "rsa")
 PAIRS = (("bound_single", "free_single"),
          ("bound_component", "free_assembly"))
 BASE = "rsa"
-#: The measured distance between the first- and second-placed predictor over
-#: twelve antigen-antibody pairs in Rahman et al. 2016
-#: (doi:10.1074/jbc.M116.729020), 0.75 against 0.70. An external scale, not a
-#: threshold of ours.
+#: The measured distance between the best-discriminating algorithm and the
+#: next best in Rahman et al. 2016 (doi:10.1074/jbc.M116.729020), 0.75 for
+#: IUPred-L against 0.70 for BepiPred. An external scale, not a threshold of
+#: ours.
 YARDSTICK = 0.05
 ALPHA = 0.05
 DIFFICULTY = ("Rigid-body", "Medium Difficulty", "Difficult")
@@ -480,7 +480,7 @@ def report(rows, srows, sides):
                   f"{c['cases']:7d}{c['sides']:7d}{c['residues']:10d}")
         print("  'of gap' is the drop as a percentage of 0.05 of AUC, the "
               "measured distance between the")
-        print("  first- and second-placed predictor over twelve pairs in "
+        print("  best-discriminating algorithm and the next best in "
               "Rahman et al. 2016. Their scale,")
         print("  not a threshold of ours. * survives the Holm correction "
               f"at alpha {ALPHA}.")

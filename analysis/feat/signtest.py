@@ -19,12 +19,13 @@ assumption, which these features do not satisfy.
 What counts as a small gain is not decided here. An earlier draft called
 0.01 of AUC the line, which is a number of our own and settles the question
 by assuming it. The scale used instead is external and published: in Rahman
-et al. 2016 (doi:10.1074/jbc.M116.729020), over twelve antigen-antibody
-pairs, the first-placed predictor and the second were separated by 0.05 of
-AUC, 0.75 against 0.70. That is what one method beating another looked like
-in the literature these features come from, so each gain is also reported as
-a percentage of it. A feature worth 2% of the gap between first and second
-place is not a feature a user would notice.
+et al. 2016 (doi:10.1074/jbc.M116.729020) the best-discriminating algorithm
+and the next best were separated by 0.05 of AUC, "AUC = 0.75 for IUPred-L"
+against "Bepipred (AUC = 0.70), the next-best algorithm". That is what one
+method beating another looked like in the literature these features come
+from, so each gain is also reported as a percentage of it. A feature worth 2%
+of the gap between the best and the next best is not a feature a user would
+notice.
 """
 import math
 import os
@@ -40,7 +41,7 @@ from episieve.featscore import binom_two_sided, holm      # noqa: E402
 IN = Path(sys.argv[1]) if len(sys.argv) > 1 else \
     Path(__file__).with_name("increment_gains.tsv")
 ALPHA = float(os.environ.get("ST_ALPHA", "0.05"))
-#: The gap between the first- and second-placed predictor in Rahman et al.
+#: The gap between the best and the next-best algorithm in Rahman et al.
 #: 2016, in AUC. An external yardstick, not a threshold of ours.
 YARDSTICK = 0.05
 
@@ -97,9 +98,9 @@ def main():
     print("  * survives the Holm correction at the stated alpha.")
     print(f"  'of gap' is the mean gain as a percentage of {YARDSTICK:.2f} of "
           f"AUC, the measured distance")
-    print("  between the first- and second-placed predictor in Rahman et al. "
-          "2016 (12 pairs,")
-    print("  IUPred-L 0.75 against BepiPred 0.70). It is their scale, not a "
+    print("  between the best and the next-best algorithm in Rahman et al. "
+          "2016")
+    print("  (IUPred-L 0.75 against BepiPred 0.70). It is their scale, not a "
           "threshold of ours.")
     big = [r for r in rows if abs(r["mean"]) >= YARDSTICK / 2]
     print(f"  features reaching half that gap: "

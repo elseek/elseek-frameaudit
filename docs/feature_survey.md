@@ -42,7 +42,7 @@ Nothing is included because it seemed plausible.
 | Relative solvent accessibility (RSA) | Shrake-Rupley SASA over heavy atoms, probe 1.40 A, 100 points, divided by the residue's maximum accessibility | Novotny et al., large-probe accessibility (doi:10.1073/pnas.83.2.226) | DiscoTope 2.0, surface measure `RSA = SA/Max(SA)` (doi:10.1371/journal.pcbi.1002829); DiscoTope-3.0, Table 1, "calculated by Shrake-Rupley" (doi:10.3389/fimmu.2024.1322712); BepiPred-3.0 (doi:10.1002/pro.4497) | Lee and Richards (doi:10.1016/0022-2836(71)90324-x); Shrake and Rupley (doi:10.1016/0022-2836(73)90011-9); maxima from Tien et al. (doi:10.1371/journal.pone.0080635) | yes, `structure.StructureTrack.rsa` |
 | Ellipsoid protrusion index (PI) | Approximate the chain as an ellipsoid; PI is the smallest ellipsoid percentile that leaves the residue outside, in tenths; residue centre of mass, not C-alpha | Thornton et al. (doi:10.1002/j.1460-2075.1986.tb04226.x) | ElliPro, its entire scoring basis (doi:10.1186/1471-2105-9-514) | ellipsoid from Taylor, Thornton and Turnell (doi:10.1016/0263-7855(83)80001-0); centre-of-mass modification stated in ElliPro's Methods | no, to be added |
 | CX protrusion index | Ratio of external to internal volume in a sphere around the residue | Pintar, Carugo and Pongor (doi:10.1093/bioinformatics/18.7.980) | not used by any predictor in our survey | Pintar et al., as above | yes, `structure.StructureTrack.protrusion` |
-| Half-sphere exposure (HSE) | Neighbour counts in the half-sphere around C-alpha containing the side chain (UHS) and the opposite half (DHS), reported separately and as DiscoTope 2.0's combination `-0.5*UHS - 0.25*DHS` | Hamelryck (doi:10.1002/prot.20379) | BEpro/PEPITO (doi:10.1093/bioinformatics/btn199); DiscoTope 2.0, Table S2 (doi:10.1371/journal.pcbi.1002829) | Hamelryck, as above; radius k as a swept parameter, with DiscoTope 2.0's per-fold range k = 12-14 as the reported setting | no, to be added |
+| Half-sphere exposure (HSE) | Neighbour counts in the half-sphere around C-alpha containing the side chain (UHS) and the opposite half (DHS), reported separately and as DiscoTope 2.0's combination `-0.5*UHS - 0.25*DHS` | Hamelryck (doi:10.1002/prot.20379) | BEpro/PEPITO (doi:10.1093/bioinformatics/btn199); DiscoTope 2.0, Table S2 (doi:10.1371/journal.pcbi.1002829) | Hamelryck, as above; radius k as a swept parameter, fixed at 13 A, the midpoint of the per-fold optimum DiscoTope 2.0's Table S3 reports for the upper half-sphere count alone (k = 12-14 A; for the combination itself that table reports k = 16-18 A) | no, to be added |
 | Amino acid propensity | Per-residue value from a published 20-value scale, windowed or unwindowed | Blythe and Flower's subject matter (doi:10.1110/ps.041059505) | see the scale list below | see the scale list below | yes, `episieve.scales` |
 | B-factor | Mean isotropic displacement parameter over the residue's heavy atoms, standardised within the chain | Westhof et al., segmental mobility against antigenic determinant location (doi:10.1038/311123a0) | none, see below | the deposited `_atom_site.B_iso_or_equiv` | yes, `structure.compute_tracks` |
 | Conservation | Shannon entropy of the aligned column normalised by `log2(min(20, depth))`, and the Wu-Kabat variability coefficient | - | EPSVR, one of its six attributes, "conservation score" (doi:10.1186/1471-2105-11-381) | `episieve.conservation` | yes |
@@ -79,7 +79,7 @@ ships and what a reader will expect to see compared:
 | Emini surface accessibility | Emini et al. 1985 | 10.1128/jvi.55.3.836-839.1985 |
 | Vihinen flexibility | Vihinen, Torkkila and Riikonen 1994 (AAindex VINM940101) | 10.1002/prot.340190207 |
 | Kolaskar-Tongaonkar antigenicity | Kolaskar and Tongaonkar 1990 | 10.1016/0014-5793(90)80535-q |
-| Chou-Fasman beta-turn propensity | Chou and Fasman 1978, Adv Enzymol 47:45-148 (AAindex CHOP780101) | no DOI resolved; cited by volume and page |
+| Chou-Fasman beta-turn propensity | Chou and Fasman 1978, Adv Enzymol 47:45-148 (AAindex CHOP780101) | 10.1002/9780470122921.ch2 |
 
 Two of these need a note. The flexibility table in `episieve/scales.py` was
 labelled Karplus and Schulz until it was checked against the source; it is
@@ -108,8 +108,10 @@ still cited in the introductions of structure-based predictors, ElliPro's
 among them. No predictor in our survey uses the crystallographic B-factor as
 a feature. DiscoTope-3.0's Table 1 carries the AlphaFold pLDDT in a
 comparable slot, but pLDDT is a model-confidence score rather than a
-measurement of mobility, and it exists only for predicted structures. SEMA's
-feature set is ESM-1v and ESM-IF1 embeddings and contains neither.
+measurement of mobility, and it exists only for predicted structures. SEMA 1.0's
+feature set is ESM-1v and ESM-IF1 embeddings (doi:10.3389/fimmu.2022.960985)
+and contains neither; SEMA 2.0 replaces both, as `predictor_survey.md`
+records.
 
 So B-factor enters the list as a published antigenicity claim that the field
 cites and has not put into a model. That makes it the most informative
@@ -513,8 +515,7 @@ confidence statement is there, as is the sign test, 205 of 389 at p 0.31.
 
 Effect size first, test second, and the size is judged on a published scale
 rather than on one of ours. An earlier draft called 0.01 of AUC the line,
-which settles the question by assuming it. The external scale is this: over
-twelve antigen-antibody pairs, Rahman et al. 2016
+which settles the question by assuming it. The external scale is this: Rahman et al. 2016
 (doi:10.1074/jbc.M116.729020) found disorder tendency "discriminated best of
 all algorithms tested (AUC = 0.75 for IUPred-L), highly significantly better
 than Bepipred (AUC = 0.70), the next-best algorithm". A gap of 0.05 of AUC is

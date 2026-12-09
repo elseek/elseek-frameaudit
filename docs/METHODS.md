@@ -403,8 +403,10 @@ of a real paratope directly:
 | maximum extent across the footprint | 31.0 Å | 25.8–34.6 |
 | segments in sequence | 8 | 6–10 |
 
-The search radius is the measured centroid-to-edge distance. Published
-interface areas of 700–900 Å² (Lo Conte et al. 1999) agree in other units.
+The search radius is the measured centroid-to-edge distance. It agrees in
+other units with the published interface areas: Lo Conte et al. (1999) found
+that 52 of their 75 complexes bury 1,600 ± 400 Å² in total, about 800 Å² per
+side.
 
 The size is **fixed** at the measured median rather than left to the geometry,
 for two reasons. A paratope buries a roughly constant area while a geometric
@@ -681,7 +683,7 @@ assay rather than as a vaccine.
 
 A peptide that cannot be made, or that degrades in the vial, is not a
 candidate however well it scores. Each candidate is screened for the chemical
-liability motifs tabulated by Chomicz et al. (2024) for therapeutic peptides,
+liability motifs tabulated by Satława et al. (2024) for therapeutic peptides,
 reproduced verbatim with the paper's own severity grades: asparagine
 deamidation (NG, NS high; NA, NH, NN, NT medium; SN, TN, KN low), Asp–Pro
 cleavage, aspartate isomerisation, the N-linked glycosylation sequon,
@@ -998,19 +1000,21 @@ proteins from their amino acid sequence. *Adv. Enzymol. Relat. Areas Mol. Biol.*
 **47**, 45–148.
 
 Dana, J.M., Gutmanas, A., Tyagi, N. et al. (2019) SIFTS: updated Structure
-Integration with Function, Taxonomy and Sequences resource. *Nucleic Acids Res.*
-**47**, D482–D489.
+Integration with Function, Taxonomy and Sequences resource allows 40-fold
+increase in coverage of structure-based annotations for proteins. *Nucleic Acids
+Res.* **47**, D482–D489.
 
 Das, S.R., Hensley, S.E., David, A. et al. (2011) Fitness costs limit influenza
-A virus hemagglutinin glycosylation as an immune evasion strategy. *PLoS Pathog.*
-**7**, e1002278.
+A virus hemagglutinin glycosylation as an immune evasion strategy. *Proc. Natl.
+Acad. Sci. USA* **108**, E1417–E1422.
 
 Emini, E.A., Hughes, J.V., Perlow, D.S. & Boger, J. (1985) Induction of
 hepatitis A virus-neutralizing antibody by a virus-specific synthetic peptide.
 *J. Virol.* **55**, 836–839.
 
 Gavel, Y. & von Heijne, G. (1990) Sequence differences between glycosylated and
-non-glycosylated Asn-X-Thr/Ser acceptor sites. *Protein Eng.* **3**, 433–442.
+non-glycosylated Asn-X-Thr/Ser acceptor sites: implications for protein
+engineering. *Protein Eng.* **3**, 433–442.
 
 Henikoff, S. & Henikoff, J.G. (1994) Position-based sequence weights. *J. Mol.
 Biol.* **243**, 574–578.
@@ -1033,8 +1037,9 @@ glycoprotein trimer bound to a prefusion-specific neutralizing antibody.
 *Science* **340**, 1113–1117.
 
 Parker, J.M., Guo, D. & Hodges, R.S. (1986) New hydrophilicity scale derived
-from high-performance liquid chromatography peptide retention data. *Biochemistry*
-**25**, 5425–5432.
+from high-performance liquid chromatography peptide retention data: correlation
+of predicted surface residues with antigenicity and X-ray-derived accessible
+sites. *Biochemistry* **25**, 5425–5432.
 
 Pintar, A., Carugo, O. & Pongor, S. (2002) CX, an algorithm that identifies
 protruding atoms in proteins. *Bioinformatics* **18**, 980–984.

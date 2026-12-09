@@ -39,9 +39,9 @@ Watanabe, Y., Allen, J.D., Wrapp, D., McLellan, J.S. & Crispin, M. (2020)
 Grant, O.C., Montgomery, D., Ito, K. & Woods, R.J. (2020) Analysis of the
     SARS-CoV-2 spike protein glycan shield reveals implications for immune
     recognition. Sci. Rep. 10, 14991.
-Das, S.R. et al. (2011) Glycosylation focuses sequence variation in the
-    influenza A virus H1 hemagglutinin globular domain. PLoS Pathog. 7,
-    e1002278.
+Das, S.R. et al. (2010) Glycosylation focuses sequence variation in the
+    influenza A virus H1 hemagglutinin globular domain. PLoS Pathog. 6,
+    e1001211.
 """
 
 from __future__ import annotations
@@ -86,7 +86,7 @@ SHIELD_REACH = 18.0
 # best values. The single remaining disagreement is the influenza Ca2 site,
 # reported here as unshielded against an expectation of masking; that
 # expectation comes from the glycan accumulation seen in modern H1 lineages
-# (Das et al. 2011) and does not apply to the 1934 reference strain used here,
+# (Das et al. 2010) and does not apply to the 1934 reference strain used here,
 # so the model is likely right and the expectation mis-specified.
 SHIELD_HALF_ANGLE = 120.0
 
