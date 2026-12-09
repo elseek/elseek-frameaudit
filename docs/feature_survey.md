@@ -419,25 +419,272 @@ that scores well and transfers badly is a different recommendation from one
 that scores moderately and transfers well, and neither is visible from a
 single predictor benchmark.
 
+## What each feature adds to accessibility
+
+Every feature is reported in all four cells. The full tables, with standard
+deviations, AUC-PR and every denominator, are in `../analysis/feat/cells.txt`;
+the AUC alone is set out here, because that is the figure the published claims
+are stated in and the figure this design moves.
+
+| Feature | A curated, all | B curated, surface | C completed, all | D completed, surface |
+|---|---|---|---|---|
+| rsa | 0.671 | 0.579 | 0.671 | 0.577 |
+| cx | 0.666 | 0.578 | 0.668 | 0.578 |
+| hse_discotope2 | 0.662 | 0.577 | 0.664 | 0.577 |
+| hse_up | 0.654 | 0.569 | 0.655 | 0.569 |
+| ellipsoid_pi | 0.633 | 0.561 | 0.638 | 0.565 |
+| emini | 0.561 | 0.533 | 0.565 | 0.537 |
+| parker | 0.557 | 0.526 | 0.562 | 0.531 |
+| flexibility | 0.557 | 0.524 | 0.562 | 0.529 |
+| hse_down | 0.544 | 0.526 | 0.546 | 0.527 |
+| chou_fasman_turn | 0.543 | 0.520 | 0.546 | 0.522 |
+| kolaskar_tongaonkar | 0.439 | 0.464 | 0.436 | 0.461 |
+| bfactor_z | 0.382 | 0.324 | 0.415 | 0.354 |
+| antigens scored | 1,023 | 1,022 | 1,058 | 1,055 |
+| residues | 285,473 | 193,710 | 296,000 | 200,468 |
+| labelled residues | 19,266 | 17,442 | 31,803 | 28,229 |
+| labelled share | 6.75% | 9.00% | 10.74% | 14.08% |
+
+Both axes move something and they move different things.
+
+**Stratification costs about 0.09 of AUC, and the published figures are
+unstratified.** Accessibility goes from 0.671 to 0.579 between A and B and
+from 0.671 to 0.577 between C and D, and every feature above chance falls by
+a comparable amount. The order barely changes: all four cells agree on which
+quantities lead, which is why the conclusion drawn here is about the level
+and not about the ranking. The exception runs the other way. Kolaskar and
+Tongaonkar's scale rises, 0.439 to 0.464 and 0.436 to 0.461, because it
+scores below chance to begin with and the stratum removes the buried interior
+where it is most wrong.
+
+**Completing the labels costs nothing in AUC and shows only where the class
+balance is.** Reading the epitope set from the coordinates rather than from
+the curation adds 12,537 labelled residues, 65% more, and moves no feature's
+AUC by more than 0.005, accessibility by 0.000 exactly. The displacement
+parameter is the only one that moves at all, by 0.033 and 0.030, and it
+remains far below chance in both cells. What label completion does move is
+AUC-PR: accessibility goes from 0.171 to 0.228 without the stratum and from
+0.175 to 0.231 within it, a third better, because the positive class is no
+longer a twentieth of the set. So the two axes are not two versions of one
+adjustment, and a study that applied only one of them would have been read as
+though it had applied the other.
+
+### The three controlled statistics, and an external scale for them
+
+Cell D carries both controls and is where the claim is settled. The
+conditional AUC is computed inside deciles of RSA and averaged over them, so
+a quantity that merely tracks exposure has its exposure held still. The
+partial Spearman is the feature against the label with RSA partialled out.
+The incremental AUC is out of fold: `rsa + feature` is fitted with the scored
+antigen held out, so a gain cannot come from fitting the antigen it is read
+on. Direction is the constant fixed in advance from each source paper.
+
+| Feature | conditional AUC | partial rho | incremental AUC over RSA | 95% CI | of the published gap | antigens improved | sign test p, Holm |
+|---|---|---|---|---|---|---|---|
+| bfactor_z, **bound** coordinates | 0.320 | -0.225 | **+0.1087** | [+0.0986, +0.1187] | 217% | 76.9% | 6.8e-71 * |
+| bfactor_z, **antibody-free** coordinates | 0.524 | +0.022 | **+0.0031** | not paired | 6.2% | 52.7% | 0.31 |
+| ellipsoid_pi | 0.527 | +0.022 | +0.0055 | [+0.0019, +0.0091] | 11.0% | 52.0% | 0.92 |
+| hse_discotope2 | 0.532 | +0.028 | +0.0037 | [+0.0006, +0.0067] | 7.3% | 52.1% | 0.92 |
+| kolaskar_tongaonkar | 0.469 | -0.033 | +0.0033 | [-0.0007, +0.0072] | 6.6% | 50.8% | 1.00 |
+| emini | 0.527 | +0.029 | +0.0018 | [-0.0019, +0.0055] | 3.6% | 51.0% | 1.00 |
+| hse_down | 0.514 | +0.013 | +0.0017 | [+0.0005, +0.0028] | 3.4% | 53.6% | 0.077 |
+| cx | 0.528 | +0.024 | +0.0009 | [+0.0005, +0.0013] | 1.9% | 53.8% | 1.9e-03 * |
+| hse_up | 0.523 | +0.019 | -0.0010 | [-0.0033, +0.0013] | -2.0% | 48.2% | 1.00 |
+| parker | 0.519 | +0.019 | -0.0021 | [-0.0062, +0.0020] | -4.1% | 47.5% | 0.92 |
+| chou_fasman_turn | 0.513 | +0.013 | -0.0027 | [-0.0063, +0.0010] | -5.3% | 49.7% | 1.00 |
+| flexibility | 0.516 | +0.016 | -0.0030 | [-0.0069, +0.0008] | -6.1% | 47.3% | 0.77 |
+
+`*` marks a sign test that survives the Holm correction across the eleven
+features at alpha 0.05. Holm rather than Bonferroni because it is uniformly
+more powerful and assumes nothing about independence, which these features
+plainly do not satisfy. The test itself is exact and two-sided over antigens,
+on the per-antigen gains, with ties set aside: an antigen whose gain is
+exactly zero is evidence for neither direction.
+
+The displacement parameter appears twice on purpose. Read from the complex it
+is the largest effect in the table by two orders of magnitude; read from an
+antibody-free structure of the same protein, on the same labels, it falls in
+with the rest. A reader who takes this table out of the document must not be
+able to come away believing the B-factor is useful, so the row that would
+licence that reading does not stand alone. The free row is measured on the
+389 antigens that can be scored both ways and carries no interval of this
+kind, because it comes from the paired design reported below; its own
+confidence statement is there, as is the sign test, 205 of 389 at p 0.31.
+
+Effect size first, test second, and the size is judged on a published scale
+rather than on one of ours. An earlier draft called 0.01 of AUC the line,
+which settles the question by assuming it. The external scale is this: over
+twelve antigen-antibody pairs, Rahman et al. 2016
+(doi:10.1074/jbc.M116.738312) found disorder tendency "discriminated best of
+all algorithms tested (AUC = 0.75 for IUPred-L), highly significantly better
+than Bepipred (AUC = 0.70), the next-best algorithm". A gap of 0.05 of AUC is
+therefore what one method beating another looked like in the literature these
+quantities come from, and the table reports each gain as a percentage of it.
+CX's gain is 1.9% of that gap. The largest among the eleven, the ellipsoid
+index, is 11.0%. The only quantity that reaches half the gap is the
+displacement parameter read from the complex, which is the artefact.
+
+A second external scale was sought and not obtained. Cia, Pucci and Rooman
+(doi:10.1093/bib/bbac567) benchmark nine conformational predictors against
+each other, which would give a second published figure for the distance
+between methods, but the article has no PubMed Central deposit and the
+publisher's host is refused from this environment. Its numbers are therefore
+not quoted: one yardstick that can be checked is worth more than a second one
+reconstructed from memory.
+
+### Where the interval and the sign test disagree, and why
+
+Two features have an interval on the mean that excludes zero and a sign test
+that does not survive correction: the ellipsoid index, +0.0055 with the
+interval +0.0019 to +0.0091 and Holm 0.92, and the DiscoTope 2.0 half-sphere
+count, +0.0037 with +0.0006 to +0.0067 and Holm 0.92. Both are reported
+rather than resolved in favour of whichever reads better, because the two
+statistics answer different questions. The interval asks whether the average
+antigen's gain is nonzero; the sign test asks whether most antigens gain at
+all. They come apart when a few antigens carry the whole mean, and that is
+what has happened here.
+
+| Feature | mean | median antigen | top decile mean | the other nine | top decile share |
+|---|---|---|---|---|---|
+| bfactor_z, bound | +0.1087 | +0.1408 | +0.3322 | +0.0839 | 30.5% |
+| ellipsoid_pi | +0.0055 | +0.0032 | +0.1167 | -0.0069 | 214.1% |
+| hse_discotope2 | +0.0037 | +0.0026 | +0.0939 | -0.0064 | 257.1% |
+| kolaskar_tongaonkar | +0.0033 | +0.0014 | +0.1157 | -0.0093 | 355.0% |
+| emini | +0.0018 | +0.0015 | +0.1060 | -0.0098 | 587.3% |
+| hse_down | +0.0017 | +0.0021 | +0.0361 | -0.0022 | 216.0% |
+| cx | +0.0009 | +0.0008 | +0.0128 | -0.0004 | 137.5% |
+| hse_up | -0.0010 | -0.0013 | +0.0691 | -0.0088 | - |
+| parker | -0.0021 | -0.0040 | +0.1122 | -0.0148 | - |
+| chou_fasman_turn | -0.0027 | -0.0001 | +0.0997 | -0.0141 | - |
+| flexibility | -0.0030 | -0.0058 | +0.1050 | -0.0151 | - |
+
+The share is the total gain of the best tenth of antigens as a percentage of
+the total gain of all of them, and it is left out where the feature loses
+ground overall, because a share of a negative total comes out negative and
+reads as the opposite of what it is.
+
+Read the ellipsoid index's row. The best tenth of antigens gain +0.1167
+each, a real and useful amount; the remaining nine tenths lose 0.0069 each,
+so the top tenth accounts for 214% of a total the rest is pulling down. The
+same pattern holds for every small-gain feature in the table, at 257% for the
+DiscoTope 2.0 count and 587% for Emini's scale. These are not features that
+add a little to every antigen. They are features that add a lot to a tenth of
+antigens and take a little from the rest, and nothing in the mean says which
+tenth in advance.
+
+CX is the exception, in the other direction, and that is why its sign test
+survives. Its gain is the smallest in the table, 1.9% of the published gap,
+but it is spread: the median antigen gains +0.0008 and the top decile holds
+only 137.5% of the total. By contrast the bound displacement parameter, the
+one artefact in the set, is the only feature whose top decile holds less than
+the whole, 30.5%, which is what a signal that is actually present in most
+antigens looks like. A small effect that holds for most antigens and a large
+one that holds for a tenth are different findings, and only the first would
+transfer to an antigen nobody has scored.
+
+*From* `analysis/feat/cells.py` and `analysis/feat/increment2.py`, tested by
+`analysis/feat/signtest.py` and `analysis/feat/concentrate.py`, tabulated in
+`analysis/feat/cells.txt`, `analysis/feat/signtest.txt` and
+`analysis/feat/concentrate.txt`. The per-antigen gains the last two are
+computed from are kept in `analysis/feat/increment_gains.tsv`.
+
+## Changing only the coordinates changes the answer thirty-two fold
+
+This result is about the design of the field's benchmarks and not about any
+one feature, so it is stated on its own rather than left inside the B-factor
+section that produced it.
+
+Hold everything fixed but the coordinates. The same 389 antigens, the same
+residues, the same labels read from the same antibody complexes, the same
+direction constants, the same out-of-fold procedure, the same surface gate
+applied to each structure's own exposure. Score the features once on the
+complex and once on an antibody-free structure of the same protein. The
+incremental AUC of the displacement parameter over accessibility falls from
++0.0997 to +0.0031, a factor of thirty-two, and the share of antigens it
+holds for falls from 75.1% to 52.7%, which is chance. Nothing about the
+labels, the statistic or the antigen set differs between those two numbers.
+The coordinates differ.
+
+The direction of what remains is what identifies it as an artefact rather
+than a measurement.
+
+| Reference used | antigens | bound gain | free gain |
+|---|---|---|---|
+| every comparable antigen | 389 | +0.0997 | +0.0031 |
+| apo reference | 234 | +0.1217 | +0.0005 |
+| homo-oligomeric reference | 155 | +0.0622 | +0.0068 |
+| reference solved by diffraction | 309 | +0.1221 | +0.0010 |
+| both sides solved by diffraction | 276 | +0.1384 | +0.0002 |
+
+A real signal survives a cleaner comparison best. This one does the opposite.
+The apparent bound gain is largest, +0.1384, where both structures come from
+diffraction and the temperature factor means the same thing on both sides,
+and smallest, +0.0622, where the reference is a homo-oligomer that may itself
+be partly ordered by its own subunit contacts. The cleaner the reference, the
+larger the thing that vanishes when you use it. A quantity whose apparent
+value grows with the quality of the comparison it fails is measuring the
+consequence of binding, not its cause.
+
+### The field named the mechanism in 2016 without measuring it
+
+Rahman et al. (doi:10.1074/jbc.M116.738312), in the same paper that supplies
+the yardstick used above, set out the mechanism in words: "disordered
+segments crystallized together with binding antibodies are usually classified
+as ordered structure in the antigen-antibody complex, despite their lack of
+ordered structure in the unbound state. Thus, datasets generated by
+crystallography may inherently under-represent B-cell epitopes with high
+disorder tendency." The surrounding passage lists the same bias in the
+Protein Data Bank at large: it is "biased toward proteins of common interest
+that are easy to produce and crystallize", "disordered protein regions are
+removed from expressed proteins", and "crystal packing is thought to enforce
+certain disordered regions to become ordered, resulting in incorrect
+characterization of disordered protein residues."
+
+Their concern was that the label set under-represents disordered epitopes.
+The measurement above is the other half of the same mechanism: the same
+ordering that hides disordered epitopes from the label set also writes the
+interface into the feature, because the antibody that ordered the loop is
+still in the file the feature was read from. That is why this is recorded
+here rather than treated as a new idea. The mechanism was stated a decade
+ago; what was missing was a number for it, measured on one set of residues
+with the coordinates as the only thing that changed.
+
+### Why this is not a B-factor problem
+
+The displacement parameter is where the effect is large enough to see at a
+glance, and that is the only sense in which it is special. The rank
+correlation between the bound and the free reading of the same residues,
+tabulated in the next section, says how much of each quantity the bound state
+costs, and no structural quantity escapes: 0.84 for accessibility, 0.88 for
+CX, 0.72 for the ellipsoid index, against 0.98 for the five sequence scales,
+which read no coordinates and serve as the internal control. The displacement
+parameter's 0.45 is the extreme of a range, not a category of its own.
+
+So a method evaluated on bound coordinates is evaluated on a set in which
+part of the answer has been written into the input, for every feature it uses
+and not only for the one where the effect is obvious. That claim is made here
+for antibody-antigen interfaces, on this antigen set. Whether it holds for
+protein-protein interfaces at large is a separate measurement on a separate
+benchmark, whose data source and distribution terms are recorded in
+`limits.md`.
+
 ## The bound state is a confound for every feature, not only for B-factor
 
-The B-factor control generalises. Every structural quantity in the table above
-is read from an antibody-antigen complex, and deleting the antibody chains does
-not undo that: the antigen's own side chains are already in their bound
-rotamers, loops are already ordered against the paratope, and an oligomer may
-already be held in the conformation the antibody selected. Accessibility,
-both protrusion indices and half-sphere exposure therefore carry the same
-circularity as the B-factor, differing in degree rather than in kind.
+This section is the measurement the section above draws on: what each
+feature, and not only the displacement parameter, is worth when the antibody
+is taken out of the file it was read from.
 
-The field knows this. Carroll et al. (doi:10.3390/biom14080983) evaluated on
-29 unbound antigen structures for exactly this reason. What has not been
-measured is how much each feature is inflated by the bound state, which is the
-measurement this section specifies.
+The field knows the problem is there. Carroll et al.
+(doi:10.3390/biom14080983) evaluated on 29 unbound antigen structures for
+exactly this reason. What has not been measured is how much each feature is
+inflated by the bound state, and that is what follows.
 
 Each feature is computed twice for every antigen that allows it: once on the
-complex, once on an antibody-free structure of the same protein. The table
-reports the difference per feature, which is the answer to "how much of this
-feature's apparent signal comes from having scored it on the bound state".
+complex, once on an antibody-free structure of the same protein, with the
+labels and the residue set held fixed. Two questions are answered separately,
+because they are different questions: whether the feature still means the
+same thing, which is a correlation, and whether it still discriminates, which
+is an AUC.
 
 ### What the bound state was worth, measured
 
@@ -564,11 +811,9 @@ a temperature factor on both sides:
 | reference solved by diffraction | 309 | 0.5215 | +0.0187 | +0.0010 | 52.1% |
 | both sides diffraction | 276 | 0.5171 | +0.0150 | +0.0002 | 53.3% |
 
-The bound incremental AUC over the same subsets is +0.1217 for apo
-references, +0.0622 for homo-oligomeric ones and +0.1384 where both sides are
-diffraction, so the apparent gain is largest exactly where the comparison is
-cleanest. That is the signature of an artefact rather than of a measurement:
-a cleaner reference makes the bound reading look better, not worse.
+The matching bound figures, and the argument that their ordering is the
+signature of an artefact, are in "Changing only the coordinates changes the
+answer thirty-two fold" above.
 
 **So the result is uniform across the whole set.** On antibody-free
 coordinates the displacement parameter behaves like every other
@@ -700,6 +945,29 @@ that the discrepancy is on the record. It is higher because the antigens with
 the most solved chains are the ones with references, so it is not coverage of
 anything the averages are taken over and it is not used in the power
 statement.
+
+## The evaluation procedure, as a package
+
+Four controls, each answering a specific way of being wrong. Each is listed
+with what it prevents and with the measured cost of leaving it out, because a
+control whose cost nobody measured is advice rather than method. The costs are
+not hypothetical: each is a figure from this document, taken from the same
+antigen set with only that control removed.
+
+| Control | What it prevents | Measured cost of omitting it |
+|---|---|---|
+| Position stratification: compare only within the accessible surface, and within deciles of RSA | A quantity that merely locates the surface being credited with locating the epitope | Accessibility reads 0.671 unstratified against 0.577 within the stratum, so every unstratified figure in this literature carries about 0.09 of AUC that is exposure |
+| Antigen-unit averaging: score each antigen, then average over antigens | A handful of large or heavily studied antigens setting the result for all of them | At most 0.0148 of AUC across the eleven features, 0.0357 for the displacement parameter. Small, and only because the representative rule already removed the concentration: the effective number of antigens is 744.9 of 1,055 and the five largest hold 2.2% of the masked residues, where at footprint level five antigens hold 33.8% |
+| Assembly correction: a contact counts only inside a declared biological assembly | Contacts between crystallographic copies entering the label set as epitope | 17.04% of X-ray contacts are falsely labelled without it, and the error scales with the number of copies in the file: 0.00%, 22.15%, 33.24% and 37.49% at 1, 2, 3 and 4 or more declared assemblies, against 0.00% for every reconstruction |
+| Bound/free control: read the feature from a structure that has no antibody in it | A quantity that records the consequence of binding being credited with predicting it | The displacement parameter's incremental AUC over accessibility falls from +0.0997 to +0.0031, a factor of thirty-two, and its unstratified AUC moves from 0.437 to 0.608, from the wrong side of chance to the right one |
+
+The order matters. The assembly correction operates on the labels and has to
+precede everything; the bound/free control operates on the features; the two
+statistical controls operate on the comparison. Omitting any one of them
+produces a figure that looks like the others and is not comparable to them,
+which is the practical reason this list exists: not one of the four is novel
+on its own, and the published figures these features come from apply, between
+them, none.
 
 ## Where the unit of counting changed the conclusion
 

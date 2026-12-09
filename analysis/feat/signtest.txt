@@ -1,21 +1,24 @@
 out-of-sample incremental AUC over RSA, completed labels, surface stratum
 sign test exact and two-sided over antigens, ties excluded; Holm correction across 11 features; alpha 0.05
 
-  feature               mean gain              95% CI    median         +/-/tie       z          p     p Holm     
-  bfactor_z               +0.1087 [+0.0986,+0.1187]   +0.1408   811/ 243/  0  +17.50   6.17e-72   6.78e-71    *
-  ellipsoid_pi            +0.0055 [+0.0019,+0.0091]   +0.0032   549/ 501/  5   +1.48   1.47e-01   9.16e-01     
-  hse_discotope2          +0.0037 [+0.0006,+0.0067]   +0.0026   550/ 501/  4   +1.51   1.39e-01   9.16e-01     
-  kolaskar_tongaonkar     +0.0033 [-0.0007,+0.0072]   +0.0014   536/ 515/  4   +0.65   5.37e-01   1.00e+00     
-  emini                   +0.0018 [-0.0019,+0.0055]   +0.0015   538/ 513/  4   +0.77   4.59e-01   1.00e+00     
-  hse_down                +0.0017 [+0.0005,+0.0028]   +0.0021   566/ 480/  9   +2.66   8.55e-03   7.70e-02     
-  cx                      +0.0009 [+0.0005,+0.0013]   +0.0008   568/ 448/ 39   +3.76   1.86e-04   1.86e-03    *
-  hse_up                  -0.0010 [-0.0033,+0.0013]   -0.0013   508/ 543/  4   -1.08   2.94e-01   1.00e+00     
-  parker                  -0.0021 [-0.0062,+0.0020]   -0.0040   501/ 551/  3   -1.54   1.31e-01   9.16e-01     
-  chou_fasman_turn        -0.0027 [-0.0063,+0.0010]   -0.0001   524/ 528/  3   -0.12   9.26e-01   1.00e+00     
-  flexibility             -0.0030 [-0.0069,+0.0008]   -0.0058   499/ 554/  2   -1.69   9.60e-02   7.68e-01     
+  feature               mean gain              95% CI    median   of gap         +/-/tie       z          p     p Holm     
+  bfactor_z               +0.1087 [+0.0986,+0.1187]   +0.1408  +217.3%   811/ 243/  0  +17.50   6.17e-72   6.78e-71    *
+  ellipsoid_pi            +0.0055 [+0.0019,+0.0091]   +0.0032   +11.0%   549/ 501/  5   +1.48   1.47e-01   9.16e-01     
+  hse_discotope2          +0.0037 [+0.0006,+0.0067]   +0.0026    +7.3%   550/ 501/  4   +1.51   1.39e-01   9.16e-01     
+  kolaskar_tongaonkar     +0.0033 [-0.0007,+0.0072]   +0.0014    +6.6%   536/ 515/  4   +0.65   5.37e-01   1.00e+00     
+  emini                   +0.0018 [-0.0019,+0.0055]   +0.0015    +3.6%   538/ 513/  4   +0.77   4.59e-01   1.00e+00     
+  hse_down                +0.0017 [+0.0005,+0.0028]   +0.0021    +3.4%   566/ 480/  9   +2.66   8.55e-03   7.70e-02     
+  cx                      +0.0009 [+0.0005,+0.0013]   +0.0008    +1.9%   568/ 448/ 39   +3.76   1.86e-04   1.86e-03    *
+  hse_up                  -0.0010 [-0.0033,+0.0013]   -0.0013    -2.0%   508/ 543/  4   -1.08   2.94e-01   1.00e+00     
+  parker                  -0.0021 [-0.0062,+0.0020]   -0.0040    -4.1%   501/ 551/  3   -1.54   1.31e-01   9.16e-01     
+  chou_fasman_turn        -0.0027 [-0.0063,+0.0010]   -0.0001    -5.3%   524/ 528/  3   -0.12   9.26e-01   1.00e+00     
+  flexibility             -0.0030 [-0.0069,+0.0008]   -0.0058    -6.1%   499/ 554/  2   -1.69   9.60e-02   7.68e-01     
 
   * survives the Holm correction at the stated alpha.
-  features whose mean gain reaches 0.01 of AUC: 1 (bfactor_z)
+  'of gap' is the mean gain as a percentage of 0.05 of AUC, the measured distance
+  between the first- and second-placed predictor in Rahman et al. 2016 (12 pairs,
+  IUPred-L 0.75 against BepiPred 0.70). It is their scale, not a threshold of ours.
+  features reaching half that gap: 1 (bfactor_z)
   features whose sign test survives correction: 2 (bfactor_z, cx)
   nominally significant but not after correction: 1 (hse_down)
   features whose 95% CI on the mean excludes zero: 5 (bfactor_z, ellipsoid_pi, hse_discotope2, hse_down, cx)

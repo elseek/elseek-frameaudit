@@ -891,6 +891,43 @@ def test_two_entities_sharing_a_sequence_are_one_protein(monkeypatch):
     assert c.partner_state("1tst", "P00001").state == "homo_oligomer"
 
 
+def test_a_named_component_is_one_object_not_a_pair_of_partners(monkeypatch):
+    """A Fab's two chains touch each other and are still a free Fab.
+
+    The docking benchmark names each side of a complex by its author chains,
+    and a two-chain side classified chain by chain would report its own
+    partner chain as a bound protein, which is the opposite of the truth.
+    """
+    c = _entry(monkeypatch,
+               places={"L": (0, 0, 0), "H": (3, 0, 0), "far": (80, 0, 0)},
+               sequences={"L": "AAAA", "H": "BBBB", "far": "CCCC"},
+               assemblies=(("L", "H", "far"),))
+    verdict = c.partner_state("1tst", subject=["L", "H"])
+    assert (verdict.state, verdict.chain, verdict.partners) == ("apo", "HL", ())
+    assert verdict.source == "declared"
+
+
+def test_a_chain_outside_the_named_component_is_a_partner(monkeypatch):
+    c = _entry(monkeypatch,
+               places={"L": (0, 0, 0), "H": (3, 0, 0), "r": (6, 0, 0)},
+               sequences={"L": "AAAA", "H": "BBBB", "r": "CCCC"},
+               assemblies=(("L", "H", "r"),))
+    monkeypatch.setattr(c, "scan_chains", lambda seqs, lib, **kw: {})
+    monkeypatch.setattr(c, "hmm_library", lambda *a, **kw: None)
+    verdict = c.partner_state("1tst", subject=["L", "H"])
+    assert (verdict.state, verdict.partners) == ("hetero", ("r",))
+
+
+def test_a_named_chain_the_entry_does_not_model_is_unmapped(monkeypatch):
+    """Classifying the part that is present would answer about another surface."""
+    c = _entry(monkeypatch,
+               places={"L": (0, 0, 0)},
+               sequences={"L": "AAAA"},
+               assemblies=(("L",),))
+    verdict = c.partner_state("1tst", subject=["L", "H"])
+    assert verdict.state == "unmapped"
+
+
 def test_an_entry_with_no_depositor_reference_falls_back_to_sifts(monkeypatch):
     # Entries deposited before _struct_ref_seq was required carry none at all,
     # and PDBe's own mapping does name the accession. Dropping them would

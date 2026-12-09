@@ -15,6 +15,16 @@ for neither direction. Eleven features are tested against the same base, so
 the p values carry a Holm correction across the eleven; Holm rather than
 Bonferroni because it is uniformly more powerful and needs no independence
 assumption, which these features do not satisfy.
+
+What counts as a small gain is not decided here. An earlier draft called
+0.01 of AUC the line, which is a number of our own and settles the question
+by assuming it. The scale used instead is external and published: in Rahman
+et al. 2016 (doi:10.1074/jbc.M116.738312), over twelve antigen-antibody
+pairs, the first-placed predictor and the second were separated by 0.05 of
+AUC, 0.75 against 0.70. That is what one method beating another looked like
+in the literature these features come from, so each gain is also reported as
+a percentage of it. A feature worth 2% of the gap between first and second
+place is not a feature a user would notice.
 """
 import math
 import os
@@ -25,9 +35,12 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
-IN = ROOT / "feat" / "increment_gains.tsv"
+IN = Path(sys.argv[1]) if len(sys.argv) > 1 else \
+    Path(__file__).with_name("increment_gains.tsv")
 ALPHA = float(os.environ.get("ST_ALPHA", "0.05"))
+#: The gap between the first- and second-placed predictor in Rahman et al.
+#: 2016, in AUC. An external yardstick, not a threshold of ours.
+YARDSTICK = 0.05
 
 
 def binom_two_sided(k, n):
@@ -95,20 +108,28 @@ def main():
           f"Holm correction across {len(rows)} features; alpha {ALPHA}")
     print()
     print(f"  {'feature':20} {'mean gain':>10} {'95% CI':>19} "
-          f"{'median':>9} {'+/-/tie':>15} {'z':>7} {'p':>10} "
-          f"{'p Holm':>10} {'':>4}")
+          f"{'median':>9} {'of gap':>8} {'+/-/tie':>15} {'z':>7} "
+          f"{'p':>10} {'p Holm':>10} {'':>4}")
     for r in rows:
         mark = ""
         if r["p_holm"] < ALPHA:
             mark = "*"
+        share = f"{100.0 * r['mean'] / YARDSTICK:+7.1f}%"
         print(f"  {r['feature']:20} {r['mean']:+10.4f} "
               f"[{r['lo']:+.4f},{r['hi']:+.4f}] {r['median']:+9.4f} "
+              f"{share:>8} "
               f"{r['pos']:5d}/{r['neg']:4d}/{r['tie']:3d} "
               f"{r['z']:+7.2f} {r['p']:10.2e} {r['p_holm']:10.2e} {mark:>4}")
     print()
     print("  * survives the Holm correction at the stated alpha.")
-    big = [r for r in rows if abs(r["mean"]) >= 0.01]
-    print(f"  features whose mean gain reaches 0.01 of AUC: "
+    print(f"  'of gap' is the mean gain as a percentage of {YARDSTICK:.2f} of "
+          f"AUC, the measured distance")
+    print("  between the first- and second-placed predictor in Rahman et al. "
+          "2016 (12 pairs,")
+    print("  IUPred-L 0.75 against BepiPred 0.70). It is their scale, not a "
+          "threshold of ours.")
+    big = [r for r in rows if abs(r["mean"]) >= YARDSTICK / 2]
+    print(f"  features reaching half that gap: "
           f"{len(big)} ({', '.join(r['feature'] for r in big) or 'none'})")
     sig = [r for r in rows if r["p_holm"] < ALPHA]
     print(f"  features whose sign test survives correction: "

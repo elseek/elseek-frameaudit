@@ -1,0 +1,76 @@
+Docking Benchmark 5.5, unbound structures classified by what is bound to them
+sides 514; distinct entry-and-chain pairs classified 480
+
+=== every side, by arm ===
+                                     apo   homo_oligomer          hetero           error   total
+  antibody                           121               9               3               1     134
+  main                               311              54              14               1     380
+  all                                432              63              17               2     514
+
+=== main arm, by difficulty ===
+                                     apo   homo_oligomer          hetero           error   total
+  Rigid-body                         199              33               4               0     236
+  Medium Difficulty                   60              15               4               1      80
+  Difficult                           52               6               6               0      64
+  all                                311              54              14               1     380
+
+=== antibody arm, by difficulty ===
+                                     apo   homo_oligomer          hetero           error   total
+  Rigid-body                          81               5               2               0      88
+  Medium Difficulty                   34               4               1               1      40
+  Difficult                            6               0               0               0       6
+  all                                121               9               3               1     134
+
+=== main arm, by side ===
+                                     apo   homo_oligomer          hetero           error   total
+  ligand                             160              26               4               0     190
+  receptor                           151              28              10               1     190
+  all                                311              54              14               1     380
+
+=== every side, by benchmark category ===
+                                     apo   homo_oligomer          hetero           error   total
+  AA                                 100               6               3               1     110
+  AS                                  21               3               0               0      24
+  EI                                  73              15               1               1      90
+  ER                                  42               7               3               0      52
+  ES                                  29               5               0               0      34
+  OG                                  36               9               1               0      46
+  OR                                  39               6               3               0      48
+  OX                                  92              12               6               0     110
+  all                                432              63              17               2     514
+
+=== cases where both sides are apo ===
+  main      cases  190   both apo  126 (66.3%)   both antibody-free  175   a side bound to another protein   14
+  antibody  cases   67   both apo   55 (82.1%)   both antibody-free   63   a side bound to another protein    3
+
+=== how the component was resolved ===
+  table                         455
+  single                         50
+  single_after_miss               7
+  matched_after_miss              1
+  matched_several_after_miss      1
+
+=== sides whose unbound coordinates the benchmark built itself ===
+  1AKJ_AB:DE     main      Ligand Dimer Created               ligand:apo/receptor:hetero
+  1EER_A:BC      main      Ligand Dimer Created               ligand:apo/receptor:apo
+  1EXB_ABDC:EGFH main      Complex Dimer of Tetramers Created ligand:apo/receptor:apo
+  1KKL_ABC:H     main      Receptor Trimer Created            ligand:apo/receptor:apo
+  1ML0_AB:D      main      Complex Receptor Dimer Created     ligand:apo/receptor:apo
+  1RLB_ABCD:E    main      Receptor Tetramer Created          ligand:apo/receptor:apo
+  2FJG_HL:VW     antibody  Ligand Dimer Created               ligand:apo/receptor:apo
+  2VIS_AB:C      antibody  Ligand Trimer Created              ligand:hetero/receptor:apo
+  3EO1_AB:CF     antibody  Ligand Dimer Created               ligand:apo/receptor:apo
+  3LVK_AC:B      main      Complex Receptor Dimer Created     ligand:apo/receptor:apo
+  3R9A_AC:B      main      Receptor Dimer Created             ligand:apo/receptor:apo
+  3WD5_HL:ABC    antibody  Complex Trimer Created             ligand:apo/receptor:apo
+  4FQI_HL:ABEFCD antibody  Complex Ligand Hexamer Created     ligand:apo/receptor:apo
+  4HX3_BD:A      main      Receptor Dimer Created             ligand:apo/receptor:apo
+  4LW4_AB:C      main      Receptor Dimer Created             ligand:apo/receptor:homo_oligomer
+  5Y9J_HL:ABC    antibody  Complex Trimer Created             ligand:apo/receptor:apo
+  16 cases. The deposited entry is a monomer and the benchmark's unbound file is an
+  oligomer it generated, so the verdict below describes the deposit, not that file.
+
+=== entries not retrievable ===
+  1ERK_A  HTTPError: 404 Client Error: Not Found for url: https://www.ebi.ac.uk/
+  4ZAI_A  HTTPError: 404 Client Error: Not Found for url: https://www.ebi.ac.uk/
+  2 of 480

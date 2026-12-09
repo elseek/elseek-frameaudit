@@ -884,16 +884,24 @@ class PartnerState:
         return self.state in ANTIBODY_FREE_STATES
 
 
-def partner_state(pdb_id: str, accession: str, *,
+def partner_state(pdb_id: str, accession: str = "", *,
+                  subject: Optional[Iterable[str]] = None,
                   cache_dir: Optional[Path] = None,
                   cutoff: float = CONTACT_CUTOFF,
                   library: Optional[Path] = None,
                   hmm_cpu: int = 2) -> PartnerState:
-    """What, if anything, this entry has bound to the accession's chains.
+    """What, if anything, this entry has bound to the subject's chains.
 
-    Each chain carrying the accession is classified on its own, because the
-    unit that gets measured is one chain, and the entry is reported by its
-    most usable chain. One of four states:
+    The subject is named either by ``accession``, which selects every chain
+    the entry places that UniProt entry on, or by ``subject``, a list of
+    author chain identifiers. With ``accession`` each chain is classified on
+    its own, because the unit that gets measured is one chain, and the entry
+    is reported by its most usable chain. With ``subject`` the named chains
+    are one object and only chains outside the list can be partners, which is
+    what a component of more than one chain requires: an antibody Fab or a
+    hetero-dimeric receptor classified chain by chain would report its own
+    second chain as a bound partner, the opposite of the truth. One of four
+    states:
 
     ``antibody``       an immunoglobulin chain is in contact, so this chain is
                        part of another antibody complex and no reference at all.
@@ -925,6 +933,11 @@ def partner_state(pdb_id: str, accession: str, *,
     Sequence identity is judged on the entity sequence rather than the entity
     identifier, so two entities deposited with the same sequence are treated
     as the same protein, which is what an oligomer of identical subunits is.
+
+    A chain named in ``subject`` that the entry does not model, or models
+    without heavy atoms, makes the verdict ``unmapped``: a component read from
+    part of itself would be classified on a surface that is not the one the
+    caller asked about.
     """
     from . import structure as structure_mod
 
@@ -943,15 +956,25 @@ def partner_state(pdb_id: str, accession: str, *,
                 if accession in (table.get(c) or ())
                 and heavy_atoms(chains[c])]
 
-    source = "depositor"
-    mine = placed(structure_mod.uniprot_only(
-        structure_mod.declared_accessions(cif)))
-    if not mine:
-        source = "sifts"
+    if subject is not None:
+        named = tuple(dict.fromkeys(subject))
+        present = tuple(c for c in named
+                        if c in chains and heavy_atoms(chains[c]))
+        if not named or len(present) != len(named):
+            return PartnerState("unmapped", "".join(named), source="declared")
+        groups = [tuple(sorted(present))]
+        source = "declared"
+    else:
+        source = "depositor"
         mine = placed(structure_mod.uniprot_only(
-            structure_mod.sifts_accessions(cif)))
-    if not mine:
-        return PartnerState("unmapped")
+            structure_mod.declared_accessions(cif)))
+        if not mine:
+            source = "sifts"
+            mine = placed(structure_mod.uniprot_only(
+                structure_mod.sifts_accessions(cif)))
+        if not mine:
+            return PartnerState("unmapped")
+        groups = [(c,) for c in mine]
 
     entities = entity_sequences(cif)
 
@@ -967,26 +990,27 @@ def partner_state(pdb_id: str, accession: str, *,
         return any({a, b} <= s for s in members)
 
     verdicts: List[PartnerState] = []
-    for own in mine:
-        own_atoms = heavy_atoms(chains[own])
-        own_sequence = sequence_of(own)
-        # Every other chain is a partner, including another copy of this same
-        # protein: a sibling subunit of a trimer is exactly what has to be
-        # recognised, and treating it as part of the subject would report a
-        # trimer as a free monomer.
+    for group in groups:
+        name = "".join(group)
+        own_atoms = [a for c in group for a in heavy_atoms(chains[c])]
+        own_sequences = {sequence_of(c) for c in group} - {""}
+        # Every chain outside the subject is a partner, including another copy
+        # of the same protein: a sibling subunit of a trimer is exactly what
+        # has to be recognised, and treating it as part of the subject would
+        # report a trimer as a free monomer.
         touching = tuple(
             other for other in sorted(chains)
-            if other != own and together(own, other)
+            if other not in group
+            and any(together(c, other) for c in group)
             and _contact_count(own_atoms, heavy_atoms(chains[other]), cutoff))
         if not touching:
-            verdicts.append(PartnerState("apo", own, source=source))
+            verdicts.append(PartnerState("apo", name, source=source))
             continue
 
-        same = tuple(c for c in touching
-                     if own_sequence and sequence_of(c) == own_sequence)
+        same = tuple(c for c in touching if sequence_of(c) in own_sequences)
         different = tuple(c for c in touching if c not in same)
         if not different:
-            verdicts.append(PartnerState("homo_oligomer", own, same,
+            verdicts.append(PartnerState("homo_oligomer", name, same,
                                      source=source))
             continue
 
@@ -996,9 +1020,9 @@ def partner_state(pdb_id: str, accession: str, *,
                               else hmm_library(), cpu=hmm_cpu)
         ig = tuple(c for c in different
                    if c in scanned and scanned[c].locus in ANTIBODY_LOCI)
-        verdicts.append(PartnerState("antibody", own, ig, source)
+        verdicts.append(PartnerState("antibody", name, ig, source)
                         if ig else
-                        PartnerState("hetero", own, different, source))
+                        PartnerState("hetero", name, different, source))
 
     return min(verdicts, key=lambda v: STATE_ORDER.index(v.state))
 
