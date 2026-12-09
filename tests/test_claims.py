@@ -41,7 +41,7 @@ claims = load()
 
 def outputs():
     return [p for p in claims.tracked("analysis/**/*", "data/**/*")
-            if p != claims.REPORT
+            if p not in claims.OWN
             and (p.suffix in claims.OUTPUT_SUFFIXES
                  or (p.suffix == ".gz"
                      and p.suffixes[-2] in claims.OUTPUT_SUFFIXES))]
@@ -93,10 +93,19 @@ def test_an_output_number_is_collected_without_the_claim_rule():
     assert claims.numbers("the AUC is 0.430") == {"0.43"}
 
 
-def test_the_audit_does_not_read_its_own_report():
-    """The report quotes every number it flags, so counting it as an output
-    would let it account for all of them."""
-    assert claims.REPORT not in outputs()
+@pytest.mark.parametrize("own", [claims.REPORT, claims.ACCOUNTS])
+def test_the_audit_reads_neither_of_its_own_files(own):
+    """Each quotes the numbers it is about, so either would answer every
+    claim it names and the check would pass by reading itself.
+
+    Both are `.txt` or `.tsv` under `analysis/`, so both fall inside the
+    glob that finds the outputs. The ledger passed for one commit because
+    an untracked file is not an output either, and committing it was what
+    made the check start agreeing with itself.
+    """
+    assert own.exists(), f"{own.name} is missing"
+    assert own in claims.tracked("analysis/**/*")
+    assert own not in outputs()
 
 
 def test_only_committed_files_count_as_outputs():

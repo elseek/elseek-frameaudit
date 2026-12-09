@@ -71,6 +71,12 @@ OUTPUT_SUFFIXES = (".txt", ".tsv", ".json", ".jsonl")
 #: One line per number a reader has already accounted for, so that the
 #: report holds what has not been looked at rather than what has.
 ACCOUNTS = Path(__file__).resolve().parent / "claims_accounted.tsv"
+#: Neither of this script's own files is an output. Each quotes the numbers
+#: it is about, so either one would answer every claim it names and the
+#: check would pass by reading itself. The report was caught before it was
+#: committed; the ledger was not, and passed for one commit because an
+#: untracked file is not an output either. Hence a set and a test.
+OWN = (REPORT, ACCOUNTS)
 #: An account opening with this word admits the number is a result that no
 #: committed output carries. It is listed, not excused: the run that would
 #: account for it needs a cache the repository does not hold.
@@ -304,7 +310,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--outputs", type=Path, nargs="*",
                     default=[p for p in tracked("analysis/**/*", "data/**/*")
-                             if p != REPORT
+                             if p not in OWN
                              and (p.suffix in OUTPUT_SUFFIXES
                                   or (p.suffix == ".gz"
                                       and p.suffixes[-2] in OUTPUT_SUFFIXES))])
