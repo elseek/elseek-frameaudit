@@ -204,7 +204,7 @@ have to be recomputable without them.
 Effect size is reported first, and beside it the gain as a percentage of
 0.05 of AUC, the measured distance between the first- and second-placed
 predictor over twelve pairs in Rahman et al. 2016
-(doi:10.1074/jbc.M116.738312). That scale is external and published. No
+(doi:10.1074/jbc.M116.729020). That scale is external and published. No
 threshold of our own is used, here or anywhere in this work.
 
 ## What is not permitted in this measurement

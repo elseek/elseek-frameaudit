@@ -515,7 +515,7 @@ Effect size first, test second, and the size is judged on a published scale
 rather than on one of ours. An earlier draft called 0.01 of AUC the line,
 which settles the question by assuming it. The external scale is this: over
 twelve antigen-antibody pairs, Rahman et al. 2016
-(doi:10.1074/jbc.M116.738312) found disorder tendency "discriminated best of
+(doi:10.1074/jbc.M116.729020) found disorder tendency "discriminated best of
 all algorithms tested (AUC = 0.75 for IUPred-L), highly significantly better
 than Bepipred (AUC = 0.70), the next-best algorithm". A gap of 0.05 of AUC is
 therefore what one method beating another looked like in the literature these
@@ -627,7 +627,7 @@ consequence of binding, not its cause.
 
 ### The field named the mechanism in 2016 without measuring it
 
-Rahman et al. (doi:10.1074/jbc.M116.738312), in the same paper that supplies
+Rahman et al. (doi:10.1074/jbc.M116.729020), in the same paper that supplies
 the yardstick used above, set out the mechanism in words: "disordered
 segments crystallized together with binding antibodies are usually classified
 as ordered structure in the antigen-antibody complex, despite their lack of
