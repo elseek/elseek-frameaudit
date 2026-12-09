@@ -157,7 +157,8 @@ coordinates they came from are not. For the docking benchmark,
 base-plus-feature for every side, feature and coordinate reading, and
 `db5/db5_secondary.tsv.gz` the per-side AUC, within-decile AUC and partial
 rank correlation; `db5/score.py --reuse` rebuilds every table in
-`db5_tables.txt` from the two without reading a coordinate file. For the
+`db5_tables.txt` from the two without recomputing an increment, though
+it still reads the feature shards for the side and residue counts. For the
 footprint set, `feat/freestrat.jsonl.gz` holds the bound and free values of
 every shared position, `feat/boundfree.jsonl.gz` the per-antigen agreement
 summary, and `feat/freetable_per_antigen.tsv` the per-antigen result of the
@@ -166,6 +167,53 @@ which means walking and downloading the references again; everything in
 `feat/bftable.txt` and `feat/freetable.txt` can be recomputed from them
 without touching the network. Every archive here is written with no file name
 and no modification time in its gzip header, so none carries a build time.
+
+## What a clean checkout can regenerate
+
+A committed output here is in one of three states, and which one it is in
+matters to anyone who means to check a figure rather than read it.
+
+**Regenerable from this repository alone**, with no network and no cache to
+build:
+
+| Output | Command | Reads |
+|---|---|---|
+| the figure of `db5/minimal/expected.tsv` | `analysis/db5/minimal/run.sh` | the 2.5 MB of coordinates committed beside it |
+| `labelcost.txt` | `python3 analysis/labelcost.py` | the two label tables in `../data/footprints/` |
+| `feat/bftable.txt` | `python3 analysis/feat/bftable.py` | `feat/boundfree.jsonl.gz` |
+| `feat/freetable.txt` and `feat/freetable_per_antigen.tsv` | `python3 analysis/feat/freetable.py` | `feat/freestrat.jsonl.gz` |
+
+The first two take a second and forty-five seconds and need nothing placed.
+The last two read the uncompressed file under the work directory rather than
+the archive committed here, so one step comes first:
+
+```sh
+mkdir -p work/feat
+gunzip -c analysis/feat/boundfree.jsonl.gz > work/feat/boundfree.jsonl
+gunzip -c analysis/feat/freestrat.jsonl.gz > work/feat/freestrat.jsonl
+```
+
+Each of the four reproduces its committed output to the byte, apart from the
+line that prints where the output went.
+
+**Regenerable once coordinates are fetched again.** Every other output in
+`feat/` and `db5/` is in this state. What each needs is a cache of the table
+above, or, for `feat/hse_radius.py`, the entries named in
+`feat/freestrat.jsonl.gz` refetched one at a time; either way the source is
+still served, and either way it is network time, up to hours and about 19 GB
+of disk for a full cache. `db5/score.py --reuse` shortens the
+docking-benchmark arm without taking it out of this state: it reads the two
+committed per-side tables instead of recomputing them, and still opens
+`db5/features.*.jsonl` under the work directory for the side, residue and
+mapping-loss columns. Without those shards it prints a table of zero sides
+rather than refusing, so the shards are a precondition and not an
+optimisation.
+
+**An execution record, not reproducible.** The committed outputs of `full/`
+are the record of a run whose entry pool no committed script writes and whose
+other input is no longer served, for the two reasons the section above gives.
+They are readable; they are not rerunnable. Nothing in `gate/` has an output
+at all, for the first of those two reasons.
 
 ## What produced the committed outputs
 
