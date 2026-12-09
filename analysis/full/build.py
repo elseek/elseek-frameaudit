@@ -4,7 +4,8 @@ import csv, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 CACHE = ROOT / "bench" / "cif"
 OUT = ROOT / "full" / "entries.jsonl"
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))

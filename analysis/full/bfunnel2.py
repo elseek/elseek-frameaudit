@@ -10,10 +10,12 @@ figure because the antigens with the most solved chains are the ones with
 references. Both are recorded, and only the antigen figure is coverage.
 """
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 XRAY = "X-ray diffraction"
 
 rows = [json.loads(l) for l in (ROOT / "full" / "entries.jsonl").open()]

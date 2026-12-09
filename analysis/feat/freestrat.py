@@ -31,7 +31,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from episieve import featurise, structure                     # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 BOUND = ROOT / "feat" / "antigens.jsonl"
 WALK = ROOT / "full" / "accession_walk.json"
 APO = ROOT / "apo" / "cif"

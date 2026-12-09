@@ -1,10 +1,12 @@
 # Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
 """What fraction of asymmetric-unit antigen-antibody contacts is not an interface."""
 import csv, json, statistics as st
+import os
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 rows = [json.loads(l) for l in (ROOT / "full" / "entries.jsonl").open()]
 
 # The method and the resolution come from each file's own _exptl and refinement

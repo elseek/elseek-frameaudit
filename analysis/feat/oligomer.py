@@ -10,6 +10,7 @@ how many residues the published definitions label as epitope are buried once the
 antigen's own copies are present.
 """
 import json, random, sys
+import os
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -17,7 +18,8 @@ import numpy as np
 from episieve import featurise
 from episieve.benchset import SURFACE_RSA
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 CIF = ROOT / "bench" / "cif"
 SAMPLE = int(sys.argv[1]) if len(sys.argv) > 1 else 40
 

@@ -9,10 +9,12 @@ stages are reported in order and separately, since a single final percentage
 hides which control did the cutting.
 """
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 XRAY = "X-ray diffraction"
 
 rows = [json.loads(l) for l in (ROOT / "full" / "entries.jsonl").open()]

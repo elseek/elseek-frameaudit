@@ -26,7 +26,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from episieve import benchmark, featscore                      # noqa: E402
 from episieve.featscore import AntigenFeatures                 # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 IN = ROOT / "feat" / "antigens.jsonl"
 LABEL = os.environ.get("PK_LABEL", "completed")
 MASK = os.environ.get("PK_MASK", "surface_rep")

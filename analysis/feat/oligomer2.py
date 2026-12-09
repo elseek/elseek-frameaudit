@@ -18,7 +18,8 @@ import numpy as np
 from episieve import featurise
 from episieve.benchset import SURFACE_RSA
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 CIF = ROOT / "bench" / "cif"
 OUT = ROOT / "feat" / "oligomer_residues.jsonl"
 SAMPLE = int(os.environ.get("OLIG_SAMPLE", "120"))

@@ -8,13 +8,45 @@ and those documents cite them by the paths they have in this directory:
 it, so a figure in a document can be traced to the run that produced it
 rather than to a rerun that may differ.
 
-These are analysis scripts, not part of the package. They read the label
-set and the coordinate cache, both of which are large and are not kept here,
-so a rerun needs those rebuilt first: `full/build.py` assembles the entry
-list, `feat/build_features.py` the per-antigen feature tables, and
-`gate/sweep.py` the contact-residue table. Each script states its inputs at
-the top and takes its settings from the environment, which is how the
-sensitivity runs were done.
+These are analysis scripts, not part of the package. They read the label set
+and the coordinate caches, both large and neither kept here, so a rerun from
+coordinates needs them rebuilt first. The next section says where they go and
+how big they are.
+
+## The work directory
+
+Every script here reads and writes one directory, named by `EPISIEVE_WORK`
+or, with that unset, `work/` beside the repository. Nothing in it is
+committed: it holds coordinate caches that run to tens of gigabytes, and the
+figures in the documents are reproducible from the derived files listed at
+the end of this page without rebuilding it.
+
+A reviewer who wants to rerun from coordinates needs the layout below. The
+sizes are what the runs behind the published figures actually used.
+
+| Path under the work directory | What it holds | Size | Built by |
+|---|---|---|---|
+| `bench/cif/` | PDBe `_updated.cif` of every antibody-antigen entry in the label set, 7,270 entries | 9.0 GB | `full/build.py` |
+| `apo/cif/` | the same for every antibody-free reference the walk accepted, 3,866 entries | 9.0 GB | `full/apo2.py` |
+| `full/entries.jsonl` | one record per entry: chains, accessions, method, resolution, contacts | 30 MB with its siblings | `full/build.py` |
+| `full/accession_walk.json` | the reference search, one record per accession | within the 30 MB | `full/apo2.py` |
+| `feat/antigens.jsonl` | the per-antigen feature table, 1,122 antigens | 142 MB with its siblings | `feat/build_features.py` |
+| `feat/boundfree.jsonl`, `feat/freestrat.jsonl` | the bound and free readings of every shared position | within the 142 MB | `feat/boundfree.py`, `feat/freestrat.py` |
+| `gate/contacts.jsonl` | the contact-residue table the gate sweep reads, 9,358 rows | 5.9 MB | `gate/sweep.py` |
+| `abdb/sabdab_summary_all.csv` | the SAbDab summary, downloaded once | 18 MB | fetched by `full/sabdab.py` |
+| `db5/cif/` | PDBe entries of the docking benchmark's unbound structures, 480 entries | 366 MB | `db5/classify.py` |
+
+About 19 GB in all, nearly all of it coordinates, and about 9 GB of that is
+the reference cache that only the bound-against-free comparison needs. The
+two caches are separate because they were built by different walks and a
+single directory would have hidden which entries came from which.
+
+Build order, since each stage reads the one before: `full/build.py`, then
+`feat/build_features.py`, then `gate/sweep.py` and `full/apo2.py`, then
+`feat/boundfree.py` and `feat/freestrat.py`. Every script states its inputs
+at the top and takes its settings from the environment, which is how the
+sensitivity runs were done. Each is resumable from what is already on disk,
+because the walks take hours and were in fact interrupted.
 
 | Directory | What it measures |
 |---|---|

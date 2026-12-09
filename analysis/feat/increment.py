@@ -28,7 +28,8 @@ import numpy as np
 from episieve import featscore
 from episieve.featscore import AntigenFeatures
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 IN = ROOT / "feat" / "antigens.jsonl"
 OUT = ROOT / "feat" / "increment.json"
 WORKERS = int(os.environ.get("INC_WORKERS", "2"))

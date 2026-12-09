@@ -9,10 +9,12 @@ side chains, and how much of the antigen is in them at all - reconstructions
 are the weaker of the two, and this measures by how much.
 """
 import json
+import os
 from pathlib import Path
 from statistics import mean, median
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 XRAY = "X-ray diffraction"
 EM = "Electron Microscopy"
 

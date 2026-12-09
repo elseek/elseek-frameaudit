@@ -10,10 +10,12 @@ is labelled either positive or negative. Separating the two explains why the
 global figure favours reconstructions and the local one does not.
 """
 import json
+import os
 from pathlib import Path
 from statistics import mean, median
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 XRAY = "X-ray diffraction"
 EM = "Electron Microscopy"
 

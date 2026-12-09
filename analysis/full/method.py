@@ -9,9 +9,11 @@ the reconstruction record for a reconstruction, which are different quantities
 reported under different names and are therefore read separately.
 """
 import json
+import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 CIF = ROOT / "bench" / "cif"
 
 WANT = {

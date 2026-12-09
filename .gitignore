@@ -56,3 +56,8 @@ env/
 /footprints*.txt
 /calibration-*.txt
 /benchmark-*.txt
+
+# The analysis scripts read and write one work directory, named by
+# EPISIEVE_WORK or taken as ./work. It holds coordinate caches of tens of
+# gigabytes; analysis/README.md says what belongs in it.
+/work/

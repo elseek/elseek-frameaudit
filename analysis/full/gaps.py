@@ -17,7 +17,8 @@ from statistics import median
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from episieve.benchset import entity_positions
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 CIF = ROOT / "bench" / "cif"
 PER = int(os.environ.get("GAP_PER_METHOD", "400"))
 WORKERS = int(os.environ.get("GAP_WORKERS", "3"))

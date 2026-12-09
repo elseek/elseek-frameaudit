@@ -7,13 +7,15 @@ to be asked for. It is asked for in batches rather than per entry: the
 question is a property of the set, not of any one file.
 """
 import json
+import os
 import sys
 import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 URL = "https://www.ebi.ac.uk/pdbe/search/pdb/select"
 BATCH = 200
 

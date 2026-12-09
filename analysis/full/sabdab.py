@@ -12,10 +12,12 @@ comparison therefore restricts to chains our own reading sees as protein in
 the coordinates and reports what falls outside that on both sides.
 """
 import csv, json
+import os
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 
 rows = [json.loads(l) for l in (ROOT / "full" / "entries.jsonl").open()]
 ok = [r for r in rows if "error" not in r]

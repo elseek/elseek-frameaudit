@@ -10,11 +10,13 @@ why the era cut is here: the published benchmarks were assembled from a set
 with far fewer reconstructions in it than this one.
 """
 import json
+import os
 from collections import Counter
 from pathlib import Path
 from statistics import mean, median
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 #: Entries deposited before this date are the set the published benchmarks
 #: were drawn from. Cia et al. 2023 and its predecessors were assembled from
 #: holdings of around this time.

@@ -9,10 +9,12 @@ yields nothing. Yield is reported twice, per accession and per antigen chain,
 because the two differ and the choice of cap follows the chain figure.
 """
 import json
+import os
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 walked = json.loads((ROOT / "full" / "accession_walk.json").read_text())
 listed = json.loads((ROOT / "full" / "accession_entries.json").read_text())
 rows = [json.loads(l) for l in (ROOT / "full" / "entries.jsonl").open()]

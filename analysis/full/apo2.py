@@ -18,7 +18,8 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from episieve import complexes, structure                        # noqa: E402
 

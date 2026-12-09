@@ -24,7 +24,8 @@ import numpy as np
 from episieve import featscore
 from episieve.featscore import AntigenFeatures
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 IN = ROOT / "feat" / "antigens.jsonl"
 MIN_POSITIVE = int(os.environ.get("FEAT_MIN_POSITIVE", "5"))
 MIN_NEGATIVE = int(os.environ.get("FEAT_MIN_NEGATIVE", "20"))

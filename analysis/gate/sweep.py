@@ -29,7 +29,8 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from episieve import benchset, structure                          # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 CIF = ROOT / "bench" / "cif"
 OUT = ROOT / "gate" / "contacts.jsonl"
 WORKERS = int(os.environ.get("GATE_WORKERS", "2"))

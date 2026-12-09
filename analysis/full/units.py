@@ -16,11 +16,13 @@ representative in each column, so the two columns sum to more than the number
 of antigens.
 """
 import json
+import os
 from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import median
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 XRAY = "X-ray diffraction"
 EM = "Electron Microscopy"
 

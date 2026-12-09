@@ -31,6 +31,11 @@ import sys
 import traceback
 from pathlib import Path
 
+#: The work directory every script here shares; analysis/README.md gives its
+#: layout. Overridden by EPISIEVE_WORK.
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
+
 THREE_TO_ONE = {
     "ALA": "A", "ARG": "R", "ASN": "N", "ASP": "D", "CYS": "C", "GLN": "Q",
     "GLU": "E", "GLY": "G", "HIS": "H", "ILE": "I", "LEU": "L", "LYS": "K",
@@ -83,7 +88,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("components")
     ap.add_argument("out")
-    ap.add_argument("--cache", default=os.environ.get("EPISIEVE_CIF_CACHE", ""))
+    ap.add_argument("--cache", default=str(ROOT / "db5" / "cif"))
     ap.add_argument("--structures", default="",
                     help="the benchmark's own structures directory")
     ap.add_argument("--limit", type=int, default=0)

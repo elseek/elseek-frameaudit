@@ -25,7 +25,8 @@ from episieve import benchset
 from episieve.benchset import (MAX_ASA, MIN_BURIAL, SURFACE_RSA, THREE_TO_ONE,
                                _residue_sasa, entity_positions)
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 CIF = ROOT / "bench" / "cif"
 OUT = ROOT / "feat" / "labels_oligomer.jsonl"
 SAMPLE = int(os.environ.get("LAB_SAMPLE", "120"))

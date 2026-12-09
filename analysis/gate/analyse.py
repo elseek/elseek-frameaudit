@@ -22,7 +22,8 @@ from statistics import median
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 IN = ROOT / "gate" / "contacts.jsonl"
 #: The published definition: a residue is labelled at all only above this free
 #: RSA, and positive only if the antibody then buries this much of it.

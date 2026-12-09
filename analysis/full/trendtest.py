@@ -21,13 +21,15 @@ are stripped of _pdbx_database_status.
 """
 import json
 import math
+import os
 import random
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 XRAY = "X-ray diffraction"
 EM = "Electron Microscopy"
 #: Release lags deposition, so the most recent deposition year is not yet a

@@ -16,12 +16,14 @@ nine antigens out of ten are different claims.
 """
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[2] / "work"
+ROOT = Path(os.environ.get("EPISIEVE_WORK")
+            or Path(__file__).resolve().parents[2] / "work")
 IN = ROOT / "feat" / "boundfree.jsonl"
 FEATURES = ("rsa", "ellipsoid_pi", "cx", "hse_up", "hse_down",
             "hse_discotope2", "bfactor_z", "bfactor",
