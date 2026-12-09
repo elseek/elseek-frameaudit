@@ -94,10 +94,33 @@ modelling. They are measured and reported as their own set. If the difference
 is larger there, that supports the assembly result of the antibody-antigen
 study rather than contradicting this one, and it is reported either way.
 
-**Two entries, 1ERK and 4ZAI**, return 404 from PDBe and are excluded unless
-a replacement entry is found whose coordinates match what the benchmark
-distributes. Whether a replacement exists is checked before the measurement
-and the outcome recorded here.
+**Two entries, 1ERK and 4ZAI**, return 404 from PDBe. Both are obsolete, and
+both have a successor: PDBe gives 1ERK as superseded by 5UMO since 1997-05-15
+and 4ZAI by 7JNY since 2015-07-15. Neither successor is the data the benchmark
+distributed, so neither is used, and the two sides are excluded.
+
+The test is the displacement parameter. The benchmark's unbound files were
+rigid-body superimposed onto the bound complex, which moves coordinates and
+leaves B-factors untouched, so equal B-factors residue for residue mean the
+same refinement and unequal ones mean a different experiment. Against
+`4IZ7_r_u.pdb`, 5UMO shares 347 of 357 residue numbers with the same residue
+type at every one of them, and agrees on **no** CA B-factor at all, with a
+median absolute difference of 12.64 and a maximum of 55.59. Against
+`5CBA_l_u.pdb`, 7JNY has the identical sequence and numbering over all 80
+residues and agrees on 1 of 80, median difference 2.66. Substituting either
+would mean comparing a bound structure against a reference the benchmark
+never used, and for `bfactor_z` in particular it would substitute the
+quantity being measured.
+
+One of the two is worth recording as a property of the benchmark rather than
+of this analysis: 1ERK was withdrawn from the PDB in 1997 and the benchmark,
+published in 2015 and revised in 2021, distributes its coordinates still. A
+benchmark cannot be blamed for an entry obsoleted after it was built, but this
+one was obsoleted eighteen years before.
+
+The exclusion is of the side, not the case: `4IZ7_A:B` keeps its ligand and
+`5CBA_AB:E` keeps its receptor. The main arm therefore has 379 sides and the
+antibody arm 133.
 
 ## Features
 
