@@ -2,8 +2,8 @@
 """Tests for homology-based exposure transfer and for the audited scales.
 
 The scale tests are value-for-value regressions. They exist because two of the
-six tables were wrong when they were first entered -- three Emini values
-transposed, and a flexibility table filed under the wrong paper -- and nothing
+six tables were wrong when they were first entered (three Emini values
+transposed, and a flexibility table filed under the wrong paper) and nothing
 in the pipeline would have failed because of it. A propensity scale that is
 quietly corrupt and one that genuinely does not predict anything look the same
 from the output.
@@ -472,10 +472,11 @@ def test_above_the_identity_floor_the_two_parameter_sets_agree():
 
 def test_below_the_identity_floor_they_need_not_agree():
     # The equivalence above is a consequence of the floor, not a property of
-    # the parameters. On the real pairs the floor excludes -- HPIV-2 against
-    # the parainfluenza virus 5 and mumps glycoproteins, 0.40 to 0.47 identity
-    # -- up to 30 positions are placed differently and the identical-position
-    # sets differ by 5 to 10. A synthetic pair of that distance shows the same.
+    # the parameters. Among the real pairs the floor excludes, HPIV-2
+    # against the parainfluenza virus 5 and mumps glycoproteins at 0.40 to
+    # 0.47 identity, up to 30 positions are placed differently and the
+    # identical-position sets differ by 5 to 10. A synthetic pair of that
+    # distance shows the same.
     import random
 
     rng = random.Random(20261208)

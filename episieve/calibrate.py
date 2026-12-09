@@ -4,9 +4,9 @@
 Two of the three structural tiers put coordinates in place of coordinates the
 antigen does not have: a close relative's entry, or a model a program built.
 Neither may ship on the strength of being available. The question each has to
-answer first is quantitative -- how far does the exposure read off the
-substitute depart from the exposure read off the antigen's own structure --
-and it is answerable, because every antigen that has a deposited structure can
+answer first is quantitative: how far does the exposure read off the
+substitute depart from the exposure read off the antigen's own structure? It
+is answerable, because every antigen that has a deposited structure can
 also be given a substituted one and the two tracks compared residue by
 residue.
 
@@ -318,9 +318,9 @@ def burial(virus, antigen, *, cache_dir: Optional[Path] = None,
 # whose structure is read, the accession it is read into, and the kind of
 # relationship. Both members have their own deposited entry, so the transferred
 # track can be scored against a measured one. Three bands are represented
-# deliberately -- near-identical isolates, subgroup or serotype relatives, and
-# genus-level relatives -- because the question is whether agreement tracks
-# identity, and a list drawn from one band could not answer it.
+# deliberately: near-identical isolates, subgroup or serotype relatives, and
+# genus-level relatives. The question is whether agreement tracks identity,
+# and a list drawn from one band could not answer it.
 TRANSFER_PAIRS: Tuple[Tuple[str, str, str], ...] = (
     ("P03452", "P18875", "influenza A H3 HA"),
     ("P03452", "A4U7A6", "influenza A H3 HA"),

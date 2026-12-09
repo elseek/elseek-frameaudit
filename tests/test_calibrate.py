@@ -5,7 +5,7 @@ The module exists so that the figures quoted for a substituted exposure track
 can be reproduced. That makes its ranking the thing to test hardest: a rank
 correlation computed with ties broken by array position reports a number that
 depends on the order the antigens were listed in, and the quantities being
-correlated here -- contact counts, copies of a chain -- are small integers
+correlated here, contact counts and copies of a chain, are small integers
 whose comparisons are mostly ties.
 """
 import numpy as np

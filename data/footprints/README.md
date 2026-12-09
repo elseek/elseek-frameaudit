@@ -15,8 +15,8 @@ Antibody chains are recognised by scanning every polymer chain against the 29
 germline V-domain profile HMMs that ANARCI ships, and keeping hits at
 E <= 1e-5 with a bit score of at least 80. The floor does the real work: a
 measured antibody heavy chain scores 211.1 bits and a camelid nanobody 217.8,
-while CD4's V-set immunoglobulin domain -- the nearest thing to a false
-positive in a viral complex -- scores 28.3 bits yet still clears the E-value
+while CD4's V-set immunoglobulin domain, the nearest thing to a false
+positive in a viral complex, scores 28.3 bits yet still clears the E-value
 by four orders of magnitude. Chains whose best hit is a T-cell receptor locus
 are not antibodies and are excluded. Heavy and light chains are paired
 strongest-contact-first, refusing to merge two chains of the same locus, so

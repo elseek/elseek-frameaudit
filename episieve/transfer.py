@@ -3,8 +3,8 @@
 
 Twenty-one of the thirty-seven antigens in the catalogue have a deposited
 structure filed under their own UniProt accession. The rest do not, and for
-them the single best-performing component of the score -- measured solvent
-accessibility -- would be unavailable, leaving only propensity scales that
+them the single best-performing component of the score, measured solvent
+accessibility, would be unavailable, leaving only propensity scales that
 benchmark at chance. Almost all of those antigens nevertheless have a close
 relative whose structure is solved: the same protein from another strain or
 another serotype of the same species.
@@ -176,8 +176,8 @@ def is_reviewed(accession: str, cache_dir: Optional[Path] = None, *,
     """Whether an accession is a reviewed (Swiss-Prot) entry.
 
     Read from the FASTA header that :func:`fetch_sequence` has already
-    downloaded and cached -- UniProt writes ``>sp|`` for a reviewed entry and
-    ``>tr|`` for an unreviewed one -- so this costs nothing once the sequence
+    downloaded and cached (UniProt writes ``>sp|`` for a reviewed entry and
+    ``>tr|`` for an unreviewed one), so this costs nothing once the sequence
     is in hand.
     """
     url = f"{UNIPROT}/uniprotkb/{accession}.fasta"
@@ -342,12 +342,13 @@ def members_with_pdb(cluster: str, *, timeout: int = 60) -> List[str]:
     """Cluster members that carry a PDB cross-reference.
 
     A cheap server-side filter that puts the handful of members worth asking
-    PDBe about at the front of the queue. On its own it is not sufficient --
-    UniProt's cross-references lag PDBe, which is why the full membership is
-    walked as well -- but without it a capped walk of a large cluster misses
-    the best template by accident rather than on the evidence: influenza A
-    neuraminidase sits in UniRef50_P03470, whose membership runs to thousands,
-    and the one relative with a full-length entry is not near the front.
+    PDBe about at the front of the queue. On its own it is not sufficient,
+    because UniProt's cross-references lag PDBe, which is why the full
+    membership is walked as well, but without it a capped walk of a large
+    cluster misses the best template by accident rather than on the
+    evidence: influenza A neuraminidase sits in UniRef50_P03470, whose
+    membership runs to thousands, and the one relative with a full-length
+    entry is not near the front.
     """
     level = cluster.split("_", 1)[0].replace("UniRef", "")
     url = (f"{UNIPROT}/uniprotkb/search?query=uniref_cluster_{level}:{cluster}"
@@ -363,7 +364,7 @@ MIN_ENTRY_COVERAGE = 50
 # Two relatives whose identities differ by no more than this are treated as
 # equally good matches, because the calibration in docs/BENCHMARK.md puts the
 # scatter between two entries of one accession in the same conformational state
-# at a median Spearman of 0.95 -- larger than anything a point or two of
+# at a median Spearman of 0.95, larger than anything a point or two of
 # sequence identity contributes. Within the band the choice is made on evidence
 # that does separate the candidates: a reviewed entry's curated strain
 # provenance first, then resolution.
@@ -391,11 +392,11 @@ def discover(reference: str, accession: str, *,
 
     Members that carry a PDB cross-reference are asked about first, then the
     rest of the membership in cluster order, because neither source is
-    sufficient alone. The cross-references lag PDBe by months -- HPIV-1 HN
+    sufficient alone. The cross-references lag PDBe by months (HPIV-1 HN
     P16071 has entry 9PUR mapped in SIFTS and no PDB cross-reference in its
-    UniProt record, so a cross-reference-only search reports no relative for it
-    at all -- while a walk of the membership alone misses a good template in a
-    large cluster as soon as ``limit`` bites, which is what happens to
+    UniProt record, so a cross-reference-only search reports no relative for
+    it at all), while a walk of the membership alone misses a good template
+    in a large cluster as soon as ``limit`` bites, which is what happens to
     influenza A neuraminidase. Each candidate costs one request to PDBe, which
     is why ``limit`` exists at all.
 

@@ -1122,8 +1122,8 @@ def benchmark_contacts(run, *, limit: int = 8000,
     rather than rediscovering that antibodies bind the outside of a protein.
 
     ``labels`` replaces the IEDB-derived label set with one supplied by the
-    caller -- `episieve.complexes` reads footprints straight out of complex
-    coordinates -- so that the same evaluation can be run against either, on
+    caller (`episieve.complexes` reads footprints straight out of complex
+    coordinates), so that the same evaluation can be run against either, on
     the same tracks, and the two answers compared rather than argued about.
     """
     from .catalog import uniprot_for
@@ -1171,8 +1171,8 @@ def benchmark_contacts(run, *, limit: int = 8000,
 # positions from the rest, with the escape positions on the variable side.
 #
 # The label set has the biases of its origin and they are not small. Escape
-# mapping concentrates on the domains people study -- for spike, the
-# receptor-binding and N-terminal domains -- so positives are clustered along
+# mapping concentrates on the domains people study (for spike, the
+# receptor-binding and N-terminal domains), so positives are clustered along
 # the sequence and the stratified figure, not the pooled one, is the one to
 # read. A position with no annotation has usually not been tested rather than
 # been tested and found irrelevant.
@@ -1224,7 +1224,7 @@ def escape_labels(sequence: str, rows: Sequence[Dict[str, object]],
     part of the IEDB collection a positive measure means the antibody bound a
     construct in which those residues were the ones varied or probed, which is
     what marks the position as antigenically consequential. Records reported
-    negative are a different statement -- that a variant abolished binding --
+    negative are a different statement, that a variant abolished binding,
     and are too few to carry a class of their own here (178 of 671 for spike,
     45 of 545 for haemagglutinin), so they are not pooled in.
     """
@@ -1285,7 +1285,7 @@ def evaluate_escape(tracks: Dict[str, np.ndarray],
 
     Each track is scored as given and the table is read in the usual
     direction, so a conservation track that scores below 0.5 is saying that
-    escape-annotated positions are the more variable ones -- which is the
+    escape-annotated positions are the more variable ones, which is the
     result the tool's premise predicts, and the reason the complementary track
     ``variability`` is added here rather than leaving the reader to invert a
     number in their head.

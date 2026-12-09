@@ -11,7 +11,7 @@ The limit is in the curation, not in the evidence. Every antibody-antigen
 complex in the PDB already carries its footprint in the coordinates: the
 antigen residues within contact distance of the antibody are the epitope, and
 they need no curation to be read. Reading them directly multiplies the label
-set and removes a second problem at the same time -- the curated route has to
+set and removes a second problem at the same time: the curated route has to
 search for the offset between a publication's numbering and the reference,
 keeping a record only if 80 % of its residues then agree, while coordinates
 arrive with SIFTS and so need no offset at all.
@@ -25,13 +25,13 @@ candidates were compared before one was chosen.
 Pfam annotation through PDBe does not work: it maps the antigen chain of a Fab
 complex and leaves the heavy and light chains unannotated, so the signal is
 absent exactly where it is needed. Matching the molecule name works on today's
-entries -- 'Heavy chain of B38', 'REGN10933 antibody Fab fragment' -- and
+entries ('Heavy chain of B38', 'REGN10933 antibody Fab fragment') and
 would fail silently on an entry named differently, which is the failure mode
 that has already cost this project four stale figures. What is used instead is
 the published one: an immunoglobulin variable domain is recognised by the
 germline HMM library that ANARCI numbers antibodies with (Dunbar & Deane 2016,
 Bioinformatics 32:298), scanned with HMMER. On a panel where the answer is
-known the separation is absolute -- an antibody heavy chain scores 211 bits, a
+known the separation is absolute: an antibody heavy chain scores 211 bits, a
 light chain 195, a camelid nanobody 218, while the spike receptor-binding
 domain and a 600-residue fragment of ACE2 produce no hit at all at E <= 1e-5.
 The nanobody matters: a detector that required a heavy-light pair would miss
@@ -60,7 +60,7 @@ take, is left standing alone.
 Antibodies are then keyed on their chain sequences rather than on the entry
 they came from. The three Fabs of a trimer are one antibody solved three
 times, and an antibody re-solved in four entries is one antibody, so all of
-them collapse to a single footprint carrying every entry it was seen in --
+them collapse to a single footprint carrying every entry it was seen in,
 which is what `ContactEpitope.pdb_ids` is for. Without that collapse the label
 count would look several times larger than the evidence behind it, and any
 weighted summary would quietly weight the most-studied antibodies most.
@@ -124,8 +124,8 @@ NON_HEAVY_ELEMENTS = frozenset(("H", "D"))
 
 # The germline library also carries the four T-cell receptor loci, which share
 # the variable-domain fold and so score against it. A T-cell receptor footprint
-# is not a B-cell epitope -- the receptor reads a peptide presented by MHC, not
-# the folded antigen -- so the loci are separated here and counted rather than
+# is not a B-cell epitope (the receptor reads a peptide presented by MHC, not
+# the folded antigen), so the loci are separated here and counted rather than
 # labelled.
 ANTIBODY_LOCI = frozenset("HKL")
 
@@ -611,8 +611,8 @@ class Harvest:
     def distinct(self) -> List[Antibody]:
         """One footprint per antibody, over every entry it was seen in.
 
-        Copies of one antibody -- the Fabs of a symmetric complex, or the same
-        antibody re-solved -- share a sequence key and collapse to the union of
+        Copies of one antibody, the Fabs of a symmetric complex or the same
+        antibody re-solved, share a sequence key and collapse to the union of
         the residues they touch. The union rather than the intersection,
         because a residue within 4.5 A in a well-ordered copy is in contact
         whether or not its neighbour was modelled in the others.

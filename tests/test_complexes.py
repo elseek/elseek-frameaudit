@@ -46,8 +46,8 @@ def test_an_unnamed_germline_does_not_pass_as_an_antibody():
 
 def test_the_bitscore_floor_sits_in_the_measured_gap():
     # Measured on a panel where the answer is known: antibody variable
-    # domains score 195-218 bits, and the closest non-antibody -- the V-set
-    # domain of CD4 -- reaches 28.3. An E-value threshold alone is not
+    # domains score 195-218 bits, and the closest non-antibody, the V-set
+    # domain of CD4, reaches 28.3. An E-value threshold alone is not
     # enough, because CD4 clears 1e-5 by four orders of magnitude.
     assert 28.3 < cx.IG_MIN_BITSCORE < 195.0
 
@@ -117,7 +117,7 @@ def test_the_scan_keeps_the_best_hit_per_chain(tmp_path, monkeypatch):
                             "R": "Q" * 200},
                            tmp_path / "ALL.hmm")
     # H had two hits; the stronger one is kept. R cleared the E-value and not
-    # the bitscore floor, so it is absent -- which is the CD4 case.
+    # the bitscore floor, so it is absent, which is the CD4 case.
     assert found["H"].germline == "alpaca_H"
     assert found["H"].bitscore == pytest.approx(211.1)
     assert found["L"].locus == "K"
@@ -426,7 +426,7 @@ def test_a_position_outside_either_sequence_is_not_claimed():
 
 def test_a_transferred_footprint_reports_its_own_agreement():
     # Two of the three contacted residues are identical in the relative, so
-    # the footprint's agreement is 2/3 -- a sharper figure than the
+    # the footprint's agreement is 2/3, a sharper figure than the
     # whole-chain identity, which says nothing about this surface.
     hom = _Homology({1: 1, 2: 2, 3: 3, 4: 4})
     same = cx._identity_at(hom, "AKCD", "AQCD")

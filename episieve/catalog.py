@@ -41,15 +41,15 @@ class Antigen:
     # already holds the biological oligomer needs no symmetry expansion and
     # buries the interfaces that are buried on the virion. Left None wherever
     # UniProt states a homomultimer, a homooligomer or a range of
-    # stoichiometries rather than one number -- the nucleoproteins, matrix
-    # proteins and the attachment protein G among them -- because guessing one
+    # stoichiometries rather than one number (the nucleoproteins, matrix
+    # proteins and the attachment protein G among them), because guessing one
     # there would make the selector confident about something unmeasured.
     oligomer: Optional[int] = None
     # The 1-based inclusive span of the reference that is displayed on the
     # virion, where the curated UniProt topology answers a different question.
     # A "Topological domain: Cytoplasmic" feature places a residue in the
     # cytosol of the infected cell, which for an enveloped virus's spike is
-    # also the inside of the particle -- but for a picornavirus structural
+    # also the inside of the particle, but for a picornavirus structural
     # polyprotein it is not: the whole precursor is cytosolic during
     # replication, while the mature capsid proteins cleaved out of it form the
     # exterior of the virion. Taken literally the annotation leaves such a
@@ -269,8 +269,8 @@ VIRUSES: Dict[str, Virus] = {
 # identities here between 0.961 and 0.999. What is required is that the
 # difference be handled rather than assumed away. Both tiers that read these
 # entries align the entry to the reference and transfer coordinates through
-# that alignment -- topology for its feature table, structure for its SIFTS
-# map -- because eleven of the twelve coincide in numbering while influenza A
+# that alignment (topology for its feature table, structure for its SIFTS
+# map), because eleven of the twelve coincide in numbering while influenza A
 # haemagglutinin's P03452 is one residue shorter than its reference, with the
 # deletion at reference position 145, and so displaces 421 of 566 positions.
 UNIPROT_ACCESSIONS: Dict[str, str] = {

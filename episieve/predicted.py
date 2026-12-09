@@ -15,9 +15,9 @@ rather than hidden:
 
 **It is a monomer.** The AlphaFold database serves one chain per entry. The
 transfer calibration in ``docs/BENCHMARK.md`` found that oligomeric assembly
-and conformational state dominate the error in a measured exposure track --
+and conformational state dominate the error in a measured exposure track:
 two entries of one protein agree at a Spearman of 0.940 in the same state and
-0.684 in different ones -- and a monomer of a homotrimeric glycoprotein never
+0.684 in different ones. A monomer of a homotrimeric glycoprotein never
 holds the stated assembly. Every interface that is buried on the virion reads
 as exposed. The record therefore always carries ``expected_chains`` from the
 antigen's own SUBUNIT annotation against a single modelled chain, so the
@@ -32,8 +32,8 @@ disordered tails are exactly where pLDDT is low and exactly where linear
 B-cell propensity nominates candidates, so the gate is not cosmetic.
 
 **Its reach is small, and the smallness is a result.** Of the eight antigens
-with no coordinates, four have a model in the database at all -- RSV G, HPIV-1
-F and HPIV-2 F and HN have none -- and two of those four clear the mean-pLDDT
+with no coordinates, four have a model in the database at all (RSV G, HPIV-1
+F and HPIV-2 F and HN have none), and two of those four clear the mean-pLDDT
 floor: influenza B M1 at 84.1 and HCoV-229E N at 71.1. The two that are
 refused are the two that should be. Influenza A M2's model is 60 % low
 confidence, because the protein is mostly a transmembrane helix and the M2e
@@ -252,8 +252,8 @@ def _mapping(pred: Prediction, reference: str,
     two can differ, and the one that has to be placed correctly is the one
     that was built.
 
-    Where the entry annotates a different isolate from the RefSeq reference --
-    twelve of the thirty-seven catalogued antigens do -- the same pairwise
+    Where the entry annotates a different isolate from the RefSeq reference,
+    as twelve of the thirty-seven catalogued antigens do, the same pairwise
     alignment the other structural tiers use carries it into the reference
     frame, so a predicted track is never placed at positions it does not
     belong to.

@@ -872,7 +872,7 @@ def _print_pairs(rows, *, by_identity: bool) -> None:
         # The question the pair list was built to answer: does agreement
         # follow sequence identity, or something else? Both coefficients are
         # printed because the documented figure is the product-moment one and
-        # the rank one is the robust check on it.
+        # the rank one does not assume the relation is linear.
         ident = [r.identity for r in rows]
         print(f"  identity vs accessibility agreement: r = "
               f"{calib.pearson(ident, list(rho)):+.3f}, Spearman "

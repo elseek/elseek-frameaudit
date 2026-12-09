@@ -4,7 +4,7 @@
 Every other test module exercises one module. These run the entry point the way
 a user runs it, because that is the only way to catch a flag that no longer
 reaches its destination, a writer that raises on a run with no structure, and a
-report that cannot be rendered -- none of which a unit test sees.
+report that cannot be rendered, none of which a unit test sees.
 
 The `--fasta` route is used because it needs no network: no sequence harvest,
 no PDBe, no IEDB and no MHC prediction.

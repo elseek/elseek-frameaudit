@@ -22,7 +22,7 @@ from episieve import predicted, structure as st
 pytest.importorskip("Bio", reason="Biopython is needed for the surface")
 
 # Sixty residues, because a model has to place at least fifty on the
-# reference to be used at all -- the floor a deposited entry clears.
+# reference to be used at all, the floor a deposited entry clears.
 SEQ = ("MKAILVVLLYTFATANADTLCIGYHANNSTDTVDTVLEKNVTVTHSVNLLEDKHNGKLCK"
        )
 assert len(SEQ) == 60

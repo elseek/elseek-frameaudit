@@ -23,7 +23,7 @@ variants that a few hundred homologues cannot resolve.
 
 So the filter here does not improve on the proxy; it replaces it where a
 measurement exists. Two things follow, and both are stated in the report. A run
-that filters on these records cannot be validated against them -- that would be
+that filters on these records cannot be validated against them; that would be
 circular, and the escape benchmark is therefore always reported for the
 unfiltered shortlist. And an antigen with no records is not a safe antigen: it
 is an unstudied one, so the filter is reported as inapplicable rather than
@@ -99,8 +99,8 @@ def sites_from_rows(sequence: str, rows: Sequence[Dict[str, object]],
     """Collect escape-annotated positions from raw IEDB records.
 
     Only records that cite no PDB entry are read, so an antibody footprint from
-    a solved complex -- which says where an antibody reached, not that the
-    virus can afford to change there -- never enters the filter.
+    a solved complex, which says where an antibody reached and not that the
+    virus can afford to change there, never enters the filter.
     """
     out = EscapeSites(uniprot=uniprot, length=len(sequence),
                       max_fraction=max_fraction)

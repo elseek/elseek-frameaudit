@@ -251,7 +251,7 @@ def score_epitopes(
     weighted geometric mean lets an exposed, strongly antigenic loop keep a
     competitive score while being one of the most variable stretches of the
     protein, and the escape-annotation benchmark in docs/BENCHMARK.md shows
-    that is what happens in practice -- the default shortlist is no less dense
+    that is what happens in practice: the default shortlist is no less dense
     in escape-mapped positions than the surface it is drawn from. A floor is
     the constraint that actually excludes those regions, and it is reported
     separately because it changes which epitopes exist rather than their order.

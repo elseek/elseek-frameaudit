@@ -156,9 +156,9 @@ def fetch_collection_dates(accessions: List[str], *, api_key: Optional[str] = No
     was fetched and carries no date, because "no date" and "not yet asked"
     lead to different behaviour and conflating them would make the cache
     re-fetch the dateless majority of some harvests on every run. These flat
-    files are the heaviest request the pipeline makes -- a few hundred
-    kilobytes per hundred accessions, against a few kilobytes for the same
-    records as FASTA -- so without the cache a re-run of the catalogue spends
+    files are the heaviest request the pipeline makes, a few hundred
+    kilobytes per hundred accessions against a few kilobytes for the same
+    records as FASTA, so without the cache a re-run of the catalogue spends
     most of its time re-reading dates it already knew.
     """
     # GenPept's ACCESSION line carries no version suffix, so the cache and the

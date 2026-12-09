@@ -11,7 +11,7 @@ records cannot also be validated against them.
 The records fetched here are IEDB's discontinuous B-cell epitopes: a
 ``structure_descriptions`` field listing residues as one-letter code plus
 position, with ``pdb_ids`` naming the entry a footprint was read from. Whether
-that field is populated is what separates the two populations -- a cited entry
+that field is populated is what separates the two populations: a cited entry
 means an antibody complex was solved and the listed residues are its contacts,
 while an empty one means the residues were named by mutagenesis, alanine
 scanning or escape selection.

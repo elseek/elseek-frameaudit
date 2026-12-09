@@ -4,7 +4,7 @@
 The accessible mask is not an annotation hung on the side of the result: it
 gates which residues can be called at all and it is the set the propensity
 percentile is calibrated on. So a silent change of its source changes the
-reported epitopes, and these tests pin the two ways that can happen -- a
+reported epitopes, and these tests pin the two ways that can happen: a
 feature table fetched from a single endpoint, and a feature table that
 answers a different question than the one being asked.
 """
