@@ -1339,8 +1339,8 @@ excluded in advance, 180 cases.
 
 | feature | bound | free | drop | 95% CI of drop | of gap | +/- | p Holm |
 |---|---|---|---|---|---|---|---|
-| `bfactor_z` | +0.0829 | -0.0005 | **+0.0833** | +0.0695, +0.0972 | +167% | 143/34 | 4.6e-16 |
-| `ellipsoid_pi` | -0.0006 | -0.0032 | +0.0026 | +0.0012, +0.0040 | +5.2% | 113/67 | 7.5e-03 |
+| `bfactor_z` | +0.0829 | -0.0005 | **+0.0833** | +0.0695, +0.0972 | +167% | 143/34 | 4.61e-16 |
+| `ellipsoid_pi` | -0.0006 | -0.0032 | +0.0026 | +0.0012, +0.0040 | +5.2% | 113/67 | 7.51e-03 |
 | `cx` | -0.0003 | -0.0007 | +0.0004 | -0.0003, +0.0010 | +0.7% | 101/79 | 0.94 |
 | `emini` | -0.0005 | -0.0009 | +0.0004 | -0.0005, +0.0012 | +0.7% | 96/84 | 1.00 |
 | `kolaskar_tongaonkar` | -0.0029 | -0.0030 | +0.0001 | -0.0006, +0.0008 | +0.2% | 91/89 | 1.00 |
@@ -1383,7 +1383,7 @@ feature and leaves ten where they were.
 On the rigid-body class alone, the 112 cases the benchmark itself classes as
 moving least between bound and unbound, the same measurement gives +0.0928 from
 the bound coordinates, -0.0006 from the free ones and a drop of **+0.0934**
-(+0.0763, +0.1105), 96 cases down against 16 up, Holm-adjusted p 4.8e-14, on
+(+0.0763, +0.1105), 96 cases down against 16 up, Holm-adjusted p 4.82e-14, on
 210 sides and 46,251 residues. These are the cases where the two structures are
 most nearly the same protein in the same shape, and the feature's whole
 apparent contribution is still gone when the coordinates are the free ones.

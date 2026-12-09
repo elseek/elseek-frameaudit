@@ -462,7 +462,7 @@ These are real and worth stating plainly.
   are harvested, and NCBI relevance ordering is not a random sample of
   circulating diversity. Sequence weighting discounts redundancy inside the set
   but cannot supply lineages the set omits. Runs with fewer than five sequences
-  are flagged, as is redundancy above 1.5x.
+  are flagged, as is redundancy above 1.5-fold.
 - **The conservation term is unvalidated.** No available label set measures
   breadth of neutralisation across strains, which is what the term is for, and
   on all of them conservation points the wrong way — most sharply at patch

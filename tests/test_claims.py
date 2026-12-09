@@ -18,6 +18,7 @@ then a failure, and the only way to clear it is to read the sentence.
 from __future__ import annotations
 
 import importlib.util
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -224,6 +225,61 @@ def test_a_number_a_korean_particle_follows_is_still_a_number():
     assert claims.numbers("항원 1,122개를") == {"1122"}
     assert claims.numbers("AF-0000000365760093") == set()
     assert claims.numbers("strain Wash/47885/57") == set()
+
+
+def test_a_p_value_in_scientific_notation_is_a_number():
+    """The fourth blind spot, and the worst: the `e` of an exponent tripped
+    the trailing guard, so every sign-test p-value in the headline tables
+    was invisible. Those are the figures a referee reads first."""
+    assert claims.numbers("Holm-adjusted p 4.82e-14, on") == {"4.82e-14"}
+    # 143 is a count beside it and is a claim in its own right
+    assert claims.numbers("| 143/34 | 4.61e-16 |") == {"143", "4.61e-16"}
+    # the exponent's spelling is normalised, its mantissa is not
+    assert claims.numbers("p 7.51e-03") == claims.every_number("7.51e-3")
+    assert claims.numbers("p 1e+6") == set()      # integer mantissa
+    assert claims.every_number("1e+6") == {"1e6"}
+
+
+def test_the_exponent_does_not_make_an_identifier_a_number():
+    """A hex colour and an accession survive on the guards they had."""
+    assert claims.numbers("color=\"#1f4e79\"") == set()
+    assert claims.every_number("#1f4e79") == set()
+    assert claims.numbers("originally catalogued, A0A0E3Y") == set()
+    assert claims.numbers("1E6J_HL:P ligand") == set()
+    assert claims.numbers("E <= 1e-5 with a bit score") == set()
+
+
+def test_no_measured_figure_abuts_a_character_the_matcher_stops_at():
+    """The sweep behind the fourth blind spot, kept as a test.
+
+    Every digit run in the prose that the matcher does not match should be
+    part of a longer token -- an accession, a PDB entry, a protein name, a
+    citation year letter, an ordinal, a hex colour -- and not a quantity.
+    What is checked is the shape the exponent had, and the only one that is
+    hard to tell apart by eye: a decimal that begins cleanly, with
+    whitespace or punctuation before it, and runs into an ASCII letter. A
+    decimal with a letter or digit already in front of it belongs to a DOI,
+    an accession, a version or a filename, and those are many and
+    obviously not quantities.
+    """
+    suspicious = []
+    for path in prose():
+        chunks = (claims.prose_of_python(path) if path.suffix == ".py"
+                  else claims.prose_of_markdown(path))
+        for line, text in chunks:
+            seen = [(m.start(), m.end())
+                    for m in claims.NUMBER.finditer(text)]
+            for m in re.finditer(r"(?<![0-9A-Za-z_.])[0-9]+\.[0-9]+[A-Za-z]",
+                                 text):
+                if any(s <= m.start() and m.end() - 1 <= e for s, e in seen):
+                    continue
+                suspicious.append(
+                    f"  {path.relative_to(ROOT)}:{line}  {m.group(0)}\n"
+                    f"    {text[max(0, m.start() - 40):m.end() + 20]}")
+    assert not suspicious, (
+        "decimals that start cleanly and run into a letter, which the "
+        "matcher cannot see; an exponent looked exactly like this:\n"
+        + "\n".join(suspicious))
 
 
 def test_consecutive_comment_lines_are_one_block():

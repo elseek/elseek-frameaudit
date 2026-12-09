@@ -63,9 +63,17 @@ PLACES = 3
 #: therefore checked on a sixth fewer numbers than it states, and the
 #: decimals it states were checked as zero. A guard against identifiers
 #: only ever needed to name ASCII, since identifiers are ASCII.
+#: The exponent is part of the number, which it was not at first. The `e`
+#: of an exponent tripped the trailing guard, so every p-value this
+#: project reports in scientific notation -- the sign tests in the headline
+#: tables of `feature_survey.md` and `BENCHMARK.md`, which
+#: are the figures a referee reads first -- was invisible to the check. A
+#: hex colour and an accession survive the change on the guards they had
+#: already: `#1f4e79` has a letter before its digits and `A0A0E3Y` has one
+#: on both sides.
 NUMBER = re.compile(
     r"(?<![0-9A-Za-z_.])(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?"
-    r"(?![0-9A-Za-z_])")
+    r"([eE][-+]?\d+)?(?![0-9A-Za-z_])")
 #: Years, and the small round numbers that turn up in every prose sentence.
 IGNORE = {str(y) for y in range(1900, 2051)} | {
     "100", "1000", "10000", "100000", "1000000"}
@@ -175,7 +183,7 @@ def tracked(*globs):
     return sorted(want & have)
 
 
-def canonical(whole, frac):
+def canonical(whole, frac, exponent=None):
     """One number written one way, so that two spellings of it agree.
 
     A decimal is compared by its value, not by its spelling. A document
@@ -183,11 +191,18 @@ def canonical(whole, frac):
     where the run that measured it wrote 0.68, and comparing the strings
     made every such figure look unaccounted for. Trailing zeros carry no
     value, so they are dropped from both sides.
+
+    An exponent is normalised the same way and for the same reason: a run
+    writes a leading zero in the exponent where a document does not, and
+    the sign is written or left out. Only the spelling is normalised, not
+    the mantissa, so a mantissa shifted by a power of ten stays a different
+    string. Nothing here writes that form, and making the two agree would
+    mean parsing to a float and comparing at some tolerance, which is a
+    weaker check.
     """
-    if not frac:
-        return whole
-    kept = frac.rstrip("0")
-    return whole if kept == "." else whole + kept
+    kept = frac.rstrip("0") if frac else ""
+    out = whole if kept in ("", ".") else whole + kept
+    return out if not exponent else f"{out}e{int(exponent[1:])}"
 
 
 def every_number(text):
@@ -199,14 +214,13 @@ def every_number(text):
     0.43, and filtering the output side by the same rule would have
     discarded the answer and left the claim looking unaccounted for.
     """
-    return {canonical(whole.replace(",", ""), frac)
-            for whole, frac in NUMBER.findall(text)}
+    return {canonical(whole.replace(",", ""), frac, exponent)
+            for whole, frac, exponent in NUMBER.findall(text)}
 
 
-def value(whole, frac):
+def value(whole, frac, exponent=None):
     """One match of `NUMBER` as the single string the comparison uses."""
-    plain = whole.replace(",", "")
-    return canonical(plain, frac) if frac else plain
+    return canonical(whole.replace(",", ""), frac, exponent)
 
 
 def numbers(text):
@@ -224,19 +238,25 @@ def numbers(text):
 
     An integer still has to reach `FLOOR`, because small counts are
     everywhere in prose and carry no provenance.
+
+    With an exponent the test applies to the mantissa, so a p-value is a
+    claim and the E-value floor of the chain scan is not. That keeps one
+    rule rather than two, and it keeps the thresholds out: everything here
+    written with an integer mantissa is a threshold, a tolerance or a unit
+    conversion.
     """
     out = set()
     for m in NUMBER.finditer(text):
         if IDENTIFIER.search(text[:m.start()][-2:]):
             continue
-        whole, frac = m.group(1), m.group(2)
+        whole, frac, exponent = m.group(1), m.group(2), m.group(3)
         plain = whole.replace(",", "")
         if frac:
-            out.add(value(whole, frac))
+            out.add(value(whole, frac, exponent))
             continue
         if len(plain) < len(str(FLOOR)) or plain in IGNORE:
             continue
-        out.add(plain)
+        out.add(value(whole, frac, exponent))
     return out
 
 
