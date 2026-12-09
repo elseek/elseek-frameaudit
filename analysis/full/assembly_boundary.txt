@@ -1,6 +1,6 @@
 entries read 7269   errors 0
 
-=== the number for the paper ===
+=== contacts inside and across declared assemblies ===
 antigen-antibody contact pairs in the asymmetric units : 15043
   inside one declared assembly (interfaces)            : 13588   90.3%
   across an assembly boundary (not interfaces)         : 1455   9.67%

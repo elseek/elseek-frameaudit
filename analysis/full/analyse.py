@@ -41,7 +41,7 @@ kept = sum(len(r.get("antigens") or []) for r in ok)
 refused = sum(len(r.get("crossings") or []) for r in ok)
 total = kept + refused
 print()
-print("=== the number for the paper ===")
+print("=== contacts inside and across declared assemblies ===")
 print(f"antigen-antibody contact pairs in the asymmetric units : {total}")
 print(f"  inside one declared assembly (interfaces)            : {kept}"
       f"   {kept/total:.1%}")
