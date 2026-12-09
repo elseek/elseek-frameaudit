@@ -1,12 +1,14 @@
 === 1ERK obsolete, superseded by 5UMO: 4IZ7_r_u.pdb chain A
   residues: distributed 357, 5UMO 347
-  aligned residues 344, sequence identity over them 100% by construction; unaligned 13 distributed / 3 5UMO
+  aligned residues 344; unaligned 13 distributed / 3 5UMO
   residue numbers shared 347 of 357; same residue type at 347
   CA B-factor identical at 0 of 347 (0.0%); median |difference| 12.64, max 55.59
+  same refinement: no
 
 === 4ZAI obsolete, superseded by 7JNY: 5CBA_l_u.pdb chain A
   residues: distributed 80, 7JNY 80
-  aligned residues 80, sequence identity over them 100% by construction; unaligned 0 distributed / 0 7JNY
+  aligned residues 80; unaligned 0 distributed / 0 7JNY
   residue numbers shared 80 of 80; same residue type at 80
   CA B-factor identical at 1 of 80 (1.2%); median |difference| 2.66, max 15.29
+  same refinement: no
 

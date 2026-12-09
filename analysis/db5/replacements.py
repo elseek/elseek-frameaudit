@@ -1,21 +1,27 @@
 # Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
-"""Is the replacement entry the same data the benchmark distributed?
+"""Is a replacement entry the same data the benchmark distributed?
 
-Sequence identity is not enough: a superseding entry can be a different
-crystal. The distributed files were superimposed onto the bound complex, so
-raw coordinates cannot be compared, but a rigid-body superposition does not
-touch displacement parameters. Equal B-factors, residue for residue, mean the
-same refinement; different ones mean a different experiment.
+Sequence identity is not enough: a superseding entry can be a re-refinement
+of the same crystal or a different experiment altogether, and both keep the
+sequence. The benchmark's unbound files were rigid-body superimposed onto the
+bound complex, which moves coordinates and leaves displacement parameters
+untouched, so equal B-factors residue for residue mean the same refinement
+and unequal ones mean different data. That is the test used here.
+
+Importable: `obsolete.py` runs the same comparison over every obsolete entry
+in the benchmark.
 """
 import argparse
 import difflib
+import io
 import os
 import statistics
 import sys
+import warnings
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from episieve import structure, complexes                        # noqa: E402
+from episieve import complexes, structure                        # noqa: E402
 
 #: The work directory every script here shares; analysis/README.md gives its
 #: layout. Overridden by EPISIEVE_WORK.
@@ -23,13 +29,18 @@ ROOT = Path(os.environ.get("EPISIEVE_WORK")
             or Path(__file__).resolve().parents[2] / "work")
 THREE = complexes.THREE_TO_ONE
 
-#: Each obsolete entry with the successor PDBe names for it, the case and side
-#: whose unbound coordinates came from it, and the chain to compare.
+#: The two entries PDBe no longer serves, with the successor it names, and
+#: the case, side and chain whose unbound coordinates came from each.
 OBSOLETE = (("4IZ7", "r", "1ERK", "5UMO", "A"),
             ("5CBA", "l", "4ZAI", "7JNY", "A"))
 
 
 def pdb_ca(path, chain):
+    """One record per residue of one chain: number, residue letter, B-factor.
+
+    The first occurrence of a residue number wins, so an alternate location
+    does not enter twice.
+    """
     seen, out = set(), []
     for line in open(path, errors="replace"):
         if line[:4] != "ATOM" or line[12:16].strip() != "CA":
@@ -45,14 +56,14 @@ def pdb_ca(path, chain):
     return out
 
 
-def cif_ca(cif, chain):
-    import io
-    import warnings
-
+def cif_ca(cif_text, chain):
+    """The same, from an mmCIF."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         from Bio.PDB.MMCIFParser import MMCIFParser
-        st = MMCIFParser(QUIET=True).get_structure("e", io.StringIO(cif))
+
+        st = MMCIFParser(QUIET=True).get_structure(
+            "entry", io.StringIO(cif_text))
     out = []
     for ch in next(iter(st)):
         if ch.id != chain:
@@ -66,39 +77,70 @@ def cif_ca(cif, chain):
     return out
 
 
-ap = argparse.ArgumentParser()
-ap.add_argument("--structures",
-                default=str(ROOT / "db5" / "benchmark5.5" / "structures"))
-ap.add_argument("--cache", default=str(ROOT / "db5" / "cif"))
-args = ap.parse_args()
-S, CACHE = args.structures, args.cache
+def compare(dist, rep):
+    """How far the replacement is from the coordinates that were distributed.
 
-for case, side, old, new, chain in OBSOLETE:
-    dist = pdb_ca(f"{S}/{case}_{side}_u.pdb", "A")
-    cif = structure.fetch_cif(new, CACHE, require_sifts=False)
-    rep = cif_ca(cif, chain)
-    print(f"=== {old} obsolete, superseded by {new}: "
-          f"{case}_{side}_u.pdb chain A")
-    print(f"  residues: distributed {len(dist)}, {new} {len(rep)}")
-
+    ``same_refinement`` is the verdict: the sequence and the residue numbering
+    agree and most B-factors agree to within 0.005 of an A squared, which only
+    the same refinement produces.
+    """
     sm = difflib.SequenceMatcher(None, [d[1] for d in dist],
                                  [r[1] for r in rep])
     aligned = sum(b.size for b in sm.get_matching_blocks())
-    print(f"  aligned residues {aligned}, sequence identity over them 100% "
-          f"by construction; unaligned "
-          f"{len(dist) - aligned} distributed / {len(rep) - aligned} {new}")
-
-    # Residue numbers are the other cross-check: a re-refinement keeps them.
     by_num = {r[0]: r for r in rep}
     shared = [(d, by_num[d[0]]) for d in dist if d[0] in by_num]
     same_aa = sum(1 for d, r in shared if d[1] == r[1])
-    print(f"  residue numbers shared {len(shared)} of {len(dist)}; "
-          f"same residue type at {same_aa}")
-    if shared:
-        exact = sum(1 for d, r in shared if abs(d[2] - r[2]) < 0.005)
-        diffs = [abs(d[2] - r[2]) for d, r in shared]
-        print(f"  CA B-factor identical at {exact} of {len(shared)} "
-              f"({100.0 * exact / len(shared):.1f}%); "
-              f"median |difference| {statistics.median(diffs):.2f}, "
-              f"max {max(diffs):.2f}")
+    diffs = [abs(d[2] - r[2]) for d, r in shared]
+    exact = sum(1 for x in diffs if x < 0.005)
+    out = {
+        "n_distributed": len(dist), "n_replacement": len(rep),
+        "aligned": aligned,
+        "shared_numbers": len(shared), "same_residue_type": same_aa,
+        "bfactor_identical": exact,
+        "bfactor_share": (exact / len(shared)) if shared else float("nan"),
+        "bfactor_median_diff": statistics.median(diffs) if diffs else
+        float("nan"),
+        "bfactor_max_diff": max(diffs) if diffs else float("nan"),
+    }
+    out["same_refinement"] = bool(
+        shared and same_aa == len(shared) and out["bfactor_share"] >= 0.5)
+    return out
+
+
+def report(dist, rep, old, new, label):
+    c = compare(dist, rep)
+    print(f"=== {old} obsolete, superseded by {new}: {label}")
+    print(f"  residues: distributed {c['n_distributed']}, "
+          f"{new} {c['n_replacement']}")
+    print(f"  aligned residues {c['aligned']}; unaligned "
+          f"{c['n_distributed'] - c['aligned']} distributed / "
+          f"{c['n_replacement'] - c['aligned']} {new}")
+    print(f"  residue numbers shared {c['shared_numbers']} of "
+          f"{c['n_distributed']}; same residue type at "
+          f"{c['same_residue_type']}")
+    if c["shared_numbers"]:
+        print(f"  CA B-factor identical at {c['bfactor_identical']} of "
+              f"{c['shared_numbers']} ({100 * c['bfactor_share']:.1f}%); "
+              f"median |difference| {c['bfactor_median_diff']:.2f}, "
+              f"max {c['bfactor_max_diff']:.2f}")
+    print(f"  same refinement: {'yes' if c['same_refinement'] else 'no'}")
     print()
+    return c
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--structures",
+                    default=str(ROOT / "db5" / "benchmark5.5" / "structures"))
+    ap.add_argument("--cache", default=str(ROOT / "db5" / "cif"))
+    args = ap.parse_args()
+
+    for case, side, old, new, chain in OBSOLETE:
+        name = f"{case}_{side}_u.pdb"
+        dist = pdb_ca(Path(args.structures) / name, "A")
+        cif = structure.fetch_cif(new, args.cache, require_sifts=False)
+        report(dist, cif_ca(cif, chain), old, new, f"{name} chain {chain}")
+
+
+if __name__ == "__main__":
+    main()

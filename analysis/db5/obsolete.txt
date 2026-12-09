@@ -1,0 +1,11 @@
+
+state of the benchmark's unbound reference entries
+  entries 472
+    OBS      2
+    REL      470
+  obsolete 2; of those with a named successor 2; of those the same refinement 0
+
+  obsolete entries, successor against the distributed file
+    entry  successor   sides  numbers  same aa  B equal  median dB  same refinement
+    1ERK   5UMO            1  347/357      347     0.0%      12.64  no
+    4ZAI   7JNY            1   80/80        80     1.2%       2.66  no
