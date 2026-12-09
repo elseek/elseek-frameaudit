@@ -41,6 +41,25 @@ intervals: cluster-robust on the case; sign test exact and two-sided over cases,
   Denominators differ by feature: a chain whose B column holds one value throughout
   yields no within-chain z score, so `bfactor_z` is measured on fewer cases than the rest.
 
+== the rigid-body class alone ==
+  The benchmark defines this class by the smallest change between
+  bound and unbound backbone, so here the two structures are most
+  nearly the same protein in the same shape. A statement about this
+  one class, not a trend across classes.
+  feature                   bound     free     drop        95% CI of drop   of gap         +/-/tie          p     p Holm  cases  sides  residues
+  bfactor_z               +0.0928  -0.0006  +0.0934  [ +0.0763, +0.1105]  +186.8%    96/  16/   0   4.38e-15   4.82e-14 *    112    210     46251
+  ellipsoid_pi            -0.0005  -0.0030  +0.0025  [ +0.0007, +0.0044]    +5.1%    68/  44/   0   2.93e-02   2.93e-01    112    224     47293
+  emini                   -0.0011  -0.0015  +0.0004  [ -0.0007, +0.0015]    +0.8%    61/  51/   0   3.95e-01   1.00e+00    112    224     47293
+  cx                      -0.0003  -0.0006  +0.0004  [ -0.0005, +0.0012]    +0.7%    59/  53/   0   6.37e-01   1.00e+00    112    224     47293
+  kolaskar_tongaonkar     -0.0031  -0.0033  +0.0002  [ -0.0007, +0.0011]    +0.4%    57/  55/   0   9.25e-01   1.00e+00    112    224     47293
+  parker                  -0.0014  -0.0014  +0.0000  [ -0.0012, +0.0013]    +0.1%    54/  58/   0   7.77e-01   1.00e+00    112    224     47293
+  hse_down                -0.0005  -0.0002  -0.0003  [ -0.0009, +0.0002]    -0.6%    54/  58/   0   7.77e-01   1.00e+00    112    224     47291
+  flexibility             -0.0010  +0.0003  -0.0013  [ -0.0033, +0.0007]    -2.6%    52/  60/   0   5.09e-01   1.00e+00    112    224     47293
+  chou_fasman_turn        -0.0014  +0.0000  -0.0014  [ -0.0029, +0.0001]    -2.8%    44/  68/   0   2.93e-02   2.93e-01    112    224     47293
+  hse_up                  -0.0121  -0.0102  -0.0018  [ -0.0043, +0.0007]    -3.6%    51/  61/   0   3.95e-01   1.00e+00    112    224     47291
+  hse_discotope2          -0.0101  -0.0081  -0.0020  [ -0.0041, +0.0002]    -4.0%    45/  67/   0   4.67e-02   3.74e-01    112    224     47291
+  Columns and the 'of gap' scale are those of the first table.
+
 == secondary statistics, main arm: the feature given accessibility ==
   feature                 AUC bound   AUC free  cond bound  cond free  rho|rsa bound  rho|rsa free  cases
   ellipsoid_pi               0.5933     0.5973      0.4724     0.4901        -0.0507       -0.0301    180
@@ -72,67 +91,72 @@ intervals: cluster-robust on the case; sign test exact and two-sided over cases,
 
 == by stratum of the unbound reference, main arm ==
   -- apo --
-     ellipsoid_pi            +0.0024  [ +0.0008, +0.0040]  cases 175
-     cx                      +0.0003  [ -0.0005, +0.0010]  cases 175
-     hse_up                  -0.0019  [ -0.0042, +0.0003]  cases 175
-     hse_down                -0.0003  [ -0.0008, +0.0002]  cases 175
-     hse_discotope2          -0.0019  [ -0.0040, +0.0002]  cases 175
-     bfactor_z               +0.0817  [ +0.0659, +0.0976]  cases 170
-     parker                  -0.0004  [ -0.0016, +0.0008]  cases 175
-     emini                   +0.0003  [ -0.0007, +0.0013]  cases 175
-     flexibility             -0.0010  [ -0.0029, +0.0009]  cases 175
-     kolaskar_tongaonkar     +0.0001  [ -0.0008, +0.0010]  cases 175
-     chou_fasman_turn        -0.0011  [ -0.0025, +0.0002]  cases 175
+     feature                    drop        95% CI of drop  cases  sides  residues
+     ellipsoid_pi            +0.0024  [ +0.0008, +0.0040]    175    293     69205
+     cx                      +0.0003  [ -0.0005, +0.0010]    175    293     69205
+     hse_up                  -0.0019  [ -0.0042, +0.0003]    175    293     69198
+     hse_down                -0.0003  [ -0.0008, +0.0002]    175    293     69198
+     hse_discotope2          -0.0019  [ -0.0040, +0.0002]    175    293     69198
+     bfactor_z               +0.0817  [ +0.0659, +0.0976]    170    263     65960
+     parker                  -0.0004  [ -0.0016, +0.0008]    175    293     69205
+     emini                   +0.0003  [ -0.0007, +0.0013]    175    293     69205
+     flexibility             -0.0010  [ -0.0029, +0.0009]    175    293     69205
+     kolaskar_tongaonkar     +0.0001  [ -0.0008, +0.0010]    175    293     69205
+     chou_fasman_turn        -0.0011  [ -0.0025, +0.0002]    175    293     69205
   -- homo_oligomer --
-     ellipsoid_pi            +0.0026  [ -0.0003, +0.0056]  cases  50
-     cx                      -0.0003  [ -0.0019, +0.0013]  cases  50
-     hse_up                  -0.0024  [ -0.0066, +0.0018]  cases  50
-     hse_down                +0.0003  [ -0.0009, +0.0014]  cases  50
-     hse_discotope2          -0.0026  [ -0.0072, +0.0020]  cases  50
-     bfactor_z               +0.0855  [ +0.0525, +0.1186]  cases  50
-     parker                  -0.0000  [ -0.0020, +0.0019]  cases  50
-     emini                   +0.0006  [ -0.0015, +0.0026]  cases  50
-     flexibility             -0.0010  [ -0.0042, +0.0022]  cases  50
-     kolaskar_tongaonkar     -0.0005  [ -0.0027, +0.0016]  cases  50
-     chou_fasman_turn        -0.0011  [ -0.0032, +0.0010]  cases  50
+     feature                    drop        95% CI of drop  cases  sides  residues
+     ellipsoid_pi            +0.0026  [ -0.0003, +0.0056]     50     53     11371
+     cx                      -0.0003  [ -0.0019, +0.0013]     50     53     11371
+     hse_up                  -0.0024  [ -0.0066, +0.0018]     50     53     11368
+     hse_down                +0.0003  [ -0.0009, +0.0014]     50     53     11368
+     hse_discotope2          -0.0026  [ -0.0072, +0.0020]     50     53     11368
+     bfactor_z               +0.0855  [ +0.0525, +0.1186]     50     53     11371
+     parker                  -0.0000  [ -0.0020, +0.0019]     50     53     11371
+     emini                   +0.0006  [ -0.0015, +0.0026]     50     53     11371
+     flexibility             -0.0010  [ -0.0042, +0.0022]     50     53     11371
+     kolaskar_tongaonkar     -0.0005  [ -0.0027, +0.0016]     50     53     11371
+     chou_fasman_turn        -0.0011  [ -0.0032, +0.0010]     50     53     11371
   -- hetero --
-     ellipsoid_pi            +0.0133  [ +0.0062, +0.0205]  cases  13
-     cx                      +0.0024  [ +0.0008, +0.0039]  cases  13
-     hse_up                  +0.0018  [ -0.0056, +0.0092]  cases  13
-     hse_down                +0.0016  [ +0.0001, +0.0031]  cases  13
-     hse_discotope2          +0.0006  [ -0.0102, +0.0114]  cases  13
-     bfactor_z               +0.0557  [ +0.0002, +0.1112]  cases  12
-     parker                  +0.0026  [ -0.0008, +0.0060]  cases  13
-     emini                   +0.0009  [ -0.0031, +0.0048]  cases  13
-     flexibility             +0.0019  [ -0.0043, +0.0081]  cases  13
-     kolaskar_tongaonkar     +0.0005  [ -0.0012, +0.0023]  cases  13
-     chou_fasman_turn        +0.0009  [ -0.0029, +0.0047]  cases  13
+     feature                    drop        95% CI of drop  cases  sides  residues
+     ellipsoid_pi            +0.0133  [ +0.0062, +0.0205]     13     13      3402
+     cx                      +0.0024  [ +0.0008, +0.0039]     13     13      3402
+     hse_up                  +0.0018  [ -0.0056, +0.0092]     13     13      3402
+     hse_down                +0.0016  [ +0.0001, +0.0031]     13     13      3402
+     hse_discotope2          +0.0006  [ -0.0102, +0.0114]     13     13      3402
+     bfactor_z               +0.0557  [ +0.0002, +0.1112]     12     12      3340
+     parker                  +0.0026  [ -0.0008, +0.0060]     13     13      3402
+     emini                   +0.0009  [ -0.0031, +0.0048]     13     13      3402
+     flexibility             +0.0019  [ -0.0043, +0.0081]     13     13      3402
+     kolaskar_tongaonkar     +0.0005  [ -0.0012, +0.0023]     13     13      3402
+     chou_fasman_turn        +0.0009  [ -0.0029, +0.0047]     13     13      3402
 
 == antibody arm, for comparison with the antibody-antigen study ==
-  ellipsoid_pi            -0.0074  [ -0.0094, -0.0055]  cases  61
-  cx                      +0.0002  [ -0.0006, +0.0010]  cases  61
-  hse_up                  -0.0008  [ -0.0032, +0.0016]  cases  61
-  hse_down                -0.0000  [ -0.0006, +0.0006]  cases  61
-  hse_discotope2          -0.0043  [ -0.0067, -0.0019]  cases  61
-  bfactor_z               +0.1110  [ +0.0860, +0.1360]  cases  61
-  parker                  +0.0007  [ -0.0001, +0.0015]  cases  61
-  emini                   +0.0001  [ -0.0007, +0.0008]  cases  61
-  flexibility             +0.0004  [ -0.0019, +0.0027]  cases  61
-  kolaskar_tongaonkar     -0.0001  [ -0.0010, +0.0009]  cases  61
-  chou_fasman_turn        -0.0006  [ -0.0020, +0.0008]  cases  61
+  feature                   bound     free     drop        95% CI of drop  cases  sides  residues
+  ellipsoid_pi            +0.0005  +0.0080  -0.0074  [ -0.0094, -0.0055]     61    121     35690
+  cx                      -0.0024  -0.0026  +0.0002  [ -0.0006, +0.0010]     61    121     35690
+  hse_up                  +0.0072  +0.0080  -0.0008  [ -0.0032, +0.0016]     61    121     35689
+  hse_down                -0.0002  -0.0002  -0.0000  [ -0.0006, +0.0006]     61    121     35689
+  hse_discotope2          +0.0079  +0.0122  -0.0043  [ -0.0067, -0.0019]     61    121     35689
+  bfactor_z               +0.1114  +0.0004  +0.1110  [ +0.0860, +0.1360]     61    116     35099
+  parker                  +0.0026  +0.0019  +0.0007  [ -0.0001, +0.0015]     61    121     35690
+  emini                   -0.0051  -0.0051  +0.0001  [ -0.0007, +0.0008]     61    121     35690
+  flexibility             +0.0178  +0.0174  +0.0004  [ -0.0019, +0.0027]     61    121     35690
+  kolaskar_tongaonkar     +0.0036  +0.0036  -0.0001  [ -0.0010, +0.0009]     61    121     35690
+  chou_fasman_turn        +0.0031  +0.0037  -0.0006  [ -0.0020, +0.0008]     61    121     35690
 
 == sensitivity: the generated-assembly cases on their own ==
-  ellipsoid_pi            -0.0010  [ -0.0044, +0.0024]  cases  10
-  cx                      +0.0014  [ -0.0009, +0.0037]  cases  10
-  hse_up                  -0.0001  [ -0.0070, +0.0069]  cases  10
-  hse_down                -0.0013  [ -0.0027, +0.0002]  cases  10
-  hse_discotope2          -0.0012  [ -0.0075, +0.0052]  cases  10
-  bfactor_z               +0.0336  [ -0.0381, +0.1053]  cases  10
-  parker                  +0.0020  [ -0.0014, +0.0053]  cases  10
-  emini                   +0.0030  [ -0.0008, +0.0069]  cases  10
-  flexibility             +0.0039  [ -0.0036, +0.0115]  cases  10
-  kolaskar_tongaonkar     +0.0016  [ -0.0008, +0.0040]  cases  10
-  chou_fasman_turn        +0.0014  [ -0.0005, +0.0033]  cases  10
+  feature                    drop        95% CI of drop  cases  sides  residues
+  ellipsoid_pi            -0.0010  [ -0.0044, +0.0024]     10     20      8027
+  cx                      +0.0014  [ -0.0009, +0.0037]     10     20      8027
+  hse_up                  -0.0001  [ -0.0070, +0.0069]     10     20      8025
+  hse_down                -0.0013  [ -0.0027, +0.0002]     10     20      8025
+  hse_discotope2          -0.0012  [ -0.0075, +0.0052]     10     20      8025
+  bfactor_z               +0.0336  [ -0.0381, +0.1053]     10     17      7350
+  parker                  +0.0020  [ -0.0014, +0.0053]     10     20      8027
+  emini                   +0.0030  [ -0.0008, +0.0069]     10     20      8027
+  flexibility             +0.0039  [ -0.0036, +0.0115]     10     20      8027
+  kolaskar_tongaonkar     +0.0016  [ -0.0008, +0.0040]     10     20      8027
+  chou_fasman_turn        +0.0014  [ -0.0005, +0.0033]     10     20      8027
 
 == sensitivity: hetero sides excluded, dose-response ==
   feature                       Rigid-body Medium Difficulty         Difficult
@@ -149,17 +173,18 @@ intervals: cluster-robust on the case; sign test exact and two-sided over cases,
   chou_fasman_turn           -0.0012 [112]     +0.0004 [ 37]     -0.0013 [ 31]
 
 == sensitivity: the decile of cases with the greatest mapping loss excluded (18 cases, loss > 0.0441) ==
-  ellipsoid_pi            +0.0029  [ +0.0014, +0.0043]  cases 162
-  cx                      +0.0005  [ -0.0002, +0.0011]  cases 162
-  hse_up                  -0.0017  [ -0.0037, +0.0003]  cases 162
-  hse_down                -0.0001  [ -0.0005, +0.0003]  cases 162
-  hse_discotope2          -0.0020  [ -0.0037, -0.0003]  cases 162
-  bfactor_z               +0.0846  [ +0.0704, +0.0989]  cases 159
-  parker                  -0.0003  [ -0.0013, +0.0006]  cases 162
-  emini                   +0.0003  [ -0.0006, +0.0011]  cases 162
-  flexibility             -0.0011  [ -0.0027, +0.0005]  cases 162
-  kolaskar_tongaonkar     +0.0003  [ -0.0004, +0.0011]  cases 162
-  chou_fasman_turn        -0.0008  [ -0.0019, +0.0004]  cases 162
+  feature                    drop        95% CI of drop  cases  sides  residues
+  ellipsoid_pi            +0.0029  [ +0.0014, +0.0043]    162    323     76329
+  cx                      +0.0005  [ -0.0002, +0.0011]    162    323     76329
+  hse_up                  -0.0017  [ -0.0037, +0.0003]    162    323     76324
+  hse_down                -0.0001  [ -0.0005, +0.0003]    162    323     76324
+  hse_discotope2          -0.0020  [ -0.0037, -0.0003]    162    323     76324
+  bfactor_z               +0.0846  [ +0.0704, +0.0989]    159    292     73022
+  parker                  -0.0003  [ -0.0013, +0.0006]    162    323     76329
+  emini                   +0.0003  [ -0.0006, +0.0011]    162    323     76329
+  flexibility             -0.0011  [ -0.0027, +0.0005]    162    323     76329
+  kolaskar_tongaonkar     +0.0003  [ -0.0004, +0.0011]    162    323     76329
+  chou_fasman_turn        -0.0008  [ -0.0019, +0.0004]    162    323     76329
 
 == a check on the labels against the benchmark's own figure ==
   The benchmark publishes a buried-surface area per case, computed

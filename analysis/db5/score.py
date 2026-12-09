@@ -283,8 +283,8 @@ def read_table(path):
     return rows
 
 
-def pick(rows, *, arm="main", drop_generated=True, strata=KNOWN,
-         difficulty=None, max_loss=None, exclude_cases=()):
+def pick(rows, *, arm="main", drop_generated=True, only_generated=False,
+         strata=KNOWN, difficulty=None, max_loss=None, exclude_cases=()):
     """The subset of per-side rows an analysis is defined on.
 
     The defaults are the main analysis of `docs/db5_design.md`: the main arm,
@@ -296,6 +296,8 @@ def pick(rows, *, arm="main", drop_generated=True, strata=KNOWN,
         if arm and r["arm"] != arm:
             continue
         if drop_generated and r["generated"]:
+            continue
+        if only_generated and not r["generated"]:
             continue
         if strata is not None and r["stratum"] not in strata:
             continue
@@ -320,6 +322,27 @@ def per_case(rows, key="gain"):
     for r in rows:
         acc[r["case"]].append(r[key])
     return {case: float(np.mean(v)) for case, v in acc.items()}
+
+
+def compare(index, feature, pair, **kw):
+    """The bound, the free and the drop for one feature on one subset.
+
+    One place where a subset is turned into figures, so that every table
+    below reports the same quantities on the same denominators and a reader
+    comparing two of them is comparing like with like.
+    """
+    bound, free = pair
+    rb = pick(index[(feature, bound)], **kw)
+    rf = pick(index[(feature, free)], **kw)
+    mb, mf = summarise(rb), summarise(rf)
+    cb, cf = per_case(rb), per_case(rf)
+    shared = sorted(set(cb) & set(cf))
+    drop = [cb[c] - cf[c] for c in shared]
+    pos, neg, tie, p = sign_test(drop)
+    return {"bound": mb, "free": mf, "drop": cluster_mean(drop, shared),
+            "pos": pos, "neg": neg, "tie": tie, "p": p,
+            "cases": len(shared), "sides": mb["n"],
+            "residues": sum(r["n_residues"] for r in rb)}
 
 
 def sign_test(values):
@@ -440,31 +463,21 @@ def report(rows, srows, sides):
                 f"{'+/-/tie':>16}{'p':>11}{'p Holm':>11}"
                 f"{'cases':>7}{'sides':>7}{'residues':>10}")
         print(head)
-        table, ps = [], []
-        for f in TESTED:
-            rb = pick(index[(f, bound)])
-            rf = pick(index[(f, free)])
-            mb, mf = summarise(rb), summarise(rf)
-            cb, cf = per_case(rb), per_case(rf)
-            shared = sorted(set(cb) & set(cf))
-            drop = [cb[c] - cf[c] for c in shared]
-            md = cluster_mean(drop, shared)
-            pos, neg, tie, p = sign_test(drop)
-            table.append((f, mb, mf, md, pos, neg, tie, p,
-                          sum(r["n_residues"] for r in rb)))
-            ps.append((f, p))
-        adj = holm(ps)
-        order = sorted(range(len(table)), key=lambda i: -table[i][3]["mean"])
-        for rank, i in enumerate(order):
-            f, mb, mf, md, pos, neg, tie, p, nres = table[i]
+        table = [compare(index, f, pair) for f in TESTED]
+        adj = holm([(f, c["p"]) for f, c in zip(TESTED, table)])
+        order = sorted(range(len(table)),
+                       key=lambda i: -table[i]["drop"]["mean"])
+        for i in order:
+            f, c = TESTED[i], table[i]
+            md = c["drop"]
             star = " *" if adj[i] <= ALPHA else ""
-            print(f"  {f:<22}{fmt(mb['mean'], 9)}{fmt(mf['mean'], 9)}"
-                  f"{fmt(md['mean'], 9)}"
+            print(f"  {f:<22}{fmt(c['bound']['mean'], 9)}"
+                  f"{fmt(c['free']['mean'], 9)}{fmt(md['mean'], 9)}"
                   f"  [{fmt(md['lo'], 8)},{fmt(md['hi'], 8)}]"
                   f"{md['mean'] / YARDSTICK * 100:+8.1f}%"
-                  f"{pos:6d}/{neg:4d}/{tie:4d}"
-                  f"{p:11.2e}{adj[i]:11.2e}{star}"
-                  f"{md['clusters']:7d}{mb['n']:7d}{nres:10d}")
+                  f"{c['pos']:6d}/{c['neg']:4d}/{c['tie']:4d}"
+                  f"{c['p']:11.2e}{adj[i]:11.2e}{star}"
+                  f"{c['cases']:7d}{c['sides']:7d}{c['residues']:10d}")
         print("  'of gap' is the drop as a percentage of 0.05 of AUC, the "
               "measured distance between the")
         print("  first- and second-placed predictor over twelve pairs in "
@@ -478,6 +491,37 @@ def report(rows, srows, sides):
         print()
 
     bound, free = PAIRS[0]
+
+    print("== the rigid-body class alone ==")
+    print("  The benchmark defines this class by the smallest change between")
+    print("  bound and unbound backbone, so here the two structures are most")
+    print("  nearly the same protein in the same shape. A statement about "
+          "this")
+    print("  one class, not a trend across classes.")
+    head = (f"  {'feature':<22}{'bound':>9}{'free':>9}{'drop':>9}"
+            f"{'95% CI of drop':>22}{'of gap':>9}"
+            f"{'+/-/tie':>16}{'p':>11}{'p Holm':>11}"
+            f"{'cases':>7}{'sides':>7}{'residues':>10}")
+    print(head)
+    table = [compare(index, f, PAIRS[0], difficulty=DIFFICULTY[0])
+             for f in TESTED]
+    adj = holm([(f, c["p"]) for f, c in zip(TESTED, table)])
+    order = sorted(range(len(table)),
+                   key=lambda i: -table[i]["drop"]["mean"])
+    for i in order:
+        f, c = TESTED[i], table[i]
+        md = c["drop"]
+        star = " *" if adj[i] <= ALPHA else ""
+        print(f"  {f:<22}{fmt(c['bound']['mean'], 9)}"
+              f"{fmt(c['free']['mean'], 9)}{fmt(md['mean'], 9)}"
+              f"  [{fmt(md['lo'], 8)},{fmt(md['hi'], 8)}]"
+              f"{md['mean'] / YARDSTICK * 100:+8.1f}%"
+              f"{c['pos']:6d}/{c['neg']:4d}/{c['tie']:4d}"
+              f"{c['p']:11.2e}{adj[i]:11.2e}{star}"
+              f"{c['cases']:7d}{c['sides']:7d}{c['residues']:10d}")
+    print("  Columns and the 'of gap' scale are those of the first table.")
+    print()
+
     print("== secondary statistics, main arm: the feature given "
           "accessibility ==")
     print(f"  {'feature':<22}{'AUC bound':>11}{'AUC free':>11}"
@@ -489,7 +533,8 @@ def report(rows, srows, sides):
         for key in ("auc", "conditional_auc", "partial_rho"):
             for side_rows in (rb, rf):
                 cells.append(summarise(side_rows, key=key)["mean"])
-        print(f"  {f:<22}{fmt(cells[0], 11, 4, False)}{fmt(cells[1], 11, 4, False)}"
+        print(f"  {f:<22}{fmt(cells[0], 11, 4, False)}"
+              f"{fmt(cells[1], 11, 4, False)}"
               f"{fmt(cells[2], 12, 4, False)}{fmt(cells[3], 11, 4, False)}"
               f"{fmt(cells[4], 15)}{fmt(cells[5], 14)}"
               f"{len({r['case'] for r in rb}):7d}")
@@ -517,47 +562,44 @@ def report(rows, srows, sides):
                        ("homo_oligomer", ("homo_oligomer",)),
                        ("hetero", ("hetero",))):
         print(f"  -- {name} --")
+        print(f"     {'feature':<22}{'drop':>9}{'95% CI of drop':>22}"
+              f"{'cases':>7}{'sides':>7}{'residues':>10}")
         for f in TESTED:
-            rb = pick(index[(f, bound)], strata=keys)
-            rf = pick(index[(f, free)], strata=keys)
-            cb, cf = per_case(rb), per_case(rf)
-            shared = sorted(set(cb) & set(cf))
-            if not shared:
+            c = compare(index, f, PAIRS[0], strata=keys)
+            if not c["cases"]:
                 continue
-            md = cluster_mean([cb[c] - cf[c] for c in shared], shared)
+            md = c["drop"]
             print(f"     {f:<22}{fmt(md['mean'], 9)}"
                   f"  [{fmt(md['lo'], 8)},{fmt(md['hi'], 8)}]"
-                  f"  cases {md['clusters']:3d}")
+                  f"{c['cases']:7d}{c['sides']:7d}{c['residues']:10d}")
     print()
 
     print("== antibody arm, for comparison with the antibody-antigen study ==")
+    print(f"  {'feature':<22}{'bound':>9}{'free':>9}{'drop':>9}"
+          f"{'95% CI of drop':>22}{'cases':>7}{'sides':>7}{'residues':>10}")
     for f in TESTED:
-        rb = pick(index[(f, bound)], arm="antibody")
-        rf = pick(index[(f, free)], arm="antibody")  # noqa: E501
-        cb, cf = per_case(rb), per_case(rf)
-        shared = sorted(set(cb) & set(cf))
-        if not shared:
+        c = compare(index, f, PAIRS[0], arm="antibody")
+        if not c["cases"]:
             continue
-        md = cluster_mean([cb[c] - cf[c] for c in shared], shared)
-        print(f"  {f:<22}{fmt(md['mean'], 9)}"
+        md = c["drop"]
+        print(f"  {f:<22}{fmt(c['bound']['mean'], 9)}"
+              f"{fmt(c['free']['mean'], 9)}{fmt(md['mean'], 9)}"
               f"  [{fmt(md['lo'], 8)},{fmt(md['hi'], 8)}]"
-              f"  cases {md['clusters']:3d}")
+              f"{c['cases']:7d}{c['sides']:7d}{c['residues']:10d}")
     print()
 
     print("== sensitivity: the generated-assembly cases on their own ==")
+    print(f"  {'feature':<22}{'drop':>9}{'95% CI of drop':>22}"
+          f"{'cases':>7}{'sides':>7}{'residues':>10}")
     for f in TESTED:
-        rb = [r for r in index[(f, bound)]
-              if r["arm"] == "main" and r["generated"]]
-        rf = [r for r in index[(f, free)]
-              if r["arm"] == "main" and r["generated"]]
-        cb, cf = per_case(rb), per_case(rf)
-        shared = sorted(set(cb) & set(cf))
-        if not shared:
+        c = compare(index, f, PAIRS[0], drop_generated=False,
+                    only_generated=True, strata=None)
+        if not c["cases"]:
             continue
-        md = cluster_mean([cb[c] - cf[c] for c in shared], shared)
+        md = c["drop"]
         print(f"  {f:<22}{fmt(md['mean'], 9)}"
               f"  [{fmt(md['lo'], 8)},{fmt(md['hi'], 8)}]"
-              f"  cases {md['clusters']:3d}")
+              f"{c['cases']:7d}{c['sides']:7d}{c['residues']:10d}")
     print()
 
     print("== sensitivity: hetero sides excluded, dose-response ==")
@@ -565,14 +607,9 @@ def report(rows, srows, sides):
     for f in TESTED:
         cells = []
         for d in DIFFICULTY:
-            rb = pick(index[(f, bound)], difficulty=d,
-                      strata=("apo", "homo_oligomer"))
-            rf = pick(index[(f, free)], difficulty=d,
-                      strata=("apo", "homo_oligomer"))
-            cb, cf = per_case(rb), per_case(rf)
-            shared = sorted(set(cb) & set(cf))
-            md = cluster_mean([cb[c] - cf[c] for c in shared], shared)
-            cells.append(f"{fmt(md['mean'], 9)} [{md['clusters']:3d}]")
+            c = compare(index, f, PAIRS[0], difficulty=d,
+                        strata=("apo", "homo_oligomer"))
+            cells.append(f"{fmt(c['drop']['mean'], 9)} [{c['cases']:3d}]")
         print(f"  {f:<22}" + "".join(f"{c:>18}" for c in cells))
     print()
 
@@ -582,15 +619,14 @@ def report(rows, srows, sides):
     worst = {c for c, v in case_loss.items() if v > cut}
     print(f"== sensitivity: the decile of cases with the greatest mapping "
           f"loss excluded ({len(worst)} cases, loss > {cut:.4f}) ==")
+    print(f"  {'feature':<22}{'drop':>9}{'95% CI of drop':>22}"
+          f"{'cases':>7}{'sides':>7}{'residues':>10}")
     for f in TESTED:
-        rb = pick(index[(f, bound)], exclude_cases=worst)
-        rf = pick(index[(f, free)], exclude_cases=worst)
-        cb, cf = per_case(rb), per_case(rf)
-        shared = sorted(set(cb) & set(cf))
-        md = cluster_mean([cb[c] - cf[c] for c in shared], shared)
+        c = compare(index, f, PAIRS[0], exclude_cases=worst)
+        md = c["drop"]
         print(f"  {f:<22}{fmt(md['mean'], 9)}"
               f"  [{fmt(md['lo'], 8)},{fmt(md['hi'], 8)}]"
-              f"  cases {md['clusters']:3d}")
+              f"{c['cases']:7d}{c['sides']:7d}{c['residues']:10d}")
     print()
 
     print("== a check on the labels against the benchmark's own figure ==")
