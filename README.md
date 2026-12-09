@@ -633,6 +633,7 @@ Services and resources used:
 | `docs/BENCHMARK.md` | the measurements, including the four negative results |
 | `docs/OVERVIEW.md` | what the tool is for and how it differs, in Korean |
 | `docs/CHANGELOG.md` | what each version claims, and what was measured for it |
+| `docs/CONVENTIONS.md` | the rules this repository holds to, and what each one cost |
 
 Runnable examples, each a complete invocation with the options that produced a
 documented result:

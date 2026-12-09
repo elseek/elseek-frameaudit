@@ -525,13 +525,15 @@ CX's gain is 1.9% of that gap. The largest among the eleven, the ellipsoid
 index, is 11.0%. The only quantity that reaches half the gap is the
 displacement parameter read from the complex, which is the artefact.
 
-A second external scale was sought and not obtained. Cia, Pucci and Rooman
-(doi:10.1093/bib/bbac567) benchmark nine conformational predictors against
-each other, which would give a second published figure for the distance
-between methods, but the article has no PubMed Central deposit and the
-publisher's host is refused from this environment. Its numbers are therefore
-not quoted: one yardstick that can be checked is worth more than a second one
-reconstructed from memory.
+A second external scale was sought and not obtained. Cia, G., Pucci, F. &
+Rooman, M. (2023) Critical review of conformational B-cell epitope prediction
+methods, *Brief. Bioinform.* **24**(1), bbac567, doi:10.1093/bib/bbac567,
+benchmark nine conformational predictors against each other, which would give
+a second published figure for the distance between methods. The bibliographic
+record is confirmed in PubMed. The full text is not: the article has no PubMed
+Central deposit and the publisher's host is refused from this environment, so
+its numbers are not quoted. One yardstick that can be checked is worth more
+than a second one reconstructed from memory.
 
 ### Where the interval and the sign test disagree, and why
 

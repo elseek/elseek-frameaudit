@@ -42,7 +42,9 @@ from .complexes import (CHAIN_LINK_CUTOFF, CONTACT_CUTOFF, THREE_TO_ONE,
                         heavy_atoms, hmm_library, pair_chains, scan_chains)
 from .structure import MAX_ASA, assembly_chains
 
-#: Source of every threshold in this module.
+#: Source of every threshold in this module: Cia, G., Pucci, F. & Rooman, M.
+#: (2023) Critical review of conformational B-cell epitope prediction methods.
+#: Brief. Bioinform. 24(1), bbac567.
 PUBLISHED = "10.1093/bib/bbac567"
 
 #: Entries worse than this resolution, in angstroms, are excluded.

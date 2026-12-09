@@ -90,7 +90,8 @@ thresholds have to move together.
 ## The alignment the transfer uses, against the published one
 
 A transferred label is placed by a sequence alignment, and the method it is
-compared against specifies its own. Cia, Pucci and Rooman (Methods 2.3 of
+compared against specifies its own. Cia, Pucci and Rooman (2023,
+*Brief. Bioinform.* **24**(1), bbac567; Methods 2.3 of
 doi:10.1093/bib/bbac567) map the epitope residues of every antigen in a
 cluster onto that cluster's representative structure, keeping a residue only
 where the aligned residues are identical, and align with Biopython in local

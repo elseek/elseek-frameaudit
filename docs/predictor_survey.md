@@ -12,9 +12,11 @@ produce an ROC curve — and its training set has to be identifiable, because a
 predictor trained on a structure in our label set cannot be scored against that
 structure.
 
-The nine methods in the first group are the ones benchmarked by Cia, Pucci and
-Rooman (doi:10.1093/bib/bbac567); the five in the second group were published
-after it. The table records what was verified and how. Where a cell rests on
+The nine methods in the first group are the ones benchmarked by Cia, G.,
+Pucci, F. & Rooman, M. (2023) Critical review of conformational B-cell epitope
+prediction methods. *Brief. Bioinform.* **24**(1), bbac567,
+doi:10.1093/bib/bbac567. The five in the second group were published after
+it. The table records what was verified and how. Where a cell rests on
 the paper or the repository rather than on a live check of the service, it says
 so, because much of the hosting is unreachable from this environment.
 

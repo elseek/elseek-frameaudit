@@ -57,6 +57,24 @@ complexes. Three titles truncated at a colon are restored in full. SEMA's
 feature set was attributed to "SEMA" where it is version 1.0's, and the method
 had no citation at all; both are fixed.
 
+Six references could not be reached at the time of the audit. One of them has
+since been confirmed and its record pinned wherever it is cited: Cia, G.,
+Pucci, F. & Rooman, M. (2023) Critical review of conformational B-cell epitope
+prediction methods. *Brief. Bioinform.* **24**(1), bbac567,
+doi:10.1093/bib/bbac567, PMID 36611255. The absence of a PubMed Central
+deposit is confirmed as well, so the full text is still unreachable from this
+environment and its numbers are still not quoted: a record confirmed in an
+index is not a figure read in a paper. The five that remain are Karplus &
+Schulz (1985), Kish (1965), Shannon (1948), Codex CAC/GL 45-2003 and the
+FAO/WHO expert consultation of 2001. All five are classical sources, none of
+them carries a measurement this work depends on, and each is cited for a
+definition that is quoted in the text beside it.
+
+`docs/CONVENTIONS.md` now carries the rule the audit produced: every citation
+and every number attributed to a source is written from a lookup made at the
+moment the sentence is written, in the manuscript as much as here, and checked
+again when the draft is finished.
+
 
 ### Exposure for antigens with no structure of their own
 

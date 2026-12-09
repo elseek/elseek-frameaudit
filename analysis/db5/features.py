@@ -46,6 +46,7 @@ from Bio.PDB.PDBParser import PDBParser                        # noqa: E402
 
 from episieve.benchset import THREE_TO_ONE                     # noqa: E402
 from episieve.featurise import FeatureError, model_features    # noqa: E402
+from episieve.structure import HSE_RADIUS                      # noqa: E402
 
 ROOT = Path(os.environ.get("EPISIEVE_WORK")
             or Path(__file__).resolve().parents[2] / "work")
@@ -78,14 +79,17 @@ def without_tail(text):
     Eighty-two of the 1,084 files the benchmark distributes are in the format
     the PDB used before 1996, where those columns hold the entry identifier and
     a footnote number rather than the element and the formal charge. A parser
-    that reads the element from column 77 then reads something that is not an
-    element. For eighty-one of the files the string is not a valid element
-    symbol and the parser falls back to the atom name; for `1VFB_l_u.pdb` it is
-    "8LYZH", whose last character is a valid symbol, so every atom of that
-    lysozyme is read as hydrogen. Dropping hydrogens then empties the chain,
-    and keeping them would give each atom the hydrogen radius in the surface
-    calculation. Blanking the field makes every file take the same route, the
-    atom name, which all of them spell by the convention.
+    that reads the element from columns 77-78 then reads something that is not
+    an element. In eighty-one of the files it is never a valid element symbol,
+    so the parser falls back to the atom name and is right. In `1VFB_l_u.pdb`
+    the field reads "8LYZ" and a footnote number for 1,084 of its 1,092 atoms
+    and "8LYZH" for the other eight, which are the whole of ASN 103, so those
+    eight are read as hydrogen in a lysozyme that holds none. Dropping
+    hydrogens then leaves that residue with no atoms and so no accessibility,
+    and keeping them would give those eight the hydrogen radius in the surface
+    calculation. The parser warns on each atom it corrects and is silent on
+    the eight it gets wrong. Blanking the field makes every file take the same
+    route, the atom name, which all of them spell by the convention.
     """
     out = []
     for line in text.splitlines():
@@ -134,7 +138,7 @@ def chain_sequence(chain):
     return "".join(THREE_TO_ONE[r.get_resname()] for r in chain)
 
 
-def reading(path, pdb_id, subject, *, whole):
+def reading(path, pdb_id, subject, *, whole, hse_radius=HSE_RADIUS):
     """Features for one chain of one file, read alone or with its neighbours."""
     model = load_model(path, pdb_id)
     present = tuple(c.id for c in model) if whole else (subject,)
@@ -143,7 +147,7 @@ def reading(path, pdb_id, subject, *, whole):
             model.detach_child(cid)
     index = chain_index(model[subject])
     return model_features(model, subject, index=index, pdb_id=pdb_id,
-                          present=present)
+                          present=present, hse_radius=hse_radius)
 
 
 def contacts(receptor_path, ligand_path, case):
@@ -251,7 +255,7 @@ def values_at(features, positions):
     return out
 
 
-def side_record(row, prefix, structures, labels):
+def side_record(row, prefix, structures, labels, *, hse_radius=HSE_RADIUS):
     """One side of one case: both chains' worth of features in four readings."""
     side = SIDE_CODE[row["side"]]
     bound_path = structures / f"{prefix}_{side}_b.pdb"
@@ -278,9 +282,11 @@ def side_record(row, prefix, structures, labels):
 
         got = {}
         got["bound_single"] = values_at(
-            reading(bound_path, row["bound_pdb"], bid, whole=False), positions)
+            reading(bound_path, row["bound_pdb"], bid, whole=False,
+                    hse_radius=hse_radius), positions)
         got["bound_component"] = values_at(
-            reading(bound_path, row["bound_pdb"], bid, whole=True), positions)
+            reading(bound_path, row["bound_pdb"], bid, whole=True,
+                    hse_radius=hse_radius), positions)
         if fid is None:
             entry["n_mapped"] = 0
             entry["n_label_mapped"] = 0
@@ -294,8 +300,10 @@ def side_record(row, prefix, structures, labels):
                 1 for p, y in zip(fpos, label) if y and p is not None)
             entry["free_positions"] = fpos
             want = [p for p in fpos if p is not None] or [1]
-            fs = reading(free_path, row["unbound_pdb"], fid, whole=False)
-            fa = reading(free_path, row["unbound_pdb"], fid, whole=True)
+            fs = reading(free_path, row["unbound_pdb"], fid, whole=False,
+                         hse_radius=hse_radius)
+            fa = reading(free_path, row["unbound_pdb"], fid, whole=True,
+                         hse_radius=hse_radius)
             for name, feats in (("free_single", fs), ("free_assembly", fa)):
                 taken = values_at(feats, want)
                 it = {p: i for i, p in enumerate(want)}
@@ -355,6 +363,13 @@ def main():
     ap.add_argument("--out", type=Path,
                     default=ROOT / "db5" / "features.jsonl")
     ap.add_argument("--only", default="", help="one case, for a trial run")
+    ap.add_argument("--hse-radius", type=float, default=HSE_RADIUS,
+                    help="neighbour radius for the half-sphere counts, in "
+                         "angstrom. DiscoTope 2.0 reports a per-fold optimum "
+                         "of 16 to 18 for the combination hse_discotope2 "
+                         "computes; the default is the one the rest of this "
+                         "package uses. A run at another radius goes to its "
+                         "own --out file, which records the radius.")
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--shards", type=int, default=1,
                     help="split the cases over this many processes; each "
@@ -387,7 +402,8 @@ def main():
         for n, (case, sides) in enumerate(sorted(by_case.items()), 1):
             if case in done:
                 continue
-            record = {"case": case, "arm": sides[0]["arm"],
+            record = {"case": case, "hse_radius": args.hse_radius,
+                      "arm": sides[0]["arm"],
                       "category": sides[0]["category"],
                       "difficulty": sides[0]["difficulty"],
                       "scop_redundant": sides[0]["scop_redundant"],
@@ -409,7 +425,8 @@ def main():
                         "multimer": row.get("multimer", ""),
                         "chains": side_record(
                             row, prefix, args.structures,
-                            labels[SIDE_CODE[row["side"]]])}
+                            labels[SIDE_CODE[row["side"]]],
+                            hse_radius=args.hse_radius)}
             except (FeatureError, KeyError, ValueError, IndexError) as exc:
                 record["error"] = f"{type(exc).__name__}: {exc}"
             out.write(json.dumps(record) + "\n")
