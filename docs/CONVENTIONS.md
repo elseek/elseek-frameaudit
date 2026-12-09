@@ -33,6 +33,46 @@ What follows from that:
 - A correction is made from the lookup result. Not from a guess at what the
   reference should have been.
 
+## Numbers this project measured itself
+
+**A number asserted in prose is traceable to the run that produced it, or it
+is not asserted.** The same discipline as the citation rule, turned inward:
+a figure of our own is as capable of going stale as a reference is, and it
+goes stale more quietly, because nothing resolves and fails.
+
+The rule exists because a docstring was found still asserting a figure that
+had been retracted and corrected everywhere else. `without_tail` in
+`../analysis/db5/features.py` went on saying that one file of the docking
+benchmark mistypes a residue's worth of atoms, after that claim had been
+re-measured and the document corrected, because nothing connected the
+docstring to the measurement. The corrected version now carries the counts
+from the run, and the run is named.
+
+`../analysis/claims.py` makes the connection mechanical. It collects every
+number any committed output holds, then every number asserted in a sentence
+of a docstring, a comment or a document, and reports the sentences asserting
+a number that no output holds. `../analysis/claims.txt` is its current
+output. Run it before a draft goes out, and again after.
+
+What its list means, from reading the current one:
+
+- 1,068 sentences in the repository assert a number and 57 assert one no
+  committed run wrote. The 57 are a list to read, not 57 errors.
+- Most are design constants rather than results: the composite's 0.30
+  conservation weight, the 0.20, 0.30 and 0.40 Jaccard thresholds of the
+  patch comparison, the 4,000 permutation draws, the 0.500 null. A parameter
+  is a choice, and a choice has no run behind it.
+- The rest are the real finding, and it is a gap in the record rather than an
+  error in a number: the peptide-assay counts for spike, the assembly and
+  gate figures, and the footprint residue counts are asserted in documents
+  whose runs left no committed output, so a reader cannot trace them. Those
+  arms need their output files committed the way `analysis/db5/` and
+  `analysis/feat/` committed theirs.
+- The check cannot catch a sentence whose number is right and whose claim is
+  wrong. The `without_tail` docstring was of exactly that kind until it was
+  quantified, which is the argument for quantifying a claim rather than
+  stating its direction.
+
 ## What a run writes
 
 - Every file a run produces carries the author in its own metadata, by way of
