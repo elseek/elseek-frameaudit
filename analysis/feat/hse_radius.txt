@@ -68,6 +68,41 @@ under test. The sign test is exact and two-sided over antigens; p is unadjusted.
   hse_down 16 A               -0.0019 [-0.0054,+0.0016]   -0.0015    -3.8%   194/ 211/   1   4.27e-01    406
   hse_down 18 A               -0.0019 [-0.0060,+0.0022]   -0.0017    -3.8%   192/ 214/   0   2.97e-01    406
 
+== the same p values, Holm-corrected within each table ==
+  Every p above is nominal. A reader comparing radii is choosing a row from a
+  table, so the family the correction runs over is the table, and both values
+  are given rather than one.
+  increment table, family of 18:
+    hse_discotope2 13 A bound nominal  1.68e-01   Holm  1.00e+00   not significant after Holm
+    hse_discotope2 13 A free  nominal  2.37e-03   Holm  4.02e-02
+    hse_discotope2 16 A bound nominal  1.41e-01   Holm  1.00e+00   not significant after Holm
+    hse_discotope2 16 A free  nominal  1.93e-02   Holm  2.70e-01   not significant after Holm
+    hse_discotope2 18 A bound nominal  4.38e-02   Holm  5.25e-01   not significant after Holm
+    hse_discotope2 18 A free  nominal  1.80e-01   Holm  1.00e+00   not significant after Holm
+    hse_up 13 A bound         nominal  4.61e-01   Holm  1.00e+00   not significant after Holm
+    hse_up 13 A free          nominal  4.87e-01   Holm  1.00e+00   not significant after Holm
+    hse_up 16 A bound         nominal  1.21e-02   Holm  1.82e-01   not significant after Holm
+    hse_up 16 A free          nominal  4.27e-01   Holm  1.00e+00   not significant after Holm
+    hse_up 18 A bound         nominal  9.69e-04   Holm  1.74e-02
+    hse_up 18 A free          nominal  3.71e-01   Holm  1.00e+00   not significant after Holm
+    hse_down 13 A bound       nominal  2.19e-01   Holm  1.00e+00   not significant after Holm
+    hse_down 13 A free        nominal  8.45e-03   Holm  1.35e-01   not significant after Holm
+    hse_down 16 A bound       nominal  1.00e+00   Holm  1.00e+00   not significant after Holm
+    hse_down 16 A free        nominal  3.68e-02   Holm  4.78e-01   not significant after Holm
+    hse_down 18 A bound       nominal  1.54e-01   Holm  1.00e+00   not significant after Holm
+    hse_down 18 A free        nominal  4.87e-01   Holm  1.00e+00   not significant after Holm
+
+  drop table, family of 9:
+    hse_discotope2 13 A       nominal  5.28e-02   Holm  2.64e-01   not significant after Holm
+    hse_discotope2 16 A       nominal  1.73e-03   Holm  1.39e-02
+    hse_discotope2 18 A       nominal  7.09e-04   Holm  6.38e-03
+    hse_up 13 A               nominal  6.62e-02   Holm  2.65e-01   not significant after Holm
+    hse_up 16 A               nominal  1.73e-03   Holm  1.39e-02
+    hse_up 18 A               nominal  6.27e-03   Holm  3.76e-02
+    hse_down 13 A             nominal  3.46e-01   Holm  8.92e-01   not significant after Holm
+    hse_down 16 A             nominal  4.27e-01   Holm  8.92e-01   not significant after Holm
+    hse_down 18 A             nominal  2.97e-01   Holm  8.92e-01   not significant after Holm
+
   A drop that keeps its sign and its size at every radius means the radius is not
   what produced it. A drop that moves with the radius would mean the published
   radius has to be the main analysis.
@@ -78,15 +113,21 @@ under test. The sign test is exact and two-sided over antigens; p is unadjusted.
   question is whether the conclusion would have been different at the radius the
   source reports for the combination, 16 to 18 A, rather than at the 13 A the
   package uses.
-  Read the bound rows of hse_discotope2 across the three radii and the answer is
-  that it would have been the same conclusion, more sharply put. At 13 A the
-  feature adds nothing that clears its own confidence interval; at 16 A the
-  increment is negative; at 18 A, the published radius, it is more negative
-  still and the sign test reaches 0.05. Moving to the published radius does not
-  rescue the feature from the bound reading -- it costs it more.
-  Read the drop and the same holds of the comparison the paper rests on. It keeps
-  its sign at every radius and grows with the radius, and its p-value falls. So
-  the 13 A the package uses is the radius least favourable to the finding, and
-  reporting it is conservative rather than convenient. That is the reviewer's
-  answer, and it is why the main analysis is left at 13 A with this table beside
-  it rather than rebuilt at 18 A.
+  Read the bound rows of hse_discotope2 across the three radii and 13 A is the
+  radius most favourable to the feature. It is the only one of the three where
+  the increment is positive at all, and even there it does not clear its own
+  confidence interval. At 16 A the increment is negative. At 18 A it is more
+  negative still.
+  What that is worth, in effect size first: the 18 A bound increment is
+  -0.0037 of AUC, 7% of the 0.05 external yardstick, with a 95% interval
+  [-0.0110,+0.0036] that covers zero. Its sign test is p 0.044 nominal and
+  0.53 after Holm correction over the table it is drawn from, so it does not
+  survive it. The right statement is therefore that the feature does not add
+  anything at any of the three radii, not that it becomes significantly worse
+  at the published one.
+  The drop behaves the same way and the comparison the argument rests on is
+  unmoved: it keeps its sign at every radius and grows with it. So using 13 A
+  for the main analysis is not a defence of the package's choice -- it is the
+  radius at which the feature looks best, and it still adds nothing. That makes
+  reporting it conservative rather than convenient, and it is why the main
+  analysis is left at 13 A with this table beside it rather than rebuilt at 18 A.

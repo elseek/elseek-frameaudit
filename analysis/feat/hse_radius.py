@@ -54,7 +54,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 
 from episieve import featscore, featurise, structure          # noqa: E402
-from episieve.featscore import AntigenFeatures                # noqa: E402
+from episieve.featscore import AntigenFeatures, holm          # noqa: E402
 from episieve.featscore import binom_two_sided                # noqa: E402
 
 ROOT = Path(os.environ.get("EPISIEVE_WORK") or HERE.parents[1] / "work")
@@ -360,6 +360,31 @@ def report(radii, label):
             print(line(f"{feature} {radius:g} A",
                        describe([gb[a] - gf[a] for a in shared])))
         print()
+    print("== the same p values, Holm-corrected within each table ==")
+    print("  Every p above is nominal. A reader comparing radii is choosing "
+          "a row from a")
+    print("  table, so the family the correction runs over is the table, and "
+          "both values")
+    print("  are given rather than one.")
+    fam = [(f"{f} {r:g} A {g}", describe(list(sets[(f, r, g)].values()))["p"])
+           for f in FEATURES for r in radii for g in ("bound", "free")
+           if sets[(f, r, g)]]
+    drops = []
+    for f in FEATURES:
+        for r in radii:
+            gb, gf = sets[(f, r, "bound")], sets[(f, r, "free")]
+            shared = sorted(set(gb) & set(gf))
+            if len(shared) >= 3:
+                drops.append((f"{f} {r:g} A",
+                              describe([gb[a] - gf[a] for a in shared])["p"]))
+    for title, group in (("increment table", fam), ("drop table", drops)):
+        print(f"  {title}, family of {len(group)}:")
+        for (name, raw), adj in zip(group, holm(group)):
+            mark = "" if adj < 0.05 else "   not significant after Holm"
+            print(f"    {name:<26}nominal {raw:9.2e}   Holm {adj:9.2e}"
+                  f"{mark}")
+        print()
+
     print("  A drop that keeps its sign and its size at every radius means "
           "the radius is not")
     print("  what produced it. A drop that moves with the radius would mean "
@@ -378,27 +403,46 @@ def report(radii, label):
           "the 13 A the")
     print("  package uses.")
     print("  Read the bound rows of hse_discotope2 across the three radii "
-          "and the answer is")
-    print("  that it would have been the same conclusion, more sharply "
-          "put. At 13 A the")
-    print("  feature adds nothing that clears its own confidence interval; "
-          "at 16 A the")
-    print("  increment is negative; at 18 A, the published radius, it is "
-          "more negative")
-    print("  still and the sign test reaches 0.05. Moving to the published "
-          "radius does not")
-    print("  rescue the feature from the bound reading -- it costs it more.")
-    print("  Read the drop and the same holds of the comparison the paper "
-          "rests on. It keeps")
-    print("  its sign at every radius and grows with the radius, and its "
-          "p-value falls. So")
-    print("  the 13 A the package uses is the radius least favourable to "
-          "the finding, and")
-    print("  reporting it is conservative rather than convenient. That is "
-          "the reviewer's")
-    print("  answer, and it is why the main analysis is left at 13 A with "
-          "this table beside")
-    print("  it rather than rebuilt at 18 A.")
+          "and 13 A is the")
+    print("  radius most favourable to the feature. It is the only one of "
+          "the three where")
+    print("  the increment is positive at all, and even there it does not "
+          "clear its own")
+    print("  confidence interval. At 16 A the increment is negative. At "
+          "18 A it is more")
+    print("  negative still.")
+    widest = max(radii)
+    d = describe(list(sets[(FEATURES[0], widest, "bound")].values()))
+    adj = dict(zip([n for n, _ in fam], holm(fam)))
+    hp = adj[f"{FEATURES[0]} {widest:g} A bound"]
+    covers = d["lo"] <= 0.0 <= d["hi"]
+    print(f"  What that is worth, in effect size first: the {widest:g} A "
+          f"bound increment is")
+    print(f"  {d['mean']:+.4f} of AUC, "
+          f"{abs(d['mean']) / YARDSTICK:.0%} of the {YARDSTICK:.2f} external "
+          f"yardstick, with a 95% interval")
+    print(f"  [{d['lo']:+.4f},{d['hi']:+.4f}] that "
+          f"{'covers' if covers else 'does not cover'} zero. Its sign test "
+          f"is p {d['p']:.3f} nominal and")
+    print(f"  {hp:.2f} after Holm correction over the table it is drawn "
+          f"from, so it does not")
+    print("  survive it. The right statement is therefore that the feature "
+          "does not add")
+    print("  anything at any of the three radii, not that it becomes "
+          "significantly worse")
+    print("  at the published one.")
+    print("  The drop behaves the same way and the comparison the argument "
+          "rests on is")
+    print("  unmoved: it keeps its sign at every radius and grows with it. "
+          "So using 13 A")
+    print("  for the main analysis is not a defence of the package's "
+          "choice -- it is the")
+    print("  radius at which the feature looks best, and it still adds "
+          "nothing. That makes")
+    print("  reporting it conservative rather than convenient, and it is "
+          "why the main")
+    print("  analysis is left at 13 A with this table beside it rather "
+          "than rebuilt at 18 A.")
 
 
 def main():
