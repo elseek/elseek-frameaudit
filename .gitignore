@@ -61,3 +61,6 @@ env/
 # EPISIEVE_WORK or taken as ./work. It holds coordinate caches of tens of
 # gigabytes; analysis/README.md says what belongs in it.
 /work/
+
+# Hand-off bundles are made from the history, not kept in it.
+*.bundle
