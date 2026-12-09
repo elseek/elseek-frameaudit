@@ -1288,36 +1288,10 @@ studies can be compared on one benchmark.
 ### What the distributed archive contains
 
 The archive holds 1,084 coordinate files for 271 cases, of which the published
-5.5 table lists 257: the table's own revision note records that the former `AB`
-category, antibody-antigen complexes without unbound antibodies, was removed
-along with 1BVK and 1BGX, and the files of all fourteen retired cases are still
-distributed. Only the 257 listed cases are used. The counts below come from
+5.5 table lists 257. Only the 257 listed cases are used. Of the 472 reference
+entries behind them, 430 are X-ray and 42 are NMR structures; 55 were released
+before 1996. Every count in this section and the next comes from
 `../analysis/db5/archive.py` and can be regenerated from the archive.
-
-Three properties of the files change what a standard parser returns, and all
-three are silent.
-
-Eighty-two of the 1,084 files are in the format the PDB used before 1996, which
-puts the entry identifier and a footnote number in columns 73 to 80 — the
-columns the later format gives to the element and the formal charge. For
-eighty-one of them the text there is not a valid element symbol, so a parser
-falls back on the atom name and gets the right answer. For `1VFB_l_u.pdb` the
-field reads `8LYZH`, whose last character is a valid symbol, and every atom of
-that lysozyme is read as hydrogen: discarding hydrogens empties the chain, and
-keeping them assigns each atom the hydrogen radius in a surface calculation. The
-loader here blanks columns 73 to 80 for every file, so all 1,084 take the same
-route — the atom name — and no file is a special case. Fifty-five of the 472
-reference entries were released before 1996, so this is a property of the era
-the benchmark reaches back into rather than of the benchmark.
-
-Forty-seven of the 1,429 chains in the archive carry a single value throughout
-the CA temperature-factor column, thirty-seven of them zero; forty of the
-forty-seven are in unbound files. A within-chain z score needs a spread, so
-`bfactor_z` does not exist for those chains. They leave that one comparison and
-stay in every other, which is why the denominator for `bfactor_z` below is 177
-cases where the other ten features have 180. Of the 472 reference entries, 430
-are X-ray and 42 are NMR structures, which have no crystallographic displacement
-parameter at all.
 
 Chain identifiers are not shared between a case's two files. `1AHW_r_b` names
 its chains A and B where `1AHW_r_u` names them L and H, `1EXB_l_b` uses E, G, F,
@@ -1328,6 +1302,69 @@ sequence: in `3H11_BC:A` the caspase-8 component has chains of 229 and 4
 modelled residues against reference chains of 241 and 1, and ranking by fraction
 gives the single residue a perfect score and lets it claim the long chain's
 partner.
+
+### Three defects in the distributed archive, and what each one breaks
+
+The archive has been maintained for two decades and this measurement is
+possible only because it exists. Three of its properties nonetheless change
+what a standard parser returns, and each one breaks a different calculation
+without raising an error. They are reported here as results, each with a
+statement of what it breaks and a way to reproduce it.
+
+**The element columns are occupied by a footnote number.** Eighty-two of the
+1,084 coordinate files are in the format the PDB used before 1996, which puts
+the entry identifier in columns 73 to 76 and a footnote number in columns 77
+and 78 — the two columns the format that replaced it gives to the element
+symbol. *This breaks every calculation that needs an atomic radius:
+solvent-accessible surface, relative accessibility, protrusion, half-sphere
+exposure. It breaks them with no error and no warning.* In eighty-one of the
+eighty-two files what stands in those columns is never a valid element symbol
+— a footnote number, or a bare letter such as `A` or `X` — so Biopython rejects
+it, falls back on the atom name, and gets the right answer. In `1VFB_l_u.pdb`
+the footnote field of one record group reads `H`, which is a valid symbol,
+so it is taken at face value and the eight atoms of ASN 103 of that lysozyme
+are all typed hydrogen. The parser emits a warning for each of the 992 atoms it
+corrects and none for the eight it gets wrong. Dropping hydrogens then leaves a
+residue with no atoms, which has no accessibility and nothing to compute one
+from; keeping them gives eight heavy atoms the hydrogen radius. To reproduce,
+on the file as distributed:
+
+```python
+from Bio.PDB import PDBParser
+s = PDBParser(QUIET=True).get_structure("x", "1VFB_l_u.pdb")
+[(a.get_parent().get_resname(), a.get_parent().id[1], a.get_id())
+ for a in s.get_atoms() if a.element == "H"]
+# eight atoms, all of ASN 103, in a lysozyme that holds no hydrogen
+```
+
+The loader here blanks columns 73 to 80 of every file, so all 1,084 take the
+atom-name route and no file is a special case. Fifty-five of the 472 reference
+entries were released before 1996, so the hazard is a property of the era the
+benchmark reaches back into rather than of its curation.
+
+**Forty-seven chains carry no spread of temperature factors.** Of the 1,429
+chains in the archive, 47 hold a single value throughout the CA
+temperature-factor column, 37 of them 0.00, and 40 of the 47 are in unbound
+files. *This breaks `bfactor_z` outright, because a within-chain z score needs a
+spread.* A within-chain normalisation of the kind the published B-factor
+features use returns either a constant zero or a division by zero on such a
+chain, and nothing in the file announces it: any B-factor feature computed on
+this benchmark computed a zero for those chains unless its author checked.
+Here they leave that one comparison and stay in every other, which is why
+`bfactor_z` below is measured on 177 cases where the other ten features have
+180. The 42 NMR entries among the references have no crystallographic
+displacement parameter at all.
+
+**The case set does not match the documentation.** The archive distributes
+files for 271 cases and the published 5.5 table lists 257. The difference is
+the former `AB` category, antibody-antigen complexes without unbound
+antibodies, removed along with 1BVK and 1BGX; the files of all fourteen retired
+cases are still distributed. *This breaks no calculation, but a case set
+assembled by reading the directory is 5% larger than the one the documentation
+describes, and the extra cases belong to a category the benchmark withdrew.*
+Little weight is put on it: the table's own revision note records the removal,
+so a reader who consults the table is not misled, and only one who takes the
+directory for the benchmark is.
 
 ### A check on the labels before anything is concluded from them
 
@@ -1373,6 +1410,16 @@ between the first- and second-placed predictor over twelve antigen-antibody
 pairs in Rahman et al. (2016). That scale is theirs and published; no threshold
 of ours is used.
 
+The denominators are not the same for every row, and the difference is the
+constant-B chains above. `bfactor_z` is measured on 177 of the 180 cases, 328
+of the 359 sides and 80,671 residues; the eight features that need neither a
+temperature factor nor a half-sphere count are measured on all 180 cases, 359
+sides and 83,978 residues; `hse_up`, `hse_down` and `hse_discotope2` on the
+same 180 cases and 359 sides but 83,968 residues, ten of the residues having no
+defined half-sphere count in one reading or the other. Every table below carries
+its own case, side and residue counts in `db5_tables.txt` for the same
+reason.
+
 The displacement parameter is worth +0.083 of AUC over accessibility when it is
 read from the bound complex and **nothing at all** — -0.0005, an interval that
 would be indistinguishable from zero if it were wider than it is — when it is
@@ -1385,6 +1432,16 @@ they do very slightly better on the unbound coordinates. The eleven-feature
 control is what makes the result readable. If swapping coordinates degraded
 everything, the finding would be about coordinate quality; it degrades one
 feature and leaves ten where they were.
+
+On the rigid-body class alone, the 112 cases the benchmark itself classes as
+moving least between bound and unbound, the same measurement gives +0.0928 from
+the bound coordinates, -0.0006 from the free ones and a drop of **+0.0934**
+(+0.0763, +0.1105), 96 cases down against 16 up, Holm-adjusted p 4.8e-14, on
+210 sides and 46,251 residues. These are the cases where the two structures are
+most nearly the same protein in the same shape, and the feature's whole
+apparent contribution is still gone when the coordinates are the free ones.
+This is a statement about that one class; what the three classes do relative to
+one another is a separate question, taken up below.
 
 Reading the unbound side as the benchmark distributes it, assembly and all, and
 the bound side as the whole component rather than one chain at a time, gives
@@ -1449,12 +1506,12 @@ bound to in its own entry: 311 of the 380 main-arm sides are apo, 54 are in a
 homo-oligomer of the same sequence, 14 are bound to a protein of another
 sequence, and one reference PDBe no longer serves. For `bfactor_z`:
 
-| stratum | drop | 95% CI | cases |
-|---|---|---|---|
-| apo | +0.0817 | +0.0659, +0.0976 | 170 |
-| homo-oligomer | +0.0855 | +0.0525, +0.1186 | 50 |
-| hetero, listed not pooled | +0.0557 | +0.0002, +0.1112 | 12 |
-| antibody arm | +0.1110 | +0.0860, +0.1360 | 61 |
+| stratum | drop | 95% CI | cases | sides | residues |
+|---|---|---|---|---|---|
+| apo | +0.0817 | +0.0659, +0.0976 | 170 | 263 | 65,960 |
+| homo-oligomer | +0.0855 | +0.0525, +0.1186 | 50 | 53 | 11,371 |
+| hetero, listed not pooled | +0.0557 | +0.0002, +0.1112 | 12 | 12 | 3,340 |
+| antibody arm | +0.1110 | +0.0860, +0.1360 | 61 | 116 | 35,099 |
 
 The apo and homo-oligomer strata agree here, where in the footprint set they
 differed: there the same drop was +0.1212 on apo references and +0.0554 on
@@ -1508,14 +1565,14 @@ would mean comparing a bound structure against a reference the benchmark never
 used, and for `bfactor_z` in particular it would substitute the quantity being
 measured. Both sides are excluded and named.
 
-Running that test over all 472 reference entries gives the state of the
-benchmark's references as a whole: 470 released, 2 obsolete, both with a named
-successor, and **none** whose successor is the same refinement
-(`../analysis/db5/obsolete.txt`). One of the two is worth recording as a
-property of the benchmark rather than of this analysis: 1ERK was withdrawn from
-the PDB in 1997, and a benchmark published in 2015 and revised in 2021
-distributes its coordinates still. A benchmark cannot be blamed for an entry
-obsoleted after it was built; this one was obsoleted eighteen years before.
+The same test run over all 472 reference entries
+(`../analysis/db5/obsolete.txt`) is a footnote to those two exclusions rather
+than a result of its own: 470 of the entries are released and 2 are obsolete,
+and **neither** of the two successors is the same refinement, so the repair
+that suggests itself, substituting the entry PDBe serves now, works for 0 of
+the 2. One detail of it is worth recording as a property of the benchmark: 1ERK
+was withdrawn from the PDB in 1997, and a benchmark published in 2015 and
+revised in 2021 distributes its coordinates still.
 
 ### What this adds, and what it does not
 

@@ -17,8 +17,11 @@
     footnote number there, which overlaps the element column of the format
     that replaced it
   of those, files where that text is a valid element symbol             1
-    1VFB_l_u.pdb  reads as H: every atom of the chain is taken for a hydrogen,
-      so dropping hydrogens empties it and keeping them gives each atom the
+    1VFB_l_u.pdb  reads as H for 8 atoms of 1 residue:
+      ASN 103 of chain ' '
+      a parser accepts the symbol and does not warn, where it warns on
+      every atom it corrects. Dropping hydrogens leaves the residue with no
+      atoms and no accessibility; keeping them gives heavy atoms the
       hydrogen radius in a surface calculation
   files holding a hydrogen by atom name                                 0
   files with a blank chain identifier                                  51

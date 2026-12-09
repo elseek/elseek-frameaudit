@@ -104,8 +104,17 @@ def main():
         wrong = {e for e in elems if e and e not in PROTEIN_ELEMENTS}
         if wrong:
             pre96.append(path.name)
-            if wrong & VALID_ELEMENTS:
-                mislabelled.append((path.name, sorted(wrong & VALID_ELEMENTS)))
+            taken = wrong & VALID_ELEMENTS
+            if taken:
+                # A symbol a parser accepts is used as given, so count the
+                # atoms it is given for and the residues they belong to: the
+                # rest of the file warns and falls back on the atom name.
+                hit = [line for line in text.splitlines()
+                       if line.startswith("ATOM")
+                       and line[76:78].strip() in taken]
+                where = sorted({(line[21], line[22:27].strip(), line[17:20])
+                                for line in hit})
+                mislabelled.append((path.name, sorted(taken), len(hit), where))
         if names:
             hydrogens.append((path.name, names))
         if " " in letters:
@@ -125,11 +134,18 @@ def main():
     print("    that replaced it")
     print(f"  of those, files where that text is a valid element symbol      "
           f"    {len(mislabelled):4d}")
-    for name, what in mislabelled:
-        print(f"    {name}  reads as {','.join(what)}: every atom of the "
-              f"chain is taken for a hydrogen,")
-        print("      so dropping hydrogens empties it and keeping them gives "
-              "each atom the")
+    for name, what, n_atoms, where in mislabelled:
+        plural = "residue" if len(where) == 1 else "residues"
+        print(f"    {name}  reads as {','.join(what)} for {n_atoms} atoms of "
+              f"{len(where)} {plural}:")
+        for chain, number, resname in where:
+            print(f"      {resname} {number} of chain {chain!r}")
+        print("      a parser accepts the symbol and does not warn, where it "
+              "warns on")
+        print("      every atom it corrects. Dropping hydrogens leaves the "
+              "residue with no")
+        print("      atoms and no accessibility; keeping them gives heavy "
+              "atoms the")
         print("      hydrogen radius in a surface calculation")
     print(f"  files holding a hydrogen by atom name                          "
           f"    {len(hydrogens):4d}")
