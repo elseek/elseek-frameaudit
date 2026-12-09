@@ -174,17 +174,21 @@ A committed output here is in one of three states, and which one it is in
 matters to anyone who means to check a figure rather than read it.
 
 **Regenerable from this repository alone**, with no network and no cache to
-build:
+build. Every command below is run from the repository root:
 
-| Output | Command | Reads |
-|---|---|---|
-| the figure of `db5/minimal/expected.tsv` | `analysis/db5/minimal/run.sh` | the 2.5 MB of coordinates committed beside it |
-| `labelcost.txt` | `python3 analysis/labelcost.py` | the two label tables in `../data/footprints/` |
-| `feat/bftable.txt` | `python3 analysis/feat/bftable.py` | `feat/boundfree.jsonl.gz` |
-| `feat/freetable.txt` and `feat/freetable_per_antigen.tsv` | `python3 analysis/feat/freetable.py` | `feat/freestrat.jsonl.gz` |
+| Output | Command |
+|---|---|
+| the figure of `db5/minimal/expected.tsv` | `analysis/db5/minimal/run.sh` |
+| `labelcost.txt` | `python3 analysis/labelcost.py` |
+| `feat/signtest.txt` | `python3 analysis/feat/signtest.py` |
+| `feat/concentrate.txt` | `python3 analysis/feat/concentrate.py analysis/feat/increment_gains.tsv` |
+| `db5/components_bm55.tsv` | `python3 analysis/db5/components.py analysis/db5/benchmark_table.json analysis/db5/cases_bm55.tsv OUT` |
+| `db5/crosstab.txt` | `python3 analysis/db5/crosstab.py analysis/db5/components_bm55.tsv analysis/db5/unbound_states.jsonl --table analysis/db5/benchmark_table.json` |
+| `feat/bftable.txt` | `python3 analysis/feat/bftable.py` |
+| `feat/freetable.txt`, `feat/freetable_per_antigen.tsv` | `python3 analysis/feat/freetable.py` |
+| `claims.txt` | `python3 analysis/claims.py` |
 
-The first two take a second and forty-five seconds and need nothing placed.
-The last two read the uncompressed file under the work directory rather than
+The last three read an uncompressed file under the work directory rather than
 the archive committed here, so one step comes first:
 
 ```sh
@@ -193,21 +197,22 @@ gunzip -c analysis/feat/boundfree.jsonl.gz > work/feat/boundfree.jsonl
 gunzip -c analysis/feat/freestrat.jsonl.gz > work/feat/freestrat.jsonl
 ```
 
-Each of the four reproduces its committed output to the byte, apart from the
-line that prints where the output went.
+Each of these reproduces its committed output to the byte, apart from the line
+that prints where the output went. The minimal example checks itself against
+`expected.tsv` and says so; the audit rewrites `claims.txt` in place, and
+`tests/test_claims.py` fails when a number in it is unaccounted for.
 
 **Regenerable once coordinates are fetched again.** Every other output in
 `feat/` and `db5/` is in this state. What each needs is a cache of the table
 above, or, for `feat/hse_radius.py`, the entries named in
 `feat/freestrat.jsonl.gz` refetched one at a time; either way the source is
 still served, and either way it is network time, up to hours and about 19 GB
-of disk for a full cache. `db5/score.py --reuse` shortens the
-docking-benchmark arm without taking it out of this state: it reads the two
-committed per-side tables instead of recomputing them, and still opens
-`db5/features.*.jsonl` under the work directory for the side, residue and
-mapping-loss columns. Without those shards it prints a table of zero sides
-rather than refusing, so the shards are a precondition and not an
-optimisation.
+of disk for a full cache. A script in this state refuses when its input is
+absent and names what to build, because the alternative is worse than an
+error: `db5/score.py --reuse` reads the two committed per-side tables instead
+of recomputing them, but every table it prints also prints side, residue and
+mapping-loss counts read from the records, so without them it used to print a
+table of zeroes that a reader could mistake for a failed reproduction.
 
 **An execution record, not reproducible.** The committed outputs of `full/`
 are the record of a run whose entry pool no committed script writes and whose

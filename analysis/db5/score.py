@@ -368,8 +368,22 @@ def main():
                     help="read the per-side tables instead of recomputing")
     args = ap.parse_args()
 
+    if not args.features:
+        raise SystemExit(
+            f"no feature records under {ROOT / 'db5'}; build them with "
+            f"db5/features.py --shards 4 --shard 0..3 as analysis/README.md "
+            f"describes. --reuse does not remove the need: the two committed "
+            f"per-side tables carry the increments, and every table printed "
+            f"here also prints the side, residue and mapping-loss counts, "
+            f"which are read from the records themselves.")
     states = load_states(args.states)
     sides, errors = load_sides(args.features, states)
+    if not sides:
+        raise SystemExit(
+            f"{len(args.features)} feature files under {ROOT / 'db5'} and not "
+            f"one readable side in them, {len(errors)} cases carrying an "
+            f"error. A table built from this would be empty rather than "
+            f"wrong, which is harder to notice, so none is printed.")
     print(f"{len(sides)} sides from {len(sides) // 2} cases; "
           f"{len(errors)} cases unmeasurable", file=sys.stderr)
     for case, err in errors:

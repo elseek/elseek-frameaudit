@@ -420,7 +420,15 @@ def main():
                 except (ValueError, KeyError):
                     continue
     cache = chain_sets(args.structures)
+    if not cache:
+        raise SystemExit(
+            f"no bound coordinate file under {args.structures}; the archive "
+            f"of Docking Benchmark 5.5 is unpacked there, as "
+            f"analysis/README.md describes. Without it every case fails to "
+            f"resolve and the run would write a file of errors and report "
+            f"success.")
 
+    measured = written = 0
     with open(args.out, "a") as out:
         for n, (case, sides) in enumerate(sorted(by_case.items()), 1):
             if case in done:
@@ -454,9 +462,16 @@ def main():
                 record["error"] = f"{type(exc).__name__}: {exc}"
             out.write(json.dumps(record) + "\n")
             out.flush()
+            written += 1
+            measured += "error" not in record
             mark = record.get("error", "ok")
             print(f"[{n}/{len(by_case)}] {case} {record.get('prefix', '?')} "
                   f"{mark}", flush=True)
+
+    if written and not measured:
+        raise SystemExit(
+            f"all {written} cases carry an error and no feature was "
+            f"measured; the errors are in {args.out}, one record a case")
 
 
 if __name__ == "__main__":

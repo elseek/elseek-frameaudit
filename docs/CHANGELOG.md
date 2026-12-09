@@ -548,6 +548,17 @@ again when the draft is finished.
   the benchmark that reads those records as ground truth and the filter that
   reads them as a constraint — which is also where the note that the two cannot
   be combined belongs.
+- A script of `analysis/` whose input is absent now refuses and names what to
+  build, instead of printing a result with nothing in it. Two did the latter.
+  The docking-benchmark scorer printed every heading and a row of zeroes when
+  the feature records were missing, which a reviewer could read as a failed
+  reproduction rather than as a missing input; the feature run itself wrote one
+  error record per case and exited successfully when the coordinate archive was
+  not unpacked. A third script already refused but did not say how to build
+  what it wanted, and now does. Every script under `analysis/` was then run
+  against an empty work directory to see which of the three things it does:
+  all forty-seven now refuse, fail on the first open or on a missing argument,
+  or need no work directory at all, which six of them do.
 - The suite gained the first end-to-end tests of the command line itself, and
   four controls that are skipped where there is no network; pyflakes clean.
   How many tests there are is not recorded here, because the figure is stale

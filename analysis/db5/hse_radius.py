@@ -114,7 +114,10 @@ def main():
     states = score_mod.load_states(args.states)
     frozen = sorted((ROOT / "db5").glob("features.*.jsonl"))
     if not frozen:
-        raise SystemExit("no frozen feature files under %s" % (ROOT / "db5"))
+        raise SystemExit(
+            f"no frozen feature files under {ROOT / 'db5'}; build them "
+            f"with db5/features.py --shards 4 --shard 0..3 as "
+            f"analysis/README.md describes")
 
     runs = [(13.0, frozen)]
     for radius in args.radii:
