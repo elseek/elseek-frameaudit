@@ -23,6 +23,14 @@ env/
 .vscode/
 *.swp
 *~
+.ipynb_checkpoints/
+
+# Local configuration and credentials. A tool that keeps per-machine settings
+# beside the project writes them here, and nothing a run needs is read from
+# them, so they stay out of the history.
+.env
+.env.*
+*.local.json
 
 # Downloaded coordinates, alignments and sequences. Every structural read in
 # this package caches what it fetched so that a figure can be re-measured
