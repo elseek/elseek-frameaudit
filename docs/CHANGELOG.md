@@ -548,8 +548,11 @@ again when the draft is finished.
   the benchmark that reads those records as ground truth and the filter that
   reads them as a constraint — which is also where the note that the two cannot
   be combined belongs.
-- 312 offline tests and 4 network-gated controls, including the first end-to-end
-  tests of the command line itself; pyflakes clean.
+- The suite gained the first end-to-end tests of the command line itself, and
+  four controls that are skipped where there is no network; pyflakes clean.
+  How many tests there are is not recorded here, because the figure is stale
+  one commit after it is written and `python3 -m pytest -q` prints the
+  current one.
 
 ## 0.2.0
 
