@@ -1,0 +1,15 @@
+quantity	value
+# The bound-against-free comparison of bfactor_z on the fifteen cases of
+# cases.txt, as the run behind the paper produced it. Regenerate with
+# ./run.sh; reproduce.py compares against these numbers.
+bound	0.0927
+free	-0.0020
+drop	0.0947
+lo	0.0607
+hi	0.1287
+p	9.77e-04
+pos	14
+neg	1
+cases	15
+sides	28
+residues	7519

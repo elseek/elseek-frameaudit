@@ -372,6 +372,11 @@ def main():
     ap.add_argument("--out", type=Path,
                     default=ROOT / "db5" / "features.jsonl")
     ap.add_argument("--only", default="", help="one case, for a trial run")
+    ap.add_argument("--cases", type=Path,
+                    help="a file of case identifiers, one per line, blank "
+                         "lines and lines opening with # ignored. Only those "
+                         "cases are measured, which is how the small example "
+                         "in `example/` runs the same code on a subset.")
     ap.add_argument("--hse-radius", type=float, default=HSE_RADIUS,
                     help="neighbour radius for the half-sphere counts, in "
                          "angstrom. DiscoTope 2.0 reports a per-fold optimum "
@@ -392,6 +397,15 @@ def main():
         by_case.setdefault(row["case"], []).append(row)
     if args.only:
         by_case = {args.only: by_case[args.only]}
+    if args.cases:
+        wanted = [line.split("#")[0].strip()
+                  for line in args.cases.read_text().splitlines()]
+        wanted = [c for c in wanted if c]
+        missing = [c for c in wanted if c not in by_case]
+        if missing:
+            raise SystemExit(
+                f"not in {args.components.name}: {' '.join(missing)}")
+        by_case = {c: by_case[c] for c in wanted}
     if args.shards > 1:
         keys = sorted(by_case)[args.shard::args.shards]
         by_case = {k: by_case[k] for k in keys}

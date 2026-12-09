@@ -72,3 +72,6 @@ env/
 
 # Hand-off bundles are made from the history, not kept in it.
 *.bundle
+
+# The minimal example writes here; the figures it checks are committed.
+analysis/db5/minimal/work/

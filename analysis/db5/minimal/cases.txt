@@ -1,0 +1,19 @@
+# The fifteen cases of the minimal example, in the order the rule gives.
+# The rule: the first fifteen case identifiers, in ascending order, among
+# the cases the main arm measures bfactor_z on. Nothing here was chosen by
+# what it produced. See README.md for the criterion that fixed fifteen.
+1A2K_C:AB
+1ACB_E:I
+1AK4_A:D
+1ATN_A:D
+1AVX_A:B
+1AY7_A:B
+1AZS_AB:C
+1B6C_A:B
+1BKD_R:S
+1BUH_A:B
+1BVN_P:T
+1CGI_E:I
+1CLV_A:I
+1D6R_A:I
+1DE4_AB:CF

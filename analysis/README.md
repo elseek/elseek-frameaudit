@@ -13,6 +13,20 @@ and the coordinate caches, both large and neither kept here, so a rerun from
 coordinates needs them rebuilt first. The next section says where they go and
 how big they are.
 
+One figure does not need any of it. `db5/minimal/` holds fifteen cases of
+Docking Benchmark 5.5, 2.5 MB of gzipped coordinates, and recomputes the
+bound-against-free drop of `bfactor_z` from them in forty-five seconds with
+no network and no cache:
+
+```sh
+analysis/db5/minimal/run.sh
+```
+
+It compares what it computes with the figure the run behind the paper
+produced and says whether the two agree. `db5/minimal/README.md` gives the
+rule that fixed the fifteen cases, what they cannot say, and the licence the
+coordinates carry.
+
 ## The work directory
 
 Every script here reads and writes one directory, named by `EPISIEVE_WORK`
