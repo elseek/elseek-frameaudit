@@ -48,39 +48,61 @@ nothing: -0.0020, which is on the wrong side of zero.
 
 ## Why fifteen cases, and which fifteen
 
-The full main arm measures `bfactor_z` on 177 cases and gives
-+0.0833 [+0.0695, +0.0972]. Fifteen is not a convenient number but a
-measured one.
+The fifteen are a fixed set, committed in `cases.txt` and shipped with the
+coordinates they name. Nothing here is sampled at run time and there is no
+seed to record: the rule is **the first fifteen case identifiers in
+ascending order among those the main arm measures `bfactor_z` on**, which is
+a prefix of an alphabet and reproduces exactly on any machine.
 
-Drawing random subsets of the 177 cases, 200 draws at each size, the sign of
-the drop is positive in **100%** of draws at every size from six cases
-upward; what shrinks with size is the spread of the estimate and the power of
-the sign test, which clears 0.05 in 38% of draws at ten cases, 74% at
-fifteen, 90% at twenty. So a small subset cannot fail to show the direction,
-and the question is only how small a subset still gives an estimate
-consistent with the full one.
+The full main arm measures `bfactor_z` on 177 of its 180 cases and gives
++0.0833 [+0.0695, +0.0972]. How fifteen compares with that, and what a
+subset of any size is worth, is measured in
+`../subset_power.txt` -- refitting each subset as a run on those cases alone
+would, since the increment is out-of-fold with the case held out and a
+fifteen-case run fits on fourteen cases where the full arm fits on 176.
 
-The cases here were fixed by a rule stated before the result was looked at:
-**the first *n* case identifiers in ascending order among those the main arm
-measures `bfactor_z` on**, with *n* the smallest size at which each of the
-two 95% intervals contains the other's point estimate and the sign test
-clears 0.05. Walking *n* upward, ten gives +0.1118 and twelve +0.1034, both
-above the full interval's upper bound; fifteen gives +0.0947, which lies
-inside [+0.0695, +0.0972], and its own interval [+0.0607, +0.1287] contains
-+0.0833. Fifteen is therefore the first size that passes, and it is the size
-shipped. Nothing was selected by how close its number came.
+Two findings, which answer different questions:
+
+- **Direction is robust.** Over 200 random subsets at each size, the drop is
+  positive in 100% of draws at every size from nine cases upward, and in 94%
+  at six. A small subset essentially cannot show the effect backwards.
+- **Significance is not.** The exact sign test clears 0.05 in 37.5% of draws
+  at ten cases, 74.0% at fifteen and 87.0% at twenty. A quarter of
+  fifteen-case subsets miss nominal significance through sampling alone.
+
+Walking the prefix upward against the rule -- each interval containing the
+other's point estimate, and p below 0.05 -- the smallest size that passes is
+**thirteen**, at +0.0923 [+0.0562, +0.1283]. Fifteen is not that minimum and
+is not presented as it. Two things separate them. The exact test's critical
+count steps at fifteen, which tolerates three negatives where thirteen and
+fourteen tolerate two, and the measured power follows the step rather than
+the size: 63.5% at thirteen, 49.5% at fourteen, 74.0% at fifteen. Fifteen is
+the first size past the step above the minimum, and it is the size shipped.
+`../subset_power.txt` prints every size the rule accepts and rejects, so the
+choice can be checked against its alternatives rather than taken on trust.
 
 ## What fifteen cases cannot say
 
-They cannot support the paper's figure, only agree with it. The interval
-here is three times as wide as the full one, the sign test rests on fifteen
-comparisons rather than 177, and the Holm correction across twelve features
-leaves `bfactor_z` as the only survivor by a margin that twenty cases would
-widen and ten would erase. Every number the paper reports comes from the
-full run; this example exists so that the pipeline can be run rather than
-read.
+**This example demonstrates reproducibility. The inference rests on all 180
+cases.** Every number the paper reports comes from the full run; this exists
+so that the pipeline can be run rather than read.
 
-Nor is it a sensitivity analysis. The subset is alphabetical, so it is
+A run of it that reports a p-value above 0.05 has not failed to reproduce.
+At fifteen cases the sign test clears 0.05 in 74% of subsets, so a quarter
+of equally valid fifteen-case sets miss it, and the committed set is one
+draw from that distribution rather than a guarantee about it. What
+reproduces is `expected.tsv` to within 1e-4, which is a statement about the
+arithmetic; what the direction and size of the drop establish is a statement
+about the full arm.
+
+Fifteen cases cannot support the paper's figure, only agree with it. The
+interval here is two and a half times as wide as the full one -- 0.068 of
+AUC against 0.028 -- the sign test rests on
+fifteen comparisons rather than 177, and the Holm correction across twelve
+features leaves `bfactor_z` as the only survivor by a margin that twenty
+cases would widen and ten would erase.
+
+Nor is this a sensitivity analysis. The subset is alphabetical, so it is
 neither random nor stratified: it happens to contain protease-inhibitor and
 enzyme-substrate complexes and no antibody-antigen case at all, which is a
 property of where the alphabet starts and of nothing else.

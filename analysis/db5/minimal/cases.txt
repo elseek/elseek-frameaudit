@@ -1,7 +1,9 @@
 # The fifteen cases of the minimal example, in the order the rule gives.
 # The rule: the first fifteen case identifiers, in ascending order, among
 # the cases the main arm measures bfactor_z on. Nothing here was chosen by
-# what it produced. See README.md for the criterion that fixed fifteen.
+# what it produced, and nothing is sampled at run time, so there is no seed.
+# README.md gives the criterion that fixed fifteen and ../subset_power.txt
+# the measurement behind it, including the sizes the criterion rejected.
 1A2K_C:AB
 1ACB_E:I
 1AK4_A:D
