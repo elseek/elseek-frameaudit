@@ -1,43 +1,7 @@
 43 committed output files hold 183258 distinct numbers
 96 files of prose checked against them
-a number counts as a claim if it has 3 or more decimal places, or is at least 100
+a number counts as a claim if it has a decimal point, or is an integer of at least 100
 
-705 sentences assert a number
+2410 sentences assert a number
 0 assert one that no committed output carries and that claims_accounted.tsv does not account for
-12 assert one that file records as awaiting a run
-== accounted for as awaiting a run ==
-
--- analysis/gate/sweep.py (1) --
-  analysis/gate/sweep.py:1  11159 140194
-    Over the whole set 11,159 of 140,194 contact residues (7.96%) are dropped this way.
-
--- docs/BENCHMARK.md (5) --
-  docs/BENCHMARK.md:50  4465
-    For spike, 4465 linear epitopes carry a B-cell
-  docs/BENCHMARK.md:51  3317
-    assay, of which 3317 are positive and 1148 negative.
-  docs/BENCHMARK.md:52  4345 4460
-    sequences leaves 4460, none recorded with both outcomes, and 4345 of those could
-  docs/BENCHMARK.md:53  3221
-    be located in the reference by exact match: 3221 positive and 1124 negative,
-  docs/BENCHMARK.md:878  5087
-    212 in the 5087 residues of the ten antigens.
-
--- docs/CHANGELOG.md (1) --
-  docs/CHANGELOG.md:469  4949 5470
-    unique sequences rise from 4,949 to 5,470, and no antigen is left under five
-
--- docs/OVERVIEW.md (1) --
-  docs/OVERVIEW.md:511  4949 5470
-    깊어졌고, 얕아진 것은 **0개**, 고유 서열 합계는 4,949 → 5,470, 5건 미만인
-
--- docs/feature_survey.md (4) --
-  docs/feature_survey.md:282  47685
-    120 chains and 47,685 residues, chosen because their declared assembly holds
-  docs/feature_survey.md:365  140194
-    Of the 140,194 residues that an antibody heavy atom comes within
-  docs/feature_survey.md:379  128159
-    with zero exceptions in 128,159 residues, so this is a property of the
-  docs/feature_survey.md:464  12537
-    the curation adds 12,537 labelled residues, 65% more, and moves no feature's
-
+0 assert one that file records as awaiting a run

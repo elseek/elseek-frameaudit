@@ -74,23 +74,36 @@ def test_a_number_is_compared_by_value(written, value):
 
 
 def test_the_claim_rule_is_the_documented_one():
-    """At least three decimal places, or a value of a hundred."""
+    """Any decimal, or an integer of at least a hundred."""
     assert claims.numbers("it rose 0.123 over the set") == {"0.123"}
-    assert claims.numbers("a weight of 0.30 in the composite") == set()
     assert claims.numbers("over 440 antigens") == {"440"}
     assert claims.numbers("in 47 of the chains") == set()
     assert claims.numbers("published in 2015") == set()
 
 
-def test_an_output_number_is_collected_without_the_claim_rule():
-    """The thresholds say which claims to check, not which may answer one.
+def test_a_one_place_decimal_below_the_floor_is_checked():
+    """The first blind spot, and the one that cost the most.
 
-    A claim of 0.430 is answered by an output's 0.43, which the claim rule
-    would itself have discarded.
+    The rule used to ask a decimal below the floor for three decimal
+    places, which was meant to keep design constants out of the report and
+    kept measurements out instead. The surface gate's headline -- one
+    touched residue in twelve never labelled, written as a one-place
+    percentage -- was never checked once, although the integers in the same
+    sentence were. A rule that cannot see a percentage is no use to a
+    manuscript written in percentages; design constants are named in the
+    ledger instead.
     """
-    assert "0.43" in claims.every_number("auc\t0.43\n")
-    assert "0.43" not in claims.numbers("the AUC is 0.43")
-    assert claims.numbers("the AUC is 0.430") == {"0.43"}
+    assert claims.numbers("8.0% are already below the gate") == {"8"}
+    assert claims.numbers("a weight of 0.30 in the composite") == {"0.3"}
+    # and the floor still excludes a bare small integer
+    assert claims.numbers("8 of the chains") == set()
+
+
+def test_an_output_number_is_collected_without_the_claim_rule():
+    """The floor says which integer claims to check, not which measured
+    numbers may answer one."""
+    assert "47" in claims.every_number("chains\t47\n")
+    assert "47" not in claims.numbers("in 47 of the chains")
 
 
 @pytest.mark.parametrize("own", [claims.REPORT, claims.ACCOUNTS])
@@ -121,6 +134,56 @@ def test_only_committed_files_count_as_outputs():
     have = {(ROOT / name).resolve() for name in listed.split("\0") if name}
     assert outputs(), "no committed outputs found"
     assert all(p in have for p in outputs())
+
+
+# --- what the check reads -------------------------------------------------
+
+def test_table_cells_are_read():
+    """The second blind spot. A manuscript's numbers live in tables.
+
+    Cells were skipped on the grounds that a cell is usually a figure
+    copied from an output rather than a sentence asserting one. True, and
+    beside the point: a figure copied from an output matches it and is
+    never reported, so what the skipping hid was the cells that match
+    nothing. One table held the surface gate's whole quantitative record
+    and the check looked at no part of it.
+    """
+    doc = ROOT / "docs" / "CONVENTIONS.md"
+    chunks = claims.prose_of_markdown(doc)
+    assert any("|" not in text and text.strip() == text
+               for _, text in chunks)
+    got = claims.prose_of_markdown.__doc__
+    assert "Table cells are read" in got
+
+
+def test_a_table_cell_becomes_its_own_chunk(tmp_path):
+    """So that the report points at a cell, not at a row of them."""
+    doc = tmp_path / "t.md"
+    doc.write_text("| a | b |\n| --- | --- |\n| 0.123 | 4567 |\n",
+                   encoding="utf-8")
+    chunks = claims.prose_of_markdown(doc)
+    assert ("0.123" in [c for _, c in chunks]
+            and "4567" in [c for _, c in chunks]), chunks
+    assert not any("---" in c for _, c in chunks)
+
+
+def test_an_identifier_is_not_a_quantity():
+    """Reading cells brought in digit runs that are names.
+
+    Accounting for each one by hand would have filled the ledger with
+    noise, so the matcher knows the two shapes: a letter and a hyphen
+    before the digits, and a slash before them.
+    """
+    assert claims.numbers("AF-0000000365760093 models the chain") == set()
+    assert claims.numbers("RFC-5988 defines the Link header") == set()
+    assert claims.numbers("HPIV-3 strain Wash/47885/57 F") == set()
+    assert claims.numbers("over 47885 residues") == {"47885"}
+
+
+def test_a_bare_doi_is_bibliographic():
+    """A cell carries a DOI without the "doi:" the prose uses."""
+    assert claims.DOI.search("10.1021/bi00367a013")
+    assert not claims.DOI.search("10.5% of the chains")
 
 
 # --- the condition --------------------------------------------------------

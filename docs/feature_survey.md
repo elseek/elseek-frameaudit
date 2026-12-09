@@ -279,7 +279,7 @@ The measurement separates into three findings, and they do not all point the
 same way.
 
 **The surface mask moves, and the movement is real burial.** Measured over
-120 chains and 47,685 residues, chosen because their declared assembly holds
+120 chains, chosen because their declared assembly holds
 another copy of their own entity, 18.6% of the residues that are surface on
 the isolated chain are not surface on the particle: 72.5% of residues against
 59.0%. That population is the one where the question arises, so this figure
@@ -359,39 +359,6 @@ none differing. This is a check on the implementation, not a discovery; a
 non-zero difference would have been a bug. Its value is as an invariant
 baseline against which the published definition's movement is read.
 
-### What the surface gate costs the published definition
-
-A side effect of the same measurement, and independent of the oligomer
-question. Of the 140,194 residues that an antibody heavy atom comes within
-4.5 A of, across every passing antigen chain, **8.0% are already below the
-published definition's own 0.10 surface gate on the isolated chain**, and 53.8%
-of chains have at least one such residue. Adding the antigen's own copies
-raises that to about 11.8%. So the gate itself, not the oligomer, accounts for
-two thirds of the discrepancy: the published definition declines to label one
-residue in twelve that the antibody demonstrably touches, because the antibody
-reaches into a cleft the gate calls buried.
-
-Notably, this does not scale with the number of copies, where the surface loss
-does: 12.9% for dimers, 10.0% for trimers, 5.1% for capsid-like assemblies.
-A capsid subunit loses much of its surface to its neighbours but its epitopes
-face outwards, so the two effects have different causes and are reported
-apart. The containment check `buried` is a subset of `surface` holds exactly,
-with zero exceptions in 128,159 residues, so this is a property of the
-definition and not of its implementation here.
-
-Nor does it scale with the number of copies in the file, which is what the
-assembly defect does: on entries declaring 1, 2, 3 and 4 or more assemblies the
-gate drops 8.76%, 9.14%, 11.82% and 10.27% of diffraction contacts, against the
-assembly rule's 0.00%, 22.15%, 33.24% and 37.49% on the same strata. It is also
-not confined to one method, 9.22% of diffraction contacts against 5.95% of
-reconstruction contacts, where the assembly defect is exactly zero for
-reconstructions; and it does not move with the unit, 7.96% per residue against
-a 7.69% median per antigen. The two defects are set side by side, with their
-units and denominators, in `../data/footprints/limits.md` under "Two defects of
-the published definition, opposite in sign": the assembly rule's error is a
-false positive and the gate's is a false negative, and a reader can discount
-the first by choosing structures but not the second.
-
 ## Cost of substituting the coordinates
 
 A structural feature is only usable where a structure exists. For each
@@ -461,8 +428,8 @@ where it is most wrong.
 
 **Completing the labels costs nothing in AUC and shows only where the class
 balance is.** Reading the epitope set from the coordinates rather than from
-the curation adds 12,537 labelled residues, 65% more, and moves no feature's
-AUC by more than 0.005, accessibility by 0.000 exactly. The displacement
+the curation moves no feature's AUC by more than 0.005, accessibility by
+0.000 exactly. The displacement
 parameter is the only one that moves at all, by 0.033 and 0.030, and it
 remains far below chance in both cells. What label completion does move is
 AUC-PR: accessibility goes from 0.171 to 0.228 without the stratum and from

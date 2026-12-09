@@ -73,30 +73,69 @@ they are the work still to do.
 
 What the current list says:
 
-- Of the sentences in the repository that assert a number, none is unread.
-  Twelve assert a result no committed output carries, and all twelve are
-  recorded as awaiting a run. The script prints the totals; this section
-  does not repeat them, because a section that states its own count
-  changes it.
-- The twelve are a gap in the record rather than an error in a number: the
+- Of the sentences in the repository that assert a number, none is unread
+  and none asserts a result no committed output carries. The script prints
+  the totals; this section does not repeat them, because a section that
+  states its own count changes it.
+- Twelve sentences did assert such a result, and the resolution was to
+  **delete them** rather than to soften them. They shared one cause: the
   peptide-assay counts for spike, the surface-gate rate, the footprint
-  residue counts and the sequence-harvest totals. They share one cause.
-  Every one descends from `work/full/entries.jsonl`, and `full/build.py`
-  builds that from `bench/funnel_entries.json`, which no committed script
-  writes, so the arm cannot be run from a clean checkout at all --
-  `../analysis/README.md` records the two missing inputs. Compute is not
-  the obstacle: the set's membership is.
+  residue counts and the sequence-harvest totals all descend from
+  `work/full/entries.jsonl`, and `full/build.py` builds that from
+  `bench/funnel_entries.json`, which no committed script writes, so the arm
+  cannot be run from a clean checkout at all. Compute was never the
+  obstacle; the set's membership was. Running an arm that had never been
+  run, at the point where everything else was frozen, was the larger risk.
+- Deleting a number does not license restating it in words. A sentence that
+  loses its figures loses the claim, not just the digits: the surface-gate
+  section went whole, and the paired-defect table in
+  `../data/footprints/limits.md` became a single-defect table rather than a
+  pair with one side described qualitatively.
 - The assembly-boundary figures are not among them and were wrongly grouped
   with them when this section was first written: 17.04%, 22.15%, 33.24% and
   37.49% all appear in `../analysis/full/assembly_boundary.txt`, which is
-  committed, which is why `../data/footprints/limits.md` raises no flag at
-  all.
-- Design constants no longer appear. A two-place decimal below a hundred is
-  a parameter rather than a measurement -- the composite's 0.30
-  conservation weight, the Jaccard thresholds -- and the rule the script
-  documents, at least three decimal places or a value of a hundred, now
-  excludes them. The 4,000 permutation draws clear the threshold and are
-  accounted for by naming `ESCAPE_DRAWS` in `../episieve/benchmark.py`.
+  committed.
+- **Two blind spots in the rule hid more than the rule caught, and both are
+  closed.** Both were found by reading the passages the flagged integers
+  pointed into, not by the check itself.
+
+  The first: table cells were skipped. A cell is usually a figure copied
+  from an output, which was the reason given -- true, and beside the point,
+  because a figure copied from an output matches it and is never reported.
+  What the skipping hid was the cells that match nothing. The surface
+  gate's whole quantitative record sat in one table in
+  `../data/footprints/limits.md` -- its denominator, its event count, its
+  rate by method and by stratum -- and the check looked at no part of it.
+  An earlier version of this section said that file "raises no flag at
+  all", which was true and meant nothing. Cells are now read, one claim
+  each.
+
+  The second: a decimal below the floor had to carry three decimal places.
+  That was meant to keep design constants out and kept measurements out
+  instead. The gate's headline, one touched residue in twelve never
+  labelled, is a one-place percentage and was never checked once, although
+  the integers in the same sentence were. Every decimal is now checked
+  whatever its size, and design constants -- the composite's conservation
+  weight, the Jaccard thresholds, the permutation draws -- are named in the
+  ledger, which is where an exception belongs.
+
+  Closing both took the sentences checked from about seven hundred to about
+  two and a half thousand, and it immediately found a number that had
+  already been deleted once: the sequence-harvest totals were removed from
+  two documents and survived in a third, in a table cell, where nothing
+  could see them. That is the argument for closing it before the manuscript
+  is written rather than after, since a manuscript's numbers are mostly in
+  tables.
+- **A small integer matches by chance, so a clean report is weaker than it
+  looks.** The committed outputs hold more than 100,000 distinct numbers,
+  and almost any three- or four-digit integer appears somewhere among them. When
+  the gate's figures were checked one by one, most of its percentages were
+  found "in a committed output" -- every one of them in a per-residue
+  accessibility table that has nothing to do with the gate. Digit matching
+  is evidence for a long decimal and nearly none for a short integer. The
+  reliable test is structural: which arm wrote the output, and whether that
+  arm can be run. That is the test that condemned the gate; the audit's
+  part was to point at the passage.
 - Two defects in the check itself were worth more than the list it
   produced, and both inflated it. It compared the spelling of a decimal
   rather than its value, so a document writing 0.680 to keep a column even

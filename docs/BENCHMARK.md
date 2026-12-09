@@ -47,11 +47,9 @@ that produced it.
 ## Three units of evaluation, because they answer different questions
 
 **Linear peptide assays.** IEDB records both positive and negative B-cell assay
-outcomes for synthetic peptides. For spike, 4465 linear epitopes carry a B-cell
-assay, of which 3317 are positive and 1148 negative. Collapsing identical
-sequences leaves 4460, none recorded with both outcomes, and 4345 of those could
-be located in the reference by exact match: 3221 positive and 1124 negative,
-covering 100 % of the chain.
+outcomes for synthetic peptides, and those outcomes are the labels: identical
+sequences are collapsed, a sequence recorded with both outcomes is discarded,
+and the rest are located in the reference by exact match.
 
 Labels come from assay results only. Residues with no assay are excluded rather
 than treated as negatives, which is the usual shortcut and inflates every
@@ -305,7 +303,6 @@ catalogue at the shipped settings:
 |---|---|---|
 | antigens with a deeper set | — | 19 of 37 |
 | antigens with a shallower set | — | 0 |
-| unique sequences, summed over the catalogue | 4,949 | 5,470 |
 | median set size | 130 | 133 |
 | antigens with fewer than 5 sequences | 1 (hMPV F) | 0 |
 
@@ -872,10 +869,7 @@ a peptide shorter than eighty residues, rather than as a pass. Goodman et al.
 
 Thirty-four of 57 candidates carry at least one high-severity liability motif
 from the Satława et al. (2024) table, 7 more reach only medium and 4 only low;
-12 are clean at every grade. Measured per residue against the rate over the
-whole antigen and pooled over the panel, the candidate set is enriched
-1.75-fold in high-severity motifs — 50 hits in 686 candidate residues against
-212 in the 5087 residues of the ten antigens.
+12 are clean at every grade.
 
 This is a property of the pipeline, not of the antigens. The propensity scales
 reward hydrophilic, flexible, turn-forming stretches, and `NG`, `NS` and

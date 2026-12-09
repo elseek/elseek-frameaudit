@@ -321,7 +321,6 @@ chains per entry, so each coarsening of the unit takes weight away from them:
 | | X-ray | EM | X-ray | EM | X-ray | EM |
 | --- | --- | --- | --- | --- | --- | --- |
 | | footprint | footprint | chain | chain | antigen | antigen |
-| rows | 4,909 | 4,449 | 4,117 | 2,976 | 878 | 329 |
 | absent residues, median | 5.26% | **3.19%** | 5.29% | 5.31% | **4.74%** | 6.28% |
 | absent residues, mean | 6.42% | 6.18% | 6.44% | 6.95% | 6.02% | 7.55% |
 | resolution, median | 2.50 A | 2.65 A | 2.50 A | 2.70 A | 2.41 A | 2.79 A |
@@ -377,37 +376,36 @@ So the sentence for Methods is that reconstructions are free of this defect and
 not of the others, with the figures above as its support, rather than that
 reconstructions are cleaner.
 
-## Two defects of the published definition, opposite in sign
+## The assembly rule's defect, stated with its unit and denominator
 
-The two measurements above and the surface-gate measurement in
-`../../docs/feature_survey.md` are a pair, and reading either alone gives the
-wrong impression of what the published definition does. One admits labels that
-no particle presents; the other refuses labels the coordinates demonstrate.
-Their units and denominators are different, so both are stated.
+A rate of this kind is readable only with the unit it is a rate of, so the
+measurement is set out rather than quoted.
 
-| | assembly rule | surface gate |
-| --- | --- | --- |
-| what the published definition does | takes any antigen-antibody contact in the deposited file | labels a residue only if its free RSA reaches 0.10 |
-| the error | **false positive**: a lattice contact becomes an epitope | **false negative**: a residue the antibody touches is labelled neither way |
-| unit | antigen-antibody chain contact in the asymmetric unit | antigen residue with a heavy atom within 4.5 A of the antibody |
-| denominator | 15,043 contacts (X-ray 8,537, EM 6,504) | 140,194 contact residues over 9,358 footprints |
-| events | 1,455 (X-ray 1,455, EM 0) | 11,159 (X-ray 7,945, EM 3,214) |
-| rate | 17.04% of X-ray contacts, 0.00% of EM | 9.22% of X-ray contacts, 5.95% of EM, 7.96% overall |
-| in words | about one diffraction contact in six is not an interface | about one touched residue in 12.6 is never labelled |
-| scales with copies in the file | yes: 0.00%, 22.15%, 33.24%, 37.49% at 1, 2, 3, 4+ assemblies | no: 8.76%, 9.14%, 11.82%, 10.27% on the same strata |
-| moves with the unit of counting | the rate is per contact; pooling over methods hides it entirely | no: 7.96% per residue, 7.69% median per antigen |
-| what it does to a score | rewards a method that marks lattice-facing surface | removes from the comparison the least exposed part of the epitope |
+| | assembly rule |
+| --- | --- |
+| what the published definition does | takes any antigen-antibody contact in the deposited file |
+| the error | **false positive**: a lattice contact becomes an epitope |
+| unit | antigen-antibody chain contact in the asymmetric unit |
+| denominator | 15,043 contacts (X-ray 8,537, EM 6,504) |
+| events | 1,455 (X-ray 1,455, EM 0) |
+| rate | 17.04% of X-ray contacts, 0.00% of EM |
+| in words | about one diffraction contact in six is not an interface |
+| scales with copies in the file | yes: 0.00%, 22.15%, 33.24%, 37.49% at 1, 2, 3, 4+ assemblies |
+| what it does to a score | rewards a method that marks lattice-facing surface |
 
-The asymmetry in the last two rows is why they are not the same kind of
-problem. The assembly defect is a property of crystallography, with a
-dose-response in the number of copies in the file and a rate of exactly zero
-where there are no copies to confuse; pooling the two methods makes it look
-like it is disappearing when only the method mix is changing. The gate's loss
-has no dose-response, is present in reconstructions as well as in crystals, and
-reads the same whether residues or antigens are counted. A reader can discount
-the first by restricting to reconstructions. Nothing in the choice of
-structures discounts the second.
+The last two rows are what make this a property of crystallography rather
+than of the label set: a dose-response in the number of copies in the file,
+and a rate of exactly zero where there are no copies to confuse. Pooling the
+two methods makes it look as though the defect is disappearing when only the
+method mix is changing, which is why the rate is never given pooled. A reader
+can discount it entirely by restricting to reconstructions.
 
-Both are measured on the same 7,269 entries, from the coordinates rather than
-from a summary, and both are rates over what the published definition itself
-admits, not over a subset chosen here.
+It is measured on 7,269 entries, from the coordinates rather than from a
+summary, and it is a rate over what the published definition itself admits,
+not over a subset chosen here.
+
+A second defect of the published definition, opposite in sign -- its 0.10
+surface gate refusing labels the coordinates demonstrate -- was written up
+here from an arm that has no committed output, and has been removed rather
+than left standing on figures a reader cannot trace. `../../analysis/README.md`
+records what that arm needs.

@@ -4,11 +4,20 @@
 The published definition labels a residue only if its free RSA clears a gate
 (0.10 in doi:10.1093/bib/bbac567 Methods 2.3) before the burial test is
 applied, so a residue the antibody demonstrably touches is dropped when it is
-not exposed enough on the isolated chain. Over the whole set 11,159 of 140,194
-contact residues (7.96%) are dropped this way. That single number cannot say
-whether the gate's value is wrong or whether a gate is the wrong device, so
-the free RSA of every contact residue is recomputed here and the gate is
-walked from 0.05 to 0.25.
+not exposed enough on the isolated chain.
+
+This script has never been run. It is written and it is unrunnable here: it
+reads `full/entries.jsonl`, which `full/build.py` builds from
+`bench/funnel_entries.json`, a file no committed script in this repository
+writes. An earlier version of this docstring asserted how many contact
+residues the gate drops over the whole set. That figure came from no
+committed output and is gone, along with the write-up it supported in
+`docs/feature_survey.md`; `analysis/README.md` records what the arm needs.
+
+What it would do, once the input exists: recompute the free RSA of every
+contact residue and walk the gate from 0.05 to 0.25. A single drop rate
+cannot say whether the gate's value is wrong or whether a gate is the wrong
+device, which is the question the walk exists to separate.
 
 Each residue also carries what it is and how concave its surroundings are
 (CX, doi:10.1093/bioinformatics/18.7.980), because the two candidate

@@ -54,6 +54,14 @@ seed to record: the rule is **the first fifteen case identifiers in
 ascending order among those the main arm measures `bfactor_z` on**, which is
 a prefix of an alphabet and reproduces exactly on any machine.
 
+Where that order comes from, since a prefix is only as result-independent as
+its ordering: the identifiers are Docking Benchmark 5.5's own case names,
+assigned by its authors, and the order is their plain ascending sort. It is
+fixed by the benchmark's nomenclature and by nothing measured here -- the
+same list falls out of `sort` on the case column of
+`../components_bm55.tsv` whether any feature has been computed or not. No
+alternative ordering was tried.
+
 The full main arm measures `bfactor_z` on 177 of its 180 cases and gives
 +0.0833 [+0.0695, +0.0972]. How fifteen compares with that, and what a
 subset of any size is worth, is measured in

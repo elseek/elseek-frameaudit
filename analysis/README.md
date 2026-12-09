@@ -102,11 +102,14 @@ What follows from it, for anyone rebuilding:
   exits non-zero while any unmatched one is not written down in
   `analysis/claims_accounted.tsv` with what it is. `tests/test_claims.py`
   runs it with the suite, so an unread number cannot reach a draft.
-- The numbers these two inputs were supposed to account for and cannot are
-  recorded there as `awaiting:`: the peptide-assay counts for spike, the
-  surface-gate rate, the footprint residue counts, the sequence-harvest
-  totals. Twelve sentences, one cause. Whoever commits the two inputs can
-  clear them by rerunning and then deleting those lines.
+- The numbers these two inputs were supposed to account for have been
+  **deleted from the documents** rather than left standing: the peptide-assay
+  counts for spike, the surface-gate rate, the footprint residue counts, the
+  sequence-harvest totals. Twelve sentences, one cause. The surface-gate
+  write-up in `../docs/feature_survey.md` went whole, and the paired-defect
+  table in `../data/footprints/limits.md` became a single-defect table.
+  Whoever commits the two inputs can measure them again and write them back;
+  until then the repository asserts nothing it cannot show.
 
 Every other script states its inputs at the top and takes its settings from
 the environment, which is how the sensitivity runs were done. Each is resumable
@@ -117,7 +120,7 @@ interrupted.
 |---|---|
 | `full/` | the label set itself: completeness, resolution, counting units, the refusal-rate trend, and the walk for antibody-free references |
 | `feat/` | the features: the 2x2, the four surface masks, the out-of-sample incremental AUC, and the bound-against-free comparison |
-| `gate/` | the published surface gate: the threshold sweep and what the gate drops. Written, never run: its input is one of the two missing above |
+| `gate/` | the published surface gate: the threshold sweep and what the gate drops. **Written, never run**, and nothing in the documents rests on it: its input is one of the two missing above |
 | `db5/` | Docking Benchmark 5.5: the state of every unbound reference, and the bound-against-free comparison on a benchmark built by other people |
 
 The B-factor figures in `feat/score_v2.txt` and `feat/increment.txt` are

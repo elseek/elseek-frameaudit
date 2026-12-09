@@ -465,10 +465,9 @@ again when the draft is finished.
   median length 175 against a 539-residue reference, 2 fell inside the window
   and one survived de-duplication, so conservation for the principal hMPV
   antigen came from a single sequence. **Measured** by re-taking every harvest:
-  19 of 37 antigens have a deeper set, none a shallower one, the catalogue's
-  unique sequences rise from 4,949 to 5,470, and no antigen is left under five
-  sequences (hMPV F 2 → 119, rhinovirus A polyprotein 221 → 332, adenovirus C
-  hexon 34 → 102). The cache key records the constraint, so a harvest taken
+  19 of 37 antigens have a deeper set, none a shallower one, and no antigen is
+  left under five sequences (hMPV F 2 → 119, rhinovirus A polyprotein
+  221 → 332, adenovirus C hexon 34 → 102). The cache key records the constraint, so a harvest taken
   before it is not served to a run that asks for one taken with it.
 - `--min-conservation` never reached the `--fasta` route: a user screening
   their own sequences got the unfiltered shortlist with no indication that the

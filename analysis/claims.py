@@ -66,6 +66,14 @@ BIBLIOGRAPHIC = ("doi:", "doi.org", "PMID", "PMC", "AAindex", "arXiv",
 #: A bold number is a journal volume in this project's citation style, so
 #: the numbers beside it are a page range.
 VOLUME = re.compile(r"\*\*\d+\*\*")
+#: A bare DOI, which a table cell carries without the "doi:" the prose uses.
+#: Its registrant and suffix read as numbers and are not any.
+DOI = re.compile(r"\b10\.\d{4,9}/")
+#: A digit run that belongs to an identifier rather than being a quantity:
+#: after a letter and a hyphen (AF-0000000365760093, RFC-5988) or inside a
+#: slashed name (HPIV-3 strain Wash/47885/57). Reading table cells brought
+#: these in, and no accounting file should have to carry them one by one.
+IDENTIFIER = re.compile(r"(?:[A-Za-z]-|/)$")
 #: The suffixes a run writes its record in.
 OUTPUT_SUFFIXES = (".txt", ".tsv", ".json", ".jsonl")
 #: One line per number a reader has already accounted for, so that the
@@ -138,20 +146,31 @@ def every_number(text):
 def numbers(text):
     """The numbers in a piece of prose that count as a claim.
 
-    A number qualifies by how it is written: at least `PLACES` decimal
-    places makes it a measurement whatever its size, and otherwise it has
-    to reach `FLOOR`. Both are then returned by value, so that a figure
-    quoted as 0.500 meets the 0.5 a run wrote.
+    Every decimal counts, whatever its size. An earlier rule asked a
+    decimal below `FLOOR` for at least `PLACES` places, which was meant to
+    keep design constants out of the report and instead kept measurements
+    out of it: the surface gate's headline rate, one residue in twelve
+    never labelled, is a one-place decimal below a hundred and was never
+    checked once, although it was as untraceable as the integers beside it.
+    A rule that cannot see a percentage is no use to a manuscript written
+    in percentages. Design constants are kept out by naming them in
+    `claims_accounted.tsv`, which is where an exception belongs.
+
+    An integer still has to reach `FLOOR`, because small counts are
+    everywhere in prose and carry no provenance.
     """
     out = set()
-    for whole, frac in NUMBER.findall(text):
+    for m in NUMBER.finditer(text):
+        if IDENTIFIER.search(text[:m.start()][-2:]):
+            continue
+        whole, frac = m.group(1), m.group(2)
         plain = whole.replace(",", "")
-        if frac and len(frac) - 1 >= PLACES:
+        if frac:
             out.add(canonical(plain, frac))
             continue
         if len(plain) < len(str(FLOOR)) or plain in IGNORE:
             continue
-        out.add(canonical(plain, frac) if frac else plain)
+        out.add(plain)
     return out
 
 
@@ -178,22 +197,43 @@ def prose_of_python(path):
     return out
 
 
-def prose_of_markdown(path):
-    """The prose of one document, tables and code blocks left out.
+#: A markdown table's alignment row, which carries no claim.
+RULE = re.compile(r"^\|[\s:|-]*\|?$")
 
-    A table cell and a fenced block are usually a figure copied from an
-    output rather than a sentence asserting one, and they would swamp the
-    report. A sentence is what this checks.
+
+def prose_of_markdown(path):
+    """The prose of one document, and its table cells, code blocks left out.
+
+    Table cells are read, one chunk each. They were skipped at first on the
+    grounds that a cell is usually a figure copied from an output rather
+    than a sentence asserting one -- true, and beside the point. A figure
+    copied from an output matches that output and is never reported; what
+    the skipping hid was the cells that match nothing. The surface gate's
+    entire quantitative record -- its denominator, its event count, its
+    rate by method and by stratum -- sat in one table in
+    `data/footprints/limits.md`, and the check looked at none of it. A
+    manuscript's numbers mostly live in tables, so a check that does not
+    read tables does not check a manuscript.
+
+    A fenced block is still skipped: it is a transcript of a run, quoted as
+    a run, and not a sentence anyone asserts.
     """
     out, fenced = [], False
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if line.lstrip().startswith("```"):
             fenced = not fenced
             continue
-        if fenced or line.lstrip().startswith("|"):
+        if fenced or not line.strip():
             continue
-        if line.strip():
-            out.append((n, line.strip()))
+        stripped = line.strip()
+        if stripped.startswith("|"):
+            if RULE.match(stripped):
+                continue
+            for cell in stripped.strip("|").split("|"):
+                if cell.strip():
+                    out.append((n, cell.strip()))
+            continue
+        out.append((n, stripped))
     return out
 
 
@@ -265,7 +305,8 @@ def audit(outputs, prose):
         for line, text in chunks:
             for sentence in sentences(text):
                 if (any(mark in sentence for mark in BIBLIOGRAPHIC)
-                        or VOLUME.search(sentence)):
+                        or VOLUME.search(sentence)
+                        or DOI.search(sentence)):
                     continue
                 got = numbers(sentence)
                 if not got:
@@ -329,8 +370,8 @@ def main():
     print(f"{len(args.outputs)} committed output files hold {len(known)} "
           f"distinct numbers")
     print(f"{len(args.prose)} files of prose checked against them")
-    print(f"a number counts as a claim if it has {PLACES} or more decimal "
-          f"places, or is at least {FLOOR}")
+    print(f"a number counts as a claim if it has a decimal point, or is "
+          f"an integer of at least {FLOOR}")
     print()
 
     fresh = sum(len(v) for v in unmatched.values())

@@ -64,7 +64,6 @@ What the rule costs, measured over this set:
 | footprints | 1239 | 1239 | 100 % |
 | transferred footprints | 95 | 95 | 100 % |
 | residue positions of transferred footprints | 2177 | 1955 | 89.8 % |
-| residue positions of own-entry footprints | 26875 | 26875 | 100 % |
 | distinct positive residues | 2206 | 2126 | 96.4 % |
 
 No footprint loses every position, so the two sets hold the same 1239

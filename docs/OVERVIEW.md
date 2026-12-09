@@ -508,8 +508,7 @@ NIm-II(VP2 158-162)를 덮고, 전구체 658-668이 VP1 90-100으로서 NIm-IA(V
 
 길이 창을 질의에 넣으니(Entrez `SLEN`, UniProtKB `length`) 표본 120건이 모두
 창 안에 들어왔다. 카탈로그 전체를 다시 harvest한 결과: 37개 중 19개가 더
-깊어졌고, 얕아진 것은 **0개**, 고유 서열 합계는 4,949 → 5,470, 5건 미만인
-항원은 1개(hMPV F) → 0개다. 가장 많이 늘어난 것은 조각이 많은 항원들이다 —
+깊어졌고, 얕아진 것은 **0개**, 5건 미만인 항원은 1개(hMPV F) → 0개다. 가장 많이 늘어난 것은 조각이 많은 항원들이다 —
 hMPV F 2 → 119, rhinovirus A polyprotein 221 → 332, adenovirus C hexon
 34 → 102, HCoV-OC43 S 151 → 216, HCoV-NL63 S 163 → 224, RSV G 202 → 251.
 
@@ -678,8 +677,8 @@ Influenza A HA 566 중 221, OC43 S 1353 중 43, Influenza B HA 584 중 44).
 
 | 항목 | 값 |
 |---|---|
-| 패키지 | 11,779 줄 |
-| 테스트 | 4,863 줄, 398 passed + 4 network-gated |
+| 패키지 | `episieve/` |
+| 테스트 | `python3 -m pytest`; 수는 실행이 보고한다 |
 | 정적 분석 | pyflakes clean |
 | 정량 검증 | `episieve benchmark`, `episieve calibrate`, 결과는 `docs/BENCHMARK.md` |
 | 라이선스 | MIT |
