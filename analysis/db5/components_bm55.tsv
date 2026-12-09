@@ -1,515 +1,515 @@
-case	arm	category	difficulty	scop_redundant	side	bound_pdb	bound_chains	unbound_pdb	unbound_chains	nmr_model	name	irmsd	dasa
-1AHW_AB:C	antibody	AA	Rigid-body	0	receptor	1AHW	AB	1FGN	LH		Fab 5g9	0.69	1899
-1AHW_AB:C	antibody	AA	Rigid-body	0	ligand	1AHW	C	1TFH	A		Tissue factor	0.69	1899
-1DQJ_AB:C	antibody	AA	Rigid-body	0	receptor	1DQJ	AB	1DQQ	CD		Fab Hyhel63	0.75	1765
-1DQJ_AB:C	antibody	AA	Rigid-body	0	ligand	1DQJ	C	3LZT			HEW lysozyme	0.75	1765
-1E6J_HL:P	antibody	AA	Rigid-body	0	receptor	1E6J	HL	1E6O	HL		Fab	1.05	1245
-1E6J_HL:P	antibody	AA	Rigid-body	0	ligand	1E6J	P	1A43			HIV-1 capsid protein p24	1.05	1245
-1JPS_HL:T	antibody	AA	Rigid-body	0	receptor	1JPS	HL	1JPT	HL		Fab D3H44	0.51	1852
-1JPS_HL:T	antibody	AA	Rigid-body	0	ligand	1JPS	T	1TFH	B		Tissue factor	0.51	1852
-1MLC_AB:E	antibody	AA	Rigid-body	0	receptor	1MLC	AB	1MLB	AB		Fab44.1	0.6	1392
-1MLC_AB:E	antibody	AA	Rigid-body	0	ligand	1MLC	E	3LZT			HEW lysozyme	0.6	1392
-1S78_DC:A	antibody	AA	Rigid-body	0	receptor	1S78	DC	1L7I	HL		pertuzumab (Perjeta)	1.13	2175
-1S78_DC:A	antibody	AA	Rigid-body	0	ligand	1S78	A	2A91	A		ErbB2	1.13	2175
-1VFB_AB:C	antibody	AA	Rigid-body	0	receptor	1VFB	AB	1VFA	AB		Fv D1.3	1.02	1383
-1VFB_AB:C	antibody	AA	Rigid-body	0	ligand	1VFB	C	8LYZ			HEW lysozyme	1.02	1383
-1WEJ_HL:F	antibody	AA	Rigid-body	0	receptor	1WEJ	HL	1QBL	HL		Fab E8	0.31	1177
-1WEJ_HL:F	antibody	AA	Rigid-body	0	ligand	1WEJ	F	1HRC			Cytochrome C	0.31	1177
-2FD6_HL:U	antibody	AA	Rigid-body	0	receptor	2FD6	HL	2FAT	HL		Plasminogen receptor antibody	1.07	1139
-2FD6_HL:U	antibody	AA	Rigid-body	0	ligand	2FD6	U	1YWH	A		Plasminogen activator receptor	1.07	1139
-2I25_N:L	antibody	AS	Rigid-body	0	receptor	2I25	N	2I24	N		Shark single domain antigen receptor	1.21	1425
-2I25_N:L	antibody	AS	Rigid-body	0	ligand	2I25	L	3LZT			Lysozyme	1.21	1425
-2VIS_AB:C	antibody	AA	Rigid-body	0	receptor	2VIS	AB	1GIG	LH		Fab	0.8	1296
-2VIS_AB:C	antibody	AA	Rigid-body	0	ligand	2VIS	C	2VIU	ACE		Flu virus hemagglutinin	0.8	1296
-2VXT_HL:I	antibody	AA	Rigid-body	0	receptor	2VXT	HL	2VXU	HL		Murine reference antibody 125-2H FAB	1.33	2163
-2VXT_HL:I	antibody	AA	Rigid-body	0	ligand	2VXT	I	1J0S	A	6	Interleukin-18	1.33	2163
-2W9E_HL:A	antibody	AA	Rigid-body	0	receptor	2W9E	HL	2W9D	HL		ICSM 18 FAB fragment	1.13	1677
-2W9E_HL:A	antibody	AA	Rigid-body	0	ligand	2W9E	A	1QM1	A		Prion protein fragment	1.13	1677
-3EOA_LH:I	antibody	AA	Rigid-body	0	receptor	3EOA	LH	3EO9	LH		Efalizumab FAB fragment	0.39	1272
-3EOA_LH:I	antibody	AA	Rigid-body	0	ligand	3EOA	I	3F74	A		Integrin alpha-L I domain	0.39	1272
-3HMX_LH:AB	antibody	AA	Rigid-body	0	receptor	3HMX	LH	3HMW	LH		Ustekinumab FAB	0.73	1841
-3HMX_LH:AB	antibody	AA	Rigid-body	0	ligand	3HMX	AB	1F45	AB		Interleukin-12	0.73	1841
-3MJ9_HL:A	antibody	AA	Rigid-body	0	receptor	3MJ9	HL	3MJ8	HL		HL4E10	1.48	2457
-3MJ9_HL:A	antibody	AA	Rigid-body	0	ligand	3MJ9	A	3MJ6	A		JAML	1.48	2457
-3MXW_LH:A	antibody	AA	Rigid-body	0	receptor	3MXW	LH	3MXV	LH		Anti-Shh 5E1 chimera FAB fragment	0.48	1696
-3MXW_LH:A	antibody	AA	Rigid-body	0	ligand	3MXW	A	3M1N	A		Sonic Hedgehog N-terminal domain	0.48	1696
-3RVW_CD:A	antibody	AA	Rigid-body	0	receptor	3RVW	CD	3RVT	CD		4C1 FAB	0.5	1383
-3RVW_CD:A	antibody	AA	Rigid-body	0	ligand	3RVW	A	3F5V	A		DER P 1 allergen	0.5	1383
-3SE8_HL:G	antibody	AA	Rigid-body	0	receptor	3SE8	HL	5JXA	HL		VRC03	1.22	2690
-3SE8_HL:G	antibody	AA	Rigid-body	0	ligand	3SE8	G	3TGT	A		HIV 93TH057 gp120	1.22	2690
-3U7Y_HL:G	antibody	AA	Rigid-body	0	receptor	3U7Y	HL	3U7W	HL		NIH45-46	0.84	2544
-3U7Y_HL:G	antibody	AA	Rigid-body	0	ligand	3U7Y	G	3TGT	A		HIV 93TH057 gp120	0.84	2544
-3WD5_HL:ABC	antibody	AA	Rigid-body	0	receptor	3WD5	HL	4NYL	HL		adalimumab (Humira)	0.93	2328
-3WD5_HL:ABC	antibody	AA	Rigid-body	0	ligand	3WD5	ABC	1TNF	ABC		TNFalpha	0.93	2328
-4DN4_LH:M	antibody	AA	Rigid-body	0	receptor	4DN4	LH	4DN3	LH		CNTO888 FAB	0.81	1317
-4DN4_LH:M	antibody	AA	Rigid-body	0	ligand	4DN4	M	1DOL	A		MCP-1	0.81	1317
-4FP8_HL:A	antibody	AA	Rigid-body	0	receptor	4FP8	HL	4FNL	HL		C05	0.34	1322
-4FP8_HL:A	antibody	AA	Rigid-body	0	ligand	4FP8	A	4FNK	ABCDEF		influenza H3 HA	0.34	1322
-4FQI_HL:ABEFCD	antibody	AA	Rigid-body	0	receptor	4FQI	HL	4FQH	HL		CR9114 FAB	1.08	1459
-4FQI_HL:ABEFCD	antibody	AA	Rigid-body	0	ligand	4FQI	ABEFCD	2FK0	ABCDEF		H5N1 influenza virus hemagglutinin	1.08	1459
-4G6J_HL:A	antibody	AA	Rigid-body	0	receptor	4G6J	HL	4G5Z	HL		Canakinumab antibody fragment	0.61	1893
-4G6J_HL:A	antibody	AA	Rigid-body	0	ligand	4G6J	A	4I1B	A		Interleukin-1 beta	0.61	1893
-4G6M_HL:A	antibody	AA	Rigid-body	0	receptor	4G6M	HL	4G6K	HL		Gevokizumab antibody fragment	0.49	1673
-4G6M_HL:A	antibody	AA	Rigid-body	0	ligand	4G6M	A	4I1B	A		Interleukin-1 beta	0.49	1673
-4GXU_MN:ABEFCD	antibody	AA	Rigid-body	0	receptor	4GXU	MN	4GXV	HL		1F1 antibody	0.78	1830
-4GXU_MN:ABEFCD	antibody	AA	Rigid-body	0	ligand	4GXU	ABEFCD	1RUZ	HIJKLM		1918 H1 Hemagglutinin	0.78	1830
-4M5Z_HL:A	antibody	AA	Rigid-body	0	receptor	4M5Z	HL	4M5Y	HL		5J8	0.73	1591
-4M5Z_HL:A	antibody	AA	Rigid-body	0	ligand	4M5Z	A	3UYX	A		influenza H1N1 HA1	0.73	1591
-4Y7M_A:C	antibody	AS	Rigid-body	0	receptor	4Y7M	A	4QGY	A		nb25	0.84	1103
-4Y7M_A:C	antibody	AS	Rigid-body	0	ligand	4Y7M	C	4Y7L	A		E coli TssM CTD	0.84	1103
-5GRJ_HL:A	antibody	AA	Rigid-body	0	receptor	5GRJ	HL	4NKI	HL		avelumab scFv (Bavencio)	1.14	1753
-5GRJ_HL:A	antibody	AA	Rigid-body	0	ligand	5GRJ	A	4Z18	A		PD-L1	1.14	1753
-5JMO_D:B	antibody	AS	Rigid-body	0	receptor	5JMO	D	5JMR	A		Nb14	0.29	1394
-5JMO_D:B	antibody	AS	Rigid-body	0	ligand	5JMO	B	5JXI	A		Furin	0.29	1394
-5O14_HL:A	antibody	AA	Rigid-body	0	receptor	5O14	HL	5UR8	AB		1A12	0.63	1524
-5O14_HL:A	antibody	AA	Rigid-body	0	ligand	5O14	A	3KVD	D		Neisseria meningitidis fHbp	0.63	1524
-5O1R_HL:A	antibody	AA	Rigid-body	0	receptor	5O1R	HL	5NYX	HL		5H2	0.90	1852
-5O1R_HL:A	antibody	AA	Rigid-body	0	ligand	5O1R	A	6CUJ	A		Neisseria meningitidis NHBA	0.90	1852
-5SV3_C:D	antibody	AS	Rigid-body	0	receptor	5SV3	C	5SV4	A		A3C8	0.57	1294
-5SV3_C:D	antibody	AS	Rigid-body	0	ligand	5SV3	D	1IFT	A		Ricin	0.57	1294
-5WK3_WV:D	antibody	AA	Rigid-body	0	receptor	5WK3	WV	5WK2	HL		M116	0.57	1222
-5WK3_WV:D	antibody	AA	Rigid-body	0	ligand	5WK3	D	1NR4	A		CCL17	0.57	1222
-5WUX_HL:EFG	antibody	AA	Rigid-body	0	receptor	5WUX	HL	5WUV	HL		certolizumab (Cimzia)	0.80	2073
-5WUX_HL:EFG	antibody	AA	Rigid-body	0	ligand	5WUX	EFG	1TNF	CBA		TNFalpha	0.80	2073
-5X0T_AB:E	antibody	AA	Rigid-body	0	receptor	5X0T	AB	5X4G	AB		6H8	1.25	1316
-5X0T_AB:E	antibody	AA	Rigid-body	0	ligand	5X0T	E	3B5H	A		CD147	1.25	1316
-5Y9J_HL:ABC	antibody	AA	Rigid-body	0	receptor	5Y9J	HL	5Y9K	HL		belimumab (Benlysta)	0.96	1976
-5Y9J_HL:ABC	antibody	AA	Rigid-body	0	ligand	5Y9J	ABC	1KXG	ABC		B lymphocyte stimulator	0.96	1976
-6A77_HL:A	antibody	AA	Rigid-body	0	receptor	6A77	HL	6A76	HL		B5209B	0.95	1533
-6A77_HL:A	antibody	AA	Rigid-body	0	ligand	6A77	A	5O5I	A		ROBO1 Ig5	0.95	1533
-6B0S_HL:C	antibody	AA	Rigid-body	0	receptor	6B0S	HL	6B0W	HL		1710 Fab fragment	0.72	1353
-6B0S_HL:C	antibody	AA	Rigid-body	0	ligand	6B0S	C	3VDJ	A		circumsporozoite protein aTSR domain	0.72	1353
-6BPC_EF:D	antibody	AA	Rigid-body	0	receptor	6BPC	EF	6BPB	AB		4F7	0.47	1645
-6BPC_EF:D	antibody	AA	Rigid-body	0	ligand	6BPC	D	5W53	A		Plasmodium vivax reticulocyte-binding protein 2b	0.47	1645
-6CWG_B:A	antibody	AS	Rigid-body	0	receptor	6CWG	B	6CWK	A		A9	0.76	1151
-6CWG_B:A	antibody	AS	Rigid-body	0	ligand	6CWG	A	1IFT	A		Ricin	0.76	1151
-6DBG_C:B	antibody	AS	Rigid-body	0	receptor	6DBG	C	6DBA	A		R303	0.46	1525
-6DBG_C:B	antibody	AS	Rigid-body	0	ligand	6DBG	B	1H6T	A		Listeria monocytogenes internalin B	0.46	1525
-6OC3_AB:F	antibody	AA	Rigid-body	0	receptor	6OC3	AB	6OBZ	HL		FluA-20	0.59	1537
-6OC3_AB:F	antibody	AA	Rigid-body	0	ligand	6OC3	F	6CHX	A		H1 hemagglutinin head	0.59	1537
-1AVX_A:B	main	EI	Rigid-body	0	receptor	1AVX	A	1QQU	A		Porcine trypsin	0.47	1585
-1AVX_A:B	main	EI	Rigid-body	0	ligand	1AVX	B	1BA7	B		Soybean trypsin inhibitor	0.47	1585
-1AY7_A:B	main	EI	Rigid-body	0	receptor	1AY7	A	1RGH	B		RNase Sa	0.54	1237
-1AY7_A:B	main	EI	Rigid-body	0	ligand	1AY7	B	1A19	B		Barstar	0.54	1237
-1BUH_A:B	main	EI	Rigid-body	0	receptor	1BUH	A	1HCL			CDK2 kinase	0.75	1324
-1BUH_A:B	main	EI	Rigid-body	0	ligand	1BUH	B	1DKS	A		Ckshs1	0.75	1324
-1BVN_P:T	main	EI	Rigid-body	0	receptor	1BVN	P	1PIG			a-amylase	0.87	2222
-1BVN_P:T	main	EI	Rigid-body	0	ligand	1BVN	T	1HOE			Tendamistat	0.87	2222
-1CLV_A:I	main	EI	Rigid-body	0	receptor	1CLV	A	1JAE	A		a-amylase	0.86	2087
-1CLV_A:I	main	EI	Rigid-body	0	ligand	1CLV	I	1QFD	A	1	a-amylase inhibitor	0.86	2087
-1D6R_A:I	main	EI	Rigid-body	0	receptor	1D6R	A	2TGT			Bovine trypsin	1.14	1408
-1D6R_A:I	main	EI	Rigid-body	0	ligand	1D6R	I	1K9B	A		Bowman-Birk inhibitor	1.14	1408
-1DFJ_E:I	main	EI	Rigid-body	0	receptor	1DFJ	E	9RSA	B		Ribonuclease A	1.02	2582
-1DFJ_E:I	main	EI	Rigid-body	0	ligand	1DFJ	I	2BNH			Rnase inhibitor	1.02	2582
-1E6E_A:B	main	ES	Rigid-body	0	receptor	1E6E	A	1E1N	A		Adrenoxin reductase	0.96	2315
-1E6E_A:B	main	ES	Rigid-body	0	ligand	1E6E	B	1CJE	D		Adrenoxin	0.96	2315
-1EAW_A:B	main	EI	Rigid-body	0	receptor	1EAW	A	1EAX	A		Matriptase	0.54	1866
-1EAW_A:B	main	EI	Rigid-body	0	ligand	1EAW	B	9PTI			BPTI	0.54	1866
-1EWY_A:C	main	ES	Rigid-body	0	receptor	1EWY	A	1GJR	A		Ferredoxin reductase	0.8	1502
-1EWY_A:C	main	ES	Rigid-body	0	ligand	1EWY	C	1CZP	A		Ferredoxin	0.8	1502
-1EZU_C:AB	main	EI	Rigid-body	1	receptor	1EZU	C	1TRM	A		D102N Trypsin	1.21	2751
-1EZU_C:AB	main	EI	Rigid-body	1	ligand	1EZU	AB	1ECZ	AB		Ecotin	1.21	2751
-1F34_A:B	main	EI	Rigid-body	0	receptor	1F34	A	4PEP			Porcine pepsin	0.93	3038
-1F34_A:B	main	EI	Rigid-body	0	ligand	1F34	B	1F32	A		Ascaris inhibitor 3	0.93	3038
-1F51_AB:E	main	ER	Rigid-body	0	receptor	1F51	AB	1IXM	AB		Sporulation response factor B	0.74	2407
-1F51_AB:E	main	ER	Rigid-body	0	ligand	1F51	E	1SRR	C		Sporulation response factor F	0.74	2407
-1FLE_E:I	main	EI	Rigid-body	0	receptor	1FLE	E	9EST	A		Elastase	1.02	1763
-1FLE_E:I	main	EI	Rigid-body	0	ligand	1FLE	I	2REL	A	4	Elafin	1.02	1763
-1GL1_A:I	main	EI	Rigid-body	0	receptor	1GL1	A	1K2I	1		a-chymotrypsin	1.21	1591
-1GL1_A:I	main	EI	Rigid-body	0	ligand	1GL1	I	1PMC	A	6	Protease inhibitor LCMI II	1.21	1591
-1GLA_G:F	main	ER	Rigid-body	0	receptor	1GLA	G	1BU6	O		Glycerol Kinase	0.98	1304
-1GLA_G:F	main	ER	Rigid-body	0	ligand	1GLA	F	1F3Z	A		Glucose specific phosphocarrier	0.98	1304
-1GXD_A:C	main	EI	Rigid-body	0	receptor	1GXD	A	1CK7	A		proMMP2 type IV collagenase	1.39	2445
-1GXD_A:C	main	EI	Rigid-body	0	ligand	1GXD	C	1BR9	A		Metalloproteinase inhibitor 2	1.39	2445
-1HIA_AB:I	main	EI	Rigid-body	0	receptor	1HIA	AB	2PKA	XY		Kallikrein	1.4	1737
-1HIA_AB:I	main	EI	Rigid-body	0	ligand	1HIA	I	1BX8			Hirustatin	1.4	1737
-1JTD_B:A	main	EI	Rigid-body	0	receptor	1JTD	B	3QI0	A		BLIP-II	0.44	2180
-1JTD_B:A	main	EI	Rigid-body	0	ligand	1JTD	A	1BTL	A		TEM-1 beta-lactamase	0.44	2180
-1JTG_B:A	main	EI	Rigid-body	0	receptor	1JTG	B	3GMU	B		Beta-lactamase inhibitor protein	0.49	2600
-1JTG_B:A	main	EI	Rigid-body	0	ligand	1JTG	A	1ZG4	A		Beta-lactamase TEM-1	0.49	2600
-1JWH_CD:A	main	ER	Rigid-body	0	receptor	1JWH	CD	3EED	AB		Casein kinase II beta chain	1.27	1452
-1JWH_CD:A	main	ER	Rigid-body	0	ligand	1JWH	A	3C13	A		Casein kinase II a chain	1.27	1452
-1MAH_A:F	main	EI	Rigid-body	0	receptor	1MAH	A	1J06	B		Acetylcholinesterase	0.61	2145
-1MAH_A:F	main	EI	Rigid-body	0	ligand	1MAH	F	1FSC			Fasciculin	0.61	2145
-1OC0_A:B	main	ER	Rigid-body	0	receptor	1OC0	A	1B3K	A		Plasminogen activator inhibitor-1	1	1313
-1OC0_A:B	main	ER	Rigid-body	0	ligand	1OC0	B	2JQ8	A	4	Vitronectin Somatomedin B domain	1	1313
-1OPH_A:B	main	EI	Rigid-body	0	receptor	1OPH	A	1QLP	A		a-1-antitrypsin	1.21	1360
-1OPH_A:B	main	EI	Rigid-body	0	ligand	1OPH	B	1UTQ	A		Trypsinogen	1.21	1360
-1OYV_A:I	main	EI	Rigid-body	0	receptor	1OYV	A	1SCD	A		Subtilisin Carlsberg	0.7	1930
-1OYV_A:I	main	EI	Rigid-body	0	ligand	1OYV	I	1PJU	A		Two-headed tomato inhibitor-II	0.7	1930
-1OYV_B:I	main	EI	Rigid-body	0	receptor	1OYV	B	1SCD	A		Subtilisin Carlsberg	0.47	1280
-1OYV_B:I	main	EI	Rigid-body	0	ligand	1OYV	I	1PJU	A		Two-headed tomato inhibitor-II	0.47	1280
-1PPE_E:I	main	EI	Rigid-body	0	receptor	1PPE	E	1BTP			Bovine trypsin	0.44	1688
-1PPE_E:I	main	EI	Rigid-body	0	ligand	1PPE	I	1LU0	A		CMTI-1 squash inhibitor	0.44	1688
-1R0R_E:I	main	EI	Rigid-body	0	receptor	1R0R	E	1SCN	E		Subtilisin carlsberg	0.45	1409
-1R0R_E:I	main	EI	Rigid-body	0	ligand	1R0R	I	2GKR	I		OMTKY	0.45	1409
-1TMQ_A:B	main	EI	Rigid-body	0	receptor	1TMQ	A	1JAE			alpha-amylase	0.86	2401
-1TMQ_A:B	main	EI	Rigid-body	0	ligand	1TMQ	B	1B1U	A		RAGI inhibitor	0.86	2401
-1UDI_E:I	main	EI	Rigid-body	0	receptor	1UDI	E	1UDH			Uracyl-DNA glycosylase	0.9	2022
-1UDI_E:I	main	EI	Rigid-body	0	ligand	1UDI	I	2UGI	B		Glycosylase inhibitor	0.9	2022
-1US7_A:B	main	ER	Rigid-body	0	receptor	1US7	A	2FXS	A		Heat shock protein 82 N-ter domain	1.06	1095
-1US7_A:B	main	ER	Rigid-body	0	ligand	1US7	B	2W0G	A		HSP 90 co-chaperone CDC37 C-ter domain	1.06	1095
-1WDW_BD:A	main	ER	Rigid-body	0	receptor	1WDW	BD	1V8Z	AB		Tryptophan synthase beta chain 1	1.29	3148
-1WDW_BD:A	main	ER	Rigid-body	0	ligand	1WDW	A	1GEQ	A		Tryptophan synthase alpha chain	1.29	3148
-1YVB_A:I	main	EI	Rigid-body	0	receptor	1YVB	A	2GHU	A		Falcipain 2	0.51	1743
-1YVB_A:I	main	EI	Rigid-body	0	ligand	1YVB	I	1CEW	I		Cystatin	0.51	1743
-1Z5Y_D:E	main	ES	Rigid-body	0	receptor	1Z5Y	D	1L6P			N-term of DsbD	1.23	1346
-1Z5Y_D:E	main	ES	Rigid-body	0	ligand	1Z5Y	E	2B1K	A		E.coli CCMG protein	1.23	1346
-2A1A_B:A	main	ES	Rigid-body	0	receptor	2A1A	B	3UIU	A		Eukayotic translation initiation factor 2-alpha kinase 2	1.35	1186
-2A1A_B:A	main	ES	Rigid-body	0	ligand	2A1A	A	1Q46	A		eIF2 alpha subunit	1.35	1186
-2A9K_A:B	main	ES	Rigid-body	0	receptor	2A9K	A	1U90	A		Ras-related protein Ral-A	0.85	1751
-2A9K_A:B	main	ES	Rigid-body	0	ligand	2A9K	B	2C8B	X		Mono-ADP-ribosyltransferase C3	0.85	1751
-2ABZ_B:E	main	EI	Rigid-body	0	receptor	2ABZ	B	3I1U	A		Carboxypeptidase A1	0.9	1443
-2ABZ_B:E	main	EI	Rigid-body	0	ligand	2ABZ	E	1ZFI	A	1	Leech carboxypeptidase inhibitor	0.9	1443
-2AYO_A:B	main	ER	Rigid-body	0	receptor	2AYO	A	2AYN	A		Ubiquitin carboxyl-terminal hydrolase 14	1.39	3027
-2AYO_A:B	main	ER	Rigid-body	0	ligand	2AYO	B	2FCN	A		Ubiquitin	1.39	3027
-2B42_B:A	main	EI	Rigid-body	0	receptor	2B42	B	2DCY	A		Xylanase	0.72	2520
-2B42_B:A	main	EI	Rigid-body	0	ligand	2B42	A	1T6E	X		Xylanase inhibitor	0.72	2520
-2GAF_D:A	main	ER	Rigid-body	0	receptor	2GAF	D	3OWG	A		Poly(A) polymerase VP55	0.69	3368
-2GAF_D:A	main	ER	Rigid-body	0	ligand	2GAF	A	1VPT	A		Vaccinia protein VP39	0.69	3368
-2J0T_A:D	main	EI	Rigid-body	0	receptor	2J0T	A	966C	A		MMP1 Intersitial collagenase	1.23	1477
-2J0T_A:D	main	EI	Rigid-body	0	ligand	2J0T	D	1D2B	A	20	Metalloproteinase inhibitor 1	1.23	1477
-2MTA_HL:A	main	ES	Rigid-body	0	receptor	2MTA	HL	2BBK	JM		Methylamine dehydrogenase	0.41	1461
-2MTA_HL:A	main	ES	Rigid-body	0	ligand	2MTA	A	2RAC	A		Amicyanin	0.41	1461
-2O8V_A:B	main	ES	Rigid-body	0	receptor	2O8V	A	1SUR	A		PAPS reductase	1.37	1619
-2O8V_A:B	main	ES	Rigid-body	0	ligand	2O8V	B	2TRX	A		Thioredoxin	1.37	1619
-2OOB_A:B	main	ES	Rigid-body	0	receptor	2OOB	A	2OOA	A		Ubiquitin ligase	0.85	808
-2OOB_A:B	main	ES	Rigid-body	0	ligand	2OOB	B	1YJ1	A		Ubiquitin	0.85	808
-2OOR_AB:C	main	ER	Rigid-body	0	receptor	2OOR	AB	1L7E	AB		NAD(P) transhydrogenase subunit a part 1	1.42	2065
-2OOR_AB:C	main	ER	Rigid-body	0	ligand	2OOR	C	1E3T	A		NAD(P) transhydrogenase subunit beta	1.42	2065
-2OUL_A:B	main	EI	Rigid-body	0	receptor	2OUL	A	3BPF	A		Falcipain 2	0.53	1933
-2OUL_A:B	main	EI	Rigid-body	0	ligand	2OUL	B	2NNR	A		Chagasin	0.53	1933
-2PCC_A:B	main	ES	Rigid-body	0	receptor	2PCC	A	1CCP			Cyt C peroxidase	0.39	1141
-2PCC_A:B	main	ES	Rigid-body	0	ligand	2PCC	B	1YCC			Cytochrome C	0.39	1141
-2SIC_E:I	main	EI	Rigid-body	0	receptor	2SIC	E	1SUP			Subtilisin	0.36	1617
-2SIC_E:I	main	EI	Rigid-body	0	ligand	2SIC	I	3SSI			Streptomyces subtilisin inhibitor	0.36	1617
-2SNI_E:I	main	EI	Rigid-body	0	receptor	2SNI	E	1UBN	A		Subtilisin	0.35	1628
-2SNI_E:I	main	EI	Rigid-body	0	ligand	2SNI	I	2CI2	I		Chymotrypsin inhibitor 2	0.35	1628
-2UUY_A:B	main	EI	Rigid-body	0	receptor	2UUY	A	1HJ9	A		Trypsin	0.43	1280
-2UUY_A:B	main	EI	Rigid-body	0	ligand	2UUY	B	2UUX	A		Tryptase inhibitor from tick	0.43	1280
-2YVJ_A:B	main	ER	Rigid-body	0	receptor	2YVJ	A	2YVF	A		Ferredoxin reductase BPHA4	0.6	1377
-2YVJ_A:B	main	ER	Rigid-body	0	ligand	2YVJ	B	2E4P	A		Biphenyl dioxygenase ferredoxin subunit	0.6	1377
-3A4S_A:D	main	EI	Rigid-body	0	receptor	3A4S	A	1A3S	A		SUMO-conjugating enzyme UBC9	0.72	1116
-3A4S_A:D	main	EI	Rigid-body	0	ligand	3A4S	D	3A4R	A		NFATC2-interacting protein SLD2 ubiquitin-like domain	0.72	1116
-3K75_D:B	main	ER	Rigid-body	0	receptor	3K75	D	1BPB	A		DNA polymerase beta	0.64	1195
-3K75_D:B	main	ER	Rigid-body	0	ligand	3K75	B	3K77	A		Reduced XRCC1, N-terminal domain	0.64	1195
-3LVK_AC:B	main	ER	Rigid-body	0	receptor	3LVK	AC	3LVM	AB		Cysteine desulfurase IscS	0.81	1609
-3LVK_AC:B	main	ER	Rigid-body	0	ligand	3LVK	B	1DCJ	A	12	Sulfurtransferase tusA	0.81	1609
-3PC8_A:C	main	ER	Rigid-body	0	receptor	3PC8	A	3PC6	A		DNA repair protein XRCC1	0.5	1240
-3PC8_A:C	main	ER	Rigid-body	0	ligand	3PC8	C	3PC7	A		DNA ligase III-alpha BRCT domain	0.5	1240
-3SGQ_E:I	main	EI	Rigid-body	0	receptor	3SGQ	E	2QA9	E		Streptogrisin B	0.39	1211
-3SGQ_E:I	main	EI	Rigid-body	0	ligand	3SGQ	I	2OVO	A		Ovomucoid inhibitor third domain	0.39	1211
-3VLB_A:B	main	EI	Rigid-body	0	receptor	3VLB	A	3VLA	A		EDGP	0.51	2020
-3VLB_A:B	main	EI	Rigid-body	0	ligand	3VLB	B	3VL8	A		Xyloglucan-specific endo-beta-1,4-glucanase A	0.51	2020
-4CPA_A:I	main	EI	Rigid-body	0	receptor	4CPA	A	8CPA	A		Carboxypeptidase A	0.62	1175
-4CPA_A:I	main	EI	Rigid-body	0	ligand	4CPA	I	1H20	A	9	Potato carboxypeptidase inhibitor	0.62	1175
-4H03_A:B	main	ES	Rigid-body	0	receptor	4H03	A	1GIQ	A		Iota toxin component IA	0.68	1474
-4H03_A:B	main	ES	Rigid-body	0	ligand	4H03	B	1IJJ	A		Alpha actin	0.68	1474
-4HX3_BD:A	main	EI	Rigid-body	0	receptor	4HX3	BD	4HWX	AB		Neutral proteinase inhibitor ScNPI	0.9	2086
-4HX3_BD:A	main	EI	Rigid-body	0	ligand	4HX3	A	1C7K	A		Zinc endoprotease	0.9	2086
-7CEI_A:B	main	EI	Rigid-body	0	receptor	7CEI	A	1UNK	D		Colicin E7 nuclease	0.7	1384
-7CEI_A:B	main	EI	Rigid-body	0	ligand	7CEI	B	1M08	B		Im7 immunity protein	0.7	1384
-1A2K_C:AB	main	OG	Rigid-body	0	receptor	1A2K	C	1QG4	A		Ran GTPase	1.11	1603
-1A2K_C:AB	main	OG	Rigid-body	0	ligand	1A2K	AB	1OUN	AB		Nuclear transport factor 2	1.11	1603
-1AK4_A:D	main	OX	Rigid-body	0	receptor	1AK4	A	2CPL			Cyclophilin	0.87	1029
-1AK4_A:D	main	OX	Rigid-body	0	ligand	1AK4	D	4J93	A		HIV capsid	0.87	1029
-1AKJ_AB:DE	main	OX	Rigid-body	0	receptor	1AKJ	AB	2CLR	DE		MHC class 1 HLA-A2	1.14	1995
-1AKJ_AB:DE	main	OX	Rigid-body	0	ligand	1AKJ	DE	1CD8	AB		T-cell CD8 coreceptor	1.14	1995
-1AZS_AB:C	main	OG	Rigid-body	0	receptor	1AZS	AB	1AB8	AB		Adenylyl cyclase	0.72	1911
-1AZS_AB:C	main	OG	Rigid-body	0	ligand	1AZS	C	1AZT	A		AC activator Gs a complex	0.72	1911
-1E96_A:B	main	OG	Rigid-body	0	receptor	1E96	A	1MH1			Rac GTPase	0.71	1179
-1E96_A:B	main	OG	Rigid-body	0	ligand	1E96	B	1HH8	A		p67 Phox	0.71	1179
-1EFN_B:A	main	OX	Rigid-body	0	receptor	1EFN	B	1AVV	A		HIV-1-NEF protein	0.77	1254
-1EFN_B:A	main	OX	Rigid-body	0	ligand	1EFN	A	1G83	A		SH3 domain	0.77	1254
-1EXB_ABDC:EGFH	main	OX	Rigid-body	0	receptor	1EXB	ABDC	1QRQ	ABCD		KV beta2 protein beta subunit	0.62	3558
-1EXB_ABDC:EGFH	main	OX	Rigid-body	0	ligand	1EXB	EGFH	1QDV	ABCD		KV1.2 potassium channel N-terminal domain	0.62	3558
-1FCC_AB:C	main	OX	Rigid-body	0	receptor	1FCC	AB	1FC1	AB		Fc domain of IgG1 MO61	0.93	1354
-1FCC_AB:C	main	OX	Rigid-body	0	ligand	1FCC	C	2IGG	A	3	Strep. protein G C2 fragment	0.93	1354
-1FFW_A:B	main	OX	Rigid-body	0	receptor	1FFW	A	3CHY	A		Chemotaxis protein CheY	1.43	1166
-1FFW_A:B	main	OX	Rigid-body	0	ligand	1FFW	B	1FWP	A		Chemotaxis protein CheA	1.43	1166
-1FQJ_A:B	main	OG	Rigid-body	0	receptor	1FQJ	A	1TND	C		Gt-alpha	0.91	1806
-1FQJ_A:B	main	OG	Rigid-body	0	ligand	1FQJ	B	1FQI	A		RGS9	0.91	1806
-1GCQ_B:C	main	OX	Rigid-body	0	receptor	1GCQ	B	1GRI	B		GRB2 C-ter SH3 domain	0.92	1208
-1GCQ_B:C	main	OX	Rigid-body	0	ligand	1GCQ	C	1GCP	B		Vav N-ter SH3 domain	0.92	1208
-1GHQ_A:B	main	OR	Rigid-body	0	receptor	1GHQ	A	1C3D			Complement C3	0.34	800
-1GHQ_A:B	main	OR	Rigid-body	0	ligand	1GHQ	B	1LY2	A		Epstein-Barr virus receptor CR2	0.34	800
-1GPW_A:B	main	OX	Rigid-body	0	receptor	1GPW	A	1THF	D		HISF protein	0.65	2097
-1GPW_A:B	main	OX	Rigid-body	0	ligand	1GPW	B	1K9V	F		Amidotransferase HISH	0.65	2097
-1H9D_A:B	main	OX	Rigid-body	0	receptor	1H9D	A	1EAN	A		Runx1 domain of CBFa1	1.32	2121
-1H9D_A:B	main	OX	Rigid-body	0	ligand	1H9D	B	1ILF	A	1	Dimerisation domain of CBF-beta	1.32	2121
-1HCF_AB:X	main	OR	Rigid-body	0	receptor	1HCF	AB	1B98	AM		Neurotrophin-4	0.88	2136
-1HCF_AB:X	main	OR	Rigid-body	0	ligand	1HCF	X	1WWB	X		TrkB-d5 growth factor receptor	0.88	2136
-1HE1_C:A	main	OG	Rigid-body	0	receptor	1HE1	C	1MH1			Rac GTPase	0.93	2113
-1HE1_C:A	main	OG	Rigid-body	0	ligand	1HE1	A	1HE9	A		Pseudomonas toxin GAP dom.	0.93	2113
-1I4D_D:AB	main	OG	Rigid-body	0	receptor	1I4D	D	1MH1			Rac GTPase	1.41	1657
-1I4D_D:AB	main	OG	Rigid-body	0	ligand	1I4D	AB	1I49	AB		Arfaptin	1.41	1657
-1J2J_A:B	main	OG	Rigid-body	0	receptor	1J2J	A	1O3Y	A		Arf1 GTPase	0.63	1209
-1J2J_A:B	main	OG	Rigid-body	0	ligand	1J2J	B	1OXZ	A		GAT domain of GGA1	0.63	1209
-1K74_AB:DE	main	OR	Rigid-body	0	receptor	1K74	AB	1MZN	AB		RXR-a	0.8	2200
-1K74_AB:DE	main	OR	Rigid-body	0	ligand	1K74	DE	1ZGY	AB		PPAR-gamma	0.8	2200
-1KAC_A:B	main	OR	Rigid-body	0	receptor	1KAC	A	1NOB	F		Adenovirus fiber knob protein	0.95	1456
-1KAC_A:B	main	OR	Rigid-body	0	ligand	1KAC	B	1F5W	B		Adenovirus receptor	0.95	1456
-1KLU_AB:D	main	OX	Rigid-body	0	receptor	1KLU	AB	1H15	AB		MHC class 2 HLA-DR1	0.43	1254
-1KLU_AB:D	main	OX	Rigid-body	0	ligand	1KLU	D	1STE			Staphylococcus enterotoxin C3	0.43	1254
-1KTZ_A:B	main	OR	Rigid-body	0	receptor	1KTZ	A	1TGK			TGF-beta	0.39	989
-1KTZ_A:B	main	OR	Rigid-body	0	ligand	1KTZ	B	1M9Z	A		TGF-beta receptor	0.39	989
-1KXP_A:D	main	OX	Rigid-body	0	receptor	1KXP	A	1IJJ	B		Actin	1.12	3341
-1KXP_A:D	main	OX	Rigid-body	0	ligand	1KXP	D	1KW2	B		Vitamin D binding protein	1.12	3341
-1M27_AB:C	main	OX	Rigid-body	0	receptor	1M27	AB	1D4T	AB		SAP-SLAM Complex	1.22	799
-1M27_AB:C	main	OX	Rigid-body	0	ligand	1M27	C	3UA6	A		Fyn kinase SH3 domain	1.22	799
-1ML0_AB:D	main	OR	Rigid-body	0	receptor	1ML0	AB	1MKF	AB		Viral chemokine binding p. M3	1.02	2069
-1ML0_AB:D	main	OR	Rigid-body	0	ligand	1ML0	D	1DOL			Chemokine Mcp1	1.02	2069
-1OFU_XY:A	main	OX	Rigid-body	0	receptor	1OFU	XY	1OFT	AB		SulA (PA3008)	1.1	1583
-1OFU_XY:A	main	OX	Rigid-body	0	ligand	1OFU	A	2VAW	A		Cell division protein FtsZ	1.1	1583
-1PVH_A:B	main	OR	Rigid-body	0	receptor	1PVH	A	1BQU	A		IL6 receptor beta chain D2-D3 domains	0.34	1403
-1PVH_A:B	main	OR	Rigid-body	0	ligand	1PVH	B	1EMR	A		Leukemia inhibitory factor	0.34	1403
-1QA9_A:B	main	OX	Rigid-body	0	receptor	1QA9	A	1HNF			CD2	0.73	1353
-1QA9_A:B	main	OX	Rigid-body	0	ligand	1QA9	B	1CCZ	A		CD58	0.73	1353
-1RLB_ABCD:E	main	OX	Rigid-body	0	receptor	1RLB	ABCD	2PAB	ABCD		Transthyretin	0.66	1439
-1RLB_ABCD:E	main	OX	Rigid-body	0	ligand	1RLB	E	1HBP			Retinol binding protein	0.66	1439
-1RV6_VW:X	main	OR	Rigid-body	0	receptor	1RV6	VW	1FZV	AB		PIGF receptor binding domain	1.09	1626
-1RV6_VW:X	main	OR	Rigid-body	0	ligand	1RV6	X	1QSZ	A		Flt1 protein domain 2	1.09	1626
-1S1Q_A:B	main	OX	Rigid-body	0	receptor	1S1Q	A	2F0R	A		UEV domain	0.98	1288
-1S1Q_A:B	main	OX	Rigid-body	0	ligand	1S1Q	B	1YJ1	A		Ubiquitin	0.98	1288
-1SBB_A:B	main	OR	Rigid-body	0	receptor	1SBB	A	1BEC			T-cell receptor beta	0.37	1064
-1SBB_A:B	main	OR	Rigid-body	0	ligand	1SBB	B	1SE4			Staphylococcus enterotoxin B	0.37	1064
-1T6B_X:Y	main	OR	Rigid-body	0	receptor	1T6B	X	1ACC	A		Anthrax protective antigen	0.62	1948
-1T6B_X:Y	main	OR	Rigid-body	0	ligand	1T6B	Y	1SHU	X		Anthrax toxin receptor	0.62	1948
-1XD3_A:B	main	OX	Rigid-body	0	receptor	1XD3	A	1UCH			UCH-L3	1.24	2281
-1XD3_A:B	main	OX	Rigid-body	0	ligand	1XD3	B	1YJ1	A		Ubiquitin	1.24	2281
-1XU1_ABD:T	main	OR	Rigid-body	0	receptor	1XU1	ABD	1U5Y	ABD		TNF domain of APRIL	1.3	1697
-1XU1_ABD:T	main	OR	Rigid-body	0	ligand	1XU1	T	1XUT	A	11	TNF receptor superfamily member 13B TACI CRD2 domain	1.3	1697
-1Z0K_A:B	main	OG	Rigid-body	0	receptor	1Z0K	A	2BME	A		Rab4A GTPase	0.53	1787
-1Z0K_A:B	main	OG	Rigid-body	0	ligand	1Z0K	B	1YZM	A		RAB4 binding domain of Rabenosyn	0.53	1787
-1ZHH_A:B	main	OR	Rigid-body	0	receptor	1ZHH	A	1JX6	A		Autoinducer 2-binding periplasmic protein LuxP	1.31	2189
-1ZHH_A:B	main	OR	Rigid-body	0	ligand	1ZHH	B	2HJE	A		Autoinducer 2 sensor kinase/phosphatase LuxQ	1.31	2189
-1ZHI_A:B	main	OX	Rigid-body	0	receptor	1ZHI	A	1M4Z	A		BAH domain of Orc1	0.68	1322
-1ZHI_A:B	main	OX	Rigid-body	0	ligand	1ZHI	B	1Z1A	A		Sir Orc-interaction domain	0.68	1322
-2A5T_A:B	main	OX	Rigid-body	0	receptor	2A5T	A	1Y20	A		NMDA receptor R1-4A subunit ligand-binding core	1.28	1892
-2A5T_A:B	main	OX	Rigid-body	0	ligand	2A5T	B	2A5S	A		NMDA receptor R2A subunit ligand-binding core	1.28	1892
-2AJF_A:E	main	OR	Rigid-body	0	receptor	2AJF	A	1R42	A		ACE2	0.65	1704
-2AJF_A:E	main	OR	Rigid-body	0	ligand	2AJF	E	2GHV	E		SARS spike protein receptor binding domain	0.65	1704
-2B4J_AB:C	main	OX	Rigid-body	0	receptor	2B4J	AB	1BIZ	AB		Integrase (HIV-1)	0.99	1273
-2B4J_AB:C	main	OX	Rigid-body	0	ligand	2B4J	C	1Z9E	A	1	PC4 and SFRS1 interacting protein	0.99	1273
-2BTF_A:P	main	OX	Rigid-body	0	receptor	2BTF	A	1IJJ	B		Actin	0.75	2063
-2BTF_A:P	main	OX	Rigid-body	0	ligand	2BTF	P	1PNE			Profilin	0.75	2063
-2FJU_B:A	main	OG	Rigid-body	0	receptor	2FJU	B	2ZKM	X		Phospolipase beta 2	1.04	1245
-2FJU_B:A	main	OG	Rigid-body	0	ligand	2FJU	A	1MH1	A		Rac GTPase	1.04	1245
-2G77_A:B	main	OG	Rigid-body	0	receptor	2G77	A	1FKM	A		GTPase-activating protein GYP1	1.08	2524
-2G77_A:B	main	OG	Rigid-body	0	ligand	2G77	B	1Z06	A		Ras-related protein Rab-33B	1.08	2524
-2GTP_A:D	main	OG	Rigid-body	0	receptor	2GTP	A	1GFI	A		Alpha-1 subunit Guanine nucleotide-binding protein G(I)	0.54	1442
-2GTP_A:D	main	OG	Rigid-body	0	ligand	2GTP	D	2BV1	A		RGS1	0.54	1442
-2HLE_A:B	main	OR	Rigid-body	0	receptor	2HLE	A	2BBA	A		Ephrin B4 receptor	1.4	2116
-2HLE_A:B	main	OR	Rigid-body	0	ligand	2HLE	B	1IKO	P		Ephrin B2 ectodomain	1.4	2116
-2HQS_A:H	main	OX	Rigid-body	0	receptor	2HQS	A	1CRZ	A		TolB	0.97	2333
-2HQS_A:H	main	OX	Rigid-body	0	ligand	2HQS	H	1OAP	A		Pal	0.97	2333
-2VDB_A:B	main	OX	Rigid-body	0	receptor	2VDB	A	3CX9	A		Serum albumin	0.47	1798
-2VDB_A:B	main	OX	Rigid-body	0	ligand	2VDB	B	2J5Y	A		Peptostreptococcal albumin-binding protein	0.47	1798
-2X9A_D:C	main	OR	Rigid-body	0	receptor	2X9A	D	1S62	A	8	TolA C-terminal domain	1.33	1571
-2X9A_D:C	main	OR	Rigid-body	0	ligand	2X9A	C	2X9B	A		G3P TolA binding domain	1.33	1571
-3BIW_A:E	main	OX	Rigid-body	0	receptor	3BIW	A	3BIX	A		Neuroligin-1	0.39	1191
-3BIW_A:E	main	OX	Rigid-body	0	ligand	3BIW	E	2R1D	A		Neuroligin-1-beta	0.39	1191
-3BP8_AB:C	main	OX	Rigid-body	0	receptor	3BP8	AB	1Z6R	AB		Mlc transcription regulator	0.45	1391
-3BP8_AB:C	main	OX	Rigid-body	0	ligand	3BP8	C	3BP3	A		PTS glucose-specific enzyme EIICB	0.45	1391
-3D5S_A:C	main	OX	Rigid-body	0	receptor	3D5S	A	1C3D	A		Complement C3d fragment	0.56	1620
-3D5S_A:C	main	OX	Rigid-body	0	ligand	3D5S	C	2GOM	A		Fibrinogen-binding protein C-ter domain	0.56	1620
-3H2V_A:E	main	OX	Rigid-body	0	receptor	3H2V	A	3MYI	A		Vinculin tail domain	0.8	1263
-3H2V_A:E	main	OX	Rigid-body	0	ligand	3H2V	E	1WI6	A	8	Raver1 RRM1 domain	0.8	1263
-3P57_AB:P	main	OX	Rigid-body	0	receptor	3P57	AB	3KOV	AB		MEF2A	0.53	1291
-3P57_AB:P	main	OX	Rigid-body	0	ligand	3P57	P	3IO2	A		p300 TAZ2 domain	0.53	1291
-3P57_CD:P	main	OX	Rigid-body	0	receptor	3P57	CD	3KOV	AB		MEF2A	0.74	1177
-3P57_CD:P	main	OX	Rigid-body	0	ligand	3P57	P	3IO2	A		p300 TAZ2 domain	0.74	1177
-3P57_IJ:P	main	OX	Rigid-body	0	receptor	3P57	IJ	3KOV	AB		MEF2A	0.91	1126
-3P57_IJ:P	main	OX	Rigid-body	0	ligand	3P57	P	3IO2	A		p300 TAZ2 domain	0.91	1126
-4M76_A:B	main	OR	Rigid-body	0	receptor	4M76	A	1C3D	A		C3D	0.43	1046
-4M76_A:B	main	OR	Rigid-body	0	ligand	4M76	B	1M1U	A		Integrin alpha-M CD11B A-domain	0.43	1046
-2DD8_HL:S	antibody	AA	Medium Difficulty	0	receptor	2DD8	HL	2G75	AB		m396	2.19	1710
-2DD8_HL:S	antibody	AA	Medium Difficulty	0	ligand	2DD8	S	2GHV	E		SARS spike	2.19	1710
-3EO1_AB:CF	antibody	AA	Medium Difficulty	0	receptor	3EO1	AB	3EO0	AB		GC-1008 FAB fragment	1.37	1630
-3EO1_AB:CF	antibody	AA	Medium Difficulty	0	ligand	3EO1	CF	1TGJ	AB		Transforming Growth Factor-Beta 3	1.37	1630
-3G6D_LH:A	antibody	AA	Medium Difficulty	0	receptor	3G6D	LH	3G6A	LH		CNTO607 FAB	1.86	1793
-3G6D_LH:A	antibody	AA	Medium Difficulty	0	ligand	3G6D	A	1IK0	A	10	Interleukin-13	1.86	1793
-3HI6_XY:B	antibody	AA	Medium Difficulty	0	receptor	3HI6	XY	3HI5	HL		AL-57 FAB fragment	1.65	1871
-3HI6_XY:B	antibody	AA	Medium Difficulty	0	ligand	3HI6	B	1MJN	A		Integrin alpha-L I domain	1.65	1871
-3L5W_LH:I	antibody	AA	Medium Difficulty	0	receptor	3L5W	LH	3L7E	LH		C836 FAB	0.48	1138
-3L5W_LH:I	antibody	AA	Medium Difficulty	0	ligand	3L5W	I	1IK0	A	11	Interleukin-13	0.48	1138
-3RJQ_B:A	antibody	AA	Medium Difficulty	0	receptor	3RJQ	B	3R0M	A		A12	0.79	1734
-3RJQ_B:A	antibody	AA	Medium Difficulty	0	ligand	3RJQ	A	3TGR	A		C1086 HIV gp120	0.79	1734
-3V6Z_AB:F	antibody	AA	Medium Difficulty	0	receptor	3V6Z	AB	3V6F	AB		FAB E6	1.83	1922
-3V6Z_AB:F	antibody	AA	Medium Difficulty	0	ligand	3V6Z	F	3KXS	F		Capsid protein assembly domain	1.83	1922
-4ETQ_HL:C	antibody	AA	Medium Difficulty	0	receptor	4ETQ	HL	4EBQ	HL		LA5	0.47	2278
-4ETQ_HL:C	antibody	AA	Medium Difficulty	0	ligand	4ETQ	C	4E9O	X		vaccinia D8L IMV	0.47	2278
-4M3K_B:A	antibody	AS	Medium Difficulty	0	receptor	4M3K	B	4M3J	A		cAb-H7S	1.77	1588
-4M3K_B:A	antibody	AS	Medium Difficulty	0	ligand	4M3K	A	4BLM	A		B. licheniformis beta-lactamase	1.77	1588
-4POU_B:A	antibody	AS	Medium Difficulty	0	receptor	4POU	B	4POY	A		VHHmetal	1.83	1313
-4POU_B:A	antibody	AS	Medium Difficulty	0	ligand	4POU	A	6ETL	A		bovine RNase A	1.83	1313
-5CBA_AB:E	antibody	AA	Medium Difficulty	0	receptor	5CBA	AB	5C2B	HL		3B4 scFv	1.49	1790
-5CBA_AB:E	antibody	AA	Medium Difficulty	0	ligand	5CBA	E	4ZAI	A		CXCL13	1.49	1790
-5E5M_B:A	antibody	AS	Medium Difficulty	0	receptor	5E5M	B	5E03	A		H11	1.56	1341
-5E5M_B:A	antibody	AS	Medium Difficulty	0	ligand	5E5M	A	5E56	A		mouse CTLA-4	1.56	1341
-5HGG_T:A	antibody	AS	Medium Difficulty	0	receptor	5HGG	T	5HDO	A		Nb4	0.84	1969
-5HGG_T:A	antibody	AS	Medium Difficulty	0	ligand	5HGG	A	4FUD	A		uPA	0.84	1969
-5HYS_CD:JK	antibody	AA	Medium Difficulty	0	receptor	5HYS	CD	2XA8	HL		omalizumab (Xolair)	1.00	1332
-5HYS_CD:JK	antibody	AA	Medium Difficulty	0	ligand	5HYS	JK	4GT7	AB		IgE-Fc3-4	1.00	1332
-5KOV_C:AB	antibody	AA	Medium Difficulty	0	receptor	5KOV	C	5I30	HL		PL-2 scFv	1.69	1735
-5KOV_C:AB	antibody	AA	Medium Difficulty	0	ligand	5KOV	AB	5KOU	AB		astrovirus 2 capsid protein spike domain	1.69	1735
-5VNW_D:A	antibody	AS	Medium Difficulty	0	receptor	5VNW	D	5VNV	A		Nb.b201	1.49	967
-5VNW_D:A	antibody	AS	Medium Difficulty	0	ligand	5VNW	A	1E78	A		human serum albumin	1.49	967
-5WHK_HL:AB	antibody	AA	Medium Difficulty	0	receptor	5WHK	HL	5WHJ	HL		DX-2507	1.88	1850
-5WHK_HL:AB	antibody	AA	Medium Difficulty	0	ligand	5WHK	AB	5BXF	AB		FcRn-B2M	1.88	1850
-6A0Z_HL:A	antibody	AA	Medium Difficulty	0	receptor	6A0Z	HL	6A0X	AB		13D4	1.28	1661
-6A0Z_HL:A	antibody	AA	Medium Difficulty	0	ligand	6A0Z	A	2FK0	A		H5N1 hemagglutinin head	1.28	1661
-6AL0_HL:A	antibody	AA	Medium Difficulty	0	receptor	6AL0	HL	4YNY	AB		NZ-1	1.89	1623
-6AL0_HL:A	antibody	AA	Medium Difficulty	0	ligand	6AL0	A	6AKQ	A		A. aeolicus site-2 protease homolog with PA tag insertion	1.89	1623
-6EY6_I:AB	antibody	AS	Medium Difficulty	0	receptor	6EY6	I	5FWO	A		nb130	1.90	1807
-6EY6_I:AB	antibody	AS	Medium Difficulty	0	ligand	6EY6	AB	6EY5	AB		P. gingivalis PorM	1.90	1807
-1CGI_E:I	main	EI	Medium Difficulty	0	receptor	1CGI	E	2CGA	B		Bovine chymotrypsinogen	2.02	2053
-1CGI_E:I	main	EI	Medium Difficulty	0	ligand	1CGI	I	1HPT			PSTI	2.02	2053
-1IJK_A:BC	main	ER	Medium Difficulty	0	receptor	1IJK	A	1AUQ			Von Willebrand Factor dom. A1	0.68	1648
-1IJK_A:BC	main	ER	Medium Difficulty	0	ligand	1IJK	BC	1FVU	AB		Botrocetin	0.68	1648
-1JIW_P:I	main	EI	Medium Difficulty	0	receptor	1JIW	P	1AKL	A		Alkaline metalloproteinase	2.07	1997
-1JIW_P:I	main	EI	Medium Difficulty	0	ligand	1JIW	I	2RN4	A	1	Proteinase inhibitor	2.07	1997
-1KKL_ABC:H	main	ES	Medium Difficulty	0	receptor	1KKL	ABC	1JB1	ABC		HPr kinase C-ter domain	2.2	1641
-1KKL_ABC:H	main	ES	Medium Difficulty	0	ligand	1KKL	H	2HPR			HPr	2.2	1641
-1M10_A:B	main	ER	Medium Difficulty	0	receptor	1M10	A	1AUQ			Von willebrand factor dom. A1	2.1	2097
-1M10_A:B	main	ER	Medium Difficulty	0	ligand	1M10	B	1M0Z	B		Glycoprotein IB-a	2.1	2097
-1NW9_B:A	main	ER	Medium Difficulty	0	receptor	1NW9	B	1JXQ	A		Capase-9	1.97	2112
-1NW9_B:A	main	ER	Medium Difficulty	0	ligand	1NW9	A	2OPY	A		BIR3-XPIA	1.97	2112
-1R6Q_A:C	main	ER	Medium Difficulty	0	receptor	1R6Q	A	1R6C	X		Clp protease subunit ClpA	1.67	1651
-1R6Q_A:C	main	ER	Medium Difficulty	0	ligand	1R6Q	C	2W9R	A		Clp protease adaptor protein ClpS	1.67	1651
-1ZM4_A:B	main	ES	Medium Difficulty	0	receptor	1ZM4	A	1N0V	C		Elongation factor 2	2.11	1554
-1ZM4_A:B	main	ES	Medium Difficulty	0	ligand	1ZM4	B	1XK9	A		Diphtheria toxin A catalytic domain	2.11	1554
-2NZ8_A:B	main	ER	Medium Difficulty	0	receptor	2NZ8	A	1MH1			Rac GTPase	2.13	2599
-2NZ8_A:B	main	ER	Medium Difficulty	0	ligand	2NZ8	B	1NTY	A		DH/PH domain of TRIO	2.13	2599
-2Z0E_A:B	main	ER	Medium Difficulty	0	receptor	2Z0E	A	2D1I	A		Cysteine protease Atg4B	2.15	2478
-2Z0E_A:B	main	ER	Medium Difficulty	0	ligand	2Z0E	B	1V49	A	1	Microtubule-associated proteins 1A/1B light chain 3B	2.15	2478
-4FZA_A:B	main	ER	Medium Difficulty	0	receptor	4FZA	A	1UPL	A		MO25 alpha	2.04	1695
-4FZA_A:B	main	ER	Medium Difficulty	0	ligand	4FZA	B	3GGF	A		Serine/threonine-protein kinase MST4	2.04	1695
-4IZ7_A:B	main	EI	Medium Difficulty	0	receptor	4IZ7	A	1ERK	A		Non-phosphorylated ERK	1.56	1202
-4IZ7_A:B	main	EI	Medium Difficulty	0	ligand	4IZ7	B	2LS7	A	1	PEA-15 Death Effector Domain	1.56	1202
-4LW4_AB:C	main	ES	Medium Difficulty	0	receptor	4LW4	AB	4LW2	AB		Cysteine desulfurase CsdA	1.6	1610
-4LW4_AB:C	main	ES	Medium Difficulty	0	ligand	4LW4	C	1NI7	A	8	Cysteine desulfuration protein CsdE	1.6	1610
-1B6C_A:B	main	OX	Medium Difficulty	0	receptor	1B6C	A	1D6O	A		FKBP binding protein	1.96	1752
-1B6C_A:B	main	OX	Medium Difficulty	0	ligand	1B6C	B	1IAS	A		TGFbeta receptor	1.96	1752
-1FC2_C:D	main	OX	Medium Difficulty	0	receptor	1FC2	C	1BDD			Staphylococcus Protein A	1.69	1307
-1FC2_C:D	main	OX	Medium Difficulty	0	ligand	1FC2	D	1FC1	AB		Human Fc fragment	1.69	1307
-1GP2_A:BG	main	OG	Medium Difficulty	0	receptor	1GP2	A	1GIA			Gi-alpha	1.65	2287
-1GP2_A:BG	main	OG	Medium Difficulty	0	ligand	1GP2	BG	1TBG	DH		Gi-beta,gamma	1.65	2287
-1GRN_A:B	main	OG	Medium Difficulty	1	receptor	1GRN	A	1A4R	A		CDC42 GTPase	1.22	2332
-1GRN_A:B	main	OG	Medium Difficulty	1	ligand	1GRN	B	1RGP			CDC42 GAP	1.22	2332
-1HE8_B:A	main	OG	Medium Difficulty	0	receptor	1HE8	B	821P			Ras GTPase	0.92	1305
-1HE8_B:A	main	OG	Medium Difficulty	0	ligand	1HE8	A	1E8Z	A		PIP3 kinase	0.92	1305
-1I2M_A:B	main	OG	Medium Difficulty	0	receptor	1I2M	A	1QG4	A		Ran GTPase	2.12	2779
-1I2M_A:B	main	OG	Medium Difficulty	0	ligand	1I2M	B	1A12	A		RCC1	2.12	2779
-1IB1_AB:E	main	OX	Medium Difficulty	0	receptor	1IB1	AB	1QJB	AB		14-3-3 protein	2.09	2808
-1IB1_AB:E	main	OX	Medium Difficulty	0	ligand	1IB1	E	1KUY	A		Serotonin N-acteylase	2.09	2808
-1K5D_AB:C	main	OG	Medium Difficulty	0	receptor	1K5D	AB	1RRP	AB		Ran GTPase	1.19	2527
-1K5D_AB:C	main	OG	Medium Difficulty	0	ligand	1K5D	C	1YRG	B		Ran GAP	1.19	2527
-1LFD_B:A	main	OG	Medium Difficulty	0	receptor	1LFD	B	5P21	A		Ras	1.79	1167
-1LFD_B:A	main	OG	Medium Difficulty	0	ligand	1LFD	A	1LXD	A		RalGDS Ras-interacting domain	1.79	1167
-1MQ8_A:B	main	OX	Medium Difficulty	0	receptor	1MQ8	A	1IAM	A		ICAM-1 domain 1-2	1.76	1253
-1MQ8_A:B	main	OX	Medium Difficulty	0	ligand	1MQ8	B	1MQ9	A		Integrin a-L I domain	1.76	1253
-1N2C_ABCD:EF	main	OX	Medium Difficulty	0	receptor	1N2C	ABCD	3MIN	ABCD		Nitrogenase Mo-Fe protein	2.13	3635
-1N2C_ABCD:EF	main	OX	Medium Difficulty	0	ligand	1N2C	EF	2NIP	AB		Nitrogenase Fe protein	2.13	3635
-1SYX_A:B	main	OX	Medium Difficulty	0	receptor	1SYX	A	1QGV	A		Spliceosomal U5 15 kDa protein	1.64	1293
-1SYX_A:B	main	OX	Medium Difficulty	0	ligand	1SYX	B	1L2Z	A	1	CD2 receptor binding protein 2 C-ter fragment	1.64	1293
-1WQ1_R:G	main	OG	Medium Difficulty	1	receptor	1WQ1	R	6Q21	D		Ras GTPase	1.16	2913
-1WQ1_R:G	main	OG	Medium Difficulty	1	ligand	1WQ1	G	1WER			Ras GAP	1.16	2913
-1XQS_A:C	main	OX	Medium Difficulty	0	receptor	1XQS	A	1XQR	A		HspBP1	1.77	2350
-1XQS_A:C	main	OX	Medium Difficulty	0	ligand	1XQS	C	1S3X	A		Hsp70 ATPase domain	1.77	2350
-2CFH_A:C	main	OX	Medium Difficulty	0	receptor	2CFH	A	1SZ7	A		BET3	1.55	2384
-2CFH_A:C	main	OX	Medium Difficulty	0	ligand	2CFH	C	2BJN	A		TPC6	1.55	2384
-2H7V_A:C	main	OG	Medium Difficulty	0	receptor	2H7V	A	1MH1			Rac GTPase	1.63	1574
-2H7V_A:C	main	OG	Medium Difficulty	0	ligand	2H7V	C	2H7O	A		YpkA	1.63	1574
-2HRK_A:B	main	OX	Medium Difficulty	0	receptor	2HRK	A	2HRA	A		Glutamyl-t-RNA synthetase	2.03	1595
-2HRK_A:B	main	OX	Medium Difficulty	0	ligand	2HRK	B	2HQT	A		GU-4 nucleic binding protein	2.03	1595
-2OZA_B:A	main	OX	Medium Difficulty	0	receptor	2OZA	B	3HEC	A		MAP kinase 14	1.89	6248
-2OZA_B:A	main	OX	Medium Difficulty	0	ligand	2OZA	A	3FYK	X		MAP kinase-activated protein kinase 2	1.89	6248
-3AAA_AB:C	main	OX	Medium Difficulty	0	receptor	3AAA	AB	3AA7	AB		Actin capping protein	1.78	1686
-3AAA_AB:C	main	OX	Medium Difficulty	0	ligand	3AAA	C	1MYO	A	30	Myotrophin	1.78	1686
-3AAD_A:D	main	OX	Medium Difficulty	0	receptor	3AAD	A	1EQF	A		Double bromodomain	2	1461
-3AAD_A:D	main	OX	Medium Difficulty	0	ligand	3AAD	D	1TEY	A	13	Histone chaperone ASF1	2	1461
-3BX7_A:C	main	OX	Medium Difficulty	0	receptor	3BX7	A	3BX8	A		Lipocalin 2	1.63	2349
-3BX7_A:C	main	OX	Medium Difficulty	0	ligand	3BX7	C	3OSK	A		CTLA-4 extracellular domain	1.63	2349
-3CPH_G:A	main	OG	Medium Difficulty	0	receptor	3CPH	G	3CPI	G		Rab GDP-dissociation inhibitor	2.12	1685
-3CPH_G:A	main	OG	Medium Difficulty	0	ligand	3CPH	A	1G16	A		Ras-related protein Sec4	2.12	1685
-3DAW_A:B	main	OX	Medium Difficulty	0	receptor	3DAW	A	1IJJ	A		Alpha actin	1.49	2323
-3DAW_A:B	main	OX	Medium Difficulty	0	ligand	3DAW	B	2HD7	A	5	Twinfilin-1 C-terminal domain	1.49	2323
-3R9A_AC:B	main	OR	Medium Difficulty	0	receptor	3R9A	AC	1H0C	AB		Alanine-glyoxylate aminotransferase	1.91	1926
-3R9A_AC:B	main	OR	Medium Difficulty	0	ligand	3R9A	B	2C0M	A		PEX5P TPR repeat domain	1.91	1926
-3S9D_B:A	main	OR	Medium Difficulty	0	receptor	3S9D	B	1N6U	A	15	IFNAR2	1.69	1841
-3S9D_B:A	main	OR	Medium Difficulty	0	ligand	3S9D	A	1ITF	A	9	IFNa2	1.69	1841
-3SZK_DE:F	main	OX	Medium Difficulty	0	receptor	3SZK	DE	3ODQ	AB		MetHaemoglobin	2.1	1263
-3SZK_DE:F	main	OX	Medium Difficulty	0	ligand	3SZK	F	2H3K	A		ISDH-N1	2.1	1263
-4JCV_ADBC:E	main	OX	Medium Difficulty	0	receptor	4JCV	ADBC	1VDD	ABCD		Recombinational repair protein RecR	1.62	1949
-4JCV_ADBC:E	main	OX	Medium Difficulty	0	ligand	4JCV	E	1W3S	A		DNA repair protein RecO	1.62	1949
-2FJG_HL:VW	antibody	AA	Difficult	0	receptor	2FJG	HL	2FJF	HL		G6	2.51	1678
-2FJG_HL:VW	antibody	AA	Difficult	0	ligand	2FJG	VW	4KZN	AB		VEGF	2.51	1678
-4DW2_HL:U	antibody	AA	Difficult	0	receptor	4DW2	HL	4DVB	AB		mAb-112	2.27	2038
-4DW2_HL:U	antibody	AA	Difficult	0	ligand	4DW2	U	4DVA	U		uPA	2.27	2038
-5C7X_HL:A	antibody	AA	Difficult	0	receptor	5C7X	HL	5D7S	HL		MOR04357	2.31	2523
-5C7X_HL:A	antibody	AA	Difficult	0	ligand	5C7X	A	2GMF	A		GM-CSF	2.31	2523
-1ACB_E:I	main	EI	Difficult	0	receptor	1ACB	E	2CGA	B		Chymotrypsin	2.26	1544
-1ACB_E:I	main	EI	Difficult	0	ligand	1ACB	I	1EGL			Eglin C	2.26	1544
-1F6M_A:C	main	ES	Difficult	0	receptor	1F6M	A	1CL0	A		Thioredoxin reductse	4.9	1821
-1F6M_A:C	main	ES	Difficult	0	ligand	1F6M	C	2TIR	A		Thioredoxin 1	4.9	1821
-1FQ1_A:B	main	ES	Difficult	0	receptor	1FQ1	A	1B39	A		CDK2 kinase	3.41	1832
-1FQ1_A:B	main	ES	Difficult	0	ligand	1FQ1	B	1FPZ	F		CDK inhibitor 3	3.41	1832
-1JK9_B:A	main	ES	Difficult	0	receptor	1JK9	B	1QUP	A		CCS metallochaperone	2.51	2130
-1JK9_B:A	main	ES	Difficult	0	ligand	1JK9	A	2JCW	A		SOD1 superoxide dismutase	2.51	2130
-1JMO_A:HL	main	ER	Difficult	0	receptor	1JMO	A	1JMJ	A		Heparin cofactor	3.21	3461
-1JMO_A:HL	main	ER	Difficult	0	ligand	1JMO	HL	2CN0	HL		Thrombin	3.21	3461
-1JZD_AB:C	main	ER	Difficult	0	receptor	1JZD	AB	1JZO	AB		DsbC disurfide bond isomerase	2.71	2026
-1JZD_AB:C	main	ER	Difficult	0	ligand	1JZD	C	1JPE	A		DsbD disulfide bond isomerase	2.71	2026
-1PXV_A:C	main	EI	Difficult	0	receptor	1PXV	A	1X9Y	A		Cystein protease	2.63	2336
-1PXV_A:C	main	EI	Difficult	0	ligand	1PXV	C	1NYC	A		Cystein protease inhibitor	2.63	2336
-1ZLI_A:B	main	EI	Difficult	0	receptor	1ZLI	A	1KWM	A		Carboxypeptidase B	2.53	2084
-1ZLI_A:B	main	EI	Difficult	0	ligand	1ZLI	B	2JTO	A	6	Tick carboxypeptidase inhibitor	2.53	2084
-2IDO_A:B	main	ES	Difficult	0	receptor	2IDO	A	1J54	A		DNA polymerase III e exonuclease domain	2.79	1953
-2IDO_A:B	main	ES	Difficult	0	ligand	2IDO	B	1SE7	A	1	HOT protein (P1 phage)	2.79	1953
-2O3B_A:B	main	EI	Difficult	0	receptor	2O3B	A	1ZM8	A		NucA nuclease	3.13	1675
-2O3B_A:B	main	EI	Difficult	0	ligand	2O3B	B	1J57	A		NuiA nuclease inhibitor	3.13	1675
-2OT3_B:A	main	ER	Difficult	0	receptor	2OT3	B	1YZU	A		Rab21 GTPase	2.79	2306
-2OT3_B:A	main	ER	Difficult	0	ligand	2OT3	A	1TXU	A		Rabex-5 VPS9 domain	2.79	2306
-3FN1_B:A	main	ER	Difficult	0	receptor	3FN1	B	2EDI	A	5	UQ_con domain from NEDD8-conjugating enzyme UBE2F	3.65	1897
-3FN1_B:A	main	ER	Difficult	0	ligand	3FN1	A	2LQ7	A		NEDD8-activaating enzyme E1 catalytic subunit	3.65	1897
-3H11_BC:A	main	ER	Difficult	0	receptor	3H11	BC	4JJ7	AB		Caspase-8	3.79	3169
-3H11_BC:A	main	ER	Difficult	0	ligand	3H11	A	3H13	A		c-FLIPL protease-like domain	3.79	3169
-4GAM_AFBGCH:D	main	ER	Difficult	0	receptor	4GAM	AFBGCH	1XVB	ABCDEF		Methane monooxygenase hydroxylase	5.79	6671
-4GAM_AFBGCH:D	main	ER	Difficult	0	ligand	4GAM	D	1CKV	A	9	Methane monooxygenase regulatory protein B	5.79	6671
-1ATN_A:D	main	OX	Difficult	0	receptor	1ATN	A	1IJJ	B		Actin	3.28	1774
-1ATN_A:D	main	OX	Difficult	0	ligand	1ATN	D	3DNI			Dnase I	3.28	1774
-1BKD_R:S	main	OG	Difficult	0	receptor	1BKD	R	1CTQ	A		Ras GTPase	2.86	3163
-1BKD_R:S	main	OG	Difficult	0	ligand	1BKD	S	2II0	A		Son of sevenless	2.86	3163
-1DE4_AB:CF	main	OX	Difficult	0	receptor	1DE4	AB	1A6Z	AB		beta2-microglobulin	2.59	2066
-1DE4_AB:CF	main	OX	Difficult	0	ligand	1DE4	CF	1CX8	AB		Transferrin receptor ectodom.	2.59	2066
-1E4K_AB:C	main	OR	Difficult	0	receptor	1E4K	AB	3AVE	AB		FC fragment of human IgG 1	2.6	1634
-1E4K_AB:C	main	OR	Difficult	0	ligand	1E4K	C	1FNL	A		Human FCGR III	2.6	1634
-1EER_A:BC	main	OR	Difficult	0	receptor	1EER	A	1BUY	A		Erythropoietin	2.44	3347
-1EER_A:BC	main	OR	Difficult	0	ligand	1EER	BC	1ERN	AB		EPO receptor	2.44	3347
-1FAK_HL:T	main	OR	Difficult	0	receptor	1FAK	HL	1QFK	HL		Coagulation factor VIIa	6.18	3363
-1FAK_HL:T	main	OR	Difficult	0	ligand	1FAK	T	1TFH	B		Soluble tissue factor	6.18	3363
-1H1V_A:G	main	OX	Difficult	0	receptor	1H1V	A	1IJJ	B		Actin	6.62	2071
-1H1V_A:G	main	OX	Difficult	0	ligand	1H1V	G	1D0N	B		Gelsolin	6.62	2071
-1IBR_A:B	main	OG	Difficult	0	receptor	1IBR	A	1QG4	A		Ran GTPase	2.54	2270
-1IBR_A:B	main	OG	Difficult	0	ligand	1IBR	B	1F59	A		Importin beta	2.54	2270
-1IRA_Y:X	main	OR	Difficult	0	receptor	1IRA	Y	1G0Y	R		Interleukin-1 receptor	8.38	3367
-1IRA_Y:X	main	OR	Difficult	0	ligand	1IRA	X	1ILR	1		Interleukin-1 receptor antagonist protein	8.38	3367
-1R8S_A:E	main	OG	Difficult	0	receptor	1R8S	A	1HUR	A		Arf1 GTPase	3.73	2986
-1R8S_A:E	main	OG	Difficult	0	ligand	1R8S	E	1R8M	E		Sec 7 domain	3.73	2986
-1RKE_A:B	main	OX	Difficult	0	receptor	1RKE	A	1SYQ	A		Vinculin head	4.25	2614
-1RKE_A:B	main	OX	Difficult	0	ligand	1RKE	B	3MYI	A		Vinculin tail	4.25	2614
-1Y64_A:B	main	OX	Difficult	0	receptor	1Y64	A	2FXU	A		Actin	4.69	2745
-1Y64_A:B	main	OX	Difficult	0	ligand	1Y64	B	1UX5	A		BNI1 protein	4.69	2745
-2C0L_A:B	main	OX	Difficult	0	receptor	2C0L	A	1FCH	A		PTS1 and TRP region of PEX5	2.62	2013
-2C0L_A:B	main	OX	Difficult	0	ligand	2C0L	B	1C44	A		SCP2	2.62	2013
-2I9B_E:A	main	OR	Difficult	0	receptor	2I9B	E	1YWH	A		Urokinase plasminogen activator surface receptor	3.79	2371
-2I9B_E:A	main	OR	Difficult	0	ligand	2I9B	A	2I9A	A		Urokinase-type plasminogen activator	3.79	2371
-2J7P_A:D	main	OX	Difficult	0	receptor	2J7P	A	1NG1	A		SRP GTPase Ffh	2.67	3008
-2J7P_A:D	main	OX	Difficult	0	ligand	2J7P	D	2IYL	D		Cell division protein FtsY	2.67	3008
-3AAD_A:B	main	OX	Difficult	0	receptor	3AAD	A	1EQF	A		Double bromodomain	4.37	1654
-3AAD_A:B	main	OX	Difficult	0	ligand	3AAD	B	1TEY	A	4	Histone chaperone ASF1	4.37	1654
-3F1P_A:B	main	OX	Difficult	0	receptor	3F1P	A	1P97	A	9	HIF2 alpha C-terminal PAS domain	2.52	1919
-3F1P_A:B	main	OX	Difficult	0	ligand	3F1P	B	1X0O	A	5	ARNT C-terminal PAS domain	2.52	1919
-3L89_ABC:M	main	OR	Difficult	0	receptor	3L89	ABC	3L88	ABC		Ad21 fiber knob	2.51	2167
-3L89_ABC:M	main	OR	Difficult	0	ligand	3L89	M	1CKL	A		CD46 SCR1 and SCR2 domains	2.51	2167
+case	arm	category	difficulty	scop_redundant	side	bound_pdb	bound_chains	unbound_pdb	unbound_chains	nmr_model	name	irmsd	dasa	multimer
+1AHW_AB:C	antibody	AA	Rigid-body	0	receptor	1AHW	AB	1FGN	LH		Fab 5g9	0.69	1899	
+1AHW_AB:C	antibody	AA	Rigid-body	0	ligand	1AHW	C	1TFH	A		Tissue factor	0.69	1899	
+1DQJ_AB:C	antibody	AA	Rigid-body	0	receptor	1DQJ	AB	1DQQ	CD		Fab Hyhel63	0.75	1765	
+1DQJ_AB:C	antibody	AA	Rigid-body	0	ligand	1DQJ	C	3LZT			HEW lysozyme	0.75	1765	
+1E6J_HL:P	antibody	AA	Rigid-body	0	receptor	1E6J	HL	1E6O	HL		Fab	1.05	1245	
+1E6J_HL:P	antibody	AA	Rigid-body	0	ligand	1E6J	P	1A43			HIV-1 capsid protein p24	1.05	1245	
+1JPS_HL:T	antibody	AA	Rigid-body	0	receptor	1JPS	HL	1JPT	HL		Fab D3H44	0.51	1852	
+1JPS_HL:T	antibody	AA	Rigid-body	0	ligand	1JPS	T	1TFH	B		Tissue factor	0.51	1852	
+1MLC_AB:E	antibody	AA	Rigid-body	0	receptor	1MLC	AB	1MLB	AB		Fab44.1	0.6	1392	
+1MLC_AB:E	antibody	AA	Rigid-body	0	ligand	1MLC	E	3LZT			HEW lysozyme	0.6	1392	
+1S78_DC:A	antibody	AA	Rigid-body	0	receptor	1S78	DC	1L7I	HL		pertuzumab (Perjeta)	1.13	2175	
+1S78_DC:A	antibody	AA	Rigid-body	0	ligand	1S78	A	2A91	A		ErbB2	1.13	2175	
+1VFB_AB:C	antibody	AA	Rigid-body	0	receptor	1VFB	AB	1VFA	AB		Fv D1.3	1.02	1383	
+1VFB_AB:C	antibody	AA	Rigid-body	0	ligand	1VFB	C	8LYZ			HEW lysozyme	1.02	1383	
+1WEJ_HL:F	antibody	AA	Rigid-body	0	receptor	1WEJ	HL	1QBL	HL		Fab E8	0.31	1177	
+1WEJ_HL:F	antibody	AA	Rigid-body	0	ligand	1WEJ	F	1HRC			Cytochrome C	0.31	1177	
+2FD6_HL:U	antibody	AA	Rigid-body	0	receptor	2FD6	HL	2FAT	HL		Plasminogen receptor antibody	1.07	1139	
+2FD6_HL:U	antibody	AA	Rigid-body	0	ligand	2FD6	U	1YWH	A		Plasminogen activator receptor	1.07	1139	
+2I25_N:L	antibody	AS	Rigid-body	0	receptor	2I25	N	2I24	N		Shark single domain antigen receptor	1.21	1425	
+2I25_N:L	antibody	AS	Rigid-body	0	ligand	2I25	L	3LZT			Lysozyme	1.21	1425	
+2VIS_AB:C	antibody	AA	Rigid-body	0	receptor	2VIS	AB	1GIG	LH		Fab	0.8	1296	Ligand Trimer Created
+2VIS_AB:C	antibody	AA	Rigid-body	0	ligand	2VIS	C	2VIU	ACE		Flu virus hemagglutinin	0.8	1296	Ligand Trimer Created
+2VXT_HL:I	antibody	AA	Rigid-body	0	receptor	2VXT	HL	2VXU	HL		Murine reference antibody 125-2H FAB	1.33	2163	
+2VXT_HL:I	antibody	AA	Rigid-body	0	ligand	2VXT	I	1J0S	A	6	Interleukin-18	1.33	2163	
+2W9E_HL:A	antibody	AA	Rigid-body	0	receptor	2W9E	HL	2W9D	HL		ICSM 18 FAB fragment	1.13	1677	
+2W9E_HL:A	antibody	AA	Rigid-body	0	ligand	2W9E	A	1QM1	A		Prion protein fragment	1.13	1677	
+3EOA_LH:I	antibody	AA	Rigid-body	0	receptor	3EOA	LH	3EO9	LH		Efalizumab FAB fragment	0.39	1272	
+3EOA_LH:I	antibody	AA	Rigid-body	0	ligand	3EOA	I	3F74	A		Integrin alpha-L I domain	0.39	1272	
+3HMX_LH:AB	antibody	AA	Rigid-body	0	receptor	3HMX	LH	3HMW	LH		Ustekinumab FAB	0.73	1841	
+3HMX_LH:AB	antibody	AA	Rigid-body	0	ligand	3HMX	AB	1F45	AB		Interleukin-12	0.73	1841	
+3MJ9_HL:A	antibody	AA	Rigid-body	0	receptor	3MJ9	HL	3MJ8	HL		HL4E10	1.48	2457	
+3MJ9_HL:A	antibody	AA	Rigid-body	0	ligand	3MJ9	A	3MJ6	A		JAML	1.48	2457	
+3MXW_LH:A	antibody	AA	Rigid-body	0	receptor	3MXW	LH	3MXV	LH		Anti-Shh 5E1 chimera FAB fragment	0.48	1696	
+3MXW_LH:A	antibody	AA	Rigid-body	0	ligand	3MXW	A	3M1N	A		Sonic Hedgehog N-terminal domain	0.48	1696	
+3RVW_CD:A	antibody	AA	Rigid-body	0	receptor	3RVW	CD	3RVT	CD		4C1 FAB	0.5	1383	
+3RVW_CD:A	antibody	AA	Rigid-body	0	ligand	3RVW	A	3F5V	A		DER P 1 allergen	0.5	1383	
+3SE8_HL:G	antibody	AA	Rigid-body	0	receptor	3SE8	HL	5JXA	HL		VRC03	1.22	2690	
+3SE8_HL:G	antibody	AA	Rigid-body	0	ligand	3SE8	G	3TGT	A		HIV 93TH057 gp120	1.22	2690	
+3U7Y_HL:G	antibody	AA	Rigid-body	0	receptor	3U7Y	HL	3U7W	HL		NIH45-46	0.84	2544	
+3U7Y_HL:G	antibody	AA	Rigid-body	0	ligand	3U7Y	G	3TGT	A		HIV 93TH057 gp120	0.84	2544	
+3WD5_HL:ABC	antibody	AA	Rigid-body	0	receptor	3WD5	HL	4NYL	HL		adalimumab (Humira)	0.93	2328	Complex Trimer Created
+3WD5_HL:ABC	antibody	AA	Rigid-body	0	ligand	3WD5	ABC	1TNF	ABC		TNFalpha	0.93	2328	Complex Trimer Created
+4DN4_LH:M	antibody	AA	Rigid-body	0	receptor	4DN4	LH	4DN3	LH		CNTO888 FAB	0.81	1317	
+4DN4_LH:M	antibody	AA	Rigid-body	0	ligand	4DN4	M	1DOL	A		MCP-1	0.81	1317	
+4FP8_HL:A	antibody	AA	Rigid-body	0	receptor	4FP8	HL	4FNL	HL		C05	0.34	1322	
+4FP8_HL:A	antibody	AA	Rigid-body	0	ligand	4FP8	A	4FNK	ABCDEF		influenza H3 HA	0.34	1322	
+4FQI_HL:ABEFCD	antibody	AA	Rigid-body	0	receptor	4FQI	HL	4FQH	HL		CR9114 FAB	1.08	1459	Complex Ligand Hexamer Created
+4FQI_HL:ABEFCD	antibody	AA	Rigid-body	0	ligand	4FQI	ABEFCD	2FK0	ABCDEF		H5N1 influenza virus hemagglutinin	1.08	1459	Complex Ligand Hexamer Created
+4G6J_HL:A	antibody	AA	Rigid-body	0	receptor	4G6J	HL	4G5Z	HL		Canakinumab antibody fragment	0.61	1893	
+4G6J_HL:A	antibody	AA	Rigid-body	0	ligand	4G6J	A	4I1B	A		Interleukin-1 beta	0.61	1893	
+4G6M_HL:A	antibody	AA	Rigid-body	0	receptor	4G6M	HL	4G6K	HL		Gevokizumab antibody fragment	0.49	1673	
+4G6M_HL:A	antibody	AA	Rigid-body	0	ligand	4G6M	A	4I1B	A		Interleukin-1 beta	0.49	1673	
+4GXU_MN:ABEFCD	antibody	AA	Rigid-body	0	receptor	4GXU	MN	4GXV	HL		1F1 antibody	0.78	1830	
+4GXU_MN:ABEFCD	antibody	AA	Rigid-body	0	ligand	4GXU	ABEFCD	1RUZ	HIJKLM		1918 H1 Hemagglutinin	0.78	1830	
+4M5Z_HL:A	antibody	AA	Rigid-body	0	receptor	4M5Z	HL	4M5Y	HL		5J8	0.73	1591	
+4M5Z_HL:A	antibody	AA	Rigid-body	0	ligand	4M5Z	A	3UYX	A		influenza H1N1 HA1	0.73	1591	
+4Y7M_A:C	antibody	AS	Rigid-body	0	receptor	4Y7M	A	4QGY	A		nb25	0.84	1103	
+4Y7M_A:C	antibody	AS	Rigid-body	0	ligand	4Y7M	C	4Y7L	A		E coli TssM CTD	0.84	1103	
+5GRJ_HL:A	antibody	AA	Rigid-body	0	receptor	5GRJ	HL	4NKI	HL		avelumab scFv (Bavencio)	1.14	1753	
+5GRJ_HL:A	antibody	AA	Rigid-body	0	ligand	5GRJ	A	4Z18	A		PD-L1	1.14	1753	
+5JMO_D:B	antibody	AS	Rigid-body	0	receptor	5JMO	D	5JMR	A		Nb14	0.29	1394	
+5JMO_D:B	antibody	AS	Rigid-body	0	ligand	5JMO	B	5JXI	A		Furin	0.29	1394	
+5O14_HL:A	antibody	AA	Rigid-body	0	receptor	5O14	HL	5UR8	AB		1A12	0.63	1524	
+5O14_HL:A	antibody	AA	Rigid-body	0	ligand	5O14	A	3KVD	D		Neisseria meningitidis fHbp	0.63	1524	
+5O1R_HL:A	antibody	AA	Rigid-body	0	receptor	5O1R	HL	5NYX	HL		5H2	0.90	1852	
+5O1R_HL:A	antibody	AA	Rigid-body	0	ligand	5O1R	A	6CUJ	A		Neisseria meningitidis NHBA	0.90	1852	
+5SV3_C:D	antibody	AS	Rigid-body	0	receptor	5SV3	C	5SV4	A		A3C8	0.57	1294	
+5SV3_C:D	antibody	AS	Rigid-body	0	ligand	5SV3	D	1IFT	A		Ricin	0.57	1294	
+5WK3_WV:D	antibody	AA	Rigid-body	0	receptor	5WK3	WV	5WK2	HL		M116	0.57	1222	
+5WK3_WV:D	antibody	AA	Rigid-body	0	ligand	5WK3	D	1NR4	A		CCL17	0.57	1222	
+5WUX_HL:EFG	antibody	AA	Rigid-body	0	receptor	5WUX	HL	5WUV	HL		certolizumab (Cimzia)	0.80	2073	
+5WUX_HL:EFG	antibody	AA	Rigid-body	0	ligand	5WUX	EFG	1TNF	CBA		TNFalpha	0.80	2073	
+5X0T_AB:E	antibody	AA	Rigid-body	0	receptor	5X0T	AB	5X4G	AB		6H8	1.25	1316	
+5X0T_AB:E	antibody	AA	Rigid-body	0	ligand	5X0T	E	3B5H	A		CD147	1.25	1316	
+5Y9J_HL:ABC	antibody	AA	Rigid-body	0	receptor	5Y9J	HL	5Y9K	HL		belimumab (Benlysta)	0.96	1976	Complex Trimer Created
+5Y9J_HL:ABC	antibody	AA	Rigid-body	0	ligand	5Y9J	ABC	1KXG	ABC		B lymphocyte stimulator	0.96	1976	Complex Trimer Created
+6A77_HL:A	antibody	AA	Rigid-body	0	receptor	6A77	HL	6A76	HL		B5209B	0.95	1533	
+6A77_HL:A	antibody	AA	Rigid-body	0	ligand	6A77	A	5O5I	A		ROBO1 Ig5	0.95	1533	
+6B0S_HL:C	antibody	AA	Rigid-body	0	receptor	6B0S	HL	6B0W	HL		1710 Fab fragment	0.72	1353	
+6B0S_HL:C	antibody	AA	Rigid-body	0	ligand	6B0S	C	3VDJ	A		circumsporozoite protein aTSR domain	0.72	1353	
+6BPC_EF:D	antibody	AA	Rigid-body	0	receptor	6BPC	EF	6BPB	AB		4F7	0.47	1645	
+6BPC_EF:D	antibody	AA	Rigid-body	0	ligand	6BPC	D	5W53	A		Plasmodium vivax reticulocyte-binding protein 2b	0.47	1645	
+6CWG_B:A	antibody	AS	Rigid-body	0	receptor	6CWG	B	6CWK	A		A9	0.76	1151	
+6CWG_B:A	antibody	AS	Rigid-body	0	ligand	6CWG	A	1IFT	A		Ricin	0.76	1151	
+6DBG_C:B	antibody	AS	Rigid-body	0	receptor	6DBG	C	6DBA	A		R303	0.46	1525	
+6DBG_C:B	antibody	AS	Rigid-body	0	ligand	6DBG	B	1H6T	A		Listeria monocytogenes internalin B	0.46	1525	
+6OC3_AB:F	antibody	AA	Rigid-body	0	receptor	6OC3	AB	6OBZ	HL		FluA-20	0.59	1537	
+6OC3_AB:F	antibody	AA	Rigid-body	0	ligand	6OC3	F	6CHX	A		H1 hemagglutinin head	0.59	1537	
+1AVX_A:B	main	EI	Rigid-body	0	receptor	1AVX	A	1QQU	A		Porcine trypsin	0.47	1585	
+1AVX_A:B	main	EI	Rigid-body	0	ligand	1AVX	B	1BA7	B		Soybean trypsin inhibitor	0.47	1585	
+1AY7_A:B	main	EI	Rigid-body	0	receptor	1AY7	A	1RGH	B		RNase Sa	0.54	1237	
+1AY7_A:B	main	EI	Rigid-body	0	ligand	1AY7	B	1A19	B		Barstar	0.54	1237	
+1BUH_A:B	main	EI	Rigid-body	0	receptor	1BUH	A	1HCL			CDK2 kinase	0.75	1324	
+1BUH_A:B	main	EI	Rigid-body	0	ligand	1BUH	B	1DKS	A		Ckshs1	0.75	1324	
+1BVN_P:T	main	EI	Rigid-body	0	receptor	1BVN	P	1PIG			a-amylase	0.87	2222	
+1BVN_P:T	main	EI	Rigid-body	0	ligand	1BVN	T	1HOE			Tendamistat	0.87	2222	
+1CLV_A:I	main	EI	Rigid-body	0	receptor	1CLV	A	1JAE	A		a-amylase	0.86	2087	
+1CLV_A:I	main	EI	Rigid-body	0	ligand	1CLV	I	1QFD	A	1	a-amylase inhibitor	0.86	2087	
+1D6R_A:I	main	EI	Rigid-body	0	receptor	1D6R	A	2TGT			Bovine trypsin	1.14	1408	
+1D6R_A:I	main	EI	Rigid-body	0	ligand	1D6R	I	1K9B	A		Bowman-Birk inhibitor	1.14	1408	
+1DFJ_E:I	main	EI	Rigid-body	0	receptor	1DFJ	E	9RSA	B		Ribonuclease A	1.02	2582	
+1DFJ_E:I	main	EI	Rigid-body	0	ligand	1DFJ	I	2BNH			Rnase inhibitor	1.02	2582	
+1E6E_A:B	main	ES	Rigid-body	0	receptor	1E6E	A	1E1N	A		Adrenoxin reductase	0.96	2315	
+1E6E_A:B	main	ES	Rigid-body	0	ligand	1E6E	B	1CJE	D		Adrenoxin	0.96	2315	
+1EAW_A:B	main	EI	Rigid-body	0	receptor	1EAW	A	1EAX	A		Matriptase	0.54	1866	
+1EAW_A:B	main	EI	Rigid-body	0	ligand	1EAW	B	9PTI			BPTI	0.54	1866	
+1EWY_A:C	main	ES	Rigid-body	0	receptor	1EWY	A	1GJR	A		Ferredoxin reductase	0.8	1502	
+1EWY_A:C	main	ES	Rigid-body	0	ligand	1EWY	C	1CZP	A		Ferredoxin	0.8	1502	
+1EZU_C:AB	main	EI	Rigid-body	1	receptor	1EZU	C	1TRM	A		D102N Trypsin	1.21	2751	
+1EZU_C:AB	main	EI	Rigid-body	1	ligand	1EZU	AB	1ECZ	AB		Ecotin	1.21	2751	
+1F34_A:B	main	EI	Rigid-body	0	receptor	1F34	A	4PEP			Porcine pepsin	0.93	3038	
+1F34_A:B	main	EI	Rigid-body	0	ligand	1F34	B	1F32	A		Ascaris inhibitor 3	0.93	3038	
+1F51_AB:E	main	ER	Rigid-body	0	receptor	1F51	AB	1IXM	AB		Sporulation response factor B	0.74	2407	
+1F51_AB:E	main	ER	Rigid-body	0	ligand	1F51	E	1SRR	C		Sporulation response factor F	0.74	2407	
+1FLE_E:I	main	EI	Rigid-body	0	receptor	1FLE	E	9EST	A		Elastase	1.02	1763	
+1FLE_E:I	main	EI	Rigid-body	0	ligand	1FLE	I	2REL	A	4	Elafin	1.02	1763	
+1GL1_A:I	main	EI	Rigid-body	0	receptor	1GL1	A	1K2I	1		a-chymotrypsin	1.21	1591	
+1GL1_A:I	main	EI	Rigid-body	0	ligand	1GL1	I	1PMC	A	6	Protease inhibitor LCMI II	1.21	1591	
+1GLA_G:F	main	ER	Rigid-body	0	receptor	1GLA	G	1BU6	O		Glycerol Kinase	0.98	1304	
+1GLA_G:F	main	ER	Rigid-body	0	ligand	1GLA	F	1F3Z	A		Glucose specific phosphocarrier	0.98	1304	
+1GXD_A:C	main	EI	Rigid-body	0	receptor	1GXD	A	1CK7	A		proMMP2 type IV collagenase	1.39	2445	
+1GXD_A:C	main	EI	Rigid-body	0	ligand	1GXD	C	1BR9	A		Metalloproteinase inhibitor 2	1.39	2445	
+1HIA_AB:I	main	EI	Rigid-body	0	receptor	1HIA	AB	2PKA	XY		Kallikrein	1.4	1737	
+1HIA_AB:I	main	EI	Rigid-body	0	ligand	1HIA	I	1BX8			Hirustatin	1.4	1737	
+1JTD_B:A	main	EI	Rigid-body	0	receptor	1JTD	B	3QI0	A		BLIP-II	0.44	2180	
+1JTD_B:A	main	EI	Rigid-body	0	ligand	1JTD	A	1BTL	A		TEM-1 beta-lactamase	0.44	2180	
+1JTG_B:A	main	EI	Rigid-body	0	receptor	1JTG	B	3GMU	B		Beta-lactamase inhibitor protein	0.49	2600	
+1JTG_B:A	main	EI	Rigid-body	0	ligand	1JTG	A	1ZG4	A		Beta-lactamase TEM-1	0.49	2600	
+1JWH_CD:A	main	ER	Rigid-body	0	receptor	1JWH	CD	3EED	AB		Casein kinase II beta chain	1.27	1452	
+1JWH_CD:A	main	ER	Rigid-body	0	ligand	1JWH	A	3C13	A		Casein kinase II a chain	1.27	1452	
+1MAH_A:F	main	EI	Rigid-body	0	receptor	1MAH	A	1J06	B		Acetylcholinesterase	0.61	2145	
+1MAH_A:F	main	EI	Rigid-body	0	ligand	1MAH	F	1FSC			Fasciculin	0.61	2145	
+1OC0_A:B	main	ER	Rigid-body	0	receptor	1OC0	A	1B3K	A		Plasminogen activator inhibitor-1	1	1313	
+1OC0_A:B	main	ER	Rigid-body	0	ligand	1OC0	B	2JQ8	A	4	Vitronectin Somatomedin B domain	1	1313	
+1OPH_A:B	main	EI	Rigid-body	0	receptor	1OPH	A	1QLP	A		a-1-antitrypsin	1.21	1360	
+1OPH_A:B	main	EI	Rigid-body	0	ligand	1OPH	B	1UTQ	A		Trypsinogen	1.21	1360	
+1OYV_A:I	main	EI	Rigid-body	0	receptor	1OYV	A	1SCD	A		Subtilisin Carlsberg	0.7	1930	
+1OYV_A:I	main	EI	Rigid-body	0	ligand	1OYV	I	1PJU	A		Two-headed tomato inhibitor-II	0.7	1930	
+1OYV_B:I	main	EI	Rigid-body	0	receptor	1OYV	B	1SCD	A		Subtilisin Carlsberg	0.47	1280	
+1OYV_B:I	main	EI	Rigid-body	0	ligand	1OYV	I	1PJU	A		Two-headed tomato inhibitor-II	0.47	1280	
+1PPE_E:I	main	EI	Rigid-body	0	receptor	1PPE	E	1BTP			Bovine trypsin	0.44	1688	
+1PPE_E:I	main	EI	Rigid-body	0	ligand	1PPE	I	1LU0	A		CMTI-1 squash inhibitor	0.44	1688	
+1R0R_E:I	main	EI	Rigid-body	0	receptor	1R0R	E	1SCN	E		Subtilisin carlsberg	0.45	1409	
+1R0R_E:I	main	EI	Rigid-body	0	ligand	1R0R	I	2GKR	I		OMTKY	0.45	1409	
+1TMQ_A:B	main	EI	Rigid-body	0	receptor	1TMQ	A	1JAE			alpha-amylase	0.86	2401	
+1TMQ_A:B	main	EI	Rigid-body	0	ligand	1TMQ	B	1B1U	A		RAGI inhibitor	0.86	2401	
+1UDI_E:I	main	EI	Rigid-body	0	receptor	1UDI	E	1UDH			Uracyl-DNA glycosylase	0.9	2022	
+1UDI_E:I	main	EI	Rigid-body	0	ligand	1UDI	I	2UGI	B		Glycosylase inhibitor	0.9	2022	
+1US7_A:B	main	ER	Rigid-body	0	receptor	1US7	A	2FXS	A		Heat shock protein 82 N-ter domain	1.06	1095	
+1US7_A:B	main	ER	Rigid-body	0	ligand	1US7	B	2W0G	A		HSP 90 co-chaperone CDC37 C-ter domain	1.06	1095	
+1WDW_BD:A	main	ER	Rigid-body	0	receptor	1WDW	BD	1V8Z	AB		Tryptophan synthase beta chain 1	1.29	3148	
+1WDW_BD:A	main	ER	Rigid-body	0	ligand	1WDW	A	1GEQ	A		Tryptophan synthase alpha chain	1.29	3148	
+1YVB_A:I	main	EI	Rigid-body	0	receptor	1YVB	A	2GHU	A		Falcipain 2	0.51	1743	
+1YVB_A:I	main	EI	Rigid-body	0	ligand	1YVB	I	1CEW	I		Cystatin	0.51	1743	
+1Z5Y_D:E	main	ES	Rigid-body	0	receptor	1Z5Y	D	1L6P			N-term of DsbD	1.23	1346	
+1Z5Y_D:E	main	ES	Rigid-body	0	ligand	1Z5Y	E	2B1K	A		E.coli CCMG protein	1.23	1346	
+2A1A_B:A	main	ES	Rigid-body	0	receptor	2A1A	B	3UIU	A		Eukayotic translation initiation factor 2-alpha kinase 2	1.35	1186	
+2A1A_B:A	main	ES	Rigid-body	0	ligand	2A1A	A	1Q46	A		eIF2 alpha subunit	1.35	1186	
+2A9K_A:B	main	ES	Rigid-body	0	receptor	2A9K	A	1U90	A		Ras-related protein Ral-A	0.85	1751	
+2A9K_A:B	main	ES	Rigid-body	0	ligand	2A9K	B	2C8B	X		Mono-ADP-ribosyltransferase C3	0.85	1751	
+2ABZ_B:E	main	EI	Rigid-body	0	receptor	2ABZ	B	3I1U	A		Carboxypeptidase A1	0.9	1443	
+2ABZ_B:E	main	EI	Rigid-body	0	ligand	2ABZ	E	1ZFI	A	1	Leech carboxypeptidase inhibitor	0.9	1443	
+2AYO_A:B	main	ER	Rigid-body	0	receptor	2AYO	A	2AYN	A		Ubiquitin carboxyl-terminal hydrolase 14	1.39	3027	
+2AYO_A:B	main	ER	Rigid-body	0	ligand	2AYO	B	2FCN	A		Ubiquitin	1.39	3027	
+2B42_B:A	main	EI	Rigid-body	0	receptor	2B42	B	2DCY	A		Xylanase	0.72	2520	
+2B42_B:A	main	EI	Rigid-body	0	ligand	2B42	A	1T6E	X		Xylanase inhibitor	0.72	2520	
+2GAF_D:A	main	ER	Rigid-body	0	receptor	2GAF	D	3OWG	A		Poly(A) polymerase VP55	0.69	3368	
+2GAF_D:A	main	ER	Rigid-body	0	ligand	2GAF	A	1VPT	A		Vaccinia protein VP39	0.69	3368	
+2J0T_A:D	main	EI	Rigid-body	0	receptor	2J0T	A	966C	A		MMP1 Intersitial collagenase	1.23	1477	
+2J0T_A:D	main	EI	Rigid-body	0	ligand	2J0T	D	1D2B	A	20	Metalloproteinase inhibitor 1	1.23	1477	
+2MTA_HL:A	main	ES	Rigid-body	0	receptor	2MTA	HL	2BBK	JM		Methylamine dehydrogenase	0.41	1461	
+2MTA_HL:A	main	ES	Rigid-body	0	ligand	2MTA	A	2RAC	A		Amicyanin	0.41	1461	
+2O8V_A:B	main	ES	Rigid-body	0	receptor	2O8V	A	1SUR	A		PAPS reductase	1.37	1619	
+2O8V_A:B	main	ES	Rigid-body	0	ligand	2O8V	B	2TRX	A		Thioredoxin	1.37	1619	
+2OOB_A:B	main	ES	Rigid-body	0	receptor	2OOB	A	2OOA	A		Ubiquitin ligase	0.85	808	
+2OOB_A:B	main	ES	Rigid-body	0	ligand	2OOB	B	1YJ1	A		Ubiquitin	0.85	808	
+2OOR_AB:C	main	ER	Rigid-body	0	receptor	2OOR	AB	1L7E	AB		NAD(P) transhydrogenase subunit a part 1	1.42	2065	
+2OOR_AB:C	main	ER	Rigid-body	0	ligand	2OOR	C	1E3T	A		NAD(P) transhydrogenase subunit beta	1.42	2065	
+2OUL_A:B	main	EI	Rigid-body	0	receptor	2OUL	A	3BPF	A		Falcipain 2	0.53	1933	
+2OUL_A:B	main	EI	Rigid-body	0	ligand	2OUL	B	2NNR	A		Chagasin	0.53	1933	
+2PCC_A:B	main	ES	Rigid-body	0	receptor	2PCC	A	1CCP			Cyt C peroxidase	0.39	1141	
+2PCC_A:B	main	ES	Rigid-body	0	ligand	2PCC	B	1YCC			Cytochrome C	0.39	1141	
+2SIC_E:I	main	EI	Rigid-body	0	receptor	2SIC	E	1SUP			Subtilisin	0.36	1617	
+2SIC_E:I	main	EI	Rigid-body	0	ligand	2SIC	I	3SSI			Streptomyces subtilisin inhibitor	0.36	1617	
+2SNI_E:I	main	EI	Rigid-body	0	receptor	2SNI	E	1UBN	A		Subtilisin	0.35	1628	
+2SNI_E:I	main	EI	Rigid-body	0	ligand	2SNI	I	2CI2	I		Chymotrypsin inhibitor 2	0.35	1628	
+2UUY_A:B	main	EI	Rigid-body	0	receptor	2UUY	A	1HJ9	A		Trypsin	0.43	1280	
+2UUY_A:B	main	EI	Rigid-body	0	ligand	2UUY	B	2UUX	A		Tryptase inhibitor from tick	0.43	1280	
+2YVJ_A:B	main	ER	Rigid-body	0	receptor	2YVJ	A	2YVF	A		Ferredoxin reductase BPHA4	0.6	1377	
+2YVJ_A:B	main	ER	Rigid-body	0	ligand	2YVJ	B	2E4P	A		Biphenyl dioxygenase ferredoxin subunit	0.6	1377	
+3A4S_A:D	main	EI	Rigid-body	0	receptor	3A4S	A	1A3S	A		SUMO-conjugating enzyme UBC9	0.72	1116	
+3A4S_A:D	main	EI	Rigid-body	0	ligand	3A4S	D	3A4R	A		NFATC2-interacting protein SLD2 ubiquitin-like domain	0.72	1116	
+3K75_D:B	main	ER	Rigid-body	0	receptor	3K75	D	1BPB	A		DNA polymerase beta	0.64	1195	
+3K75_D:B	main	ER	Rigid-body	0	ligand	3K75	B	3K77	A		Reduced XRCC1, N-terminal domain	0.64	1195	
+3LVK_AC:B	main	ER	Rigid-body	0	receptor	3LVK	AC	3LVM	AB		Cysteine desulfurase IscS	0.81	1609	Complex Receptor Dimer Created
+3LVK_AC:B	main	ER	Rigid-body	0	ligand	3LVK	B	1DCJ	A	12	Sulfurtransferase tusA	0.81	1609	Complex Receptor Dimer Created
+3PC8_A:C	main	ER	Rigid-body	0	receptor	3PC8	A	3PC6	A		DNA repair protein XRCC1	0.5	1240	
+3PC8_A:C	main	ER	Rigid-body	0	ligand	3PC8	C	3PC7	A		DNA ligase III-alpha BRCT domain	0.5	1240	
+3SGQ_E:I	main	EI	Rigid-body	0	receptor	3SGQ	E	2QA9	E		Streptogrisin B	0.39	1211	
+3SGQ_E:I	main	EI	Rigid-body	0	ligand	3SGQ	I	2OVO	A		Ovomucoid inhibitor third domain	0.39	1211	
+3VLB_A:B	main	EI	Rigid-body	0	receptor	3VLB	A	3VLA	A		EDGP	0.51	2020	
+3VLB_A:B	main	EI	Rigid-body	0	ligand	3VLB	B	3VL8	A		Xyloglucan-specific endo-beta-1,4-glucanase A	0.51	2020	
+4CPA_A:I	main	EI	Rigid-body	0	receptor	4CPA	A	8CPA	A		Carboxypeptidase A	0.62	1175	
+4CPA_A:I	main	EI	Rigid-body	0	ligand	4CPA	I	1H20	A	9	Potato carboxypeptidase inhibitor	0.62	1175	
+4H03_A:B	main	ES	Rigid-body	0	receptor	4H03	A	1GIQ	A		Iota toxin component IA	0.68	1474	
+4H03_A:B	main	ES	Rigid-body	0	ligand	4H03	B	1IJJ	A		Alpha actin	0.68	1474	
+4HX3_BD:A	main	EI	Rigid-body	0	receptor	4HX3	BD	4HWX	AB		Neutral proteinase inhibitor ScNPI	0.9	2086	Receptor Dimer Created
+4HX3_BD:A	main	EI	Rigid-body	0	ligand	4HX3	A	1C7K	A		Zinc endoprotease	0.9	2086	Receptor Dimer Created
+7CEI_A:B	main	EI	Rigid-body	0	receptor	7CEI	A	1UNK	D		Colicin E7 nuclease	0.7	1384	
+7CEI_A:B	main	EI	Rigid-body	0	ligand	7CEI	B	1M08	B		Im7 immunity protein	0.7	1384	
+1A2K_C:AB	main	OG	Rigid-body	0	receptor	1A2K	C	1QG4	A		Ran GTPase	1.11	1603	
+1A2K_C:AB	main	OG	Rigid-body	0	ligand	1A2K	AB	1OUN	AB		Nuclear transport factor 2	1.11	1603	
+1AK4_A:D	main	OX	Rigid-body	0	receptor	1AK4	A	2CPL			Cyclophilin	0.87	1029	
+1AK4_A:D	main	OX	Rigid-body	0	ligand	1AK4	D	4J93	A		HIV capsid	0.87	1029	
+1AKJ_AB:DE	main	OX	Rigid-body	0	receptor	1AKJ	AB	2CLR	DE		MHC class 1 HLA-A2	1.14	1995	Ligand Dimer Created
+1AKJ_AB:DE	main	OX	Rigid-body	0	ligand	1AKJ	DE	1CD8	AB		T-cell CD8 coreceptor	1.14	1995	Ligand Dimer Created
+1AZS_AB:C	main	OG	Rigid-body	0	receptor	1AZS	AB	1AB8	AB		Adenylyl cyclase	0.72	1911	
+1AZS_AB:C	main	OG	Rigid-body	0	ligand	1AZS	C	1AZT	A		AC activator Gs a complex	0.72	1911	
+1E96_A:B	main	OG	Rigid-body	0	receptor	1E96	A	1MH1			Rac GTPase	0.71	1179	
+1E96_A:B	main	OG	Rigid-body	0	ligand	1E96	B	1HH8	A		p67 Phox	0.71	1179	
+1EFN_B:A	main	OX	Rigid-body	0	receptor	1EFN	B	1AVV	A		HIV-1-NEF protein	0.77	1254	
+1EFN_B:A	main	OX	Rigid-body	0	ligand	1EFN	A	1G83	A		SH3 domain	0.77	1254	
+1EXB_ABDC:EGFH	main	OX	Rigid-body	0	receptor	1EXB	ABDC	1QRQ	ABCD		KV beta2 protein beta subunit	0.62	3558	Complex Dimer of Tetramers Created
+1EXB_ABDC:EGFH	main	OX	Rigid-body	0	ligand	1EXB	EGFH	1QDV	ABCD		KV1.2 potassium channel N-terminal domain	0.62	3558	Complex Dimer of Tetramers Created
+1FCC_AB:C	main	OX	Rigid-body	0	receptor	1FCC	AB	1FC1	AB		Fc domain of IgG1 MO61	0.93	1354	
+1FCC_AB:C	main	OX	Rigid-body	0	ligand	1FCC	C	2IGG	A	3	Strep. protein G C2 fragment	0.93	1354	
+1FFW_A:B	main	OX	Rigid-body	0	receptor	1FFW	A	3CHY	A		Chemotaxis protein CheY	1.43	1166	
+1FFW_A:B	main	OX	Rigid-body	0	ligand	1FFW	B	1FWP	A		Chemotaxis protein CheA	1.43	1166	
+1FQJ_A:B	main	OG	Rigid-body	0	receptor	1FQJ	A	1TND	C		Gt-alpha	0.91	1806	
+1FQJ_A:B	main	OG	Rigid-body	0	ligand	1FQJ	B	1FQI	A		RGS9	0.91	1806	
+1GCQ_B:C	main	OX	Rigid-body	0	receptor	1GCQ	B	1GRI	B		GRB2 C-ter SH3 domain	0.92	1208	
+1GCQ_B:C	main	OX	Rigid-body	0	ligand	1GCQ	C	1GCP	B		Vav N-ter SH3 domain	0.92	1208	
+1GHQ_A:B	main	OR	Rigid-body	0	receptor	1GHQ	A	1C3D			Complement C3	0.34	800	
+1GHQ_A:B	main	OR	Rigid-body	0	ligand	1GHQ	B	1LY2	A		Epstein-Barr virus receptor CR2	0.34	800	
+1GPW_A:B	main	OX	Rigid-body	0	receptor	1GPW	A	1THF	D		HISF protein	0.65	2097	
+1GPW_A:B	main	OX	Rigid-body	0	ligand	1GPW	B	1K9V	F		Amidotransferase HISH	0.65	2097	
+1H9D_A:B	main	OX	Rigid-body	0	receptor	1H9D	A	1EAN	A		Runx1 domain of CBFa1	1.32	2121	
+1H9D_A:B	main	OX	Rigid-body	0	ligand	1H9D	B	1ILF	A	1	Dimerisation domain of CBF-beta	1.32	2121	
+1HCF_AB:X	main	OR	Rigid-body	0	receptor	1HCF	AB	1B98	AM		Neurotrophin-4	0.88	2136	
+1HCF_AB:X	main	OR	Rigid-body	0	ligand	1HCF	X	1WWB	X		TrkB-d5 growth factor receptor	0.88	2136	
+1HE1_C:A	main	OG	Rigid-body	0	receptor	1HE1	C	1MH1			Rac GTPase	0.93	2113	
+1HE1_C:A	main	OG	Rigid-body	0	ligand	1HE1	A	1HE9	A		Pseudomonas toxin GAP dom.	0.93	2113	
+1I4D_D:AB	main	OG	Rigid-body	0	receptor	1I4D	D	1MH1			Rac GTPase	1.41	1657	
+1I4D_D:AB	main	OG	Rigid-body	0	ligand	1I4D	AB	1I49	AB		Arfaptin	1.41	1657	
+1J2J_A:B	main	OG	Rigid-body	0	receptor	1J2J	A	1O3Y	A		Arf1 GTPase	0.63	1209	
+1J2J_A:B	main	OG	Rigid-body	0	ligand	1J2J	B	1OXZ	A		GAT domain of GGA1	0.63	1209	
+1K74_AB:DE	main	OR	Rigid-body	0	receptor	1K74	AB	1MZN	AB		RXR-a	0.8	2200	
+1K74_AB:DE	main	OR	Rigid-body	0	ligand	1K74	DE	1ZGY	AB		PPAR-gamma	0.8	2200	
+1KAC_A:B	main	OR	Rigid-body	0	receptor	1KAC	A	1NOB	F		Adenovirus fiber knob protein	0.95	1456	
+1KAC_A:B	main	OR	Rigid-body	0	ligand	1KAC	B	1F5W	B		Adenovirus receptor	0.95	1456	
+1KLU_AB:D	main	OX	Rigid-body	0	receptor	1KLU	AB	1H15	AB		MHC class 2 HLA-DR1	0.43	1254	
+1KLU_AB:D	main	OX	Rigid-body	0	ligand	1KLU	D	1STE			Staphylococcus enterotoxin C3	0.43	1254	
+1KTZ_A:B	main	OR	Rigid-body	0	receptor	1KTZ	A	1TGK			TGF-beta	0.39	989	
+1KTZ_A:B	main	OR	Rigid-body	0	ligand	1KTZ	B	1M9Z	A		TGF-beta receptor	0.39	989	
+1KXP_A:D	main	OX	Rigid-body	0	receptor	1KXP	A	1IJJ	B		Actin	1.12	3341	
+1KXP_A:D	main	OX	Rigid-body	0	ligand	1KXP	D	1KW2	B		Vitamin D binding protein	1.12	3341	
+1M27_AB:C	main	OX	Rigid-body	0	receptor	1M27	AB	1D4T	AB		SAP-SLAM Complex	1.22	799	
+1M27_AB:C	main	OX	Rigid-body	0	ligand	1M27	C	3UA6	A		Fyn kinase SH3 domain	1.22	799	
+1ML0_AB:D	main	OR	Rigid-body	0	receptor	1ML0	AB	1MKF	AB		Viral chemokine binding p. M3	1.02	2069	Complex Receptor Dimer Created
+1ML0_AB:D	main	OR	Rigid-body	0	ligand	1ML0	D	1DOL			Chemokine Mcp1	1.02	2069	Complex Receptor Dimer Created
+1OFU_XY:A	main	OX	Rigid-body	0	receptor	1OFU	XY	1OFT	AB		SulA (PA3008)	1.1	1583	
+1OFU_XY:A	main	OX	Rigid-body	0	ligand	1OFU	A	2VAW	A		Cell division protein FtsZ	1.1	1583	
+1PVH_A:B	main	OR	Rigid-body	0	receptor	1PVH	A	1BQU	A		IL6 receptor beta chain D2-D3 domains	0.34	1403	
+1PVH_A:B	main	OR	Rigid-body	0	ligand	1PVH	B	1EMR	A		Leukemia inhibitory factor	0.34	1403	
+1QA9_A:B	main	OX	Rigid-body	0	receptor	1QA9	A	1HNF			CD2	0.73	1353	
+1QA9_A:B	main	OX	Rigid-body	0	ligand	1QA9	B	1CCZ	A		CD58	0.73	1353	
+1RLB_ABCD:E	main	OX	Rigid-body	0	receptor	1RLB	ABCD	2PAB	ABCD		Transthyretin	0.66	1439	Receptor Tetramer Created
+1RLB_ABCD:E	main	OX	Rigid-body	0	ligand	1RLB	E	1HBP			Retinol binding protein	0.66	1439	Receptor Tetramer Created
+1RV6_VW:X	main	OR	Rigid-body	0	receptor	1RV6	VW	1FZV	AB		PIGF receptor binding domain	1.09	1626	
+1RV6_VW:X	main	OR	Rigid-body	0	ligand	1RV6	X	1QSZ	A		Flt1 protein domain 2	1.09	1626	
+1S1Q_A:B	main	OX	Rigid-body	0	receptor	1S1Q	A	2F0R	A		UEV domain	0.98	1288	
+1S1Q_A:B	main	OX	Rigid-body	0	ligand	1S1Q	B	1YJ1	A		Ubiquitin	0.98	1288	
+1SBB_A:B	main	OR	Rigid-body	0	receptor	1SBB	A	1BEC			T-cell receptor beta	0.37	1064	
+1SBB_A:B	main	OR	Rigid-body	0	ligand	1SBB	B	1SE4			Staphylococcus enterotoxin B	0.37	1064	
+1T6B_X:Y	main	OR	Rigid-body	0	receptor	1T6B	X	1ACC	A		Anthrax protective antigen	0.62	1948	
+1T6B_X:Y	main	OR	Rigid-body	0	ligand	1T6B	Y	1SHU	X		Anthrax toxin receptor	0.62	1948	
+1XD3_A:B	main	OX	Rigid-body	0	receptor	1XD3	A	1UCH			UCH-L3	1.24	2281	
+1XD3_A:B	main	OX	Rigid-body	0	ligand	1XD3	B	1YJ1	A		Ubiquitin	1.24	2281	
+1XU1_ABD:T	main	OR	Rigid-body	0	receptor	1XU1	ABD	1U5Y	ABD		TNF domain of APRIL	1.3	1697	
+1XU1_ABD:T	main	OR	Rigid-body	0	ligand	1XU1	T	1XUT	A	11	TNF receptor superfamily member 13B TACI CRD2 domain	1.3	1697	
+1Z0K_A:B	main	OG	Rigid-body	0	receptor	1Z0K	A	2BME	A		Rab4A GTPase	0.53	1787	
+1Z0K_A:B	main	OG	Rigid-body	0	ligand	1Z0K	B	1YZM	A		RAB4 binding domain of Rabenosyn	0.53	1787	
+1ZHH_A:B	main	OR	Rigid-body	0	receptor	1ZHH	A	1JX6	A		Autoinducer 2-binding periplasmic protein LuxP	1.31	2189	
+1ZHH_A:B	main	OR	Rigid-body	0	ligand	1ZHH	B	2HJE	A		Autoinducer 2 sensor kinase/phosphatase LuxQ	1.31	2189	
+1ZHI_A:B	main	OX	Rigid-body	0	receptor	1ZHI	A	1M4Z	A		BAH domain of Orc1	0.68	1322	
+1ZHI_A:B	main	OX	Rigid-body	0	ligand	1ZHI	B	1Z1A	A		Sir Orc-interaction domain	0.68	1322	
+2A5T_A:B	main	OX	Rigid-body	0	receptor	2A5T	A	1Y20	A		NMDA receptor R1-4A subunit ligand-binding core	1.28	1892	
+2A5T_A:B	main	OX	Rigid-body	0	ligand	2A5T	B	2A5S	A		NMDA receptor R2A subunit ligand-binding core	1.28	1892	
+2AJF_A:E	main	OR	Rigid-body	0	receptor	2AJF	A	1R42	A		ACE2	0.65	1704	
+2AJF_A:E	main	OR	Rigid-body	0	ligand	2AJF	E	2GHV	E		SARS spike protein receptor binding domain	0.65	1704	
+2B4J_AB:C	main	OX	Rigid-body	0	receptor	2B4J	AB	1BIZ	AB		Integrase (HIV-1)	0.99	1273	
+2B4J_AB:C	main	OX	Rigid-body	0	ligand	2B4J	C	1Z9E	A	1	PC4 and SFRS1 interacting protein	0.99	1273	
+2BTF_A:P	main	OX	Rigid-body	0	receptor	2BTF	A	1IJJ	B		Actin	0.75	2063	
+2BTF_A:P	main	OX	Rigid-body	0	ligand	2BTF	P	1PNE			Profilin	0.75	2063	
+2FJU_B:A	main	OG	Rigid-body	0	receptor	2FJU	B	2ZKM	X		Phospolipase beta 2	1.04	1245	
+2FJU_B:A	main	OG	Rigid-body	0	ligand	2FJU	A	1MH1	A		Rac GTPase	1.04	1245	
+2G77_A:B	main	OG	Rigid-body	0	receptor	2G77	A	1FKM	A		GTPase-activating protein GYP1	1.08	2524	
+2G77_A:B	main	OG	Rigid-body	0	ligand	2G77	B	1Z06	A		Ras-related protein Rab-33B	1.08	2524	
+2GTP_A:D	main	OG	Rigid-body	0	receptor	2GTP	A	1GFI	A		Alpha-1 subunit Guanine nucleotide-binding protein G(I)	0.54	1442	
+2GTP_A:D	main	OG	Rigid-body	0	ligand	2GTP	D	2BV1	A		RGS1	0.54	1442	
+2HLE_A:B	main	OR	Rigid-body	0	receptor	2HLE	A	2BBA	A		Ephrin B4 receptor	1.4	2116	
+2HLE_A:B	main	OR	Rigid-body	0	ligand	2HLE	B	1IKO	P		Ephrin B2 ectodomain	1.4	2116	
+2HQS_A:H	main	OX	Rigid-body	0	receptor	2HQS	A	1CRZ	A		TolB	0.97	2333	
+2HQS_A:H	main	OX	Rigid-body	0	ligand	2HQS	H	1OAP	A		Pal	0.97	2333	
+2VDB_A:B	main	OX	Rigid-body	0	receptor	2VDB	A	3CX9	A		Serum albumin	0.47	1798	
+2VDB_A:B	main	OX	Rigid-body	0	ligand	2VDB	B	2J5Y	A		Peptostreptococcal albumin-binding protein	0.47	1798	
+2X9A_D:C	main	OR	Rigid-body	0	receptor	2X9A	D	1S62	A	8	TolA C-terminal domain	1.33	1571	
+2X9A_D:C	main	OR	Rigid-body	0	ligand	2X9A	C	2X9B	A		G3P TolA binding domain	1.33	1571	
+3BIW_A:E	main	OX	Rigid-body	0	receptor	3BIW	A	3BIX	A		Neuroligin-1	0.39	1191	
+3BIW_A:E	main	OX	Rigid-body	0	ligand	3BIW	E	2R1D	A		Neuroligin-1-beta	0.39	1191	
+3BP8_AB:C	main	OX	Rigid-body	0	receptor	3BP8	AB	1Z6R	AB		Mlc transcription regulator	0.45	1391	
+3BP8_AB:C	main	OX	Rigid-body	0	ligand	3BP8	C	3BP3	A		PTS glucose-specific enzyme EIICB	0.45	1391	
+3D5S_A:C	main	OX	Rigid-body	0	receptor	3D5S	A	1C3D	A		Complement C3d fragment	0.56	1620	
+3D5S_A:C	main	OX	Rigid-body	0	ligand	3D5S	C	2GOM	A		Fibrinogen-binding protein C-ter domain	0.56	1620	
+3H2V_A:E	main	OX	Rigid-body	0	receptor	3H2V	A	3MYI	A		Vinculin tail domain	0.8	1263	
+3H2V_A:E	main	OX	Rigid-body	0	ligand	3H2V	E	1WI6	A	8	Raver1 RRM1 domain	0.8	1263	
+3P57_AB:P	main	OX	Rigid-body	0	receptor	3P57	AB	3KOV	AB		MEF2A	0.53	1291	
+3P57_AB:P	main	OX	Rigid-body	0	ligand	3P57	P	3IO2	A		p300 TAZ2 domain	0.53	1291	
+3P57_CD:P	main	OX	Rigid-body	0	receptor	3P57	CD	3KOV	AB		MEF2A	0.74	1177	
+3P57_CD:P	main	OX	Rigid-body	0	ligand	3P57	P	3IO2	A		p300 TAZ2 domain	0.74	1177	
+3P57_IJ:P	main	OX	Rigid-body	0	receptor	3P57	IJ	3KOV	AB		MEF2A	0.91	1126	
+3P57_IJ:P	main	OX	Rigid-body	0	ligand	3P57	P	3IO2	A		p300 TAZ2 domain	0.91	1126	
+4M76_A:B	main	OR	Rigid-body	0	receptor	4M76	A	1C3D	A		C3D	0.43	1046	
+4M76_A:B	main	OR	Rigid-body	0	ligand	4M76	B	1M1U	A		Integrin alpha-M CD11B A-domain	0.43	1046	
+2DD8_HL:S	antibody	AA	Medium Difficulty	0	receptor	2DD8	HL	2G75	AB		m396	2.19	1710	
+2DD8_HL:S	antibody	AA	Medium Difficulty	0	ligand	2DD8	S	2GHV	E		SARS spike	2.19	1710	
+3EO1_AB:CF	antibody	AA	Medium Difficulty	0	receptor	3EO1	AB	3EO0	AB		GC-1008 FAB fragment	1.37	1630	Ligand Dimer Created
+3EO1_AB:CF	antibody	AA	Medium Difficulty	0	ligand	3EO1	CF	1TGJ	AB		Transforming Growth Factor-Beta 3	1.37	1630	Ligand Dimer Created
+3G6D_LH:A	antibody	AA	Medium Difficulty	0	receptor	3G6D	LH	3G6A	LH		CNTO607 FAB	1.86	1793	
+3G6D_LH:A	antibody	AA	Medium Difficulty	0	ligand	3G6D	A	1IK0	A	10	Interleukin-13	1.86	1793	
+3HI6_XY:B	antibody	AA	Medium Difficulty	0	receptor	3HI6	XY	3HI5	HL		AL-57 FAB fragment	1.65	1871	
+3HI6_XY:B	antibody	AA	Medium Difficulty	0	ligand	3HI6	B	1MJN	A		Integrin alpha-L I domain	1.65	1871	
+3L5W_LH:I	antibody	AA	Medium Difficulty	0	receptor	3L5W	LH	3L7E	LH		C836 FAB	0.48	1138	
+3L5W_LH:I	antibody	AA	Medium Difficulty	0	ligand	3L5W	I	1IK0	A	11	Interleukin-13	0.48	1138	
+3RJQ_B:A	antibody	AA	Medium Difficulty	0	receptor	3RJQ	B	3R0M	A		A12	0.79	1734	
+3RJQ_B:A	antibody	AA	Medium Difficulty	0	ligand	3RJQ	A	3TGR	A		C1086 HIV gp120	0.79	1734	
+3V6Z_AB:F	antibody	AA	Medium Difficulty	0	receptor	3V6Z	AB	3V6F	AB		FAB E6	1.83	1922	
+3V6Z_AB:F	antibody	AA	Medium Difficulty	0	ligand	3V6Z	F	3KXS	F		Capsid protein assembly domain	1.83	1922	
+4ETQ_HL:C	antibody	AA	Medium Difficulty	0	receptor	4ETQ	HL	4EBQ	HL		LA5	0.47	2278	
+4ETQ_HL:C	antibody	AA	Medium Difficulty	0	ligand	4ETQ	C	4E9O	X		vaccinia D8L IMV	0.47	2278	
+4M3K_B:A	antibody	AS	Medium Difficulty	0	receptor	4M3K	B	4M3J	A		cAb-H7S	1.77	1588	
+4M3K_B:A	antibody	AS	Medium Difficulty	0	ligand	4M3K	A	4BLM	A		B. licheniformis beta-lactamase	1.77	1588	
+4POU_B:A	antibody	AS	Medium Difficulty	0	receptor	4POU	B	4POY	A		VHHmetal	1.83	1313	
+4POU_B:A	antibody	AS	Medium Difficulty	0	ligand	4POU	A	6ETL	A		bovine RNase A	1.83	1313	
+5CBA_AB:E	antibody	AA	Medium Difficulty	0	receptor	5CBA	AB	5C2B	HL		3B4 scFv	1.49	1790	
+5CBA_AB:E	antibody	AA	Medium Difficulty	0	ligand	5CBA	E	4ZAI	A		CXCL13	1.49	1790	
+5E5M_B:A	antibody	AS	Medium Difficulty	0	receptor	5E5M	B	5E03	A		H11	1.56	1341	
+5E5M_B:A	antibody	AS	Medium Difficulty	0	ligand	5E5M	A	5E56	A		mouse CTLA-4	1.56	1341	
+5HGG_T:A	antibody	AS	Medium Difficulty	0	receptor	5HGG	T	5HDO	A		Nb4	0.84	1969	
+5HGG_T:A	antibody	AS	Medium Difficulty	0	ligand	5HGG	A	4FUD	A		uPA	0.84	1969	
+5HYS_CD:JK	antibody	AA	Medium Difficulty	0	receptor	5HYS	CD	2XA8	HL		omalizumab (Xolair)	1.00	1332	
+5HYS_CD:JK	antibody	AA	Medium Difficulty	0	ligand	5HYS	JK	4GT7	AB		IgE-Fc3-4	1.00	1332	
+5KOV_C:AB	antibody	AA	Medium Difficulty	0	receptor	5KOV	C	5I30	HL		PL-2 scFv	1.69	1735	
+5KOV_C:AB	antibody	AA	Medium Difficulty	0	ligand	5KOV	AB	5KOU	AB		astrovirus 2 capsid protein spike domain	1.69	1735	
+5VNW_D:A	antibody	AS	Medium Difficulty	0	receptor	5VNW	D	5VNV	A		Nb.b201	1.49	967	
+5VNW_D:A	antibody	AS	Medium Difficulty	0	ligand	5VNW	A	1E78	A		human serum albumin	1.49	967	
+5WHK_HL:AB	antibody	AA	Medium Difficulty	0	receptor	5WHK	HL	5WHJ	HL		DX-2507	1.88	1850	
+5WHK_HL:AB	antibody	AA	Medium Difficulty	0	ligand	5WHK	AB	5BXF	AB		FcRn-B2M	1.88	1850	
+6A0Z_HL:A	antibody	AA	Medium Difficulty	0	receptor	6A0Z	HL	6A0X	AB		13D4	1.28	1661	
+6A0Z_HL:A	antibody	AA	Medium Difficulty	0	ligand	6A0Z	A	2FK0	A		H5N1 hemagglutinin head	1.28	1661	
+6AL0_HL:A	antibody	AA	Medium Difficulty	0	receptor	6AL0	HL	4YNY	AB		NZ-1	1.89	1623	
+6AL0_HL:A	antibody	AA	Medium Difficulty	0	ligand	6AL0	A	6AKQ	A		A. aeolicus site-2 protease homolog with PA tag insertion	1.89	1623	
+6EY6_I:AB	antibody	AS	Medium Difficulty	0	receptor	6EY6	I	5FWO	A		nb130	1.90	1807	
+6EY6_I:AB	antibody	AS	Medium Difficulty	0	ligand	6EY6	AB	6EY5	AB		P. gingivalis PorM	1.90	1807	
+1CGI_E:I	main	EI	Medium Difficulty	0	receptor	1CGI	E	2CGA	B		Bovine chymotrypsinogen	2.02	2053	
+1CGI_E:I	main	EI	Medium Difficulty	0	ligand	1CGI	I	1HPT			PSTI	2.02	2053	
+1IJK_A:BC	main	ER	Medium Difficulty	0	receptor	1IJK	A	1AUQ			Von Willebrand Factor dom. A1	0.68	1648	
+1IJK_A:BC	main	ER	Medium Difficulty	0	ligand	1IJK	BC	1FVU	AB		Botrocetin	0.68	1648	
+1JIW_P:I	main	EI	Medium Difficulty	0	receptor	1JIW	P	1AKL	A		Alkaline metalloproteinase	2.07	1997	
+1JIW_P:I	main	EI	Medium Difficulty	0	ligand	1JIW	I	2RN4	A	1	Proteinase inhibitor	2.07	1997	
+1KKL_ABC:H	main	ES	Medium Difficulty	0	receptor	1KKL	ABC	1JB1	ABC		HPr kinase C-ter domain	2.2	1641	Receptor Trimer Created
+1KKL_ABC:H	main	ES	Medium Difficulty	0	ligand	1KKL	H	2HPR			HPr	2.2	1641	Receptor Trimer Created
+1M10_A:B	main	ER	Medium Difficulty	0	receptor	1M10	A	1AUQ			Von willebrand factor dom. A1	2.1	2097	
+1M10_A:B	main	ER	Medium Difficulty	0	ligand	1M10	B	1M0Z	B		Glycoprotein IB-a	2.1	2097	
+1NW9_B:A	main	ER	Medium Difficulty	0	receptor	1NW9	B	1JXQ	A		Capase-9	1.97	2112	
+1NW9_B:A	main	ER	Medium Difficulty	0	ligand	1NW9	A	2OPY	A		BIR3-XPIA	1.97	2112	
+1R6Q_A:C	main	ER	Medium Difficulty	0	receptor	1R6Q	A	1R6C	X		Clp protease subunit ClpA	1.67	1651	
+1R6Q_A:C	main	ER	Medium Difficulty	0	ligand	1R6Q	C	2W9R	A		Clp protease adaptor protein ClpS	1.67	1651	
+1ZM4_A:B	main	ES	Medium Difficulty	0	receptor	1ZM4	A	1N0V	C		Elongation factor 2	2.11	1554	
+1ZM4_A:B	main	ES	Medium Difficulty	0	ligand	1ZM4	B	1XK9	A		Diphtheria toxin A catalytic domain	2.11	1554	
+2NZ8_A:B	main	ER	Medium Difficulty	0	receptor	2NZ8	A	1MH1			Rac GTPase	2.13	2599	
+2NZ8_A:B	main	ER	Medium Difficulty	0	ligand	2NZ8	B	1NTY	A		DH/PH domain of TRIO	2.13	2599	
+2Z0E_A:B	main	ER	Medium Difficulty	0	receptor	2Z0E	A	2D1I	A		Cysteine protease Atg4B	2.15	2478	
+2Z0E_A:B	main	ER	Medium Difficulty	0	ligand	2Z0E	B	1V49	A	1	Microtubule-associated proteins 1A/1B light chain 3B	2.15	2478	
+4FZA_A:B	main	ER	Medium Difficulty	0	receptor	4FZA	A	1UPL	A		MO25 alpha	2.04	1695	
+4FZA_A:B	main	ER	Medium Difficulty	0	ligand	4FZA	B	3GGF	A		Serine/threonine-protein kinase MST4	2.04	1695	
+4IZ7_A:B	main	EI	Medium Difficulty	0	receptor	4IZ7	A	1ERK	A		Non-phosphorylated ERK	1.56	1202	
+4IZ7_A:B	main	EI	Medium Difficulty	0	ligand	4IZ7	B	2LS7	A	1	PEA-15 Death Effector Domain	1.56	1202	
+4LW4_AB:C	main	ES	Medium Difficulty	0	receptor	4LW4	AB	4LW2	AB		Cysteine desulfurase CsdA	1.6	1610	Receptor Dimer Created
+4LW4_AB:C	main	ES	Medium Difficulty	0	ligand	4LW4	C	1NI7	A	8	Cysteine desulfuration protein CsdE	1.6	1610	Receptor Dimer Created
+1B6C_A:B	main	OX	Medium Difficulty	0	receptor	1B6C	A	1D6O	A		FKBP binding protein	1.96	1752	
+1B6C_A:B	main	OX	Medium Difficulty	0	ligand	1B6C	B	1IAS	A		TGFbeta receptor	1.96	1752	
+1FC2_C:D	main	OX	Medium Difficulty	0	receptor	1FC2	C	1BDD			Staphylococcus Protein A	1.69	1307	
+1FC2_C:D	main	OX	Medium Difficulty	0	ligand	1FC2	D	1FC1	AB		Human Fc fragment	1.69	1307	
+1GP2_A:BG	main	OG	Medium Difficulty	0	receptor	1GP2	A	1GIA			Gi-alpha	1.65	2287	
+1GP2_A:BG	main	OG	Medium Difficulty	0	ligand	1GP2	BG	1TBG	DH		Gi-beta,gamma	1.65	2287	
+1GRN_A:B	main	OG	Medium Difficulty	1	receptor	1GRN	A	1A4R	A		CDC42 GTPase	1.22	2332	
+1GRN_A:B	main	OG	Medium Difficulty	1	ligand	1GRN	B	1RGP			CDC42 GAP	1.22	2332	
+1HE8_B:A	main	OG	Medium Difficulty	0	receptor	1HE8	B	821P			Ras GTPase	0.92	1305	
+1HE8_B:A	main	OG	Medium Difficulty	0	ligand	1HE8	A	1E8Z	A		PIP3 kinase	0.92	1305	
+1I2M_A:B	main	OG	Medium Difficulty	0	receptor	1I2M	A	1QG4	A		Ran GTPase	2.12	2779	
+1I2M_A:B	main	OG	Medium Difficulty	0	ligand	1I2M	B	1A12	A		RCC1	2.12	2779	
+1IB1_AB:E	main	OX	Medium Difficulty	0	receptor	1IB1	AB	1QJB	AB		14-3-3 protein	2.09	2808	
+1IB1_AB:E	main	OX	Medium Difficulty	0	ligand	1IB1	E	1KUY	A		Serotonin N-acteylase	2.09	2808	
+1K5D_AB:C	main	OG	Medium Difficulty	0	receptor	1K5D	AB	1RRP	AB		Ran GTPase	1.19	2527	
+1K5D_AB:C	main	OG	Medium Difficulty	0	ligand	1K5D	C	1YRG	B		Ran GAP	1.19	2527	
+1LFD_B:A	main	OG	Medium Difficulty	0	receptor	1LFD	B	5P21	A		Ras	1.79	1167	
+1LFD_B:A	main	OG	Medium Difficulty	0	ligand	1LFD	A	1LXD	A		RalGDS Ras-interacting domain	1.79	1167	
+1MQ8_A:B	main	OX	Medium Difficulty	0	receptor	1MQ8	A	1IAM	A		ICAM-1 domain 1-2	1.76	1253	
+1MQ8_A:B	main	OX	Medium Difficulty	0	ligand	1MQ8	B	1MQ9	A		Integrin a-L I domain	1.76	1253	
+1N2C_ABCD:EF	main	OX	Medium Difficulty	0	receptor	1N2C	ABCD	3MIN	ABCD		Nitrogenase Mo-Fe protein	2.13	3635	
+1N2C_ABCD:EF	main	OX	Medium Difficulty	0	ligand	1N2C	EF	2NIP	AB		Nitrogenase Fe protein	2.13	3635	
+1SYX_A:B	main	OX	Medium Difficulty	0	receptor	1SYX	A	1QGV	A		Spliceosomal U5 15 kDa protein	1.64	1293	
+1SYX_A:B	main	OX	Medium Difficulty	0	ligand	1SYX	B	1L2Z	A	1	CD2 receptor binding protein 2 C-ter fragment	1.64	1293	
+1WQ1_R:G	main	OG	Medium Difficulty	1	receptor	1WQ1	R	6Q21	D		Ras GTPase	1.16	2913	
+1WQ1_R:G	main	OG	Medium Difficulty	1	ligand	1WQ1	G	1WER			Ras GAP	1.16	2913	
+1XQS_A:C	main	OX	Medium Difficulty	0	receptor	1XQS	A	1XQR	A		HspBP1	1.77	2350	
+1XQS_A:C	main	OX	Medium Difficulty	0	ligand	1XQS	C	1S3X	A		Hsp70 ATPase domain	1.77	2350	
+2CFH_A:C	main	OX	Medium Difficulty	0	receptor	2CFH	A	1SZ7	A		BET3	1.55	2384	
+2CFH_A:C	main	OX	Medium Difficulty	0	ligand	2CFH	C	2BJN	A		TPC6	1.55	2384	
+2H7V_A:C	main	OG	Medium Difficulty	0	receptor	2H7V	A	1MH1			Rac GTPase	1.63	1574	
+2H7V_A:C	main	OG	Medium Difficulty	0	ligand	2H7V	C	2H7O	A		YpkA	1.63	1574	
+2HRK_A:B	main	OX	Medium Difficulty	0	receptor	2HRK	A	2HRA	A		Glutamyl-t-RNA synthetase	2.03	1595	
+2HRK_A:B	main	OX	Medium Difficulty	0	ligand	2HRK	B	2HQT	A		GU-4 nucleic binding protein	2.03	1595	
+2OZA_B:A	main	OX	Medium Difficulty	0	receptor	2OZA	B	3HEC	A		MAP kinase 14	1.89	6248	
+2OZA_B:A	main	OX	Medium Difficulty	0	ligand	2OZA	A	3FYK	X		MAP kinase-activated protein kinase 2	1.89	6248	
+3AAA_AB:C	main	OX	Medium Difficulty	0	receptor	3AAA	AB	3AA7	AB		Actin capping protein	1.78	1686	
+3AAA_AB:C	main	OX	Medium Difficulty	0	ligand	3AAA	C	1MYO	A	30	Myotrophin	1.78	1686	
+3AAD_A:D	main	OX	Medium Difficulty	0	receptor	3AAD	A	1EQF	A		Double bromodomain	2	1461	
+3AAD_A:D	main	OX	Medium Difficulty	0	ligand	3AAD	D	1TEY	A	13	Histone chaperone ASF1	2	1461	
+3BX7_A:C	main	OX	Medium Difficulty	0	receptor	3BX7	A	3BX8	A		Lipocalin 2	1.63	2349	
+3BX7_A:C	main	OX	Medium Difficulty	0	ligand	3BX7	C	3OSK	A		CTLA-4 extracellular domain	1.63	2349	
+3CPH_G:A	main	OG	Medium Difficulty	0	receptor	3CPH	G	3CPI	G		Rab GDP-dissociation inhibitor	2.12	1685	
+3CPH_G:A	main	OG	Medium Difficulty	0	ligand	3CPH	A	1G16	A		Ras-related protein Sec4	2.12	1685	
+3DAW_A:B	main	OX	Medium Difficulty	0	receptor	3DAW	A	1IJJ	A		Alpha actin	1.49	2323	
+3DAW_A:B	main	OX	Medium Difficulty	0	ligand	3DAW	B	2HD7	A	5	Twinfilin-1 C-terminal domain	1.49	2323	
+3R9A_AC:B	main	OR	Medium Difficulty	0	receptor	3R9A	AC	1H0C	AB		Alanine-glyoxylate aminotransferase	1.91	1926	Receptor Dimer Created
+3R9A_AC:B	main	OR	Medium Difficulty	0	ligand	3R9A	B	2C0M	A		PEX5P TPR repeat domain	1.91	1926	Receptor Dimer Created
+3S9D_B:A	main	OR	Medium Difficulty	0	receptor	3S9D	B	1N6U	A	15	IFNAR2	1.69	1841	
+3S9D_B:A	main	OR	Medium Difficulty	0	ligand	3S9D	A	1ITF	A	9	IFNa2	1.69	1841	
+3SZK_DE:F	main	OX	Medium Difficulty	0	receptor	3SZK	DE	3ODQ	AB		MetHaemoglobin	2.1	1263	
+3SZK_DE:F	main	OX	Medium Difficulty	0	ligand	3SZK	F	2H3K	A		ISDH-N1	2.1	1263	
+4JCV_ADBC:E	main	OX	Medium Difficulty	0	receptor	4JCV	ADBC	1VDD	ABCD		Recombinational repair protein RecR	1.62	1949	
+4JCV_ADBC:E	main	OX	Medium Difficulty	0	ligand	4JCV	E	1W3S	A		DNA repair protein RecO	1.62	1949	
+2FJG_HL:VW	antibody	AA	Difficult	0	receptor	2FJG	HL	2FJF	HL		G6	2.51	1678	Ligand Dimer Created
+2FJG_HL:VW	antibody	AA	Difficult	0	ligand	2FJG	VW	4KZN	AB		VEGF	2.51	1678	Ligand Dimer Created
+4DW2_HL:U	antibody	AA	Difficult	0	receptor	4DW2	HL	4DVB	AB		mAb-112	2.27	2038	
+4DW2_HL:U	antibody	AA	Difficult	0	ligand	4DW2	U	4DVA	U		uPA	2.27	2038	
+5C7X_HL:A	antibody	AA	Difficult	0	receptor	5C7X	HL	5D7S	HL		MOR04357	2.31	2523	
+5C7X_HL:A	antibody	AA	Difficult	0	ligand	5C7X	A	2GMF	A		GM-CSF	2.31	2523	
+1ACB_E:I	main	EI	Difficult	0	receptor	1ACB	E	2CGA	B		Chymotrypsin	2.26	1544	
+1ACB_E:I	main	EI	Difficult	0	ligand	1ACB	I	1EGL			Eglin C	2.26	1544	
+1F6M_A:C	main	ES	Difficult	0	receptor	1F6M	A	1CL0	A		Thioredoxin reductse	4.9	1821	
+1F6M_A:C	main	ES	Difficult	0	ligand	1F6M	C	2TIR	A		Thioredoxin 1	4.9	1821	
+1FQ1_A:B	main	ES	Difficult	0	receptor	1FQ1	A	1B39	A		CDK2 kinase	3.41	1832	
+1FQ1_A:B	main	ES	Difficult	0	ligand	1FQ1	B	1FPZ	F		CDK inhibitor 3	3.41	1832	
+1JK9_B:A	main	ES	Difficult	0	receptor	1JK9	B	1QUP	A		CCS metallochaperone	2.51	2130	
+1JK9_B:A	main	ES	Difficult	0	ligand	1JK9	A	2JCW	A		SOD1 superoxide dismutase	2.51	2130	
+1JMO_A:HL	main	ER	Difficult	0	receptor	1JMO	A	1JMJ	A		Heparin cofactor	3.21	3461	
+1JMO_A:HL	main	ER	Difficult	0	ligand	1JMO	HL	2CN0	HL		Thrombin	3.21	3461	
+1JZD_AB:C	main	ER	Difficult	0	receptor	1JZD	AB	1JZO	AB		DsbC disurfide bond isomerase	2.71	2026	
+1JZD_AB:C	main	ER	Difficult	0	ligand	1JZD	C	1JPE	A		DsbD disulfide bond isomerase	2.71	2026	
+1PXV_A:C	main	EI	Difficult	0	receptor	1PXV	A	1X9Y	A		Cystein protease	2.63	2336	
+1PXV_A:C	main	EI	Difficult	0	ligand	1PXV	C	1NYC	A		Cystein protease inhibitor	2.63	2336	
+1ZLI_A:B	main	EI	Difficult	0	receptor	1ZLI	A	1KWM	A		Carboxypeptidase B	2.53	2084	
+1ZLI_A:B	main	EI	Difficult	0	ligand	1ZLI	B	2JTO	A	6	Tick carboxypeptidase inhibitor	2.53	2084	
+2IDO_A:B	main	ES	Difficult	0	receptor	2IDO	A	1J54	A		DNA polymerase III e exonuclease domain	2.79	1953	
+2IDO_A:B	main	ES	Difficult	0	ligand	2IDO	B	1SE7	A	1	HOT protein (P1 phage)	2.79	1953	
+2O3B_A:B	main	EI	Difficult	0	receptor	2O3B	A	1ZM8	A		NucA nuclease	3.13	1675	
+2O3B_A:B	main	EI	Difficult	0	ligand	2O3B	B	1J57	A		NuiA nuclease inhibitor	3.13	1675	
+2OT3_B:A	main	ER	Difficult	0	receptor	2OT3	B	1YZU	A		Rab21 GTPase	2.79	2306	
+2OT3_B:A	main	ER	Difficult	0	ligand	2OT3	A	1TXU	A		Rabex-5 VPS9 domain	2.79	2306	
+3FN1_B:A	main	ER	Difficult	0	receptor	3FN1	B	2EDI	A	5	UQ_con domain from NEDD8-conjugating enzyme UBE2F	3.65	1897	
+3FN1_B:A	main	ER	Difficult	0	ligand	3FN1	A	2LQ7	A		NEDD8-activaating enzyme E1 catalytic subunit	3.65	1897	
+3H11_BC:A	main	ER	Difficult	0	receptor	3H11	BC	4JJ7	AB		Caspase-8	3.79	3169	
+3H11_BC:A	main	ER	Difficult	0	ligand	3H11	A	3H13	A		c-FLIPL protease-like domain	3.79	3169	
+4GAM_AFBGCH:D	main	ER	Difficult	0	receptor	4GAM	AFBGCH	1XVB	ABCDEF		Methane monooxygenase hydroxylase	5.79	6671	
+4GAM_AFBGCH:D	main	ER	Difficult	0	ligand	4GAM	D	1CKV	A	9	Methane monooxygenase regulatory protein B	5.79	6671	
+1ATN_A:D	main	OX	Difficult	0	receptor	1ATN	A	1IJJ	B		Actin	3.28	1774	
+1ATN_A:D	main	OX	Difficult	0	ligand	1ATN	D	3DNI			Dnase I	3.28	1774	
+1BKD_R:S	main	OG	Difficult	0	receptor	1BKD	R	1CTQ	A		Ras GTPase	2.86	3163	
+1BKD_R:S	main	OG	Difficult	0	ligand	1BKD	S	2II0	A		Son of sevenless	2.86	3163	
+1DE4_AB:CF	main	OX	Difficult	0	receptor	1DE4	AB	1A6Z	AB		beta2-microglobulin	2.59	2066	
+1DE4_AB:CF	main	OX	Difficult	0	ligand	1DE4	CF	1CX8	AB		Transferrin receptor ectodom.	2.59	2066	
+1E4K_AB:C	main	OR	Difficult	0	receptor	1E4K	AB	3AVE	AB		FC fragment of human IgG 1	2.6	1634	
+1E4K_AB:C	main	OR	Difficult	0	ligand	1E4K	C	1FNL	A		Human FCGR III	2.6	1634	
+1EER_A:BC	main	OR	Difficult	0	receptor	1EER	A	1BUY	A		Erythropoietin	2.44	3347	Ligand Dimer Created
+1EER_A:BC	main	OR	Difficult	0	ligand	1EER	BC	1ERN	AB		EPO receptor	2.44	3347	Ligand Dimer Created
+1FAK_HL:T	main	OR	Difficult	0	receptor	1FAK	HL	1QFK	HL		Coagulation factor VIIa	6.18	3363	
+1FAK_HL:T	main	OR	Difficult	0	ligand	1FAK	T	1TFH	B		Soluble tissue factor	6.18	3363	
+1H1V_A:G	main	OX	Difficult	0	receptor	1H1V	A	1IJJ	B		Actin	6.62	2071	
+1H1V_A:G	main	OX	Difficult	0	ligand	1H1V	G	1D0N	B		Gelsolin	6.62	2071	
+1IBR_A:B	main	OG	Difficult	0	receptor	1IBR	A	1QG4	A		Ran GTPase	2.54	2270	
+1IBR_A:B	main	OG	Difficult	0	ligand	1IBR	B	1F59	A		Importin beta	2.54	2270	
+1IRA_Y:X	main	OR	Difficult	0	receptor	1IRA	Y	1G0Y	R		Interleukin-1 receptor	8.38	3367	
+1IRA_Y:X	main	OR	Difficult	0	ligand	1IRA	X	1ILR	1		Interleukin-1 receptor antagonist protein	8.38	3367	
+1R8S_A:E	main	OG	Difficult	0	receptor	1R8S	A	1HUR	A		Arf1 GTPase	3.73	2986	
+1R8S_A:E	main	OG	Difficult	0	ligand	1R8S	E	1R8M	E		Sec 7 domain	3.73	2986	
+1RKE_A:B	main	OX	Difficult	0	receptor	1RKE	A	1SYQ	A		Vinculin head	4.25	2614	
+1RKE_A:B	main	OX	Difficult	0	ligand	1RKE	B	3MYI	A		Vinculin tail	4.25	2614	
+1Y64_A:B	main	OX	Difficult	0	receptor	1Y64	A	2FXU	A		Actin	4.69	2745	
+1Y64_A:B	main	OX	Difficult	0	ligand	1Y64	B	1UX5	A		BNI1 protein	4.69	2745	
+2C0L_A:B	main	OX	Difficult	0	receptor	2C0L	A	1FCH	A		PTS1 and TRP region of PEX5	2.62	2013	
+2C0L_A:B	main	OX	Difficult	0	ligand	2C0L	B	1C44	A		SCP2	2.62	2013	
+2I9B_E:A	main	OR	Difficult	0	receptor	2I9B	E	1YWH	A		Urokinase plasminogen activator surface receptor	3.79	2371	
+2I9B_E:A	main	OR	Difficult	0	ligand	2I9B	A	2I9A	A		Urokinase-type plasminogen activator	3.79	2371	
+2J7P_A:D	main	OX	Difficult	0	receptor	2J7P	A	1NG1	A		SRP GTPase Ffh	2.67	3008	
+2J7P_A:D	main	OX	Difficult	0	ligand	2J7P	D	2IYL	D		Cell division protein FtsY	2.67	3008	
+3AAD_A:B	main	OX	Difficult	0	receptor	3AAD	A	1EQF	A		Double bromodomain	4.37	1654	
+3AAD_A:B	main	OX	Difficult	0	ligand	3AAD	B	1TEY	A	4	Histone chaperone ASF1	4.37	1654	
+3F1P_A:B	main	OX	Difficult	0	receptor	3F1P	A	1P97	A	9	HIF2 alpha C-terminal PAS domain	2.52	1919	
+3F1P_A:B	main	OX	Difficult	0	ligand	3F1P	B	1X0O	A	5	ARNT C-terminal PAS domain	2.52	1919	
+3L89_ABC:M	main	OR	Difficult	0	receptor	3L89	ABC	3L88	ABC		Ad21 fiber knob	2.51	2167	
+3L89_ABC:M	main	OR	Difficult	0	ligand	3L89	M	1CKL	A		CD46 SCR1 and SCR2 domains	2.51	2167	

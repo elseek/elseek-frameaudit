@@ -1,0 +1,81 @@
+== the archive ==
+  files in the directory            1952
+    coordinate files                1084
+    alternate unbound files            2   1FAK_l_u.pdb.2 1JPS_l_u.pdb.2
+    AppleDouble metadata files       866   a macOS artefact of the archive, not data
+  cases with coordinate files        271
+  cases in the published 5.5 table   257
+  cases the archive keeps and the table no longer lists  14
+    1BGX 1BJ1 1BVK 1FSK 1I9R 1IQD 1K4C 1KXQ 1NCA 1NSN 1QFW 2HMI 2JEL 9QFW
+    the table's revision note gives the reason: the former AB category,
+    antibody-antigen complexes without unbound antibodies, was removed,
+    together with 1BVK and 1BGX. Their files are still distributed.
+
+== how a parser reads the files ==
+  files whose columns 73-80 hold something that is not an element    82
+    the format the PDB used before 1996 puts the entry identifier and a
+    footnote number there, which overlaps the element column of the format
+    that replaced it
+  of those, files where that text is a valid element symbol             1
+    1VFB_l_u.pdb  reads as H: every atom of the chain is taken for a hydrogen,
+      so dropping hydrogens empties it and keeping them gives each atom the
+      hydrogen radius in a surface calculation
+  files holding a hydrogen by atom name                                 0
+  files with a blank chain identifier                                  51
+  HETATM lines, kept by the benchmark and dropped here               5530
+  GLX atom lines, which no standard residue table maps                  9
+
+== where the displacement parameter does not exist ==
+  chains in the archive                       1429
+  chains whose CA B column holds one value      47
+    by file: l_b 4  l_u 30  r_b 3  r_u 10
+    a within-chain z score needs a spread, so `bfactor_z` is not
+    defined for these chains and they leave that comparison while
+    staying in every other
+    1ACB_l_u      ' '  residues   70  value    0.00
+    1CLV_l_u      'A'  residues   32  value    0.00
+    1FC2_r_u      ' '  residues   60  value    1.00
+    1FLE_l_u      'A'  residues   47  value    0.00
+    1GL1_l_u      'A'  residues   34  value    0.00
+    1H9D_l_u      'A'  residues  141  value    0.00
+    1JIW_l_u      'A'  residues   99  value    0.00
+    1OC0_l_u      'A'  residues   36  value    0.00
+    1QFW_l_b      'A'  residues   87  value   17.28
+    1QFW_r_b      'M'  residues  107  value   14.86
+    1QFW_r_u      'M'  residues  107  value   14.86
+    1RLB_r_u      'A'  residues  114  value    0.00
+    1RLB_r_u      'B'  residues  114  value    0.00
+    1RLB_r_u      'C'  residues  114  value    0.00
+    1RLB_r_u      'D'  residues  114  value    0.00
+    1RV6_l_u      'A'  residues   92  value    0.00
+    1SYX_l_u      'A'  residues   62  value    0.00
+    1VFB_l_u      ' '  residues  129  value    0.00
+    1XU1_l_u      'A'  residues   39  value    0.00
+    1ZLI_l_u      'A'  residues   75  value    0.00
+    2ABZ_l_u      'A'  residues   62  value    0.00
+    2B4J_l_u      'A'  residues   83  value    0.00
+    2J0T_l_u      'A'  residues  126  value    0.00
+    2OOR_l_u      'A'  residues  175  value    0.00
+    2VXT_l_u      'A'  residues  157  value    0.00
+    2W9E_l_u      'A'  residues  104  value    0.00
+    2X9A_r_u      'A'  residues  102  value    0.00
+    3AAA_l_u      'A'  residues  118  value    0.00
+    3AAD_l_b      'B'  residues  153  value   40.00
+    3AAD_r_b      'A'  residues  264  value   40.00
+    3DAW_l_u      'A'  residues  142  value    0.00
+    3F1P_l_u      'A'  residues  119  value    0.00
+    3FN1_r_u      'A'  residues  173  value    0.00
+    3G6D_l_u      'A'  residues  113  value    0.00
+    3H11_r_u      'B'  residues    1  value   13.02
+    3H2V_l_u      'A'  residues   88  value    0.00
+    3L5W_l_u      'A'  residues  113  value    0.00
+    3LVK_l_u      'A'  residues   81  value    0.00
+    3S9D_l_u      'A'  residues  165  value    0.00
+    3S9D_r_u      'A'  residues  212  value    0.00
+    3SZK_l_u      'A'  residues  144  value    0.00
+    4CPA_l_u      'A'  residues   39  value    0.00
+    4GAM_l_u      'A'  residues  141  value    0.00
+    4LW4_l_u      'A'  residues  149  value    0.00
+    9QFW_l_b      'A'  residues   87  value   17.28
+    BAAD_l_b      'D'  residues  152  value   40.00
+    BAAD_r_b      'A'  residues  264  value   40.00

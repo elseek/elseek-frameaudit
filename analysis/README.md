@@ -35,6 +35,8 @@ sizes are what the runs behind the published figures actually used.
 | `gate/contacts.jsonl` | the contact-residue table the gate sweep reads, 9,358 rows | 5.9 MB | `gate/sweep.py` |
 | `abdb/sabdab_summary_all.csv` | the SAbDab summary, downloaded once | 18 MB | fetched by `full/sabdab.py` |
 | `db5/cif/` | PDBe entries of the docking benchmark's unbound structures, 480 entries | 366 MB | `db5/classify.py` |
+| `db5/structures/` | the coordinate files of Docking Benchmark 5.5 as its own archive distributes them, 1,084 files for 271 cases | 184 MB | downloaded, not built |
+| `db5/features.*.jsonl` | the per-residue features and contact labels of all 514 sides in four coordinate readings, written in four shards | 48 MB | `db5/features.py` |
 
 About 19 GB in all, nearly all of it coordinates, and about 9 GB of that is
 the reference cache that only the bound-against-free comparison needs. The
@@ -43,16 +45,23 @@ single directory would have hidden which entries came from which.
 
 Build order, since each stage reads the one before: `full/build.py`, then
 `feat/build_features.py`, then `gate/sweep.py` and `full/apo2.py`, then
-`feat/boundfree.py` and `feat/freestrat.py`. Every script states its inputs
-at the top and takes its settings from the environment, which is how the
-sensitivity runs were done. Each is resumable from what is already on disk,
-because the walks take hours and were in fact interrupted.
+`feat/boundfree.py` and `feat/freestrat.py`. The docking-benchmark stage is
+independent of all of them and needs only `db5/structures/`: `db5/features.py`
+four times with `--shards 4 --shard 0..3`, then `db5/score.py`, and
+`db5/archive.py` for the counts about the archive itself. `db5/classify.py`
+and `db5/obsolete.py` need the network and are what `db5/cif/` is for.
+
+Every script states its inputs at the top and takes its settings from the
+environment, which is how the sensitivity runs were done. Each is resumable
+from what is already on disk, because the walks take hours and were in fact
+interrupted.
 
 | Directory | What it measures |
 |---|---|
 | `full/` | the label set itself: completeness, resolution, counting units, the refusal-rate trend, and the walk for antibody-free references |
 | `feat/` | the features: the 2x2, the four surface masks, the out-of-sample incremental AUC, and the bound-against-free comparison |
 | `gate/` | the published surface gate: the threshold sweep and what the gate drops |
+| `db5/` | Docking Benchmark 5.5: the state of every unbound reference, and the bound-against-free comparison on a benchmark built by other people |
 
 The B-factor figures in `feat/score_v2.txt` and `feat/increment.txt` are
 superseded. Both were read from complexes, where the antibody orders the
@@ -64,12 +73,18 @@ holds for 52.7% of them, which is where every other feature sits. The
 superseded files are kept because the gap between the two readings is itself
 the measurement and because a file should show what the run actually printed.
 
-Three files are derived data rather than output, and are kept because the
-coordinates they came from are not: `feat/freestrat.jsonl.gz` holds the bound
-and free values of every shared position, `feat/boundfree.jsonl.gz` the
-per-antigen agreement summary, and `feat/freetable_per_antigen.tsv` the
-per-antigen result of the controlled comparison. The two archives are written
-with `gzip -n`, so neither carries a build time nor a local file name.
-Rebuilding them needs the 9 GB reference cache, which means walking and
-downloading the references again; everything in `feat/bftable.txt` and `feat/freetable.txt` can be
-recomputed from these three without touching the network.
+Five files are derived data rather than output, and are kept because the
+coordinates they came from are not. For the docking benchmark,
+`db5/db5_increments.tsv.gz` holds the out-of-fold AUC of the base and of
+base-plus-feature for every side, feature and coordinate reading, and
+`db5/db5_secondary.tsv.gz` the per-side AUC, within-decile AUC and partial
+rank correlation; `db5/score.py --reuse` rebuilds every table in
+`db5_tables.txt` from the two without reading a coordinate file. For the
+footprint set, `feat/freestrat.jsonl.gz` holds the bound and free values of
+every shared position, `feat/boundfree.jsonl.gz` the per-antigen agreement
+summary, and `feat/freetable_per_antigen.tsv` the per-antigen result of the
+controlled comparison. Rebuilding those three needs the 9 GB reference cache,
+which means walking and downloading the references again; everything in
+`feat/bftable.txt` and `feat/freetable.txt` can be recomputed from them
+without touching the network. Every archive here is written with no file name
+and no modification time in its gzip header, so none carries a build time.

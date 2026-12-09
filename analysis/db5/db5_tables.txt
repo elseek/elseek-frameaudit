@@ -1,0 +1,213 @@
+Docking Benchmark 5.5: the same features read off bound and unbound coordinates
+labels: a heavy atom within 4.5 A of the other partner in the bound complex, in both readings
+main arm, generated-assembly cases excluded; one value per side, averaged over cases
+intervals: cluster-robust on the case; sign test exact and two-sided over cases, ties excluded
+
+== bound_single against free_single ==
+  feature                   bound     free     drop        95% CI of drop   of gap         +/-/tie          p     p Holm  cases  sides  residues
+  bfactor_z               +0.0829  -0.0005  +0.0833  [ +0.0695, +0.0972]  +166.7%   143/  34/   0   4.19e-17   4.61e-16 *    177    328     80671
+  ellipsoid_pi            -0.0006  -0.0032  +0.0026  [ +0.0012, +0.0040]    +5.2%   113/  67/   0   7.51e-04   7.51e-03 *    180    359     83978
+  cx                      -0.0003  -0.0007  +0.0004  [ -0.0003, +0.0010]    +0.7%   101/  79/   0   1.17e-01   9.38e-01    180    359     83978
+  emini                   -0.0005  -0.0009  +0.0004  [ -0.0005, +0.0012]    +0.7%    96/  84/   0   4.12e-01   1.00e+00    180    359     83978
+  kolaskar_tongaonkar     -0.0029  -0.0030  +0.0001  [ -0.0006, +0.0008]    +0.2%    91/  89/   0   9.41e-01   1.00e+00    180    359     83978
+  hse_down                -0.0003  -0.0002  -0.0001  [ -0.0005, +0.0003]    -0.2%    92/  88/   0   8.23e-01   1.00e+00    180    359     83968
+  parker                  -0.0016  -0.0015  -0.0001  [ -0.0010, +0.0008]    -0.2%    85/  95/   0   5.02e-01   1.00e+00    180    359     83978
+  flexibility             +0.0000  +0.0009  -0.0009  [ -0.0024, +0.0006]    -1.7%    85/  95/   0   5.02e-01   1.00e+00    180    359     83978
+  chou_fasman_turn        -0.0018  -0.0008  -0.0010  [ -0.0021, +0.0001]    -2.0%    80/ 100/   0   1.57e-01   1.00e+00    180    359     83978
+  hse_up                  -0.0110  -0.0093  -0.0017  [ -0.0035, +0.0002]    -3.3%    81/  99/   0   2.05e-01   1.00e+00    180    359     83968
+  hse_discotope2          -0.0113  -0.0093  -0.0020  [ -0.0036, -0.0003]    -3.9%    72/ 108/   0   8.90e-03   8.01e-02    180    359     83968
+  'of gap' is the drop as a percentage of 0.05 of AUC, the measured distance between the
+  first- and second-placed predictor over twelve pairs in Rahman et al. 2016. Their scale,
+  not a threshold of ours. * survives the Holm correction at alpha 0.05.
+  Denominators differ by feature: a chain whose B column holds one value throughout
+  yields no within-chain z score, so `bfactor_z` is measured on fewer cases than the rest.
+
+== bound_component against free_assembly ==
+  feature                   bound     free     drop        95% CI of drop   of gap         +/-/tie          p     p Holm  cases  sides  residues
+  bfactor_z               +0.0831  -0.0006  +0.0837  [ +0.0700, +0.0974]  +167.4%   147/  30/   0   9.99e-20   1.10e-18 *    177    328     80671
+  ellipsoid_pi            +0.0014  -0.0002  +0.0016  [ +0.0001, +0.0031]    +3.2%   105/  74/   1   2.47e-02   2.47e-01    180    359     83978
+  hse_down                -0.0011  -0.0018  +0.0007  [ +0.0000, +0.0014]    +1.4%   101/  78/   1   9.98e-02   6.99e-01    180    359     83968
+  emini                   -0.0009  -0.0013  +0.0003  [ -0.0006, +0.0013]    +0.7%    95/  85/   0   5.02e-01   1.00e+00    180    359     83978
+  kolaskar_tongaonkar     -0.0018  -0.0021  +0.0003  [ -0.0003, +0.0009]    +0.6%    95/  85/   0   5.02e-01   1.00e+00    180    359     83978
+  parker                  -0.0023  -0.0022  -0.0001  [ -0.0011, +0.0009]    -0.2%    90/  90/   0   1.00e+00   1.00e+00    180    359     83978
+  cx                      -0.0002  +0.0002  -0.0003  [ -0.0006, -0.0000]    -0.6%    76/ 103/   1   5.17e-02   4.13e-01    180    359     83978
+  chou_fasman_turn        -0.0012  -0.0007  -0.0005  [ -0.0015, +0.0005]    -1.0%    91/  89/   0   9.41e-01   1.00e+00    180    359     83978
+  flexibility             -0.0004  +0.0006  -0.0010  [ -0.0026, +0.0005]    -2.1%    84/  96/   0   4.12e-01   1.00e+00    180    359     83978
+  hse_up                  -0.0139  -0.0120  -0.0019  [ -0.0041, +0.0002]    -3.8%    81/  99/   0   2.05e-01   1.00e+00    180    359     83968
+  hse_discotope2          -0.0160  -0.0138  -0.0022  [ -0.0043, -0.0001]    -4.4%    76/ 104/   0   4.39e-02   3.95e-01    180    359     83968
+  'of gap' is the drop as a percentage of 0.05 of AUC, the measured distance between the
+  first- and second-placed predictor over twelve pairs in Rahman et al. 2016. Their scale,
+  not a threshold of ours. * survives the Holm correction at alpha 0.05.
+  Denominators differ by feature: a chain whose B column holds one value throughout
+  yields no within-chain z score, so `bfactor_z` is measured on fewer cases than the rest.
+
+== secondary statistics, main arm: the feature given accessibility ==
+  feature                 AUC bound   AUC free  cond bound  cond free  rho|rsa bound  rho|rsa free  cases
+  ellipsoid_pi               0.5933     0.5973      0.4724     0.4901        -0.0507       -0.0301    180
+  cx                         0.6366     0.6356      0.5010     0.5184        -0.0100       +0.0062    180
+  hse_up                     0.6268     0.6235      0.5003     0.5096        -0.0063       +0.0025    180
+  hse_down                   0.5165     0.5163      0.5003     0.5029        -0.0072       -0.0042    180
+  hse_discotope2             0.6284     0.6252      0.5004     0.5097        -0.0118       -0.0024    180
+  bfactor_z                  0.3772     0.5650      0.2891     0.4875        -0.2493       -0.0164    178
+  parker                     0.5054     0.5037      0.4644     0.4665        -0.0417       -0.0403    180
+  emini                      0.5057     0.5037      0.4656     0.4679        -0.0386       -0.0375    180
+  flexibility                0.4876     0.4851      0.4405     0.4417        -0.0686       -0.0682    180
+  kolaskar_tongaonkar        0.4697     0.4717      0.5056     0.5030        +0.0062       +0.0067    180
+  chou_fasman_turn           0.5477     0.5471      0.5168     0.5208        +0.0212       +0.0230    180
+  AUC and the conditional AUC are not centred on zero: 0.5 is chance for both.
+
+== by difficulty class, main arm (dose-response) ==
+  feature                             Rigid-body       Medium Difficulty               Difficult
+  ellipsoid_pi            +0.0025 [112] +0.001,+0.004  +0.0009 [ 37] -0.001,+0.003  +0.0049 [ 31] +0.002,+0.008
+  cx                      +0.0004 [112] -0.000,+0.001  +0.0008 [ 37] -0.000,+0.002  -0.0001 [ 31] -0.002,+0.001
+  hse_up                  -0.0018 [112] -0.004,+0.001  -0.0026 [ 37] -0.007,+0.002  +0.0001 [ 31] -0.004,+0.004
+  hse_down                -0.0003 [112] -0.001,+0.000  +0.0002 [ 37] -0.001,+0.001  +0.0004 [ 31] -0.000,+0.001
+  hse_discotope2          -0.0020 [112] -0.004,+0.000  -0.0042 [ 37] -0.008,-0.001  +0.0008 [ 31] -0.003,+0.005
+  bfactor_z               +0.0934 [112] +0.076,+0.110  +0.0628 [ 35] +0.033,+0.093  +0.0698 [ 30] +0.033,+0.107
+  parker                  +0.0000 [112] -0.001,+0.001  -0.0008 [ 37] -0.003,+0.001  +0.0002 [ 31] -0.001,+0.002
+  emini                   +0.0004 [112] -0.001,+0.001  -0.0002 [ 37] -0.002,+0.001  +0.0009 [ 31] -0.001,+0.003
+  flexibility             -0.0013 [112] -0.003,+0.001  -0.0017 [ 37] -0.005,+0.001  +0.0017 [ 31] -0.001,+0.005
+  kolaskar_tongaonkar     +0.0002 [112] -0.001,+0.001  -0.0006 [ 37] -0.002,+0.001  +0.0006 [ 31] -0.001,+0.002
+  chou_fasman_turn        -0.0014 [112] -0.003,+0.000  +0.0002 [ 37] -0.002,+0.002  -0.0009 [ 31] -0.003,+0.001
+
+== by stratum of the unbound reference, main arm ==
+  -- apo --
+     ellipsoid_pi            +0.0024  [ +0.0008, +0.0040]  cases 175
+     cx                      +0.0003  [ -0.0005, +0.0010]  cases 175
+     hse_up                  -0.0019  [ -0.0042, +0.0003]  cases 175
+     hse_down                -0.0003  [ -0.0008, +0.0002]  cases 175
+     hse_discotope2          -0.0019  [ -0.0040, +0.0002]  cases 175
+     bfactor_z               +0.0817  [ +0.0659, +0.0976]  cases 170
+     parker                  -0.0004  [ -0.0016, +0.0008]  cases 175
+     emini                   +0.0003  [ -0.0007, +0.0013]  cases 175
+     flexibility             -0.0010  [ -0.0029, +0.0009]  cases 175
+     kolaskar_tongaonkar     +0.0001  [ -0.0008, +0.0010]  cases 175
+     chou_fasman_turn        -0.0011  [ -0.0025, +0.0002]  cases 175
+  -- homo_oligomer --
+     ellipsoid_pi            +0.0026  [ -0.0003, +0.0056]  cases  50
+     cx                      -0.0003  [ -0.0019, +0.0013]  cases  50
+     hse_up                  -0.0024  [ -0.0066, +0.0018]  cases  50
+     hse_down                +0.0003  [ -0.0009, +0.0014]  cases  50
+     hse_discotope2          -0.0026  [ -0.0072, +0.0020]  cases  50
+     bfactor_z               +0.0855  [ +0.0525, +0.1186]  cases  50
+     parker                  -0.0000  [ -0.0020, +0.0019]  cases  50
+     emini                   +0.0006  [ -0.0015, +0.0026]  cases  50
+     flexibility             -0.0010  [ -0.0042, +0.0022]  cases  50
+     kolaskar_tongaonkar     -0.0005  [ -0.0027, +0.0016]  cases  50
+     chou_fasman_turn        -0.0011  [ -0.0032, +0.0010]  cases  50
+  -- hetero --
+     ellipsoid_pi            +0.0133  [ +0.0062, +0.0205]  cases  13
+     cx                      +0.0024  [ +0.0008, +0.0039]  cases  13
+     hse_up                  +0.0018  [ -0.0056, +0.0092]  cases  13
+     hse_down                +0.0016  [ +0.0001, +0.0031]  cases  13
+     hse_discotope2          +0.0006  [ -0.0102, +0.0114]  cases  13
+     bfactor_z               +0.0557  [ +0.0002, +0.1112]  cases  12
+     parker                  +0.0026  [ -0.0008, +0.0060]  cases  13
+     emini                   +0.0009  [ -0.0031, +0.0048]  cases  13
+     flexibility             +0.0019  [ -0.0043, +0.0081]  cases  13
+     kolaskar_tongaonkar     +0.0005  [ -0.0012, +0.0023]  cases  13
+     chou_fasman_turn        +0.0009  [ -0.0029, +0.0047]  cases  13
+
+== antibody arm, for comparison with the antibody-antigen study ==
+  ellipsoid_pi            -0.0074  [ -0.0094, -0.0055]  cases  61
+  cx                      +0.0002  [ -0.0006, +0.0010]  cases  61
+  hse_up                  -0.0008  [ -0.0032, +0.0016]  cases  61
+  hse_down                -0.0000  [ -0.0006, +0.0006]  cases  61
+  hse_discotope2          -0.0043  [ -0.0067, -0.0019]  cases  61
+  bfactor_z               +0.1110  [ +0.0860, +0.1360]  cases  61
+  parker                  +0.0007  [ -0.0001, +0.0015]  cases  61
+  emini                   +0.0001  [ -0.0007, +0.0008]  cases  61
+  flexibility             +0.0004  [ -0.0019, +0.0027]  cases  61
+  kolaskar_tongaonkar     -0.0001  [ -0.0010, +0.0009]  cases  61
+  chou_fasman_turn        -0.0006  [ -0.0020, +0.0008]  cases  61
+
+== sensitivity: the generated-assembly cases on their own ==
+  ellipsoid_pi            -0.0010  [ -0.0044, +0.0024]  cases  10
+  cx                      +0.0014  [ -0.0009, +0.0037]  cases  10
+  hse_up                  -0.0001  [ -0.0070, +0.0069]  cases  10
+  hse_down                -0.0013  [ -0.0027, +0.0002]  cases  10
+  hse_discotope2          -0.0012  [ -0.0075, +0.0052]  cases  10
+  bfactor_z               +0.0336  [ -0.0381, +0.1053]  cases  10
+  parker                  +0.0020  [ -0.0014, +0.0053]  cases  10
+  emini                   +0.0030  [ -0.0008, +0.0069]  cases  10
+  flexibility             +0.0039  [ -0.0036, +0.0115]  cases  10
+  kolaskar_tongaonkar     +0.0016  [ -0.0008, +0.0040]  cases  10
+  chou_fasman_turn        +0.0014  [ -0.0005, +0.0033]  cases  10
+
+== sensitivity: hetero sides excluded, dose-response ==
+  feature                       Rigid-body Medium Difficulty         Difficult
+  ellipsoid_pi               +0.0025 [112]     +0.0006 [ 37]     +0.0032 [ 31]
+  cx                         +0.0004 [112]     +0.0005 [ 37]     -0.0008 [ 31]
+  hse_up                     -0.0020 [112]     -0.0033 [ 37]     +0.0003 [ 31]
+  hse_down                   -0.0003 [112]     -0.0002 [ 37]     +0.0002 [ 31]
+  hse_discotope2             -0.0021 [112]     -0.0045 [ 37]     +0.0011 [ 31]
+  bfactor_z                  +0.0933 [112]     +0.0639 [ 35]     +0.0604 [ 30]
+  parker                     -0.0000 [112]     -0.0015 [ 37]     +0.0002 [ 31]
+  emini                      +0.0004 [112]     -0.0006 [ 37]     +0.0012 [ 31]
+  flexibility                -0.0013 [112]     -0.0022 [ 37]     +0.0017 [ 31]
+  kolaskar_tongaonkar        +0.0002 [112]     -0.0004 [ 37]     +0.0007 [ 31]
+  chou_fasman_turn           -0.0012 [112]     +0.0004 [ 37]     -0.0013 [ 31]
+
+== sensitivity: the decile of cases with the greatest mapping loss excluded (18 cases, loss > 0.0441) ==
+  ellipsoid_pi            +0.0029  [ +0.0014, +0.0043]  cases 162
+  cx                      +0.0005  [ -0.0002, +0.0011]  cases 162
+  hse_up                  -0.0017  [ -0.0037, +0.0003]  cases 162
+  hse_down                -0.0001  [ -0.0005, +0.0003]  cases 162
+  hse_discotope2          -0.0020  [ -0.0037, -0.0003]  cases 162
+  bfactor_z               +0.0846  [ +0.0704, +0.0989]  cases 159
+  parker                  -0.0003  [ -0.0013, +0.0006]  cases 162
+  emini                   +0.0003  [ -0.0006, +0.0011]  cases 162
+  flexibility             -0.0011  [ -0.0027, +0.0005]  cases 162
+  kolaskar_tongaonkar     +0.0003  [ -0.0004, +0.0011]  cases 162
+  chou_fasman_turn        -0.0008  [ -0.0019, +0.0004]  cases 162
+
+== a check on the labels against the benchmark's own figure ==
+  The benchmark publishes a buried-surface area per case, computed
+  by its authors from the bound complex by a different method. The
+  contact count derived here is not that quantity and should track
+  it; if it did not, the labels would be wrong.
+  cases 257;  Spearman +0.9644
+  contact residues per 100 A^2 of buried area: median 2.414, 5th to 95th percentile 2.091 to 2.724
+
+== the hetero sides, listed rather than made a stratum ==
+  fourteen sides of the main arm whose unbound reference is itself
+  bound to a protein of another sequence. Too few to carry a stratum; named
+  so that a reader can see which cases they are.
+  antibody 2FD6_HL:U       ligand   Rigid-body        chains 1
+  antibody 2VIS_AB:C       ligand   Rigid-body        chains 1
+  antibody 6A0Z_HL:A       ligand   Medium Difficulty chains 1
+  main     1AKJ_AB:DE      receptor Rigid-body        chains 2
+  main     1IB1_AB:E       receptor Medium Difficulty chains 2
+  main     1IBR_A:B        ligand   Difficult         chains 1
+  main     1IRA_Y:X        receptor Difficult         chains 1
+  main     1JMO_A:HL       ligand   Difficult         chains 2
+  main     1KLU_AB:D       receptor Rigid-body        chains 2
+  main     1NW9_B:A        receptor Medium Difficulty chains 1
+  main     1R6Q_A:C        ligand   Medium Difficulty chains 1
+  main     1RKE_A:B        receptor Difficult         chains 1
+  main     1SYX_A:B        ligand   Medium Difficulty chains 1
+  main     2C0L_A:B        receptor Difficult         chains 1
+  main     2HLE_A:B        receptor Rigid-body        chains 1
+  main     2I9B_E:A        receptor Difficult         chains 1
+  main     3SGQ_E:I        receptor Rigid-body        chains 1
+
+== the sides whose label transfer loses most ==
+  1E6J_HL:P       ligand   antibody loss  0.657   bound residues   210   mapped    72
+  1US7_A:B        ligand   main     loss  0.335   bound residues   194   mapped   129
+  1Z0K_A:B        ligand   main     loss  0.246   bound residues    61   mapped    46
+  2OZA_B:A        ligand   main     loss  0.169   bound residues   332   mapped   276
+  1HCF_AB:X       ligand   main     loss  0.168   bound residues   101   mapped    84
+  1HCF_AB:X       receptor main     loss  0.140   bound residues   242   mapped   208
+  3HMX_LH:AB      ligand   antibody loss  0.121   bound residues   471   mapped   414
+  2IDO_A:B        ligand   main     loss  0.120   bound residues    75   mapped    66
+
+== coverage ==
+  antibody  apo               121
+  antibody  hetero              3
+  antibody  homo_oligomer       9
+  antibody  unresolved          1
+  main      apo               311
+  main      hetero             14
+  main      homo_oligomer      54
+  main      unresolved          1
+  mapping loss over sides: median 0.0000, mean 0.0156, max 0.6571

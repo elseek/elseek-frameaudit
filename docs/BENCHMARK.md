@@ -1261,6 +1261,282 @@ one domain of one antigen. Against a quantitative escape fraction, conservation
 could be calibrated rather than merely signed, and the weight could be set by
 the data instead of left where the ablation scan found it indifferent.
 
+## The same circularity, measured on a benchmark built by other people
+
+The footprint measurement above holds the antigens, the residues and the labels
+fixed and changes only the coordinates the features are read from. Doing that
+takes the incremental AUC of the displacement parameter over accessibility from
++0.0997 to +0.0031, a thirty-two-fold fall. A reader may grant the arithmetic
+and still object that it is a fact about antibodies, or about this label set, or
+about the free references this pipeline went looking for. The objection is
+reasonable, and the way to answer it is to run the same comparison on a
+benchmark somebody else built, for a different purpose, where the unbound
+structure of each partner was curated rather than searched for.
+
+Protein-Protein Docking Benchmark 5.5 is that benchmark. Guest et al. (2021)
+extend the set of Vreven et al. (2015) to 257 cases, each one a solved complex
+paired with separately solved unbound structures of both partners, classified
+by the benchmark's own three-way split on interface RMSD. The design of this
+measurement was written down and committed before any of its numbers existed,
+in `db5_design.md`, and nothing below departs from it. Labels are a heavy atom
+within 4.5 Å of the other partner in the bound complex — the same definition the
+footprint set uses, chosen because it reads no solvent accessibility and
+therefore does not move when the coordinates do. The main arm is the 190
+non-antibody cases; the 67 antibody cases are reported beside it so that the two
+studies can be compared on one benchmark.
+
+### What the distributed archive contains
+
+The archive holds 1,084 coordinate files for 271 cases, of which the published
+5.5 table lists 257: the table's own revision note records that the former `AB`
+category, antibody-antigen complexes without unbound antibodies, was removed
+along with 1BVK and 1BGX, and the files of all fourteen retired cases are still
+distributed. Only the 257 listed cases are used. The counts below come from
+`../analysis/db5/archive.py` and can be regenerated from the archive.
+
+Three properties of the files change what a standard parser returns, and all
+three are silent.
+
+Eighty-two of the 1,084 files are in the format the PDB used before 1996, which
+puts the entry identifier and a footnote number in columns 73 to 80 — the
+columns the later format gives to the element and the formal charge. For
+eighty-one of them the text there is not a valid element symbol, so a parser
+falls back on the atom name and gets the right answer. For `1VFB_l_u.pdb` the
+field reads `8LYZH`, whose last character is a valid symbol, and every atom of
+that lysozyme is read as hydrogen: discarding hydrogens empties the chain, and
+keeping them assigns each atom the hydrogen radius in a surface calculation. The
+loader here blanks columns 73 to 80 for every file, so all 1,084 take the same
+route — the atom name — and no file is a special case. Fifty-five of the 472
+reference entries were released before 1996, so this is a property of the era
+the benchmark reaches back into rather than of the benchmark.
+
+Forty-seven of the 1,429 chains in the archive carry a single value throughout
+the CA temperature-factor column, thirty-seven of them zero; forty of the
+forty-seven are in unbound files. A within-chain z score needs a spread, so
+`bfactor_z` does not exist for those chains. They leave that one comparison and
+stay in every other, which is why the denominator for `bfactor_z` below is 177
+cases where the other ten features have 180. Of the 472 reference entries, 430
+are X-ray and 42 are NMR structures, which have no crystallographic displacement
+parameter at all.
+
+Chain identifiers are not shared between a case's two files. `1AHW_r_b` names
+its chains A and B where `1AHW_r_u` names them L and H, `1EXB_l_b` uses E, G, F,
+H against A, B, C, D, and fifty-one files have no chain identifier at all. Bound
+and unbound chains are therefore matched by sequence, on the number of
+identically aligned residues rather than on the fraction of the shorter
+sequence: in `3H11_BC:A` the caspase-8 component has chains of 229 and 4
+modelled residues against reference chains of 241 and 1, and ranking by fraction
+gives the single residue a perfect score and lets it claim the long chain's
+partner.
+
+### A check on the labels before anything is concluded from them
+
+The benchmark publishes a buried-surface area for every case, computed by its
+authors from the bound complex by a method of their own. The contact count
+derived here is a different quantity and ought to track it. Over all 257 cases
+the rank correlation is **+0.964**, and the ratio is tight: a median of 2.41
+contact residues per 100 Å² of buried area, with the fifth to ninety-fifth
+percentile running from 2.09 to 2.72. The labels are reading the interfaces the
+benchmark's authors measured.
+
+Transfer of those labels to the unbound chain is by sequence alignment and
+nothing else, and a bound residue the alignment does not place is recorded
+rather than discarded. The loss is small — median 0.000 over the 514 sides, mean
+0.016 — and the one large value is real: for `1E6J_HL:P` the curated reference
+1A43 models 72 residues of a 210-residue HIV-1 capsid chain, because it is a
+structure of the C-terminal dimerization domain alone.
+
+### Changing only the coordinates removes the whole effect
+
+One value per side, averaged over cases; `rsa + feature` fitted with the scored
+case held out, so no gain can come from fitting the case it is read on;
+intervals cluster-robust on the case, because the two sides of one case share a
+bound complex and a label set. Main arm, the ten generated-assembly cases
+excluded in advance, 180 cases.
+
+| feature | bound | free | drop | 95% CI of drop | of gap | +/- | p Holm |
+|---|---|---|---|---|---|---|---|
+| `bfactor_z` | +0.0829 | -0.0005 | **+0.0833** | +0.0695, +0.0972 | +167% | 143/34 | 4.6e-16 |
+| `ellipsoid_pi` | -0.0006 | -0.0032 | +0.0026 | +0.0012, +0.0040 | +5.2% | 113/67 | 7.5e-03 |
+| `cx` | -0.0003 | -0.0007 | +0.0004 | -0.0003, +0.0010 | +0.7% | 101/79 | 0.94 |
+| `emini` | -0.0005 | -0.0009 | +0.0004 | -0.0005, +0.0012 | +0.7% | 96/84 | 1.00 |
+| `kolaskar_tongaonkar` | -0.0029 | -0.0030 | +0.0001 | -0.0006, +0.0008 | +0.2% | 91/89 | 1.00 |
+| `hse_down` | -0.0003 | -0.0002 | -0.0001 | -0.0005, +0.0003 | -0.2% | 92/88 | 1.00 |
+| `parker` | -0.0016 | -0.0015 | -0.0001 | -0.0010, +0.0008 | -0.2% | 85/95 | 1.00 |
+| `flexibility` | +0.0000 | +0.0009 | -0.0009 | -0.0024, +0.0006 | -1.7% | 85/95 | 1.00 |
+| `chou_fasman_turn` | -0.0018 | -0.0008 | -0.0010 | -0.0021, +0.0001 | -2.0% | 80/100 | 1.00 |
+| `hse_up` | -0.0110 | -0.0093 | -0.0017 | -0.0035, +0.0002 | -3.3% | 81/99 | 1.00 |
+| `hse_discotope2` | -0.0113 | -0.0093 | -0.0020 | -0.0036, -0.0003 | -3.9% | 72/108 | 0.08 |
+
+"Of gap" is the drop as a percentage of 0.05 of AUC, the measured distance
+between the first- and second-placed predictor over twelve antigen-antibody
+pairs in Rahman et al. (2016). That scale is theirs and published; no threshold
+of ours is used.
+
+The displacement parameter is worth +0.083 of AUC over accessibility when it is
+read from the bound complex and **nothing at all** — -0.0005, an interval that
+would be indistinguishable from zero if it were wider than it is — when it is
+read from a separately solved structure of the same protein, on the same
+residues, against the same labels. The drop is more than three times the
+distance that separated first from second place in the literature these
+features come from. Every other feature moves by at most 0.0026, and the
+features that move most, `hse_discotope2` and `hse_up`, move the other way:
+they do very slightly better on the unbound coordinates. The eleven-feature
+control is what makes the result readable. If swapping coordinates degraded
+everything, the finding would be about coordinate quality; it degrades one
+feature and leaves ten where they were.
+
+Reading the unbound side as the benchmark distributes it, assembly and all, and
+the bound side as the whole component rather than one chain at a time, gives
++0.0837 (+0.0700, +0.0974) for `bfactor_z` against +0.0833 for the isolated
+chain. The coordinate convention is worth 0.0004 of AUC. That is the cost of a
+choice usually left unstated, and here it is immaterial.
+
+### The sign says what the mechanism is
+
+The increments above are information, not agreement: a fitted combination may
+give a feature a negative weight. The raw figures say which direction the
+information runs, and they are reported in the direction each source paper
+claimed — a feature that scores below 0.5 is reported below 0.5 and not
+reversed.
+
+| feature | AUC bound | AUC free | within-decile bound | within-decile free | rho given RSA bound | rho given RSA free |
+|---|---|---|---|---|---|---|
+| `bfactor_z` | 0.377 | 0.565 | 0.289 | 0.488 | -0.249 | -0.016 |
+| `cx` | 0.637 | 0.636 | 0.501 | 0.518 | -0.010 | +0.006 |
+| `hse_discotope2` | 0.628 | 0.625 | 0.500 | 0.510 | -0.012 | -0.002 |
+| `ellipsoid_pi` | 0.593 | 0.597 | 0.472 | 0.490 | -0.051 | -0.030 |
+| `emini` | 0.506 | 0.504 | 0.466 | 0.468 | -0.039 | -0.038 |
+| `parker` | 0.505 | 0.504 | 0.464 | 0.467 | -0.042 | -0.040 |
+
+Read from the bound complex, interface residues have *lower* within-chain
+temperature factors than the rest: AUC 0.377 in the declared direction, 0.289
+within deciles of accessibility, partial rank correlation -0.249. Read from the
+unbound structure of the same protein, all three collapse towards chance —
+0.565, 0.488, -0.016. The direction the source papers claimed, that mobile
+residues are the antigenic ones, is the opposite of what a bound structure
+shows, and what a bound structure shows is a consequence of binding: contacts
+order the interface, and the refinement records that order. The figures are the
+same ones the footprint set gives, where bound `bfactor_z` has AUC 0.382,
+within-decile 0.293 and partial rho -0.224 — two label sets, two benchmarks, one
+artefact.
+
+### It does not grow with how much the structure changes
+
+Interface RMSD is the benchmark's own measure of how much each partner moves on
+binding. If the bound-against-free difference were caused by binding, it should
+grow with it.
+
+| feature | rigid-body (112) | medium (35-37) | difficult (30-31) |
+|---|---|---|---|
+| `bfactor_z` | +0.0934 (+0.076, +0.110) | +0.0628 (+0.033, +0.093) | +0.0698 (+0.033, +0.107) |
+| `ellipsoid_pi` | +0.0025 (+0.001, +0.004) | +0.0009 (-0.001, +0.003) | +0.0049 (+0.002, +0.008) |
+| `hse_discotope2` | -0.0020 (-0.004, +0.000) | -0.0042 (-0.008, -0.001) | +0.0008 (-0.003, +0.005) |
+
+It does not grow. The rigid-body class, where the two structures are most alike,
+shows the largest drop, and the two harder classes are indistinguishable from
+each other. Excluding the hetero sides leaves it where it was: +0.0933, +0.0639,
++0.0604. No property is inferred from the absence of a trend; the plain reading
+is that the effect does not need a large conformational change, which is
+consistent with a refinement signature rather than with a rearrangement, but
+this measurement was not designed to separate those and does not.
+
+### By the state of the reference, and in the antibody arm
+
+The cross-table of all 514 sides, already committed as
+`../analysis/db5/crosstab.txt`, places each unbound reference by what it is
+bound to in its own entry: 311 of the 380 main-arm sides are apo, 54 are in a
+homo-oligomer of the same sequence, 14 are bound to a protein of another
+sequence, and one reference PDBe no longer serves. For `bfactor_z`:
+
+| stratum | drop | 95% CI | cases |
+|---|---|---|---|
+| apo | +0.0817 | +0.0659, +0.0976 | 170 |
+| homo-oligomer | +0.0855 | +0.0525, +0.1186 | 50 |
+| hetero, listed not pooled | +0.0557 | +0.0002, +0.1112 | 12 |
+| antibody arm | +0.1110 | +0.0860, +0.1360 | 61 |
+
+The apo and homo-oligomer strata agree here, where in the footprint set they
+differed: there the same drop was +0.1212 on apo references and +0.0554 on
+homo-oligomeric ones. The hetero sides, whose reference is itself
+bound to another protein and so is only partly free, give the smallest drop of
+the three, which is the direction that reading predicts, on twelve cases and
+with an interval that touches zero. They are listed case by case in
+`db5_tables.txt` rather than made into a stratum: fourteen main-arm sides cannot
+support one, and the hetero fraction rises with difficulty (1.7% of rigid-body
+sides against 9.4% of difficult ones) in a way that is confounded with
+difficulty by construction. That rise is a limitation of the benchmark, not a
+trend of its own.
+
+The antibody arm gives +0.1110 (+0.0860, +0.1360) over 61 cases. The footprint
+set gives +0.0966 for the same quantity — +0.0997 bound against +0.0031 free —
+over its 389 comparable antigen chains, with a label definition and a set of
+free references built independently of this benchmark. Two sets assembled by
+different people for different purposes return the same figure to within the
+width of either interval.
+
+### The three sensitivity analyses, specified in advance
+
+**The ten main-arm cases whose unbound coordinates the benchmark built itself**
+— its table marks them with notes such as "Receptor Dimer Created" — give
++0.0336 (-0.0381, +0.1053) for `bfactor_z`. Ten cases cannot settle anything and
+the interval says so. They were excluded from the main analysis because their
+unbound coordinates are partly a model, so a difference there cannot be
+attributed to the change of binding state.
+
+**Hetero sides excluded.** The dose-response survives unchanged, as above.
+
+**The decile of cases losing most in label transfer excluded** — 18 cases, any
+case losing more than 4.4% of its bound residues — leaves +0.0846 (+0.0704,
++0.0989) on 159 cases.
+
+### Two entries the benchmark still distributes
+
+`1ERK` and `4ZAI` return 404 from PDBe. Both are obsolete and both have a
+successor: PDBe gives 5UMO for 1ERK since 1997-05-15 and 7JNY for 4ZAI since
+2015-07-15. Neither successor is the data the benchmark distributed, and the
+test that establishes it is the displacement parameter itself. The benchmark's
+unbound files were rigid-body superimposed onto the bound complex, which moves
+coordinates and leaves temperature factors untouched, so equal factors residue
+for residue mean the same refinement and unequal ones mean a different
+experiment. Against `4IZ7_r_u.pdb`, 5UMO shares 347 of 357 residue numbers with
+the same residue type at every one of them and agrees on **no** CA temperature
+factor at all, median absolute difference 12.64, maximum 55.59. Against
+`5CBA_l_u.pdb`, 7JNY has the identical sequence and numbering over all 80
+residues and agrees on 1 of 80, median difference 2.66. Substituting either
+would mean comparing a bound structure against a reference the benchmark never
+used, and for `bfactor_z` in particular it would substitute the quantity being
+measured. Both sides are excluded and named.
+
+Running that test over all 472 reference entries gives the state of the
+benchmark's references as a whole: 470 released, 2 obsolete, both with a named
+successor, and **none** whose successor is the same refinement
+(`../analysis/db5/obsolete.txt`). One of the two is worth recording as a
+property of the benchmark rather than of this analysis: 1ERK was withdrawn from
+the PDB in 1997, and a benchmark published in 2015 and revised in 2021
+distributes its coordinates still. A benchmark cannot be blamed for an entry
+obsoleted after it was built; this one was obsoleted eighteen years before.
+
+### What this adds, and what it does not
+
+It answers the objection it was built to answer. The claim that a structural
+feature read from a bound complex measures the consequence of binding rather
+than its cause is not a fact about antibodies, about one label set, or about
+references this pipeline chose. On 180 cases of a benchmark assembled by other
+people, with references curated by them, the displacement parameter loses all
+of its apparent skill when the coordinates are the ones a prospective user
+would actually have.
+
+It does not show that the other ten features are useless, or that they are
+sound. On this benchmark none of them adds anything over accessibility in
+either reading: the largest bound increment among them is +0.0000 for
+`flexibility` and the rest are negative. That is a statement about these
+features as single-residue quantities on protein-protein interfaces, measured
+out of sample, and it is reported as it came out. Nor does it separate a
+refinement signature from a genuine rigidification: both would produce exactly
+this pattern, and distinguishing them would need the same complex refined twice
+under different protocols, which no benchmark provides.
+
 ## Limits that remain
 
 The units of evaluation are biased in ways no weighting here removes. Peptide assays
@@ -1349,8 +1625,17 @@ Greaney, A.J., Starr, T.N., Barnes, C.O. et al. (2021b) Mapping mutations to the
 SARS-CoV-2 RBD that escape binding by different classes of antibodies. *Nat.
 Commun.* **12**, 4196.
 
+Guest, J.D., Vreven, T., Zhou, J. et al. (2021) An expanded benchmark for
+antibody-antigen docking and affinity prediction reveals insights into
+antibody recognition determinants. *Structure* **29**, 606-621.e5.
+doi:10.1016/j.str.2021.01.005
+
 Hanley, J.A. & McNeil, B.J. (1982) The meaning and use of the area under a
 receiver operating characteristic (ROC) curve. *Radiology* **143**, 29-36.
+
+Rahman, Kh.S., Chowdhury, E.U., Sachse, K. & Kaltenboeck, B. (2016) Inadequate
+reference datasets biased toward short non-epitopes confound B-cell epitope
+prediction. *J. Biol. Chem.* **291**, 14585-14599. doi:10.1074/jbc.M116.729020
 
 Rost, B. & Sander, C. (1994) Conservation and prediction of solvent
 accessibility in protein families. *Proteins* **20**, 216-226.
@@ -1365,6 +1650,11 @@ peptide. *Nature* **368**, 215-221.
 
 Vita, R., Mahajan, S., Overton, J.A. et al. (2019) The Immune Epitope Database
 (IEDB): 2018 update. *Nucleic Acids Res.* **47**, D339-D343.
+
+Vreven, T., Moal, I.H., Vangone, A. et al. (2015) Updates to the integrated
+protein-protein interaction benchmarks: docking benchmark version 5 and
+affinity benchmark version 2. *J. Mol. Biol.* **427**, 3031-3041.
+doi:10.1016/j.jmb.2015.07.016
 
 Watanabe, Y., Allen, J.D., Wrapp, D., McLellan, J.S. & Crispin, M. (2020)
 Site-specific glycan analysis of the SARS-CoV-2 spike. *Science* **369**,

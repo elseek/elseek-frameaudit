@@ -13,6 +13,11 @@ identifier is blank, which old-format files carry and which the benchmark
 reproduces as a blank column; the chain has to be resolved from the entry.
 ``1J0S_A(6)`` names model 6 of an NMR ensemble, which changes the coordinates
 chosen but not which chains are present.
+
+The multimer note is carried through verbatim. Where it is not empty the
+benchmark built the unbound coordinates itself from a smaller deposited
+entity, so those coordinates are partly a model and the case is excluded from
+the main analysis by `../../docs/db5_design.md`.
 """
 import argparse
 import csv
@@ -71,6 +76,7 @@ def main():
                 "unbound_pdb": pdb, "unbound_chains": uchains,
                 "nmr_model": model, "name": name,
                 "irmsd": r["irmsd"], "dasa": r["dasa"],
+                "multimer": r["multimer"],
             })
 
     fields = list(out[0])
