@@ -1,8 +1,8 @@
-44 committed output files hold 183258 distinct numbers
-97 files of prose checked against them
+44 committed output files hold 183877 distinct numbers
+96 files of prose checked against them
 a number counts as a claim if it has a decimal point, or is an integer of at least 100
 
-2426 sentences assert a number
+2406 sentences assert a number
 0 assert one that no committed output carries and that claims_accounted.tsv does not account for
 0 assert one that file records as awaiting a run
 0 blocks state a rate whose denominator no committed output carries
