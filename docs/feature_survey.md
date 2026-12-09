@@ -522,19 +522,78 @@ which makes the bound B-factor a strong marker of the interface and therefore
 of the answer. The lysozyme illustration in the design section, 14.7 against
 28.7, turns out to describe the whole set.
 
-**Westhof's claim survives the correction, and it is the only feature here
-that adds anything to accessibility.** At 0.608 against RSA's 0.664, measured
-on antibody-free coordinates over 397 antigens, segmental mobility separates
-epitope from non-epitope surface about as well as exposure does, and it is
-the one quantity in this survey that is not a restatement of exposure. That
-is a claim from 1984 that no predictor in the survey carries, confirmed on
-labels and at a scale that were not available when it was made. The
-incremental AUC over RSA has to be recomputed from the free coordinates
-before the size of what it adds can be stated, and until it is, only the
-single-feature figures above are results.
+**Westhof's claim separates epitope from surface, and it still does not
+beat exposure.** At 0.608 against RSA's 0.664, measured on antibody-free
+coordinates over 397 antigens, segmental mobility separates epitope residues
+from the rest of the chain. But that figure is unstratified, and the whole
+point of this design is that an unstratified figure is mostly a statement
+about exposure, so it settles nothing until the same three controls the other
+features were held to have been applied to it.
 
-*From* `analysis/feat/boundfree.py` and `analysis/feat/bftable.py`,
-tabulated in `analysis/feat/bftable.txt`.
+### The displacement parameter under the same controls as everything else
+
+Computed on one antigen set and one set of residues, with only the
+coordinates differing. Of the 526 antigens with a free reference, 440 share
+at least thirty positions with it and 389 carry enough labelled and unlabelled
+residues inside both masks to be scored both ways, over 70,521 bound and
+70,493 free residues in the mask and 11,891 and 11,635 labelled ones. The
+mask is each coordinate set's own exposure, because the accessible surface of
+a structure is the surface of that structure.
+
+| Statistic | bound | free | difference |
+|---|---|---|---|
+| AUC, stratified | 0.3616 | 0.5444 | +0.1828 |
+| conditional AUC within RSA deciles | 0.3321 | 0.5236 | +0.1916 |
+| partial Spearman given RSA | -0.2189 | +0.0223 | +0.2412 |
+| incremental AUC over RSA | +0.0997 | +0.0031 | -0.0966 |
+| antigens the gain holds for | 292/389 (75.1%) | 205/389 (52.7%) | |
+
+The bound column here is the matched one. The figures published above over
+all 1,054 scorable antigens, 0.320, -0.225 and +0.1087, agree with it to
+within a hundredth, so the difference between the columns is the coordinates
+and not the population.
+
+Split by what the reference is, and by whether the displacement parameter is
+a temperature factor on both sides:
+
+| Subset | antigens | conditional AUC | partial rho | incremental | holds for |
+|---|---|---|---|---|---|
+| every comparable antigen | 389 | 0.5236 | +0.0223 | +0.0031 | 52.7% |
+| apo reference | 234 | 0.5172 | +0.0183 | +0.0005 | 53.4% |
+| homo-oligomeric reference | 155 | 0.5333 | +0.0282 | +0.0068 | 49.7% |
+| reference solved by diffraction | 309 | 0.5215 | +0.0187 | +0.0010 | 52.1% |
+| both sides diffraction | 276 | 0.5171 | +0.0150 | +0.0002 | 53.3% |
+
+The bound incremental AUC over the same subsets is +0.1217 for apo
+references, +0.0622 for homo-oligomeric ones and +0.1384 where both sides are
+diffraction, so the apparent gain is largest exactly where the comparison is
+cleanest. That is the signature of an artefact rather than of a measurement:
+a cleaner reference makes the bound reading look better, not worse.
+
+**So the result is uniform across the whole set.** On antibody-free
+coordinates the displacement parameter behaves like every other
+hand-designed quantity here: conditional AUC 0.5236, partial rank
+correlation 0.0223, out-of-sample gain over RSA +0.0031 holding for 52.7% of
+antigens. Those are the figures CX returns (0.528, 0.024, +0.0009, 53.8%),
+and the DiscoTope 2.0 combination, and the ellipsoid index. An earlier draft
+of this section called mobility the one quantity in the survey that is not a
+restatement of exposure, on the strength of the unstratified 0.608. The
+controlled statistics do not support that and it is withdrawn. Removing the
+antibody does not turn the feature into an independent signal; it removes a
+spurious one and leaves the feature where the others are.
+
+The twelve quantities therefore give one answer and not eleven plus an
+exception: measured out of sample, on labels completed from every entry of
+the antigen, with position controlled for and the coordinates free of the
+antibody, none of them adds materially to accessibility.
+
+*From* `analysis/feat/boundfree.py`, `analysis/feat/bftable.py`,
+`analysis/feat/freestrat.py` and `analysis/feat/freetable.py`, tabulated in
+`analysis/feat/bftable.txt` and `analysis/feat/freetable.txt`. The
+shared-position values both tables are derived from are kept in
+`analysis/feat/freestrat.jsonl.gz` and the per-antigen result in
+`analysis/feat/freetable_per_antigen.tsv`, because the 9 GB of reference
+coordinates they were read from is a cache and not a deposit.
 
 ### What counts as antibody-free
 
@@ -786,7 +845,13 @@ entry, so a residue cryptic in that entry is scored as cryptic. This is the
 same limitation the methods have and is not introduced by the design, but it
 bounds what any figure here can mean for an antigen that moves.
 
-**The B column is bound-state.** Every feature is read from coordinates
-refined with the antibody in place. For most features the effect of this is
-small and measured; for the displacement parameter it is not small, and the
-figure is reported only beside its antibody-free counterpart.
+**The free-coordinate comparison covers a third of the set.** Every feature
+is read from coordinates refined with the antibody in place, and the
+antibody-free comparison that corrects for it reaches 389 of 1,122 antigens,
+the ones with a reference structure that shares enough positions. For most
+features the bound-state effect is small and measured; for the displacement
+parameter it is not small, and no figure for that feature is reported from
+complexes alone. The 733 antigens with no usable reference are scored from
+complexes for the other eleven features, where the measured inflation is
+0.004 to 0.014 of AUC, and are not scored for the displacement parameter at
+all.

@@ -24,11 +24,19 @@ sensitivity runs were done.
 
 The B-factor figures in `feat/score_v2.txt` and `feat/increment.txt` are
 superseded. Both were read from complexes, where the antibody orders the
-interface, and `feat/bftable.txt` shows what that was worth: the feature
-inverts, scoring 0.437 from the complex and 0.608 from an antibody-free
-structure of the same protein on the same labels. The incremental gains those
-two files report for `rsa + bfactor_z`, +0.1456 on the X-ray subset and
-+0.1087 over the whole set, are circularity and are not results. They are
-kept because the size of the gap between the bound and the free reading is
-itself the measurement, and because a file should show what the run actually
-printed.
+interface, and the incremental gains they report for `rsa + bfactor_z`,
++0.1456 on the X-ray subset and +0.1087 over the whole set, are circularity
+and are not results. `feat/freetable.txt` has what replaces them: on
+antibody-free coordinates over the same 389 antigens the gain is +0.0031 and
+holds for 52.7% of them, which is where every other feature sits. The
+superseded files are kept because the gap between the two readings is itself
+the measurement and because a file should show what the run actually printed.
+
+Three files are derived data rather than output, and are kept because the
+coordinates they came from are not: `feat/freestrat.jsonl.gz` holds the bound
+and free values of every shared position, `feat/boundfree.jsonl.gz` the
+per-antigen agreement summary, and `feat/freetable_per_antigen.tsv` the
+per-antigen result of the controlled comparison. Rebuilding them needs the
+9 GB reference cache, which means walking and downloading the references
+again; everything in `feat/bftable.txt` and `feat/freetable.txt` can be
+recomputed from these three without touching the network.

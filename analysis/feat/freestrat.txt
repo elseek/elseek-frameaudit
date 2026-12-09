@@ -1,0 +1,24 @@
+antigens built 1122   with a free reference 526
+to write 526  already done 0
+  25/526  0.7 min  eta 14 min
+  50/526  3.0 min  eta 28 min
+  75/526  3.8 min  eta 23 min
+  100/526  4.4 min  eta 19 min
+  125/526  5.0 min  eta 16 min
+  150/526  5.4 min  eta 14 min
+  175/526  5.8 min  eta 12 min
+  200/526  6.2 min  eta 10 min
+  225/526  6.5 min  eta 9 min
+  250/526  6.9 min  eta 8 min
+  275/526  7.4 min  eta 7 min
+  300/526  7.9 min  eta 6 min
+  325/526  8.2 min  eta 5 min
+  350/526  8.9 min  eta 4 min
+  375/526  9.2 min  eta 4 min
+  400/526  9.5 min  eta 3 min
+  425/526  9.8 min  eta 2 min
+  450/526  10.2 min  eta 2 min
+  475/526  11.1 min  eta 1 min
+  500/526  11.8 min  eta 1 min
+  525/526  12.2 min  eta 0 min
+done
