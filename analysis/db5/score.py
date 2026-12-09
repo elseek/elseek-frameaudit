@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """What each feature is worth on Docking Benchmark 5.5, read twice.
 
 `features.py` has already computed every feature on the bound coordinates and

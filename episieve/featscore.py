@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Score the features published predictors are built from, not the predictors.
 
 Blythe and Flower (doi:10.1110/ps.041059505) assessed 484 amino acid

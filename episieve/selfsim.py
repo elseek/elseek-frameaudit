@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Self-similarity to the human proteome, and cross-reactivity within a panel.
 
 Two questions about a candidate peptide that conservation and accessibility

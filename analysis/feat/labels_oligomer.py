@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Both label definitions, with and without the antigen's own copies.
 
 The published definition is a surface residue that loses accessibility when the

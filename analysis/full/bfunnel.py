@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """How much of the set the B-factor can be scored on, stage by stage.
 
 The B-factor is a secondary analysis because its controls remove most of the

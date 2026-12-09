@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 # Screen your own sequences. The first FASTA record is taken as the reference
 # (it defines the coordinate frame); the remaining records form the
 # conservation set. Use this for GISAID downloads or unpublished isolates.

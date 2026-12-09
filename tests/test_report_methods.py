@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The Methods paragraph has to be usable as one.
 
 A methods paragraph is the part of the output a reader is asked to trust

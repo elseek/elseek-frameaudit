@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Is the diffraction refusal rate flat, as a number rather than as a look.
 
 The claim the method table rests on is that the pooled refusal rate falls

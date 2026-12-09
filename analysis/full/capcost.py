@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """What each candidate cap yields and what it costs, from the recorded walk.
 
 The walk stopped at the first usable candidate and kept the whole trail, so

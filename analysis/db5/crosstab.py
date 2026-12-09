@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Arm by difficulty by partner state, over the benchmark's unbound structures.
 
 Reported before any bound/unbound comparison is made, because the comparison

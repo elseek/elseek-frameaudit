@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Name the shards that make up one harvest, so a later stage need not guess.
 
 A sharded harvest writes one file per shard and a later stage reads them all.

@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Positive controls that need the network, skipped unless asked for.
 
 These are the checks that cannot be made offline: that a remote service

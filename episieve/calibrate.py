@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Does a substituted exposure track agree with the one it replaces?
 
 Two of the three structural tiers put coordinates in place of coordinates the

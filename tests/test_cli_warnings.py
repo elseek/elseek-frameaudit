@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """A tier that did not run has to be said out loud.
 
 Every warning in the loud set means a whole stage of the analysis was skipped,

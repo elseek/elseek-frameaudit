@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Conservation, B-cell propensity, topology and scoring. All offline."""
 
 from __future__ import annotations

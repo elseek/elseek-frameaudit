@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Thin HTTP helper with polite retry/backoff.
 
 All outbound traffic (NCBI, UniProt, EBI, IEDB) goes through this helper, so

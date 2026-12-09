@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Multiple sequence alignment, with fallbacks.
 
 Conservation scoring needs the homologue set in a common coordinate frame.

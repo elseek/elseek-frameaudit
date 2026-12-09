@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Glycan shielding of candidate epitopes.
 
 A residue can be conserved, exposed and still unreachable, because an N-linked

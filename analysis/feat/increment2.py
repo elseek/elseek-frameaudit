@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Out-of-sample incremental AUC over RSA, with the per-antigen gains kept.
 
 increment.py reported the mean gain and how many antigens it held for, which

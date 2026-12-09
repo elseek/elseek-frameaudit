@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The footprint reader's decisions, checked where they are easy to get wrong.
 
 Reading a contact out of coordinates is arithmetic and it either works or

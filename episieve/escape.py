@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Known antibody-escape positions, as a constraint on candidate epitopes.
 
 The composite score treats conservation as one weighted term among four, which

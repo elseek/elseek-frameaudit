@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The displacement parameter with exposure controlled for, on both coordinate sets.
 
 bftable.py showed that the feature inverts: 0.437 read from the complex,

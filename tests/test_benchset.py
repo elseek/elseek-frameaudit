@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The benchmark reconstruction's decisions, where they are easy to get wrong.
 
 Reading contacts and accessibility out of coordinates either works or raises.

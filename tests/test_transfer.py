@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Tests for homology-based exposure transfer and for the audited scales.
 
 The scale tests are value-for-value regressions. They exist because two of the

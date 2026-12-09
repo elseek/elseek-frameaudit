@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """What the published surface gate excludes, as a function of where it is set.
 
 The published definition labels a residue only if its free RSA clears a gate

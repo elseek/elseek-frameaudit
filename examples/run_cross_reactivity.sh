@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 # The positive control for the panel cross-reactivity screen: two spike
 # glycoproteins that genuinely resemble each other, HCoV-OC43 and HCoV-HKU1,
 # 66 % identical. Across the core panel no candidate shares a six-residue run

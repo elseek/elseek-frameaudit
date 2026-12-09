@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The refusal tables: by method, by copy count, by era.
 
 The pooled refusal rate is not reported as a body number. It averages two

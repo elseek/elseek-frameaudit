@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Amino-acid propensity scales used for linear B-cell epitope prediction.
 
 Each scale is reproduced from the primary literature. Values are keyed by the

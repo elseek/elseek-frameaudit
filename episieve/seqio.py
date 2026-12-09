@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Lightweight sequence records and FASTA parsing.
 
 A minimal, dependency-free sequence model, so that acquisition, alignment and

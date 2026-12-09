@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Quantitative evaluation against experimentally determined epitopes.
 
 Published propensity scales for linear B-cell epitopes were benchmarked by

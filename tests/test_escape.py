@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Escape annotations: the label set, the filter and the arithmetic on both.
 
 The records these tests stand in for are IEDB discontinuous B-cell epitopes.

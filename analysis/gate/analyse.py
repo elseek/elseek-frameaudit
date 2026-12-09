@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Walk the published surface gate from 0.05 to 0.25 and see what it drops.
 
 One number, 7.96% of contact residues below the 0.10 gate, cannot say whether

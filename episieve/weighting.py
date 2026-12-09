@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Sequence weighting and temporal stratification for conservation estimates.
 
 Counting aligned sequences equally treats a database as a sample of circulating

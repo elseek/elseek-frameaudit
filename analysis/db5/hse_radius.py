@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The half-sphere feature at the radius its own source reports.
 
 `hse_discotope2` combines the two half-sphere neighbour counts as DiscoTope

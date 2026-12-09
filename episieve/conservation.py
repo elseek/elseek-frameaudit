@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Per-position conservation statistics in the reference coordinate frame.
 
 An epitope is only broadly useful if it is present across circulating

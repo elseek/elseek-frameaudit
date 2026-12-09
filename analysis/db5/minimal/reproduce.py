@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """One figure of the paper, recomputed from coordinates and checked.
 
 The figure is the bound-against-free drop in the incremental AUC of

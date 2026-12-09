@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Whether a candidate peptide can be made, stored and used.
 
 A peptide can be perfectly conserved, perfectly exposed and still be a bad

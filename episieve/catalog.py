@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Curated catalogue of respiratory viruses and their antigenic proteins.
 
 Maps each virus to the proteins worth screening, anchors every protein to a

@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Is a replacement entry the same data the benchmark distributed?
 
 Sequence identity is not enough: a superseding entry can be a re-refinement

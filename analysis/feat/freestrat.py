@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Per-residue bound and free values on the shared positions, kept.
 
 boundfree.py wrote one summary row per antigen, which answers whether a

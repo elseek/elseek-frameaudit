@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The coordinate-derived antigen-antibody pairing against SAbDab's, at scale.
 
 A 60-entry sample agreed with SAbDab on 42 entries before the protein-only

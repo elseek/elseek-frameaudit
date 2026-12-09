@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """IEDB Query API access shared by the benchmark and the escape filter.
 
 Two consumers need the same records for opposite purposes. The benchmark reads

@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Assemble one feature table and two label sets per antigen.
 
 An antigen here is a UniProt accession, not a chain of an entry: SARS-CoV-2

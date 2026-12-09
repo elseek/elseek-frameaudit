@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """What the distributed benchmark archive contains, counted rather than assumed.
 
 Every figure the write-up gives about the coordinate files themselves comes

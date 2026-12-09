@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The calibration's own arithmetic, checked where it is easy to get wrong.
 
 The module exists so that the figures quoted for a substituted exposure track

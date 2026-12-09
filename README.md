@@ -670,4 +670,4 @@ Machine-readable metadata is in `CITATION.cff`.
 
 ## License
 
-MIT. Copyright (c) 2026 Kwangkook Lee. See `LICENSE`.
+MIT. Copyright (c) 2026 ELSEEK Inc. See `LICENSE`.

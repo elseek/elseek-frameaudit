@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """T-cell epitope prediction through the IEDB Analysis Resource.
 
 MHC binding is a learned function of peptide sequence and is not reimplemented

@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Effect size first, then the test, then the correction for eleven of them.
 
 "Indistinguishable from a coin toss" was the wrong way to report these gains

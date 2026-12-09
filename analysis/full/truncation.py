@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Why the global and the local measure of incompleteness disagree.
 
 Counting absent residues against the entity length adds two different losses

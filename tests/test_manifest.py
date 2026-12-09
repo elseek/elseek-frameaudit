@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """A run declares its own shards, and refuses to load a changed one.
 
 These pin the defect the module exists to prevent: two generations of shards

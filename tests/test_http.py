@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The one place outbound traffic goes through, tested without a network.
 
 Every retry decision this helper makes has a cost attached: retrying a policy

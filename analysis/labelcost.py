@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """What the per-residue identity rule costs, counted from the two label tables.
 
 The figure this prints was in `../data/footprints/README.md` with no output

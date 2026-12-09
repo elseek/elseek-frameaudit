@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Internal breaks in the modelled antigen chain, by method.
 
 A chain can be 95% modelled and still be missing a loop that runs straight

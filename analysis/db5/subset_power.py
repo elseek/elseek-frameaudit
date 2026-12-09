@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """How few cases still show the bound-against-free drop, and how often.
 
 The minimal example in `minimal/` has to run in a capsule a reviewer

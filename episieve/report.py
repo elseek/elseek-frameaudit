@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Outputs: tables, per-residue tracks, figures, HTML report, methods text.
 
 A run writes a directory usable as supplementary material without further

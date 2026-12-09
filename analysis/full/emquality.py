@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """What a reconstruction's zero refusal rate does not mean.
 
 The refusal rate is zero for reconstructions because a reconstruction deposits

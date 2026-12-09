@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Rebuild a published benchmark set from coordinates rather than curation.
 
 The set described in doi:10.1093/bib/bbac567 Methods 2.3 carries no data

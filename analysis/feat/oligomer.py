@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Does it matter whether the antigen's own oligomer is present?
 
 The footprint reader computes the free accessible area of the antigen chain in

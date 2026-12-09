@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Every measured number in prose, checked against the runs that produced it.
 
 The manuscript is written from the documents in `../docs`, so a stale number

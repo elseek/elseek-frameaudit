@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Every feature read twice: off the bound complex and off a free structure.
 
 A structural feature computed on an antibody-antibody complex is measured

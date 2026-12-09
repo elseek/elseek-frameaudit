@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Exposure from a predicted model, for antigens with no coordinates at all.
 
 Eight of the thirty-seven catalogued antigens have nothing deposited under

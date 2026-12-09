@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Acquisition orchestration: turn a catalogue entry into sequences.
 
 :func:`acquire_antigen` fetches the reference protein (coordinate frame) and a

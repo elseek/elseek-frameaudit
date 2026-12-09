@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Deposition dates for the built entries, from PDBe's search index.
 
 The updated coordinate files PDBe serves are stripped of

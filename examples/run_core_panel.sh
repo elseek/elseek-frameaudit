@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 # Screen the surface antigens of the core respiratory panel:
 # influenza A/B, SARS-CoV-2, RSV and hMPV.
 set -euo pipefail

@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Curated glycosylation, which is reported and never scored.
 
 A sequon is necessary but not sufficient for occupancy, so an entry that

@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Composite scoring and ranking of epitopes and antigens.
 
 Components are mapped onto [0, 1] and combined by a weighted geometric mean,

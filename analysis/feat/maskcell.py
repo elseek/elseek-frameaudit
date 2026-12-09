@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The mask sensitivity measured where the mask actually differs.
 
 Comparing the four masks over every antigen understates the test, because

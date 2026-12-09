@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The statistics that decide whether two features are one measurement.
 
 A high correlation is not the answer, so these tests fix what the module has

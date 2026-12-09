@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """What state the benchmark's unbound reference entries are in.
 
 Two of them PDBe no longer serves at all, which is how this started. The

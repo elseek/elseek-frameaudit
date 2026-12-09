@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Read every filtered entry once, resumably, recording what the paper needs."""
 import csv, json, os, sys, time
 from concurrent.futures import ProcessPoolExecutor, as_completed

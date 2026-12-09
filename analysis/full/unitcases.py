@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The same measurement in two units, where the two units disagree.
 
 Nothing here is a new quantity. Each block recomputes something already

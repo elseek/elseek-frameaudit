@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """Per-feature table of the bound value against the free value.
 
 Two questions, and they are not the same one. Whether a feature means the same

@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """The four cells of the 2x2 in full, with every denominator stated.
 
 score.py printed the means. This prints what they are means over: for each

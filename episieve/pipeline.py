@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Kwangkook Lee. Released under the MIT License.
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
 """End-to-end pipeline: catalogue entry in, ranked epitopes out.
 
 :func:`run_antigen` performs the whole chain for a single antigen (acquire,
