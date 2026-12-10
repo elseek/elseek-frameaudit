@@ -1,0 +1,77 @@
+rows 526   usable 440   not usable 86
+label completed   gate 0.1   feature bfactor_z
+difference is free minus bound, as in freetable.txt; the drop the text quotes is its negative
+
+=== method census over the 389 comparable antigens ===
+  bound reading
+    X-ray diffraction          319
+    Electron Microscopy         70
+  free reading
+    X-ray diffraction          309
+    Electron Microscopy         73
+    Solution NMR                 7
+  both readings
+    bound X-ray diffraction      free X-ray diffraction        276
+    bound X-ray diffraction      free Electron Microscopy       37
+    bound Electron Microscopy    free Electron Microscopy       36
+    bound Electron Microscopy    free X-ray diffraction         33
+    bound X-ray diffraction      free Solution NMR               6
+    bound Electron Microscopy    free Solution NMR               1
+
+=== the 113 antigens a both-sides restriction removes ===
+  bound reading
+    Electron Microscopy         70
+    X-ray diffraction           43
+  free reading
+    Electron Microscopy         73
+    X-ray diffraction           33
+    Solution NMR                 7
+  both readings
+    bound X-ray diffraction      free Electron Microscopy       37
+    bound Electron Microscopy    free Electron Microscopy       36
+    bound Electron Microscopy    free X-ray diffraction         33
+    bound X-ray diffraction      free Solution NMR               6
+    bound Electron Microscopy    free Solution NMR               1
+
+=== the 7 antigens with a solution structure ===
+  accession   bound chain    free chain  state          bound method         free method   
+  O95760       9x0j     A    2kll     A  apo            Electron Microscopy  Solution NMR  
+  P01386       8sxp     C    1txa     A  apo            X-ray diffraction    Solution NMR  
+  P01416       8r4n     N    1ntx     A  apo            X-ray diffraction    Solution NMR  
+  P05112       5fhx     A    1bbn     A  apo            X-ray diffraction    Solution NMR  
+  P0A334       4uuj     C    1f6g     A  homo_oligomer  X-ray diffraction    Solution NMR  
+  P19909       9avo     C    2igg     A  apo            X-ray diffraction    Solution NMR  
+  P23907       1tqb     A    2n53     A  apo            X-ray diffraction    Solution NMR  
+
+=== every comparable antigen ===
+antigens comparable both ways 389
+  figure                           bound      free  difference
+  AUC (stratified)                0.3616    0.5444     +0.1828
+  conditional AUC within RSA      0.3321    0.5236     +0.1916
+  partial rho given RSA          -0.2189    0.0223     +0.2412
+  incremental AUC over RSA        0.0997    0.0031     -0.0966
+    base / with                0.571 / 0.671      0.566 / 0.569
+    improved antigens          292/389 (75.1%)   205/389 (52.7%)
+  residues in the mask: bound 70521, free 70493; labelled bound 11891, free 11635
+
+=== free reading solved by X-ray diffraction ===
+antigens comparable both ways 309
+  figure                           bound      free  difference
+  AUC (stratified)                0.3431    0.5413     +0.1982
+  conditional AUC within RSA      0.3140    0.5215     +0.2075
+  partial rho given RSA          -0.2513    0.0187     +0.2700
+  incremental AUC over RSA        0.1221    0.0010     -0.1210
+    base / with                0.567 / 0.689      0.560 / 0.561
+    improved antigens          240/309 (77.7%)   161/309 (52.1%)
+  residues in the mask: bound 48628, free 48443; labelled bound 9177, free 9011
+
+=== both readings solved by X-ray diffraction ===
+antigens comparable both ways 276
+  figure                           bound      free  difference
+  AUC (stratified)                0.3266    0.5361     +0.2095
+  conditional AUC within RSA      0.2979    0.5171     +0.2192
+  partial rho given RSA          -0.2720    0.0150     +0.2870
+  incremental AUC over RSA        0.1384    0.0002     -0.1383
+    base / with                0.565 / 0.703      0.558 / 0.559
+    improved antigens          222/276 (80.4%)   147/276 (53.3%)
+  residues in the mask: bound 40147, free 39795; labelled bound 8169, free 8041

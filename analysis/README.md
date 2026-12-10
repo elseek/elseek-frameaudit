@@ -164,8 +164,8 @@ every shared position, `feat/boundfree.jsonl.gz` the per-antigen agreement
 summary, and `feat/freetable_per_antigen.tsv` the per-antigen result of the
 controlled comparison. Rebuilding those three needs the 9 GB reference cache,
 which means walking and downloading the references again; everything in
-`feat/bftable.txt` and `feat/freetable.txt` can be recomputed from them
-without touching the network. Every archive here is written with no file name
+`feat/bftable.txt`, `feat/freetable.txt` and `feat/freetable_xray.txt` can be
+recomputed from them without touching the network. Every archive here is written with no file name
 and no modification time in its gzip header, so none carries a build time.
 
 ## What a clean checkout can regenerate
@@ -186,10 +186,12 @@ build. Every command below is run from the repository root:
 | `db5/crosstab.txt` | `python3 analysis/db5/crosstab.py analysis/db5/components_bm55.tsv analysis/db5/unbound_states.jsonl --table analysis/db5/benchmark_table.json` |
 | `feat/bftable.txt` | `python3 analysis/feat/bftable.py` |
 | `feat/freetable.txt`, `feat/freetable_per_antigen.tsv` | `python3 analysis/feat/freetable.py` |
+| `feat/freetable_xray.txt` | `python3 analysis/feat/freexray.py` |
 | `claims.txt` | `python3 analysis/claims.py` |
 
-The last three read an uncompressed file under the work directory rather than
-the archive committed here, so one step comes first:
+`feat/bftable.txt`, `feat/freetable.txt` and `feat/freetable_xray.txt` read an
+uncompressed file under the work directory rather than the archive committed
+here, so one step comes first:
 
 ```sh
 mkdir -p work/feat
