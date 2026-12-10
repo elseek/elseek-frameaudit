@@ -128,6 +128,36 @@ def per_case(feature, gains, aucs):
     return out
 
 
+def denominators(feature, gains, aucs):
+    """How many cases and sides each path averages the area over.
+
+    The two committed paths to one absolute area differ in nothing but
+    this, so the counts are computed rather than written down: the paired
+    path takes the cases that carry an increment in both readings, and the
+    secondary table of `db5_tables.txt` takes each reading's own cases.
+    The side counts say what the case counts do not, which is that the
+    pairing matches cases and not sides.
+    """
+    score = module_from("score", "analysis/db5/score.py")
+    out = {}
+    paired = None
+    for reading in READING:
+        cases = {r["case"] for r in score.pick(gains[(feature, reading)])}
+        paired = cases if paired is None else paired & cases
+    for reading in READING:
+        side_rows = score.pick(aucs[(feature, reading)])
+        inside = [r for r in side_rows if r["case"] in paired]
+        out[reading] = {
+            "own_cases": len({r["case"] for r in side_rows}),
+            "own_sides": len(side_rows),
+            "paired_cases": len({r["case"] for r in inside}),
+            "paired_sides": len(inside)}
+    out["paired"] = len(paired)
+    out["only"] = (out[READING[0]]["paired_sides"]
+                   - out[READING[1]]["paired_sides"])
+    return out
+
+
 def rank(records, key):
     """The rank correlation of one column against displacement, with the
     interval the resolution analysis uses: the same function, the same
@@ -310,6 +340,33 @@ def report(found):
          "printed so that a drop is never read without knowing where "
          "either reading stood.", 2)
     add()
+    bound_read, free_read = READING
+    d, c = found["denominators"], found["control_denominators"]
+    para("These areas are the paired ones, and they are the figures to "
+         "carry wherever an absolute area is set beside a drop. Both "
+         "readings are averaged over the cases that carry an increment in "
+         f"both, {d['paired']} of them for the subject, so the pair is on "
+         "one denominator. The secondary table of `db5_tables.txt` is the "
+         "same estimator on each reading's own cases, which for the "
+         f"subject is {d[bound_read]['own_cases']} cases read bound "
+         f"against {d[free_read]['own_cases']} read free; that table "
+         "stays what the design declares it, a secondary statistic read "
+         "on its own. For the controls the two paths have the same "
+         f"denominators, {c['paired']} cases and "
+         f"{c[bound_read]['own_sides']} sides in both readings, and the "
+         "choice does not reach them.", 2)
+    add()
+    para("What neither is: side-matched for the subject. Inside the "
+         f"paired cases the bound reading has "
+         f"{d[bound_read]['paired_sides']} sides and the free one "
+         f"{d[free_read]['paired_sides']}, the {d['only']} that are "
+         "bound-only being the sides whose free entry gives no "
+         "within-chain z score. Nor is either on the residue mask the "
+         "gain uses, which keeps the residues finite in both readings. So "
+         "an area here says where a reading stands, and the drop is not "
+         "re-derived from the pair: it is measured directly, on the "
+         "shared mask, and it is the quantity the intervals are of.", 2)
+    add()
     add(HEAD)
     for feature in found["order"]:
         whole = found["whole"][feature]
@@ -391,6 +448,8 @@ def run(args):
         "draws": confound.DRAWS,
         "seed": confound.SEED,
         "n_subject": len(records[SUBJECT]),
+        "denominators": denominators(SUBJECT, gains, aucs),
+        "control_denominators": denominators(CONTROLS[0], gains, aucs),
         "agreement": agreement(records[SUBJECT]),
         "rank": {f: {key: rank(rows, key)
                      for key in ("drop", "auc_bound", "auc_free")}

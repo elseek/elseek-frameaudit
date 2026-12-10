@@ -70,6 +70,26 @@ The rank correlation with displacement
   design measures, and the areas are printed so that a drop is never read
   without knowing where either reading stood.
 
+  These areas are the paired ones, and they are the figures to carry
+  wherever an absolute area is set beside a drop. Both readings are
+  averaged over the cases that carry an increment in both, 177 of them for
+  the subject, so the pair is on one denominator. The secondary table of
+  `db5_tables.txt` is the same estimator on each reading's own cases,
+  which for the subject is 178 cases read bound against 179 read free;
+  that table stays what the design declares it, a secondary statistic read
+  on its own. For the controls the two paths have the same denominators,
+  180 cases and 359 sides in both readings, and the choice does not reach
+  them.
+
+  What neither is: side-matched for the subject. Inside the paired cases
+  the bound reading has 353 sides and the free one 328, the 25 that are
+  bound-only being the sides whose free entry gives no within-chain z
+  score. Nor is either on the residue mask the gain uses, which keeps the
+  residues finite in both readings. So an area here says where a reading
+  stands, and the drop is not re-derived from the pair: it is measured
+  directly, on the shared mask, and it is the quantity the intervals are
+  of.
+
   feature                cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
   bfactor_z                177       0.3773      0.5655     +0.0829    -0.0005   +0.0833     [ +0.0695, +0.0972]
   ellipsoid_pi             180       0.5933      0.5973     -0.0006    -0.0032   +0.0026     [ +0.0012, +0.0040]

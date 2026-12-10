@@ -579,6 +579,17 @@ def report(rows, srows, sides):
               f"{len({r['case'] for r in rb}):7d}")
     print("  AUC and the conditional AUC are not centred on zero: 0.5 is "
           "chance for both.")
+    print("  Each reading is averaged over the cases that reading has, so "
+          "the two columns of")
+    print("  one row can be on different denominators; the count printed is "
+          "the bound one.")
+    print("  Where an absolute AUC is set beside a drop, the paired figures "
+          "in")
+    print("  `analysis/db5/irmsd_confound.txt` are the ones to carry: both "
+          "readings there are")
+    print("  averaged over the cases that carry an increment in both. This "
+          "table stays what")
+    print("  the design declares it, a secondary statistic read on its own.")
     print()
 
     print("== by difficulty class, main arm (dose-response) ==")

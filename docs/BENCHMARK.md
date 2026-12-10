@@ -1443,6 +1443,34 @@ same ones the footprint set gives, where bound `bfactor_z` has AUC 0.382,
 within-decile 0.293 and partial rho -0.224 — two label sets, two benchmarks, one
 artefact.
 
+**Which absolute AUC this is, and which one goes beside a drop.** Two
+committed figures exist for the same quantity, and they are the same
+estimator on different denominators. Both are the case-weighted mean of the
+per-side AUC column of `../analysis/db5/db5_secondary.tsv.gz`: the mean of
+the case means, each side weighted by the reciprocal of its case's side
+count. The table above averages each reading over all the cases that reading
+has, which for `bfactor_z` is 178 cases and 355 sides read bound against 179
+cases and 332 sides read free, and the count this document prints beside such
+a table is the bound one. `../analysis/db5/irmsd_confound.txt` averages both
+readings over the 177 cases that carry an increment in both, and prints
+0.3773 bound against 0.5655 free on that one denominator. **The paired figure
+is the one to carry wherever an absolute AUC is set beside the drop**, because
+the drop, its interval and its sign test are all the paired 177-case
+quantities, and two figures whose denominators differ by one case and by two
+cannot be subtracted. The table above stays what the design declares it,
+a secondary statistic read on its own. For the ten control features the two
+paths have identical denominators, 180 cases and 359 sides in both readings,
+and the choice makes no difference to them.
+
+**What neither absolute figure is.** For `bfactor_z` neither is side-matched:
+inside the paired 177 cases the bound reading has 353 sides and the free one
+328, the 25 that are bound-only being the sides whose free entry gives no
+within-chain z score. Nor is either on the residue mask the gain beside it
+uses, which keeps the residues finite in both readings so that the two gains
+are on one set. So an absolute AUC here says where a reading stands and the
+drop is not to be re-derived from the pair; the drop is measured directly, on
+the shared mask, and is the quantity the intervals and the tests are of.
+
 ### It does not grow with how much the structure changes
 
 Interface RMSD is the benchmark's own measure of how much each partner moves on

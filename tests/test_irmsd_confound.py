@@ -146,3 +146,66 @@ def test_the_cases_the_two_groupings_place_differently_are_counted():
     assert sum(counts.values()) == 6
     assert set(counts) == {("below 1.5 A", "Medium Difficulty")}
     assert "placed differently                             6" in REPORT
+
+
+def test_the_two_paths_to_one_absolute_area_are_counted_not_asserted():
+    """The denominators of both paths, computed from the committed tables.
+
+    Two committed figures exist for the same absolute area, and they are
+    the same estimator: the point estimate of the cluster mean is the mean
+    of the case means, so the unit is the case in both. What differs is
+    which cases each averages, and these counts are what say so. They are
+    recomputed here rather than read out of the report, so a report that
+    stated them wrongly would fail rather than be confirmed by itself.
+    """
+    gains, aucs = irmsd.tables(ROOT / "analysis/db5/db5_increments.tsv.gz",
+                               ROOT / "analysis/db5/db5_secondary.tsv.gz")
+    d = irmsd.denominators(irmsd.SUBJECT, gains, aucs)
+    bound, free = irmsd.READING
+    assert d["paired"] == 177
+    assert d[bound]["own_cases"] == 178
+    assert d[free]["own_cases"] == 179
+    assert d[bound]["paired_cases"] == d[free]["paired_cases"] == 177
+    assert d[bound]["paired_sides"] == 353
+    assert d[free]["paired_sides"] == 328
+    assert d["only"] == 25
+    c = irmsd.denominators(irmsd.CONTROLS[0], gains, aucs)
+    assert c["paired"] == 180
+    for reading in irmsd.READING:
+        assert c[reading]["own_cases"] == 180
+        assert c[reading]["own_sides"] == c[reading]["paired_sides"] == 359
+
+
+def test_the_report_says_which_of_the_two_is_the_one_to_carry():
+    assert ("These areas are the paired ones, and they are the figures to "
+            "carry wherever an absolute area is set beside a drop." in FLAT)
+    assert "that table stays what the design declares it" in FLAT
+    assert "What neither is: side-matched for the subject." in FLAT
+    assert "the drop is not re-derived from the pair" in FLAT
+
+
+def test_the_other_path_carries_the_same_decision():
+    """Both ends of the split say the same thing, so neither can be met
+    alone and read as the only figure there is."""
+    benchmark = (ROOT / "docs" / "BENCHMARK.md").read_text()
+    flat = " ".join(benchmark.split())
+    assert ("**The paired figure is the one to carry wherever an absolute "
+            "AUC is set beside the drop**" in flat)
+    assert "0.3773 bound against 0.5655 free on that one denominator" in flat
+    script = (ROOT / "analysis" / "db5" / "score.py").read_text()
+    assert "the paired figures" in script
+    assert "irmsd_confound.txt" in script
+
+
+def test_the_unpaired_figures_are_the_committed_ones():
+    """The figures named in the note are the ones the other table prints.
+
+    Read from `db5_tables.txt` rather than restated, so that the note
+    cannot come to describe a row that has changed.
+    """
+    row = [line for line in TABLES.splitlines()
+           if line.strip().startswith("bfactor_z")
+           and line.strip().endswith("178")]
+    assert len(row) == 1
+    field = row[0].split()
+    assert field[1] == "0.3772" and field[2] == "0.5650"
