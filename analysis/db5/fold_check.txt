@@ -1,0 +1,127 @@
+Is the held-out unit of each incremental fit big enough?
+==========================================================
+
+A leave-one-out figure is out of sample only if the unit held out
+takes all of itself with it. If the held-out protein's coordinates
+also sit in the pool the fit is made on, under some other unit, the
+fit has already seen them.
+
+Counted by identifier alone, so it is a floor: a second entry of the
+same protein under another code is not matched, and neither is a
+homologue. This cannot find less leakage than there is.
+
+The antigen fit
+----------------------------------------------------------
+
+Fold key: the accession. The fit for an antigen pools the residues
+of every other antigen, one frame each, and features come from one
+representative entry per antigen - the entry showing the most of the
+antigen, resolution breaking the tie.
+
+  units, one a fold                      389
+  units appearing more than once         0
+  distinct references across the set     389
+
+No accession appears twice, so no antigen is split across the
+fold boundary. One representative entry a unit means there is no
+second entry of the same antigen left in the pool. AT THE UNIT
+THE DESIGN FIXED, THIS PATH IS CLEAN.
+
+Two weaker forms are reported because they are real and small.
+
+  one entry carrying two accessions      5
+  one chain carrying two accessions      1
+
+  6ibl chain A: P07700, P0AA25
+
+For that pair the two units are read off the SAME coordinates.
+Hold one out and the other is still in the pool, carrying
+identical feature values on identical residues, with labels of
+its own. It is one pair in the set and it is named, not dropped.
+The entries sharing a crystal on different chains are weaker
+still: one crystal, but two separate sets of coordinates.
+
+The benchmark fit
+----------------------------------------------------------
+
+Fold key: the case. Both sides of a case are held out together,
+because the two sides share a bound complex and a label set.
+
+  cases, one a fold                      190
+  sides                                  380
+  chains recurring in more than one case 19
+  cases touched by a recurring chain     27
+  cases sharing no chain with another    163
+
+THIS IS LEAKAGE, AND IT IS NOT MARGINAL. The fold holds out a
+case. Proteins outlive the case: the same chain of the same
+entry is a member of several cases, so holding out one of them
+leaves that chain's coordinates and feature values in the pool
+through the others.
+
+Every chain that recurs, with the cases it belongs to:
+
+  unbound  1ijjB  in 4 cases: 1ATN_A:D, 1H1V_A:G, 1KXP_A:D, 2BTF_A:P
+  bound    3p57P  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+  unbound  1qg4A  in 3 cases: 1A2K_C:AB, 1I2M_A:B, 1IBR_A:B
+  unbound  1yj1A  in 3 cases: 1S1Q_A:B, 1XD3_A:B, 2OOB_A:B
+  unbound  3io2A  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+  unbound  3kovA  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+  unbound  3kovB  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+  bound    1oyvI  in 2 cases: 1OYV_A:I, 1OYV_B:I
+  bound    3aadA  in 2 cases: 3AAD_A:B, 3AAD_A:D
+  unbound  1c3dA  in 2 cases: 3D5S_A:C, 4M76_A:B
+  unbound  1eqfA  in 2 cases: 3AAD_A:B, 3AAD_A:D
+  unbound  1fc1A  in 2 cases: 1FC2_C:D, 1FCC_AB:C
+  unbound  1fc1B  in 2 cases: 1FC2_C:D, 1FCC_AB:C
+  unbound  1ijjA  in 2 cases: 3DAW_A:B, 4H03_A:B
+  unbound  1pjuA  in 2 cases: 1OYV_A:I, 1OYV_B:I
+  unbound  1scdA  in 2 cases: 1OYV_A:I, 1OYV_B:I
+  unbound  1teyA  in 2 cases: 3AAD_A:B, 3AAD_A:D
+  unbound  2cgaB  in 2 cases: 1ACB_E:I, 1CGI_E:I
+  unbound  3myiA  in 2 cases: 1RKE_A:B, 3H2V_A:E
+
+Cases linked into one group by a shared chain. A group larger
+than one is a group the fold had no business splitting:
+
+  4: 1ATN_A:D, 1H1V_A:G, 1KXP_A:D, 2BTF_A:P
+  3: 1A2K_C:AB, 1I2M_A:B, 1IBR_A:B
+  3: 1S1Q_A:B, 1XD3_A:B, 2OOB_A:B
+  3: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+  2: 1ACB_E:I, 1CGI_E:I
+  2: 1FC2_C:D, 1FCC_AB:C
+  2: 1OYV_A:I, 1OYV_B:I
+  2: 1RKE_A:B, 3H2V_A:E
+  2: 3AAD_A:B, 3AAD_A:D
+  2: 3D5S_A:C, 4M76_A:B
+  2: 3DAW_A:B, 4H03_A:B
+
+The benchmark's own redundancy flag marks 6 sides. It is a different notion and
+does not capture this: a flag for family-level redundancy is not
+a record of which chains are literally the same file.
+
+WHAT THIS IS AND IS NOT. The code does what the design
+pre-registered: it says the scored case is held out, and the
+scored case is held out. So this is not a departure from the
+design - it is the design's unit being smaller than the thing it
+needed to be. Enlarging the unit now, with the figures already
+computed, would be a change made after seeing results, which
+this work does not do on its own initiative.
+
+What bears on how much it matters, stated without being used as
+an excuse: the fitted object is a logistic over two or three
+columns pooled across every other case, so its capacity to carry
+one protein's identity is small, and the recurring chains enter
+that pool with labels from a different partner. That makes the
+leakage mild in kind. It does not make the figure out of sample,
+and the size of the effect has not been measured here.
+
+What this check does not cover
+----------------------------------------------------------
+
+Sequence similarity. Two different entries of one protein, and any
+pair of homologues, are invisible to identifier matching. No
+identity threshold was applied, because choosing one now, with the
+figures in hand, would be a new free parameter. The consequence is
+that every count above is a lower bound.
+
