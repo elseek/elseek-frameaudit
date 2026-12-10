@@ -1,0 +1,390 @@
+accession	status	entry_id	version	chain	uniprot_start	residues	mean_plddt	very_high	confident	low	very_low	tool	provider	cif_bytes	reason
+Q2N0S6	no_metadata														no predicted model for Q2N0S6 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q2N0S6)
+P0A334	obtained	AF-P0A334-F1	6	A	1	160	89.62	0.781	0.125	0.075	0.019	AlphaFold Monomer v2.0 pipeline	GDM	155719	
+Q91MA7	no_metadata														no predicted model for Q91MA7 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q91MA7)
+Q9IH63	obtained	AF-0000000365766632	1	A	1	546	76.09	0.260	0.470	0.140	0.130	ColabFold v1.5.2	VR3D	904116	
+P0DTC2	obtained	AF-0000000365840314	1	A	1	1273	67.14	0.070	0.490	0.200	0.240	ColabFold v1.5.2	VR3D	2149727	
+P02879	obtained	AF-P02879-F1	6	A	1	576	90.12	0.852	0.050	0.007	0.090	AlphaFold Monomer v2.0 pipeline	GDM	532552	
+K4LM89	no_metadata														no predicted model for K4LM89 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/K4LM89)
+P15692	obtained	AF-P15692-F1	6	A	1	395	63.91	0.281	0.142	0.137	0.441	AlphaFold Monomer v2.0 pipeline	GDM	360786	
+P68874	no_metadata														no predicted model for P68874 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P68874)
+P01375	obtained	AF-P01375-F1	6	A	1	233	84.56	0.631	0.120	0.180	0.069	AlphaFold Monomer v2.0 pipeline	GDM	221346	
+Q15661	obtained	AF-Q15661-F1	6	A	1	275	91.31	0.851	0.033	0.062	0.055	AlphaFold Monomer v2.0 pipeline	GDM	261682	
+K9N5Q8	no_metadata														no predicted model for K9N5Q8 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/K9N5Q8)
+Q9KR64	obtained	AF-Q9KR64-F1	6	A	1	321	94.44	0.888	0.047	0.053	0.012	AlphaFold Monomer v2.0 pipeline	GDM	302418	
+Q0ED31	no_metadata														no predicted model for Q0ED31 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q0ED31)
+O52269	obtained	AF-O52269-F1	6	A	1	741	87.25	0.609	0.271	0.088	0.032	AlphaFold Monomer v2.0 pipeline	GDM	659333	
+P03088	obtained	AF-0000000365832078	1	A	1	362	85.12	0.580	0.270	0.080	0.070	ColabFold v1.5.2	VR3D	602850	
+P37019	obtained	AF-P37019-F1	6	A	1	473	95.62	0.918	0.057	0.017	0.008	AlphaFold Monomer v2.0 pipeline	GDM	418303	
+P0C7B7	obtained	AF-P0C7B7-F1	6	A	1	321	90.25	0.760	0.178	0.034	0.028	AlphaFold Monomer v2.0 pipeline	GDM	309919	
+Q12154	obtained	AF-Q12154-F1	6	A	1	354	83.00	0.480	0.339	0.153	0.028	AlphaFold Monomer v2.0 pipeline	GDM	329054	
+Q15116	obtained	AF-Q15116-F1	6	A	1	288	74.12	0.358	0.212	0.267	0.163	AlphaFold Monomer v2.0 pipeline	GDM	271055	
+P0DTC9	obtained	AF-0000000365840321	1	A	1	419	67.37	0.340	0.240	0.070	0.350	ColabFold v1.5.2	VR3D	681645	
+P03089	obtained	AF-0000000365761011	1	A	1	354	87.24	0.600	0.280	0.070	0.040	ColabFold v1.5.2	VR3D	594199	
+P42212	obtained	AF-P42212-F1	6	A	1	238	96.62	0.933	0.055	0.013	0.000	AlphaFold Monomer v2.0 pipeline	GDM	230531	
+Q786F3	obtained	AF-0000000365829753	1	A	1	550	77.48	0.320	0.420	0.140	0.120	ColabFold v1.5.2	VR3D	897208	
+Q83884	obtained	AF-0000000365761430	1	A	1	530	83.48	0.550	0.280	0.090	0.080	ColabFold v1.5.2	VR3D	847451	
+A0A0M3KKW9	no_metadata														no predicted model for A0A0M3KKW9 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A0M3KKW9)
+Q5F4T5	no_metadata														no predicted model for Q5F4T5 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q5F4T5)
+P19909	obtained	AF-P19909-F1	6	A	1	593	72.81	0.381	0.260	0.106	0.253	AlphaFold Monomer v2.0 pipeline	GDM	525437	
+P61812	obtained	AF-P61812-F1	6	A	1	414	80.12	0.384	0.382	0.184	0.051	AlphaFold Monomer v2.0 pipeline	GDM	396275	
+P59594	no_metadata														no predicted model for P59594 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P59594)
+P0AEX9	obtained	AF-P0AEX9-F1	6	A	1	396	94.25	0.917	0.015	0.008	0.061	AlphaFold Monomer v2.0 pipeline	GDM	365462	
+Q9Y5Z0	obtained	AF-Q9Y5Z0-F1	6	A	1	518	82.69	0.678	0.091	0.042	0.189	AlphaFold Monomer v2.0 pipeline	GDM	467802	
+Q9UNQ0	obtained	AF-Q9UNQ0-F1	6	A	1	655	85.25	0.646	0.211	0.047	0.096	AlphaFold Monomer v2.0 pipeline	GDM	594564	
+Q8JQF8	no_metadata														no predicted model for Q8JQF8 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q8JQF8)
+P61823	obtained	AF-P61823-F1	6	A	1	150	94.06	0.820	0.120	0.060	0.000	AlphaFold Monomer v2.0 pipeline	GDM	145832	
+Q495A1	obtained	AF-Q495A1-F1	6	A	1	244	74.62	0.492	0.086	0.205	0.217	AlphaFold Monomer v2.0 pipeline	GDM	224860	
+P00441	obtained	AF-P00441-F1	6	A	1	154	97.94	0.981	0.019	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	144236	
+P35961	no_metadata														no predicted model for P35961 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P35961)
+P16410	obtained	AF-P16410-F1	6	A	1	223	80.12	0.493	0.188	0.229	0.090	AlphaFold Monomer v2.0 pipeline	GDM	213193	
+P16154	no_metadata														no predicted model for P16154 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P16154)
+O94762	obtained	AF-O94762-F1	6	A	1	991	70.06	0.385	0.219	0.052	0.343	AlphaFold Monomer v2.0 pipeline	GDM	884091	
+Q16552	obtained	AF-Q16552-F1	6	A	1	155	84.31	0.490	0.303	0.194	0.013	AlphaFold Monomer v2.0 pipeline	GDM	154707	
+P01854	obtained	AF-P01854-F1	6	A	1	546	76.56	0.321	0.436	0.082	0.161	AlphaFold Monomer v2.0 pipeline	GDM	492952	
+P01552	obtained	AF-P01552-F1	6	A	1	266	91.50	0.812	0.083	0.056	0.049	AlphaFold Monomer v2.0 pipeline	GDM	266446	
+P60033	obtained	AF-P60033-F1	6	A	1	236	87.38	0.623	0.280	0.034	0.064	AlphaFold Monomer v2.0 pipeline	GDM	220371	
+Q9Y2K2	obtained	AF-Q9Y2K2-F1	6	A	1	1321	50.66	0.206	0.050	0.079	0.665	AlphaFold Monomer v2.0 pipeline	GDM	1213525	
+P60844	obtained	AF-P60844-F1	6	A	1	231	98.31	0.987	0.013	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	207194	
+P0CG48	obtained	AF-P0CG48-F1	6	A	1	685	88.62	0.571	0.384	0.041	0.004	AlphaFold Monomer v2.0 pipeline	GDM	636703	
+P03135	obtained	AF-0000000365761740	1	A	1	735	80.55	0.570	0.250	0.010	0.170	ColabFold v1.5.2	VR3D	1206388	
+A5K736	no_metadata														no predicted model for A5K736 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A5K736)
+Q9NZQ7	obtained	AF-Q9NZQ7-F1	6	A	1	290	88.25	0.710	0.134	0.138	0.017	AlphaFold Monomer v2.0 pipeline	GDM	280737	
+P02768	obtained	AF-P02768-F1	6	A	1	609	92.69	0.880	0.077	0.002	0.041	AlphaFold Monomer v2.0 pipeline	GDM	565369	
+A0A0M3KL26	obtained	AF-A0A0M3KL26-F1	6	A	1	301	97.12	0.970	0.003	0.007	0.020	AlphaFold Monomer v2.0 pipeline	GDM	300247	
+Q08722	obtained	AF-Q08722-F1	6	A	1	323	86.31	0.663	0.183	0.090	0.065	AlphaFold Monomer v2.0 pipeline	GDM	296718	
+P60568	obtained	AF-P60568-F1	6	A	1	153	84.12	0.582	0.183	0.190	0.046	AlphaFold Monomer v2.0 pipeline	GDM	154402	
+Q9WXS1	obtained	AF-Q9WXS1-F1	6	A	1	205	97.75	0.985	0.010	0.005	0.000	AlphaFold Monomer v2.0 pipeline	GDM	193441	
+P03437	no_metadata														no predicted model for P03437 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P03437)
+P26332	obtained	AF-P26332-F1	6	A	1	476	86.69	0.733	0.099	0.036	0.132	AlphaFold Monomer v2.0 pipeline	GDM	424194	
+P05121	obtained	AF-P05121-F1	6	A	1	402	88.88	0.803	0.087	0.025	0.085	AlphaFold Monomer v2.0 pipeline	GDM	375945	
+P08669	obtained	AF-0000000365760197	1	A	1	491	62.78	0.000	0.360	0.410	0.230	ColabFold v1.5.2	VR3D	820116	
+P07700	obtained	AF-P07700-F1	6	A	1	483	73.94	0.489	0.122	0.118	0.271	AlphaFold Monomer v2.0 pipeline	GDM	444412	
+P16330	obtained	AF-P16330-F1	6	A	1	420	86.75	0.740	0.124	0.043	0.093	AlphaFold Monomer v2.0 pipeline	GDM	393327	
+P14740	obtained	AF-P14740-F1	6	A	1	767	95.25	0.901	0.074	0.017	0.008	AlphaFold Monomer v2.0 pipeline	GDM	725039	
+Q7LC44	obtained	AF-Q7LC44-F1	6	A	1	396	65.06	0.091	0.465	0.111	0.333	AlphaFold Monomer v2.0 pipeline	GDM	375529	
+Q9JXV4	obtained	AF-Q9JXV4-F1	6	A	1	274	89.56	0.818	0.066	0.011	0.106	AlphaFold Monomer v2.0 pipeline	GDM	248700	
+P01137	obtained	AF-P01137-F1	6	A	1	390	79.56	0.403	0.323	0.208	0.067	AlphaFold Monomer v2.0 pipeline	GDM	372931	
+Q05315	obtained	AF-Q05315-F1	6	A	1	142	97.06	0.965	0.014	0.021	0.000	AlphaFold Monomer v2.0 pipeline	GDM	146485	
+P32447	obtained	AF-P32447-F1	6	A	1	279	72.19	0.538	0.014	0.068	0.380	AlphaFold Monomer v2.0 pipeline	GDM	267204	
+P29965	obtained	AF-P29965-F1	6	A	1	261	82.62	0.571	0.203	0.138	0.088	AlphaFold Monomer v2.0 pipeline	GDM	248657	
+Q6MZV7	obtained	AF-Q6MZV7-F1	6	A	1	473	87.25	0.628	0.249	0.076	0.047	AlphaFold Monomer v2.0 pipeline	GDM	435114	
+P0CL66	obtained	AF-P0CL66-F1	6	A	1	273	92.69	0.901	0.022	0.011	0.066	AlphaFold Monomer v2.0 pipeline	GDM	250719	
+Q8WNN6	no_metadata														no predicted model for Q8WNN6 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q8WNN6)
+Q9G096	obtained	AF-0000000365962224	1	A	1	163	95.78	0.930	0.070	0.000	0.000	AlphaFold2 Monomer v2.3 pipeline	VADB	236731	
+P01563	obtained	AF-P01563-F1	6	A	1	188	85.06	0.564	0.245	0.160	0.032	AlphaFold Monomer v2.0 pipeline	GDM	185781	
+C3W5S1	no_metadata														no predicted model for C3W5S1 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/C3W5S1)
+Q47644	obtained	AF-Q47644-F1	6	A	1	87	89.38	0.782	0.023	0.161	0.034	AlphaFold Monomer v2.0 pipeline	GDM	88284	
+P10844	obtained	AF-P10844-F1	6	A	1	1291	87.50	0.522	0.413	0.057	0.008	AlphaFold Monomer v2.0 pipeline	GDM	1278922	
+P01391	obtained	AF-P01391-F1	6	A	1	71	85.38	0.324	0.606	0.042	0.028	AlphaFold Monomer v2.0 pipeline	GDM	73933	
+Q04609	obtained	AF-Q04609-F1	6	A	1	750	93.81	0.892	0.055	0.015	0.039	AlphaFold Monomer v2.0 pipeline	GDM	695908	
+P00690	obtained	AF-P00690-F1	6	A	1	511	96.56	0.961	0.010	0.004	0.025	AlphaFold Monomer v2.0 pipeline	GDM	477035	
+P0ABQ4	obtained	AF-P0ABQ4-F1	6	A	1	159	96.44	0.918	0.082	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	159766	
+P04925	obtained	AF-P04925-F1	6	A	1	254	64.62	0.146	0.358	0.091	0.406	AlphaFold Monomer v2.0 pipeline	GDM	238550	
+P25942	obtained	AF-P25942-F1	6	A	1	277	81.19	0.596	0.094	0.181	0.130	AlphaFold Monomer v2.0 pipeline	GDM	259736	
+Q89292	no_metadata														no predicted model for Q89292 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q89292)
+A0A8E4ZAK5	no_metadata														no predicted model for A0A8E4ZAK5 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A8E4ZAK5)
+P17870	obtained	AF-P17870-F1	6	A	1	418	82.56	0.577	0.230	0.081	0.112	AlphaFold Monomer v2.0 pipeline	GDM	393112	
+P26447	obtained	AF-P26447-F1	6	A	1	101	86.44	0.644	0.188	0.119	0.050	AlphaFold Monomer v2.0 pipeline	GDM	106613	
+P29460	obtained	AF-P29460-F1	6	A	1	328	91.12	0.814	0.104	0.024	0.058	AlphaFold Monomer v2.0 pipeline	GDM	313176	
+O15151	obtained	AF-O15151-F1	6	A	1	490	60.09	0.269	0.076	0.116	0.539	AlphaFold Monomer v2.0 pipeline	GDM	450178	
+P11215	obtained	AF-P11215-F1	6	A	1	1152	86.25	0.510	0.399	0.056	0.035	AlphaFold Monomer v2.0 pipeline	GDM	1074095	
+Q1M1K6	no_metadata														no predicted model for Q1M1K6 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q1M1K6)
+P09758	obtained	AF-P09758-F1	6	A	1	323	82.69	0.594	0.155	0.164	0.087	AlphaFold Monomer v2.0 pipeline	GDM	300289	
+P04275	obtained	AF-P04275-2-F1	6	A	1	351	75.50	0.427	0.305	0.043	0.225	AlphaFold Monomer v2.0 pipeline	GDM	329536	
+P04141	obtained	AF-P04141-F1	6	A	1	144	87.75	0.757	0.028	0.194	0.021	AlphaFold Monomer v2.0 pipeline	GDM	144143	
+Q8BND5	obtained	AF-Q8BND5-F1	6	A	1	748	78.69	0.654	0.047	0.023	0.277	AlphaFold Monomer v2.0 pipeline	GDM	679769	
+P28907	obtained	AF-P28907-F1	6	A	1	300	90.88	0.760	0.137	0.077	0.027	AlphaFold Monomer v2.0 pipeline	GDM	289000	
+Q07820	obtained	AF-Q07820-F1	6	A	1	350	63.62	0.286	0.143	0.103	0.469	AlphaFold Monomer v2.0 pipeline	GDM	313217	
+A0A7G4RNN0	no_metadata														no predicted model for A0A7G4RNN0 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A7G4RNN0)
+P18013	obtained	AF-P18013-F1	6	A	1	332	85.62	0.747	0.111	0.027	0.114	AlphaFold Monomer v2.0 pipeline	GDM	306202	
+O66465	obtained	AF-O66465-F1	6	A	1	359	92.81	0.819	0.134	0.047	0.000	AlphaFold Monomer v2.0 pipeline	GDM	339392	
+Q07337	obtained	AF-Q07337-F1	6	A	1	210	88.00	0.743	0.086	0.076	0.095	AlphaFold Monomer v2.0 pipeline	GDM	192656	
+P06213	obtained	AF-P06213-F1	6	A	1	1382	77.62	0.441	0.300	0.095	0.164	AlphaFold Monomer v2.0 pipeline	GDM	1321949	
+A0A8K1VZ50	no_metadata														no predicted model for A0A8K1VZ50 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A8K1VZ50)
+P15494	obtained	AF-P15494-F1	6	A	1	160	96.12	0.950	0.050	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	156167	
+Q08188	obtained	AF-Q08188-F1	6	A	1	693	95.88	0.942	0.033	0.006	0.019	AlphaFold Monomer v2.0 pipeline	GDM	631860	
+P04439	obtained	AF-P04439-F1	6	A	1	365	87.12	0.748	0.077	0.044	0.132	AlphaFold Monomer v2.0 pipeline	GDM	341993	
+Q8NBP7	obtained	AF-Q8NBP7-F1	6	A	1	692	85.19	0.669	0.147	0.048	0.136	AlphaFold Monomer v2.0 pipeline	GDM	612206	
+P05231	obtained	AF-P05231-F1	6	A	1	212	85.31	0.651	0.132	0.179	0.038	AlphaFold Monomer v2.0 pipeline	GDM	203284	
+P19235	obtained	AF-P19235-F1	6	A	1	508	66.94	0.343	0.142	0.106	0.409	AlphaFold Monomer v2.0 pipeline	GDM	457926	
+P02920	obtained	AF-P02920-F1	6	A	1	417	82.38	0.216	0.671	0.065	0.048	AlphaFold Monomer v2.0 pipeline	GDM	387278	
+P18177	obtained	AF-P18177-F1	6	A	1	2366	82.69	0.239	0.653	0.081	0.027	AlphaFold Monomer v2.0 pipeline	GDM	2315675	
+P21926	obtained	AF-P21926-F1	6	A	1	228	88.56	0.618	0.303	0.079	0.000	AlphaFold Monomer v2.0 pipeline	GDM	217175	
+Q13507	obtained	AF-Q13507-F1	6	A	1	921	78.31	0.402	0.374	0.052	0.173	AlphaFold Monomer v2.0 pipeline	GDM	857029	
+Q8AZ87	no_metadata														no predicted model for Q8AZ87 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q8AZ87)
+P21589	obtained	AF-P21589-F1	6	A	1	574	91.88	0.857	0.052	0.017	0.073	AlphaFold Monomer v2.0 pipeline	GDM	526490	
+P03472	no_metadata														no predicted model for P03472 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P03472)
+P13726	obtained	AF-P13726-F1	6	A	1	295	84.81	0.681	0.112	0.071	0.136	AlphaFold Monomer v2.0 pipeline	GDM	280883	
+P01024	obtained	AF-P01024-F1	6	A	1	1663	79.75	0.231	0.576	0.144	0.049	AlphaFold Monomer v2.0 pipeline	GDM	1580765	
+P03366	no_metadata														no predicted model for P03366 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P03366)
+O67776	obtained	AF-O67776-F1	6	A	1	429	93.06	0.828	0.166	0.007	0.000	AlphaFold Monomer v2.0 pipeline	GDM	400036	
+P49407	obtained	AF-P49407-F1	6	A	1	418	82.19	0.548	0.258	0.079	0.115	AlphaFold Monomer v2.0 pipeline	GDM	392554	
+P01584	obtained	AF-P01584-F1	6	A	1	269	76.25	0.483	0.082	0.260	0.175	AlphaFold Monomer v2.0 pipeline	GDM	260637	
+P00746	obtained	AF-P00746-F1	6	A	1	253	91.00	0.791	0.099	0.063	0.047	AlphaFold Monomer v2.0 pipeline	GDM	233222	
+Q9WZ31	obtained	AF-Q9WZ31-F1	6	A	1	351	92.06	0.795	0.171	0.026	0.009	AlphaFold Monomer v2.0 pipeline	GDM	345280	
+P01127	obtained	AF-P01127-F1	6	A	1	241	73.12	0.340	0.220	0.257	0.183	AlphaFold Monomer v2.0 pipeline	GDM	230974	
+P00749	obtained	AF-P00749-F1	6	A	1	431	82.12	0.543	0.258	0.084	0.116	AlphaFold Monomer v2.0 pipeline	GDM	403974	
+D3VV84	no_metadata														no predicted model for D3VV84 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/D3VV84)
+P00720	no_metadata														no predicted model for P00720 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P00720)
+O14793	obtained	AF-O14793-F1	6	A	1	375	78.75	0.363	0.397	0.109	0.131	AlphaFold Monomer v2.0 pipeline	GDM	355885	
+P22223	obtained	AF-P22223-F1	6	A	1	829	76.75	0.457	0.247	0.076	0.220	AlphaFold Monomer v2.0 pipeline	GDM	757148	
+P37028	obtained	AF-P37028-F1	6	A	1	266	93.56	0.880	0.041	0.079	0.000	AlphaFold Monomer v2.0 pipeline	GDM	252440	
+Q8IFM8	obtained	AF-Q8IFM8-F1	6	A	1	362	90.25	0.771	0.130	0.075	0.025	AlphaFold Monomer v2.0 pipeline	GDM	357294	
+O89343	obtained	AF-0000000365763124	1	A	1	604	71.95	0.270	0.350	0.150	0.230	ColabFold v1.5.2	VR3D	1000670	
+P60752	obtained	AF-P60752-F1	6	A	1	582	89.50	0.658	0.314	0.014	0.014	AlphaFold Monomer v2.0 pipeline	GDM	528844	
+Q9IGQ6	no_metadata														no predicted model for Q9IGQ6 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q9IGQ6)
+P08637	obtained	AF-P08637-F1	6	A	1	254	85.69	0.661	0.118	0.146	0.075	AlphaFold Monomer v2.0 pipeline	GDM	248663	
+P54355	obtained	AF-P54355-F1	6	A	1	405	87.38	0.790	0.062	0.022	0.126	AlphaFold Monomer v2.0 pipeline	GDM	378745	
+Q8IFM5	obtained	AF-Q8IFM5-F1	6	A	1	526	70.00	0.452	0.133	0.078	0.337	AlphaFold Monomer v2.0 pipeline	GDM	513797	
+P57764	obtained	AF-P57764-F1	6	A	1	484	77.88	0.320	0.426	0.136	0.118	AlphaFold Monomer v2.0 pipeline	GDM	438660	
+P57789	obtained	AF-P57789-F1	6	A	1	538	68.88	0.292	0.277	0.089	0.342	AlphaFold Monomer v2.0 pipeline	GDM	495681	
+P26718	obtained	AF-P26718-F1	6	A	1	216	79.19	0.611	0.083	0.083	0.222	AlphaFold Monomer v2.0 pipeline	GDM	215635	
+A0A3G1TVH2	no_metadata														no predicted model for A0A3G1TVH2 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A3G1TVH2)
+A0A1J0CXU0	no_metadata														no predicted model for A0A1J0CXU0 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A1J0CXU0)
+G0UYF4	obtained	AF-G0UYF4-F1	6	A	1	499	97.06	0.956	0.044	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	452474	
+B7UCZ5	obtained	AF-0000000010113121	1	A	1	511	72.44	0.153	0.517	0.159	0.027	ColabFold/AlphaFold2 Monomer v1.5.5 Pipeline	ATBC	501499	
+P00703	obtained	AF-P00703-F1	6	A	1	147	93.75	0.878	0.014	0.102	0.007	AlphaFold Monomer v2.0 pipeline	GDM	144285	
+P13738	obtained	AF-P13738-F1	6	A	1	388	89.31	0.642	0.309	0.046	0.003	AlphaFold Monomer v2.0 pipeline	GDM	347589	
+P03452	obtained	AF-0000000211971555	1	A	1	565	77.75	0.400	0.310	0.180	0.110	ColabFold v1.6.2 / AlphaFold-PTM	NVDA	378364	
+Q04756	obtained	AF-Q04756-F1	6	A	1	655	75.31	0.368	0.322	0.104	0.206	AlphaFold Monomer v2.0 pipeline	GDM	585753	
+P00451	obtained	AF-P00451-F1	6	A	1	2351	60.75	0.306	0.197	0.037	0.460	AlphaFold Monomer v2.0 pipeline	GDM	2237369	
+Q15465	obtained	AF-Q15465-F1	6	A	1	462	78.38	0.472	0.268	0.095	0.165	AlphaFold Monomer v2.0 pipeline	GDM	415234	
+P29317	obtained	AF-P29317-F1	6	A	1	976	82.25	0.467	0.365	0.077	0.091	AlphaFold Monomer v2.0 pipeline	GDM	885608	
+O14976	obtained	AF-O14976-F1	6	A	1	1311	65.75	0.344	0.206	0.037	0.413	AlphaFold Monomer v2.0 pipeline	GDM	1210019	
+P01138	obtained	AF-P01138-F1	6	A	1	241	73.25	0.369	0.216	0.207	0.207	AlphaFold Monomer v2.0 pipeline	GDM	230805	
+P00808	obtained	AF-P00808-F1	6	A	1	307	90.44	0.831	0.016	0.065	0.088	AlphaFold Monomer v2.0 pipeline	GDM	287284	
+P01009	obtained	AF-P01009-F1	6	A	1	418	88.62	0.778	0.096	0.024	0.103	AlphaFold Monomer v2.0 pipeline	GDM	388927	
+P09793	obtained	AF-P09793-F1	6	A	1	223	81.81	0.502	0.229	0.229	0.040	AlphaFold Monomer v2.0 pipeline	GDM	216530	
+Q969H8	obtained	AF-Q969H8-F1	6	A	1	173	87.81	0.734	0.064	0.168	0.035	AlphaFold Monomer v2.0 pipeline	GDM	166653	
+P20062	obtained	AF-P20062-F1	6	A	1	427	91.50	0.836	0.063	0.052	0.049	AlphaFold Monomer v2.0 pipeline	GDM	395337	
+P0DJM0	obtained	AF-P0DJM0-F1	6	A	1	800	87.19	0.799	0.043	0.010	0.149	AlphaFold Monomer v2.0 pipeline	GDM	719334	
+P61626	obtained	AF-P61626-F1	6	A	1	148	94.06	0.878	0.020	0.088	0.014	AlphaFold Monomer v2.0 pipeline	GDM	147439	
+P0AA25	obtained	AF-P0AA25-F1	6	A	1	109	95.12	0.945	0.037	0.009	0.009	AlphaFold Monomer v2.0 pipeline	GDM	108999	
+P04156	obtained	AF-P04156-F1	6	A	1	253	64.19	0.087	0.411	0.115	0.387	AlphaFold Monomer v2.0 pipeline	GDM	235449	
+Q9AES2	obtained	AF-Q9AES2-F1	6	A	1	1234	80.12	0.393	0.395	0.116	0.096	AlphaFold Monomer v2.0 pipeline	GDM	1169469	
+Q9Y5Y6	obtained	AF-Q9Y5Y6-F1	6	A	1	855	80.88	0.339	0.473	0.117	0.071	AlphaFold Monomer v2.0 pipeline	GDM	777555	
+P20701	obtained	AF-P20701-F1	6	A	1	1170	82.62	0.423	0.412	0.085	0.079	AlphaFold Monomer v2.0 pipeline	GDM	1087246	
+Q6ZMJ4	obtained	AF-Q6ZMJ4-F1	6	A	1	242	79.69	0.636	0.045	0.095	0.223	AlphaFold Monomer v2.0 pipeline	GDM	234441	
+Q13421	obtained	AF-Q13421-F1	6	A	1	630	78.62	0.394	0.395	0.046	0.165	AlphaFold Monomer v2.0 pipeline	GDM	567801	
+P01031	obtained	AF-P01031-F1	6	A	1	1676	81.56	0.255	0.599	0.109	0.038	AlphaFold Monomer v2.0 pipeline	GDM	1606525	
+Q13477	obtained	AF-Q13477-F1	6	A	1	382	74.62	0.435	0.157	0.168	0.241	AlphaFold Monomer v2.0 pipeline	GDM	337259	
+Q9UM47	obtained	AF-Q9UM47-F1	6	A	1	2321	61.44	0.065	0.333	0.352	0.250	AlphaFold Monomer v2.0 pipeline	GDM	2067712	
+Q9BJF5	obtained	AF-Q9BJF5-F1	6	A	1	507	87.44	0.649	0.249	0.041	0.061	AlphaFold Monomer v2.0 pipeline	GDM	472642	
+O43602	obtained	AF-O43602-F1	6	A	1	365	66.50	0.101	0.359	0.252	0.288	AlphaFold Monomer v2.0 pipeline	GDM	338599	
+P06869	obtained	AF-P06869-F1	6	A	1	433	81.00	0.446	0.339	0.104	0.111	AlphaFold Monomer v2.0 pipeline	GDM	403403	
+Q92583	obtained	AF-Q92583-F1	6	A	1	94	89.31	0.660	0.213	0.128	0.000	AlphaFold Monomer v2.0 pipeline	GDM	95016	
+P16871	obtained	AF-P16871-F1	6	A	1	459	67.44	0.403	0.076	0.133	0.388	AlphaFold Monomer v2.0 pipeline	GDM	430160	
+Q96PD4	obtained	AF-Q96PD4-F1	6	A	1	163	87.62	0.669	0.153	0.153	0.025	AlphaFold Monomer v2.0 pipeline	GDM	158984	
+R4I4P2	no_metadata														no predicted model for R4I4P2 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/R4I4P2)
+P06730	obtained	AF-P06730-F1	6	A	1	217	90.94	0.816	0.051	0.088	0.046	AlphaFold Monomer v2.0 pipeline	GDM	217714	
+Q8TDQ0	obtained	AF-Q8TDQ0-F1	6	A	1	301	71.75	0.282	0.272	0.249	0.196	AlphaFold Monomer v2.0 pipeline	GDM	281310	
+P0DTC5	obtained	AF-0000000365840317	1	A	1	222	80.36	0.280	0.560	0.060	0.100	ColabFold v1.5.2	VR3D	387691	
+Q16658	obtained	AF-Q16658-F1	6	A	1	493	94.19	0.917	0.055	0.018	0.010	AlphaFold Monomer v2.0 pipeline	GDM	456964	
+P01426	obtained	AF-P01426-F1	6	A	1	61	97.31	1.000	0.000	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	65924	
+Q96Q83	obtained	AF-Q96Q83-F1	6	A	1	286	82.06	0.612	0.140	0.073	0.175	AlphaFold Monomer v2.0 pipeline	GDM	281855	
+P03205	obtained	AF-0000000365833926	1	A	1	223	78.95	0.480	0.200	0.170	0.140	ColabFold v1.5.2	VR3D	382919	
+P41594	obtained	AF-P41594-F1	6	A	1	1212	71.06	0.450	0.182	0.038	0.330	AlphaFold Monomer v2.0 pipeline	GDM	1115744	
+P48643	obtained	AF-P48643-F1	6	A	1	541	89.38	0.638	0.327	0.028	0.007	AlphaFold Monomer v2.0 pipeline	GDM	490519	
+P23975	obtained	AF-P23975-F1	6	A	1	617	87.25	0.723	0.151	0.042	0.084	AlphaFold Monomer v2.0 pipeline	GDM	573880	
+Q44977	obtained	AF-Q44977-F1	6	A	1	211	86.94	0.697	0.137	0.066	0.100	AlphaFold Monomer v2.0 pipeline	GDM	191647	
+Q7A4G9	obtained	AF-Q7A4G9-F1	6	A	1	120	93.00	0.850	0.092	0.033	0.025	AlphaFold Monomer v2.0 pipeline	GDM	121139	
+C7FH46	no_metadata														no predicted model for C7FH46 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/C7FH46)
+P05113	obtained	AF-P05113-F1	6	A	1	134	86.69	0.746	0.060	0.112	0.082	AlphaFold Monomer v2.0 pipeline	GDM	136041	
+Q16595	obtained	AF-Q16595-F1	6	A	1	210	75.50	0.519	0.052	0.248	0.181	AlphaFold Monomer v2.0 pipeline	GDM	200506	
+A0A4D6I9J0	no_metadata														no predicted model for A0A4D6I9J0 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A4D6I9J0)
+P18614	obtained	AF-P18614-F1	6	A	1	1180	84.44	0.467	0.400	0.084	0.049	AlphaFold Monomer v2.0 pipeline	GDM	1112306	
+Q86UD5	obtained	AF-Q86UD5-F1	6	A	1	537	78.62	0.408	0.389	0.048	0.155	AlphaFold Monomer v2.0 pipeline	GDM	474696	
+Q9NDH8	obtained	AF-Q9NDH8-F1	6	A	1	429	98.19	0.981	0.016	0.002	0.000	AlphaFold Monomer v2.0 pipeline	GDM	388794	
+P05803	no_metadata														no predicted model for P05803 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P05803)
+P23907	obtained	AF-P23907-F1	6	A	1	256	64.50	0.129	0.375	0.102	0.395	AlphaFold Monomer v2.0 pipeline	GDM	237992	
+Q03405	obtained	AF-Q03405-F1	6	A	1	335	81.44	0.612	0.146	0.060	0.182	AlphaFold Monomer v2.0 pipeline	GDM	308167	
+P54958	obtained	AF-P54958-F1	6	A	1	352	94.19	0.909	0.023	0.006	0.062	AlphaFold Monomer v2.0 pipeline	GDM	326046	
+A0A1B3TN99	no_metadata														no predicted model for A0A1B3TN99 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A1B3TN99)
+Q9BYX4	obtained	AF-Q9BYX4-F1	6	A	1	1025	79.44	0.436	0.376	0.054	0.135	AlphaFold Monomer v2.0 pipeline	GDM	975445	
+P01484	obtained	AF-P01484-F1	6	A	1	85	91.50	0.729	0.188	0.071	0.012	AlphaFold Monomer v2.0 pipeline	GDM	87556	
+P46531	obtained	AF-P46531-F1	6	A	1	2555	59.59	0.029	0.319	0.386	0.266	AlphaFold Monomer v2.0 pipeline	GDM	2286689	
+P29066	obtained	AF-P29066-F1	6	A	1	418	82.50	0.572	0.234	0.081	0.112	AlphaFold Monomer v2.0 pipeline	GDM	392393	
+P10903	obtained	AF-P10903-F1	6	A	1	463	92.38	0.806	0.147	0.019	0.028	AlphaFold Monomer v2.0 pipeline	GDM	414849	
+P07550	obtained	AF-P07550-F1	6	A	1	413	79.12	0.596	0.104	0.090	0.211	AlphaFold Monomer v2.0 pipeline	GDM	383959	
+Q47212	obtained	AF-Q47212-F1	6	A	1	300	60.69	0.373	0.073	0.060	0.493	AlphaFold Monomer v2.0 pipeline	GDM	277096	
+P06396	obtained	AF-P06396-F1	6	A	1	782	89.12	0.758	0.147	0.028	0.066	AlphaFold Monomer v2.0 pipeline	GDM	706525	
+P03952	obtained	AF-P03952-F1	6	A	1	638	87.88	0.691	0.210	0.033	0.066	AlphaFold Monomer v2.0 pipeline	GDM	585442	
+P04117	obtained	AF-P04117-F1	6	A	1	132	96.25	0.962	0.038	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	131718	
+P04180	obtained	AF-P04180-F1	6	A	1	440	86.75	0.714	0.100	0.100	0.086	AlphaFold Monomer v2.0 pipeline	GDM	416100	
+P14780	obtained	AF-P14780-F1	6	A	1	707	82.06	0.491	0.330	0.054	0.126	AlphaFold Monomer v2.0 pipeline	GDM	649463	
+Q96IY4	obtained	AF-Q96IY4-F1	6	A	1	423	94.12	0.917	0.024	0.009	0.050	AlphaFold Monomer v2.0 pipeline	GDM	404215	
+Q1WDM0	no_metadata														no predicted model for Q1WDM0 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q1WDM0)
+P41595	obtained	AF-P41595-F1	6	A	1	481	71.56	0.378	0.220	0.085	0.316	AlphaFold Monomer v2.0 pipeline	GDM	446494	
+P55899	obtained	AF-P55899-F1	6	A	1	365	85.00	0.723	0.085	0.052	0.140	AlphaFold Monomer v2.0 pipeline	GDM	334932	
+Q2VE61	no_metadata														no predicted model for Q2VE61 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q2VE61)
+P9WGU1	obtained	AF-P9WGU1-F1	6	A	1	374	92.81	0.893	0.000	0.035	0.072	AlphaFold Monomer v2.0 pipeline	GDM	325379	
+Q6E3N3	no_metadata														no predicted model for Q6E3N3 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q6E3N3)
+P01732	obtained	AF-P01732-F1	6	A	1	235	78.19	0.472	0.196	0.187	0.145	AlphaFold Monomer v2.0 pipeline	GDM	221869	
+A0A2D0Z8H0	no_metadata														no predicted model for A0A2D0Z8H0 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A2D0Z8H0)
+P01416	obtained	AF-P01416-F1	6	A	1	60	96.38	0.967	0.033	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	66786	
+P0A4G4	obtained	AF-P0A4G4-F1	6	A	1	310	92.38	0.852	0.042	0.077	0.029	AlphaFold Monomer v2.0 pipeline	GDM	290863	
+P12568	no_metadata														no predicted model for P12568 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P12568)
+A8DS70	obtained	AF-A8DS70-F1	6	A	1	876	83.56	0.515	0.344	0.068	0.073	AlphaFold Monomer v2.0 pipeline	GDM	809778	
+Q12884	obtained	AF-Q12884-F1	6	A	1	760	95.62	0.932	0.034	0.020	0.014	AlphaFold Monomer v2.0 pipeline	GDM	722126	
+P05161	obtained	AF-P05161-F1	6	A	1	165	85.88	0.418	0.503	0.042	0.036	AlphaFold Monomer v2.0 pipeline	GDM	159132	
+P01468	obtained	AF-P01468-F1	6	A	1	60	95.69	0.983	0.017	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	65421	
+P61570	obtained	AF-P61570-F1	6	A	1	661	68.25	0.054	0.511	0.234	0.200	AlphaFold Monomer v2.0 pipeline	GDM	613897	
+Q6YGZ0	obtained	AF-Q6YGZ0-F1	6	A	1	238	96.62	0.941	0.034	0.025	0.000	AlphaFold Monomer v2.0 pipeline	GDM	230484	
+Q96NY8	obtained	AF-Q96NY8-F1	6	A	1	510	79.81	0.525	0.216	0.102	0.157	AlphaFold Monomer v2.0 pipeline	GDM	460011	
+P00704	obtained	AF-P00704-F1	6	A	1	129	98.06	0.992	0.008	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	129761	
+P22301	obtained	AF-P22301-F1	6	A	1	178	87.88	0.775	0.062	0.022	0.140	AlphaFold Monomer v2.0 pipeline	GDM	177184	
+Q63345	obtained	AF-Q63345-F1	6	A	1	245	85.19	0.510	0.351	0.131	0.008	AlphaFold Monomer v2.0 pipeline	GDM	238224	
+P13500	obtained	AF-P13500-F1	6	A	1	99	86.94	0.606	0.222	0.162	0.010	AlphaFold Monomer v2.0 pipeline	GDM	99011	
+O95760	obtained	AF-O95760-F1	6	A	1	270	66.38	0.326	0.185	0.152	0.337	AlphaFold Monomer v2.0 pipeline	GDM	260087	
+P13688	obtained	AF-P13688-F1	6	A	1	526	81.56	0.644	0.135	0.046	0.175	AlphaFold Monomer v2.0 pipeline	GDM	478307	
+P01112	obtained	AF-P01112-F1	6	A	1	189	91.94	0.783	0.138	0.032	0.048	AlphaFold Monomer v2.0 pipeline	GDM	184247	
+P02754	obtained	AF-P02754-F1	6	A	1	178	91.06	0.860	0.028	0.062	0.051	AlphaFold Monomer v2.0 pipeline	GDM	173256	
+P01901	obtained	AF-P01901-F1	6	A	1	369	87.12	0.751	0.073	0.043	0.133	AlphaFold Monomer v2.0 pipeline	GDM	348168	
+Q58026	obtained	AF-Q58026-F1	6	A	1	435	90.44	0.701	0.237	0.046	0.016	AlphaFold Monomer v2.0 pipeline	GDM	396074	
+P00175	obtained	AF-P00175-F1	6	A	1	591	85.50	0.723	0.100	0.019	0.159	AlphaFold Monomer v2.0 pipeline	GDM	542054	
+Q6NYC1	obtained	AF-Q6NYC1-F1	6	A	1	403	87.31	0.816	0.030	0.007	0.146	AlphaFold Monomer v2.0 pipeline	GDM	387889	
+P11672	obtained	AF-P11672-F1	6	A	1	200	89.12	0.790	0.065	0.095	0.050	AlphaFold Monomer v2.0 pipeline	GDM	198630	
+P05981	obtained	AF-P05981-F1	6	A	1	417	91.12	0.830	0.065	0.055	0.050	AlphaFold Monomer v2.0 pipeline	GDM	377398	
+Q9P1W8	obtained	AF-Q9P1W8-F1	6	A	1	387	85.50	0.693	0.114	0.075	0.119	AlphaFold Monomer v2.0 pipeline	GDM	356843	
+P10721	obtained	AF-P10721-F1	6	A	1	976	78.19	0.500	0.236	0.102	0.162	AlphaFold Monomer v2.0 pipeline	GDM	895776	
+P48061	obtained	AF-P48061-F1	6	A	1	93	83.25	0.323	0.516	0.161	0.000	AlphaFold Monomer v2.0 pipeline	GDM	96026	
+P14191	obtained	AF-P14191-F1	6	A	1	285	91.44	0.804	0.123	0.018	0.056	AlphaFold Monomer v2.0 pipeline	GDM	254253	
+O15123	obtained	AF-O15123-F1	6	A	1	496	83.88	0.651	0.151	0.048	0.149	AlphaFold Monomer v2.0 pipeline	GDM	470850	
+Q68D85	obtained	AF-Q68D85-F1	6	A	1	454	77.62	0.496	0.181	0.152	0.172	AlphaFold Monomer v2.0 pipeline	GDM	422672	
+Q2G1X0	obtained	AF-Q2G1X0-F1	6	A	1	319	82.75	0.630	0.169	0.066	0.135	AlphaFold Monomer v2.0 pipeline	GDM	303285	
+P78504	obtained	AF-P78504-F1	6	A	1	1218	73.12	0.136	0.559	0.168	0.136	AlphaFold Monomer v2.0 pipeline	GDM	1129069	
+Q14145	obtained	AF-Q14145-F1	6	A	1	624	90.06	0.819	0.085	0.034	0.062	AlphaFold Monomer v2.0 pipeline	GDM	571946	
+P42866	obtained	AF-P42866-F1	6	A	1	398	76.44	0.447	0.259	0.121	0.173	AlphaFold Monomer v2.0 pipeline	GDM	367304	
+K0BRG7	obtained	AF-0000000365798097	1	A	1	1353	66.48	0.030	0.550	0.140	0.280	ColabFold v1.5.2	VR3D	2269783	
+P09958	obtained	AF-P09958-F1	6	A	1	794	84.75	0.651	0.155	0.064	0.130	AlphaFold Monomer v2.0 pipeline	GDM	712087	
+Q10741	obtained	AF-Q10741-F1	6	A	1	748	79.94	0.381	0.405	0.119	0.095	AlphaFold Monomer v2.0 pipeline	GDM	689695	
+P04133	obtained	AF-0000000211982144	1	A	1	952	81.73	0.390	0.440	0.080	0.090	ColabFold v1.6.2 / AlphaFold-PTM	NVDA	638744	
+P80428	obtained	AF-P80428-F1	6	A	1	489	85.31	0.755	0.070	0.035	0.141	AlphaFold Monomer v2.0 pipeline	GDM	456604	
+P31994	obtained	AF-P31994-F1	6	A	1	310	78.44	0.561	0.071	0.155	0.213	AlphaFold Monomer v2.0 pipeline	GDM	288105	
+P60010	obtained	AF-P60010-F1	6	A	1	375	95.19	0.931	0.040	0.024	0.005	AlphaFold Monomer v2.0 pipeline	GDM	349740	
+P12830	obtained	AF-P12830-F1	6	A	1	882	79.19	0.467	0.287	0.084	0.162	AlphaFold Monomer v2.0 pipeline	GDM	801131	
+Q5ZKX9	obtained	AF-Q5ZKX9-F1	6	A	1	212	91.38	0.764	0.198	0.038	0.000	AlphaFold Monomer v2.0 pipeline	GDM	210886	
+P16422	obtained	AF-P16422-F1	6	A	1	314	87.19	0.656	0.210	0.099	0.035	AlphaFold Monomer v2.0 pipeline	GDM	294092	
+O76036	obtained	AF-O76036-F1	6	A	1	304	83.88	0.661	0.086	0.122	0.132	AlphaFold Monomer v2.0 pipeline	GDM	290880	
+Q9Y2W6	obtained	AF-Q9Y2W6-F1	6	A	1	561	74.38	0.481	0.178	0.082	0.258	AlphaFold Monomer v2.0 pipeline	GDM	510104	
+Q13635	obtained	AF-Q13635-F1	6	A	1	1447	73.88	0.427	0.269	0.033	0.271	AlphaFold Monomer v2.0 pipeline	GDM	1367975	
+P62745	obtained	AF-P62745-F1	6	A	1	196	92.25	0.883	0.026	0.015	0.077	AlphaFold Monomer v2.0 pipeline	GDM	191392	
+P78540	obtained	AF-P78540-F1	6	A	1	354	92.75	0.862	0.040	0.040	0.059	AlphaFold Monomer v2.0 pipeline	GDM	325226	
+P10145	obtained	AF-P10145-F1	6	A	1	99	88.06	0.646	0.212	0.141	0.000	AlphaFold Monomer v2.0 pipeline	GDM	99810	
+P02746	obtained	AF-P02746-F1	6	A	1	253	78.56	0.474	0.107	0.336	0.083	AlphaFold Monomer v2.0 pipeline	GDM	228915	
+P21860	obtained	AF-P21860-F1	6	A	1	1342	72.44	0.470	0.189	0.044	0.297	AlphaFold Monomer v2.0 pipeline	GDM	1250463	
+C6KSX1	obtained	AF-C6KSX1-F1	6	A	1	371	83.38	0.639	0.108	0.140	0.113	AlphaFold Monomer v2.0 pipeline	GDM	362382	
+P08195	obtained	AF-P08195-F1	6	A	1	630	78.69	0.624	0.113	0.014	0.249	AlphaFold Monomer v2.0 pipeline	GDM	561728	
+P78380	obtained	AF-P78380-F1	6	A	1	273	87.44	0.784	0.081	0.018	0.117	AlphaFold Monomer v2.0 pipeline	GDM	263609	
+P29376	obtained	AF-P29376-F1	6	A	1	864	73.62	0.376	0.299	0.087	0.238	AlphaFold Monomer v2.0 pipeline	GDM	753227	
+Q14332	obtained	AF-Q14332-F1	6	A	1	565	83.44	0.600	0.219	0.051	0.129	AlphaFold Monomer v2.0 pipeline	GDM	523099	
+Q15843	obtained	AF-Q15843-F1	6	A	1	81	89.94	0.852	0.049	0.037	0.062	AlphaFold Monomer v2.0 pipeline	GDM	84368	
+Q13616	obtained	AF-Q13616-F1	6	A	1	776	88.75	0.715	0.214	0.028	0.043	AlphaFold Monomer v2.0 pipeline	GDM	728451	
+Q07889	obtained	AF-Q07889-F1	6	A	1	1333	76.38	0.470	0.254	0.037	0.239	AlphaFold Monomer v2.0 pipeline	GDM	1283357	
+Q9HAR2	obtained	AF-Q9HAR2-F1	6	A	1	1447	69.38	0.324	0.288	0.072	0.316	AlphaFold Monomer v2.0 pipeline	GDM	1362924	
+Q6N882	obtained	AF-Q6N882-F1	6	A	1	93	93.31	0.935	0.032	0.032	0.000	AlphaFold Monomer v2.0 pipeline	GDM	93044	
+Q8NFH5	obtained	AF-Q8NFH5-F1	6	A	1	326	63.19	0.215	0.074	0.374	0.337	AlphaFold Monomer v2.0 pipeline	GDM	292074	
+P00630	obtained	AF-P00630-F1	6	A	1	167	87.94	0.772	0.030	0.150	0.048	AlphaFold Monomer v2.0 pipeline	GDM	167200	
+Q05769	obtained	AF-Q05769-F1	6	A	1	604	92.31	0.906	0.008	0.015	0.071	AlphaFold Monomer v2.0 pipeline	GDM	571080	
+Q9DU46	no_metadata														no predicted model for Q9DU46 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q9DU46)
+Q9H7M9	obtained	AF-Q9H7M9-F1	6	A	1	311	73.38	0.315	0.277	0.203	0.206	AlphaFold Monomer v2.0 pipeline	GDM	286871	
+P01887	obtained	AF-P01887-F1	6	A	1	119	93.81	0.824	0.109	0.067	0.000	AlphaFold Monomer v2.0 pipeline	GDM	124330	
+P10600	obtained	AF-P10600-F1	6	A	1	412	76.81	0.311	0.393	0.180	0.117	AlphaFold Monomer v2.0 pipeline	GDM	393020	
+Q9Y279	obtained	AF-Q9Y279-F1	6	A	1	399	74.06	0.514	0.095	0.115	0.276	AlphaFold Monomer v2.0 pipeline	GDM	366228	
+C6KNH7	no_metadata														no predicted model for C6KNH7 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/C6KNH7)
+P0A910	obtained	AF-P0A910-F1	6	A	1	346	79.50	0.341	0.439	0.127	0.092	AlphaFold Monomer v2.0 pipeline	GDM	313827	
+D3KU00	obtained	AF-D3KU00-F1	6	A	1	667	78.62	0.450	0.291	0.093	0.166	AlphaFold Monomer v2.0 pipeline	GDM	604593	
+P78383	obtained	AF-P78383-F1	6	A	1	322	86.44	0.578	0.326	0.037	0.059	AlphaFold Monomer v2.0 pipeline	GDM	299940	
+P0DPI0	obtained	AF-P0DPI0-F1	6	A	1	1296	93.50	0.868	0.113	0.007	0.012	AlphaFold Monomer v2.0 pipeline	GDM	1268306	
+P43627	obtained	AF-P43627-F1	6	A	1	348	74.94	0.491	0.135	0.098	0.276	AlphaFold Monomer v2.0 pipeline	GDM	323411	
+P01558	obtained	AF-P01558-F1	6	A	1	319	89.69	0.871	0.016	0.006	0.107	AlphaFold Monomer v2.0 pipeline	GDM	298694	
+O18873	obtained	AF-O18873-F1	6	A	1	174	87.00	0.713	0.098	0.138	0.052	AlphaFold Monomer v2.0 pipeline	GDM	168432	
+Q86WA9	obtained	AF-Q86WA9-F1	6	A	1	606	86.44	0.629	0.274	0.020	0.078	AlphaFold Monomer v2.0 pipeline	GDM	539054	
+C7BG48	obtained	AF-0000000365789033	1	A	1	758	75.39	0.280	0.390	0.210	0.120	ColabFold v1.5.2	VR3D	1259454	
+A0A5S4TPK8	obtained	AF-A0A5S4TPK8-F1	6	A	1	310	90.31	0.823	0.068	0.029	0.081	AlphaFold Monomer v2.0 pipeline	GDM	304163	
+P04958	obtained	AF-P04958-F1	6	A	1	1315	93.88	0.853	0.120	0.016	0.011	AlphaFold Monomer v2.0 pipeline	GDM	1277810	
+P00700	obtained	AF-P00700-F1	6	A	1	129	98.06	0.992	0.008	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	128457	
+P06681	obtained	AF-P06681-F1	6	A	1	752	88.31	0.662	0.247	0.039	0.052	AlphaFold Monomer v2.0 pipeline	GDM	685631	
+A0A6M4YP75	no_metadata														no predicted model for A0A6M4YP75 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A6M4YP75)
+P06654	obtained	AF-P06654-F1	6	A	1	448	70.81	0.386	0.212	0.083	0.319	AlphaFold Monomer v2.0 pipeline	GDM	401967	
+P03950	obtained	AF-P03950-F1	6	A	1	147	89.81	0.796	0.020	0.170	0.014	AlphaFold Monomer v2.0 pipeline	GDM	147542	
+P19821	obtained	AF-P19821-F1	6	A	1	832	91.38	0.720	0.255	0.017	0.008	AlphaFold Monomer v2.0 pipeline	GDM	769864	
+P00702	obtained	AF-P00702-F1	6	A	1	147	93.94	0.878	0.014	0.102	0.007	AlphaFold Monomer v2.0 pipeline	GDM	144326	
+P00644	obtained	AF-P00644-F1	6	A	1	231	82.19	0.541	0.221	0.126	0.113	AlphaFold Monomer v2.0 pipeline	GDM	218431	
+P17739	obtained	AF-P17739-F1	6	A	1	296	86.56	0.814	0.027	0.007	0.152	AlphaFold Monomer v2.0 pipeline	GDM	269695	
+P00004	obtained	AF-P00004-F1	6	A	1	105	98.00	0.981	0.019	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	108811	
+Q9YDF8	obtained	AF-Q9YDF8-F1	6	A	1	295	82.00	0.292	0.553	0.115	0.041	AlphaFold Monomer v2.0 pipeline	GDM	274416	
+P0AA04	obtained	AF-P0AA04-F1	6	A	1	85	96.62	0.965	0.035	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	84859	
+Q08169	obtained	AF-Q08169-F1	6	A	1	382	89.75	0.832	0.018	0.013	0.136	AlphaFold Monomer v2.0 pipeline	GDM	369507	
+O14786	obtained	AF-O14786-F1	6	A	1	923	79.12	0.453	0.315	0.057	0.174	AlphaFold Monomer v2.0 pipeline	GDM	842252	
+P43214	obtained	AF-P43214-F1	6	A	1	122	87.19	0.746	0.025	0.180	0.049	AlphaFold Monomer v2.0 pipeline	GDM	120965	
+P07288	obtained	AF-P07288-F1	6	A	1	261	91.88	0.835	0.069	0.031	0.065	AlphaFold Monomer v2.0 pipeline	GDM	246142	
+Q9EZJ8	obtained	AF-Q9EZJ8-F1	6	A	1	438	80.81	0.664	0.089	0.039	0.208	AlphaFold Monomer v2.0 pipeline	GDM	412117	
+P56817	obtained	AF-P56817-F1	6	A	1	501	87.50	0.739	0.106	0.046	0.110	AlphaFold Monomer v2.0 pipeline	GDM	462345	
+Q80UL9	obtained	AF-Q80UL9-F1	6	A	1	379	78.50	0.541	0.132	0.103	0.224	AlphaFold Monomer v2.0 pipeline	GDM	354086	
+P29274	obtained	AF-P29274-F1	6	A	1	412	80.38	0.636	0.097	0.032	0.235	AlphaFold Monomer v2.0 pipeline	GDM	372027	
+Q9J7C6	no_metadata														no predicted model for Q9J7C6 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q9J7C6)
+O75832	obtained	AF-O75832-F1	6	A	1	226	95.38	0.951	0.018	0.018	0.013	AlphaFold Monomer v2.0 pipeline	GDM	210661	
+P03407	no_metadata														no predicted model for P03407 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P03407)
+P04637	obtained	AF-P04637-F1	6	A	1	393	75.06	0.527	0.071	0.104	0.298	AlphaFold Monomer v2.0 pipeline	GDM	363485	
+J7I6Y1	no_metadata														no predicted model for J7I6Y1 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/J7I6Y1)
+P13201	no_metadata														no predicted model for P13201 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P13201)
+P43220	obtained	AF-P43220-F1	6	A	1	463	81.50	0.471	0.356	0.058	0.114	AlphaFold Monomer v2.0 pipeline	GDM	438542	
+P00734	obtained	AF-P00734-F1	6	A	1	622	83.94	0.551	0.283	0.068	0.098	AlphaFold Monomer v2.0 pipeline	GDM	578598	
+P05112	obtained	AF-P05112-F1	6	A	1	153	86.75	0.699	0.111	0.157	0.033	AlphaFold Monomer v2.0 pipeline	GDM	153662	
+A0A0A7CJV4	no_metadata														no predicted model for A0A0A7CJV4 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A0A7CJV4)
+Q03330	obtained	AF-Q03330-F1	6	A	1	439	83.44	0.665	0.169	0.009	0.157	AlphaFold Monomer v2.0 pipeline	GDM	423092	
+O95274	obtained	AF-O95274-F1	6	A	1	346	74.31	0.512	0.075	0.136	0.277	AlphaFold Monomer v2.0 pipeline	GDM	302534	
+Q9ULK4	obtained	AF-Q9ULK4-F1	6	A	1	1368	86.94	0.564	0.352	0.055	0.029	AlphaFold Monomer v2.0 pipeline	GDM	1317880	
+Q13467	obtained	AF-Q13467-F1	6	A	1	585	81.62	0.549	0.231	0.075	0.145	AlphaFold Monomer v2.0 pipeline	GDM	531011	
+Q03039	no_metadata														no predicted model for Q03039 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q03039)
+P56726	obtained	AF-P56726-F1	6	A	1	793	71.62	0.410	0.175	0.125	0.290	AlphaFold Monomer v2.0 pipeline	GDM	715257	
+P34077	obtained	AF-P34077-F1	6	A	1	839	80.06	0.418	0.349	0.120	0.112	AlphaFold Monomer v2.0 pipeline	GDM	783093	
+Q9HBE5	obtained	AF-Q9HBE5-F1	6	A	1	538	64.12	0.327	0.093	0.160	0.420	AlphaFold Monomer v2.0 pipeline	GDM	493278	
+A0A077D153	no_metadata														no predicted model for A0A077D153 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A077D153)
+P15247	obtained	AF-P15247-F1	6	A	1	144	88.25	0.708	0.153	0.139	0.000	AlphaFold Monomer v2.0 pipeline	GDM	142107	
+P13671	obtained	AF-P13671-F1	6	A	1	934	79.62	0.133	0.707	0.115	0.046	AlphaFold Monomer v2.0 pipeline	GDM	851921	
+C6KSX0	obtained	AF-C6KSX0-F1	6	A	1	347	83.12	0.617	0.182	0.095	0.107	AlphaFold Monomer v2.0 pipeline	GDM	330262	
+U5WLK5	no_metadata														no predicted model for U5WLK5 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/U5WLK5)
+P31645	obtained	AF-P31645-F1	6	A	1	630	84.69	0.749	0.103	0.011	0.137	AlphaFold Monomer v2.0 pipeline	GDM	579820	
+Q16778	obtained	AF-Q16778-F1	6	A	1	126	88.31	0.683	0.214	0.103	0.000	AlphaFold Monomer v2.0 pipeline	GDM	124695	
+P21707	obtained	AF-P21707-F1	6	A	1	421	81.81	0.553	0.223	0.074	0.150	AlphaFold Monomer v2.0 pipeline	GDM	393185	
+Q70CQ3	obtained	AF-Q70CQ3-F1	6	A	1	517	76.81	0.497	0.170	0.126	0.207	AlphaFold Monomer v2.0 pipeline	GDM	482795	
+P60615	obtained	AF-P60615-F1	6	A	1	95	89.94	0.737	0.158	0.105	0.000	AlphaFold Monomer v2.0 pipeline	GDM	92043	
+P52848	obtained	AF-P52848-F1	6	A	1	882	90.00	0.823	0.083	0.025	0.069	AlphaFold Monomer v2.0 pipeline	GDM	828499	
+A0A024V5I6	no_metadata														no predicted model for A0A024V5I6 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A024V5I6)
+Q9NP59	obtained	AF-Q9NP59-F1	6	A	1	571	80.25	0.538	0.224	0.088	0.151	AlphaFold Monomer v2.0 pipeline	GDM	512457	
+P48736	obtained	AF-P48736-F1	6	A	1	1102	87.81	0.682	0.207	0.047	0.064	AlphaFold Monomer v2.0 pipeline	GDM	1062148	
+A0A096ZH83	obtained	AF-A0A096ZH83-F1	6	A	1	288	96.38	0.941	0.042	0.014	0.003	AlphaFold Monomer v2.0 pipeline	GDM	278044	
+P35348	obtained	AF-P35348-F1	6	A	1	466	70.31	0.436	0.174	0.039	0.352	AlphaFold Monomer v2.0 pipeline	GDM	425120	
+P08246	obtained	AF-P08246-F1	6	A	1	267	88.19	0.757	0.075	0.109	0.060	AlphaFold Monomer v2.0 pipeline	GDM	245304	
+P01386	obtained	AF-P01386-F1	6	A	1	73	90.06	0.740	0.178	0.041	0.041	AlphaFold Monomer v2.0 pipeline	GDM	75657	
+P18474	no_metadata														no predicted model for P18474 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/P18474)
+P11311	obtained	AF-P11311-F1	6	A	1	1627	82.38	0.597	0.191	0.061	0.151	AlphaFold Monomer v2.0 pipeline	GDM	1507314	
+Q9BRJ7	obtained	AF-Q9BRJ7-F1	6	A	1	211	93.50	0.872	0.104	0.009	0.014	AlphaFold Monomer v2.0 pipeline	GDM	202340	
+A0A8S0GSD4	obtained	AF-A0A8S0GSD4-F1	6	A	1	217	95.06	0.917	0.069	0.014	0.000	AlphaFold Monomer v2.0 pipeline	GDM	218621	
+A0A2R4KP93	no_metadata														no predicted model for A0A2R4KP93 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/A0A2R4KP93)
+P28366	obtained	AF-P28366-F1	6	A	1	841	87.00	0.592	0.304	0.067	0.037	AlphaFold Monomer v2.0 pipeline	GDM	776375	
+Q9Y5K5	obtained	AF-Q9Y5K5-F1	6	A	1	329	90.25	0.742	0.182	0.036	0.040	AlphaFold Monomer v2.0 pipeline	GDM	314901	
+Q78DX7	obtained	AF-Q78DX7-F1	6	A	1	2340	73.81	0.092	0.636	0.149	0.123	AlphaFold Monomer v2.0 pipeline	GDM	2230435	
+P20783	obtained	AF-P20783-F1	6	A	1	257	73.75	0.377	0.198	0.245	0.179	AlphaFold Monomer v2.0 pipeline	GDM	248912	
+O14931	obtained	AF-O14931-F1	6	A	1	201	83.56	0.602	0.139	0.219	0.040	AlphaFold Monomer v2.0 pipeline	GDM	188600	
+P23528	obtained	AF-P23528-F1	6	A	1	166	87.56	0.434	0.530	0.024	0.012	AlphaFold Monomer v2.0 pipeline	GDM	162890	
+P32022	obtained	AF-P32022-F1	6	A	1	1293	64.31	0.068	0.414	0.244	0.274	AlphaFold Monomer v2.0 pipeline	GDM	1220717	
+P04062	obtained	AF-P04062-F1	6	A	1	536	93.25	0.881	0.034	0.028	0.058	AlphaFold Monomer v2.0 pipeline	GDM	496893	
+P62942	obtained	AF-P62942-F1	6	A	1	108	96.25	0.981	0.019	0.000	0.000	AlphaFold Monomer v2.0 pipeline	GDM	110121	
+Q9UKJ1	obtained	AF-Q9UKJ1-F1	6	A	1	303	69.50	0.403	0.073	0.165	0.360	AlphaFold Monomer v2.0 pipeline	GDM	286964	
+Q80X72	obtained	AF-Q80X72-F1	6	A	1	579	83.88	0.724	0.076	0.045	0.155	AlphaFold Monomer v2.0 pipeline	GDM	528225	
+G4VEV6	obtained	AF-G4VEV6-F1	6	A	1	428	81.44	0.558	0.224	0.075	0.143	AlphaFold Monomer v2.0 pipeline	GDM	392602	
+P0AEY0	obtained	AF-P0AEY0-F1	6	A	1	396	94.38	0.917	0.015	0.013	0.056	AlphaFold Monomer v2.0 pipeline	GDM	365283	
+Q5MQD0	obtained	AF-0000000365777462	1	A	1	1356	68.94	0.070	0.540	0.170	0.220	ColabFold v1.5.2	VR3D	2295855	
+P30559	obtained	AF-P30559-F1	6	A	1	389	78.62	0.519	0.198	0.113	0.170	AlphaFold Monomer v2.0 pipeline	GDM	356277	
+P13725	obtained	AF-P13725-F1	6	A	1	252	78.75	0.599	0.040	0.159	0.202	AlphaFold Monomer v2.0 pipeline	GDM	241441	
+P05106	obtained	AF-P05106-F1	6	A	1	788	87.00	0.600	0.294	0.063	0.042	AlphaFold Monomer v2.0 pipeline	GDM	716920	
+Q9UIB8	obtained	AF-Q9UIB8-F1	6	A	1	345	74.56	0.446	0.157	0.136	0.261	AlphaFold Monomer v2.0 pipeline	GDM	326978	
+P09012	obtained	AF-P09012-F1	6	A	1	282	79.50	0.479	0.174	0.284	0.064	AlphaFold Monomer v2.0 pipeline	GDM	264979	
+P02741	obtained	AF-P02741-F1	6	A	1	224	94.12	0.911	0.013	0.013	0.062	AlphaFold Monomer v2.0 pipeline	GDM	217314	
+Q8JPR4	no_metadata														no predicted model for Q8JPR4 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q8JPR4)
+Q8VSL2	obtained	AF-Q8VSL2-F1	6	A	1	1364	91.75	0.792	0.164	0.015	0.029	AlphaFold Monomer v2.0 pipeline	GDM	1246308	
+Q0ZME7	no_metadata														no predicted model for Q0ZME7 (404 Client Error: Not Found for url: https://alphafold.ebi.ac.uk/api/prediction/Q0ZME7)

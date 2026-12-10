@@ -1,0 +1,89 @@
+Predicted models for the antigens of the committed pairing
+==========================================================================
+
+  asked for                       389
+  obtained                        334
+  no_metadata                      55
+
+  The accessions are the distinct ones the committed table lists for
+  its `every comparable antigen` subset, read from that file and not
+  assembled here. Nothing is excluded at this step: a model that will
+  not pass a floor of `episieve/predicted.py` is fetched and listed
+  with the figures that will exclude it.
+
+Model confidence, as the database reports it
+--------------------------------------------------------------------------
+
+  mean pLDDT over the models obtained    83.63
+  its quartiles    min 50.66  q1 78.56  median 85.19  q3 90.25  max 98.31
+
+  the fraction of residues in each band, averaged over models
+    very high      0.608
+    confident      0.188
+    low            0.085
+    very low       0.118
+
+  the four fractions sum to between 0.856 and 1.001 over the models,
+  so they do not always cover every residue of a model. They are
+  reported as the database gives them and are not renormalised.
+
+  models whose mean does not reach the confident band     29
+  Those are the ones the design excludes, at the floor already set in
+  `../../episieve/predicted.py`. They are fetched and listed all the same.
+
+  The band names and the fractions are the database's own fields,
+  taken under the names it gives them. The band edges are quoted in
+  `../../docs/rescore_design.md`, from Varadi et al., Nucleic Acids
+  Res 50(D1):D439-D444 (2022), doi:10.1093/nar/gkab1061, PMID 34791371,
+  PMC8728224.
+
+  model version served, over the models obtained: 1, 6
+
+Which predictor made the models, and who deposited them
+--------------------------------------------------------------------------
+
+  The database serves predicted models from more than one pipeline and
+  more than one depositor under one API, keyed on the same accessions.
+  What was asked for was the model it serves for each accession, so the
+  composition is what it gave and not a choice made here. It is listed
+  because the frame is named for a prediction and these are not all
+  predictions of one kind.
+
+  pipeline    315  AlphaFold Monomer v2.0 pipeline
+  pipeline     15  ColabFold v1.5.2
+  pipeline      2  ColabFold v1.6.2 / AlphaFold-PTM
+  pipeline      1  AlphaFold2 Monomer v2.3 pipeline
+  pipeline      1  ColabFold/AlphaFold2 Monomer v1.5.5 Pipeline
+
+  depositor   315  GDM
+  depositor    15  VR3D
+  depositor     2  NVDA
+  depositor     1  VADB
+  depositor     1  ATBC
+
+The antigens with no model, grouped by the reason
+--------------------------------------------------------------------------
+
+    55  the database serves no entry for this accession
+      A0A024V5I6 A0A077D153 A0A0A7CJV4 A0A0M3KKW9 A0A1B3TN99 A0A1J0CXU0 
+      A0A2D0Z8H0 A0A2R4KP93 A0A3G1TVH2 A0A4D6I9J0 A0A6M4YP75 A0A7G4RNN0 
+      A0A8E4ZAK5 A0A8K1VZ50 A5K736 C3W5S1 C6KNH7 C7FH46 D3VV84 J7I6Y1 
+      K4LM89 K9N5Q8 P00720 P03366 P03407 P03437 P03472 P05803 P12568 
+      P13201 P16154 P18474 P35961 P59594 P68874 Q03039 Q0ED31 Q0ZME7 
+      Q1M1K6 Q1WDM0 Q2N0S6 Q2VE61 Q5F4T5 Q6E3N3 Q89292 Q8AZ87 Q8JPR4 
+      Q8JQF8 Q8WNN6 Q91MA7 Q9DU46 Q9IGQ6 Q9J7C6 R4I4P2 U5WLK5 
+
+Limits
+--------------------------------------------------------------------------
+
+  A model is one chain. Every surface an assembly would bury reads as
+  exposed in it, which is a limit of the frame and stated wherever a
+  figure of the frame is reported.
+
+  The model is served under the antigen's own accession, which the
+  committed table already carries, so no antigen is identified afresh
+  here and no new mapping step enters the measurement.
+
+  Nothing here is measured. The coordinates are cached outside the
+  repository and the inventory beside this file is what the repository
+  carries of them.
