@@ -58,6 +58,14 @@ from the total alone.
   moved residues inside the antibody footprint               76
   footprint residues in those antigens altogether           470
 
+  the largest single move: P12830 at UniProt 156, accessibility
+  0.9242 with the driver's keep set against 0.2143 with the entity rule's
+
+Every moved residue of the accessibility column is written out beside this
+report, at `keep_rule_residues.tsv`, with both readings and whether it is
+inside the footprint. The other features are summarised by antigen in
+`keep_rule_features.tsv`.
+
 The largest move in the table is a difference between two readings taken
 here, both unrounded. Where one of these antigens is also named in
 `predicted_frame.txt`, that report's figure is the recomputation against

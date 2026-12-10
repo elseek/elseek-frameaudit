@@ -92,6 +92,12 @@ COLUMNS = ("accession", "pdb", "chain", "comparable", "keep_driver",
 #: their counts are zero by the identity of the call and are not written.
 FEATURE_COLUMNS = ("accession", "feature", "moved", "lower", "footprint",
                    "worst")
+#: The residue table, written for accessibility alone. That is the column
+#: the committed per-residue file carries, so it is the one a reader can
+#: hold against the published value; the other features are summarised by
+#: antigen and not listed residue by residue.
+RESIDUE_COLUMNS = ("accession", "position", "rsa_driver", "rsa_entity",
+                   "drop", "footprint")
 
 
 def cached(pdb):
@@ -151,8 +157,8 @@ def one(job):
            "keep_driver": driver, "keep_entity": entity,
            "same_rule": driver == entity, "n_shared": len(rec["positions"]),
            "rsa_moved": 0, "rsa_lower": 0, "footprint_moved": 0,
-           "worst_rsa": 0.0, "moved": {}, "seconds": 0.0,
-           "free_same": free_rule(rec)}
+           "worst_rsa": 0.0, "moved": {}, "residues": [],
+           "seconds": 0.0, "free_same": free_rule(rec)}
     if out["same_rule"]:
         return out
     start = time.time()
@@ -167,6 +173,7 @@ def one(job):
         if name not in here.values or name not in there.values:
             continue
         moved, lower, hit, worst = 0, 0, 0, 0.0
+        where = []
         for p in rec["positions"]:
             i, j = at_here.get(int(p)), at_there.get(int(p))
             if i is None or j is None:
@@ -183,8 +190,13 @@ def one(job):
                 lower += 1
             if label.get(p):
                 hit += 1
+            if name == BASE:
+                where.append((int(p), round(b, 4), round(a, 4),
+                              round(b - a, 4), bool(label.get(p))))
         out["moved"][name] = {"moved": moved, "lower": lower,
                               "footprint": hit, "worst": round(worst, 6)}
+        if name == BASE:
+            out["residues"] = where
     rsa = out["moved"].get(BASE) or {}
     out["rsa_moved"] = rsa.get("moved", 0)
     out["rsa_lower"] = rsa.get("lower", 0)
@@ -309,6 +321,19 @@ def report(found):
     add(f"  footprint residues in those antigens altogether        "
         f"{found['footprint_all']:>6}")
     add()
+    big = found["largest"]
+    if big:
+        add(f"  the largest single move: {big['accession']} at UniProt "
+            f"{big['position']}, accessibility")
+        add(f"  {big['rsa_driver']:.4f} with the driver's keep set against "
+            f"{big['rsa_entity']:.4f} with the entity rule's")
+        add()
+    para("Every moved residue of the accessibility column is written out "
+         "beside this report, at `keep_rule_residues.tsv`, with both "
+         "readings and whether it is inside the footprint. The other "
+         "features are summarised by antigen in "
+         "`keep_rule_features.tsv`.", "")
+    add()
     para("The largest move in the table is a difference between two "
          "readings taken here, both unrounded. Where one of these antigens "
          "is also named in `predicted_frame.txt`, that report's figure is "
@@ -431,6 +456,14 @@ def run(args):
     found["footprint_all"] = sum(
         sum(1 for v in held_in[r["accession"]]["completed"] if v)
         for r in hot)
+    big = None
+    for r in found["rows"]:
+        for p, driver, entity, drop, lab in r.get("residues") or ():
+            if big is None or drop > big["drop"]:
+                big = {"accession": r["accession"], "position": p,
+                       "rsa_driver": driver, "rsa_entity": entity,
+                       "drop": drop, "footprint": lab}
+    found["largest"] = big
     found["free_same"] = sum(1 for r in found["rows"]
                              if r.get("free_same") is True)
     found["limits"] = limits(found)
@@ -462,6 +495,15 @@ def run(args):
     Path(args.features).write_text("\n".join(lines) + "\n",
                                    encoding="utf-8")
 
+    lines = ["\t".join(RESIDUE_COLUMNS)]
+    for r in sorted(found["rows"], key=lambda d: d["accession"]):
+        for p, driver, entity, drop, lab in r.get("residues") or ():
+            lines.append("\t".join(str(x) for x in (
+                r["accession"], p, f"{driver:.4f}", f"{entity:.4f}",
+                f"{drop:.4f}", "yes" if lab else "no")))
+    Path(args.residues).write_text("\n".join(lines) + "\n",
+                                   encoding="utf-8")
+
     text = report(found)
     Path(args.out).write_text("\n".join(text).rstrip() + "\n",
                               encoding="utf-8")
@@ -476,6 +518,7 @@ def parser():
     ask.add_argument("--out", default=HERE / "keep_rule.txt")
     ask.add_argument("--table", default=HERE / "keep_rule.tsv")
     ask.add_argument("--features", default=HERE / "keep_rule_features.tsv")
+    ask.add_argument("--residues", default=HERE / "keep_rule_residues.tsv")
     ask.add_argument("--workers", type=int, default=WORKERS)
     return ask
 

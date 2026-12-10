@@ -299,6 +299,21 @@ to keep as an argument and the driver passes the same-sequence chains of the
 antigen's declared assembly, so the particle measured is the one the
 depositor declared.
 
+**Correction.** That sentence describes what the driver is meant to pass, and
+for most antigens it is what the driver does pass. The dictionary of sequences
+it compares against holds only the entry's passing antigen chains, so a copy
+of the antigen that sits in the declared assembly without being a passing
+antigen chain itself is never offered to the featuriser, and for those
+antigens the particle measured is smaller than the one the depositor declared.
+Over the 440 antigens whose committed keep set is held in this container the
+two rules differ for 12 of them, accessibility moves for 11 and for 757
+residues, and every one of those residues is more exposed in the committed
+column than in the recomputation. The count and the affected antigens are in
+`../analysis/feat/keep_rule.txt`, the correction is keyed to each place it
+touches in `../analysis/corrections.txt`, and the displacement parameter this
+section's measurement is about does not depend on which chains are in the
+model and is unmoved by the difference.
+
 This is not a detail that affects a handful of entries. Close to half of the
 passing antigen chains in this set sit in a declared assembly that holds
 another copy of their own entity, which is what a set dominated by viral

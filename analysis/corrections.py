@@ -225,6 +225,83 @@ STANDS = (
      "an external standard. Nothing is read off the number itself."),
 )
 
+#: The second correction: the keep set the committed bound column was
+#: built with. The tables its figures are read from, so that no figure of
+#: it is written out here.
+KEEP_TABLE = "analysis/feat/keep_rule.tsv"
+KEEP_RESIDUES = "analysis/feat/keep_rule_residues.tsv"
+
+#: The rule the featuriser's own docstring states, quoted from it. This is
+#: the regulation the committed bound column does not meet.
+KEEP_RULE = (
+    "episieve/featurise.py",
+    "pass the antigen's own copies within its declared assembly to "
+    "measure the native particle",
+    "the rule itself, quoted from the function that takes the argument",
+)
+
+#: What is wrong, where it comes from, and which way it goes. Each is a
+#: statement about code or about a committed table, not a figure.
+KEEP_CAUSE = (
+    "the driver of the bound column works the argument out in "
+    "`analysis/feat/build_features.py`: it keeps the chains of the "
+    "subject's declared assembly whose recorded sequence equals the "
+    "subject's, and the sequences it compares come from `row[\"ags\"]`, "
+    "which `collect` restricts to the entry's antigen chains that pass "
+    "the antigen filter. A copy that is in the assembly and is not itself "
+    "a passing antigen chain is not in that dictionary and is not kept",
+    "the rule that built the free column, `freestrat.own_copies`, keeps "
+    "the chains of the declared assembly whose entity id equals the "
+    "subject's, read from the entry, with no antigen filter in between. "
+    "It is that rule, not the driver's, that meets the regulation above",
+    "a third path answers it a third way: the predictor's own structure "
+    "module keeps every chain SIFTS maps to the antigen, with no "
+    "assembly condition, which is what `docs/METHODS.md` describes where "
+    "it says that all copies of the antigen are kept. That sentence is "
+    "true of the module it is about and is not corrected here",
+    "the direction is one-sided. Where the two keep sets differ the "
+    "entity rule keeps a superset, so the copy buries surface and the "
+    "committed column is the more exposed of the two readings for every "
+    "moved residue",
+    "the feature under test is not affected. The displacement parameter "
+    "is a per-residue property of the entry, it moves for no residue in "
+    "the count, and the three-frame reading reproduces the committed "
+    "column of both frames exactly for every residue it covers",
+)
+
+#: What could not be established, and why. Not a finding.
+KEEP_UNKNOWN = (
+    "why a copy that is present was not among the entry's passing "
+    "antigen chains cannot be read from here: the field that records it "
+    "is in the per-entry table, and neither that table nor the "
+    "per-antigen feature table built from it is in this container",
+    "the scored set of the bound-only arm is larger than the population "
+    "counted, and those same two files are what would settle the count "
+    "for the rest of it. No figure is extrapolated to that set",
+)
+
+#: Each place the column or the rule stands, and what has been done.
+KEEP_PLACES = (
+    ("analysis/feat/predicted_frame.txt",
+     "the 6 antigens whose recomputation differs beyond that precision, "
+     "named:",
+     IN_FILE),
+    ("docs/feature_survey.md",
+     "the driver passes the same-sequence chains of the antigen's "
+     "declared assembly, so the particle measured is the one the "
+     "depositor declared",
+     POINTER),
+    ("analysis/feat/freetable.txt",
+     "incremental AUC over RSA        0.0997    0.0031     -0.0966",
+     NO_MAIN),
+    ("analysis/feat/hse_radius.txt",
+     "An identical accessibility column means the chain, its assembly "
+     "copies and the numbering are what the published run used",
+     ("left as published: it passes the keep set the record carries, so "
+      "it reproduces the driver's column and the sentence is true of "
+      "what it did")),
+)
+
 #: Corrections that stand in their own report rather than here, with the
 #: line each answers. Listed so that this ledger is the one place from
 #: which every correction can be found.
@@ -285,6 +362,29 @@ def gains_of(path):
     return out
 
 
+def table(path):
+    """One committed table, as a list of dictionaries."""
+    lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
+    head = lines[0].split("\t")
+    return [dict(zip(head, row.split("\t"))) for row in lines[1:]]
+
+
+def keep_counts():
+    """The population of the keep-set correction, read from its table."""
+    rows = table(KEEP_TABLE)
+    off = [r for r in rows if r["same_rule"] == "no"]
+    moved = [r for r in off if int(r["rsa_moved"])]
+    residues = table(KEEP_RESIDUES)
+    return {"read": len(rows), "differ": len(off), "moved": len(moved),
+            "comparable": sum(1 for r in off if r["comparable"] == "yes"),
+            "residues": len(residues),
+            "lower": sum(1 for r in residues
+                         if float(r["drop"]) > 0),
+            "footprint": sum(1 for r in residues if r["footprint"] == "yes"),
+            "named": sorted(r["accession"] for r in moved),
+            "largest": max(residues, key=lambda r: float(r["drop"]))}
+
+
 def wrap(text, indent, width=72, hang=""):
     """One paragraph broken to a width, with every line indented.
 
@@ -307,7 +407,8 @@ def wrap(text, indent, width=72, hang=""):
 def entries():
     """Every quotation this ledger carries, in one sequence."""
     return (tuple(WITHDRAWN) + tuple(MECHANISM) + tuple(STANDS)
-            + tuple((p, q, w) for p, q, w in ELSEWHERE))
+            + tuple((p, q, w) for p, q, w in ELSEWHERE)
+            + (KEEP_RULE,) + tuple(KEEP_PLACES))
 
 
 def report(scale):
@@ -426,7 +527,55 @@ def report(scale):
                         hang="  "))
         out.extend(wrap(what, "     ", hang="  "))
         add()
-    add("2. Corrections that stand in their own report")
+    keep = keep_counts()
+    add("2. The keep set the committed bound column was built with does")
+    add("   not meet the rule the featuriser's own docstring states")
+    add("-" * 72)
+    add()
+    add(f"   {KEEP_RULE[0]}")
+    out.extend(wrap("the rule: \"" + flat(KEEP_RULE[1]) + "\"", "     ",
+                    hang="  "))
+    add()
+    para("Two committed scripts work that argument out and they do not "
+         "agree. Over the antigens whose committed keep set is in a file "
+         f"this container holds, {keep['read']} of them, the two answers "
+         f"differ for {keep['differ']}, and accessibility moves for "
+         f"{keep['moved']} of those; {keep['comparable']} of the "
+         "disagreements are inside the subset the main estimate is taken "
+         f"over. {keep['residues']} residues of the accessibility column "
+         f"move, {keep['lower']} of them to a lower value, and "
+         f"{keep['footprint']} of those residues are inside the antibody "
+         "footprint. The count is in "
+         f"`{KEEP_TABLE}` and the residues are in "
+         f"`{KEEP_RESIDUES}`.")
+    add()
+    for item in KEEP_CAUSE:
+        bullet(item)
+        add()
+    add("   the antigens whose accessibility moves")
+    add()
+    out.extend(wrap(", ".join(keep["named"]), "     ", hang="  "))
+    add()
+    big = keep["largest"]
+    add(f"   the largest single move: {big['accession']} at UniProt "
+        f"{big['position']}, accessibility")
+    add(f"   {big['rsa_driver']} with the driver's keep set against "
+        f"{big['rsa_entity']} with the rule's")
+    add()
+    add("   what could not be established")
+    add()
+    for item in KEEP_UNKNOWN:
+        bullet(item, "     ")
+        add()
+    add("   where the column or the rule stands")
+    add()
+    for path, quote, what in KEEP_PLACES:
+        add(f"   {path}")
+        out.extend(wrap("as published: \"" + flat(quote) + "\"", "     ",
+                        hang="  "))
+        out.extend(wrap(what, "     ", hang="  "))
+        add()
+    add("3. Corrections that stand in their own report")
     add("-" * 72)
     add()
     for path, quote, what in ELSEWHERE:

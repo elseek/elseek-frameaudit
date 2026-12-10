@@ -237,7 +237,100 @@ Corrections to committed files
        the line is drawn from the distribution in front of it and not
        from an external standard. Nothing is read off the number itself.
 
-2. Corrections that stand in their own report
+2. The keep set the committed bound column was built with does
+   not meet the rule the featuriser's own docstring states
+------------------------------------------------------------------------
+
+   episieve/featurise.py
+     the rule: "pass the antigen's own copies within its declared
+       assembly to measure the native particle"
+
+  Two committed scripts work that argument out and they do not agree.
+  Over the antigens whose committed keep set is in a file this container
+  holds, 440 of them, the two answers differ for 12, and accessibility
+  moves for 11 of those; 11 of the disagreements are inside the subset
+  the main estimate is taken over. 757 residues of the accessibility
+  column move, 757 of them to a lower value, and 76 of those residues
+  are inside the antibody footprint. The count is in
+  `analysis/feat/keep_rule.tsv` and the residues are in
+  `analysis/feat/keep_rule_residues.tsv`.
+
+  - the driver of the bound column works the argument out in
+    `analysis/feat/build_features.py`: it keeps the chains of the
+    subject's declared assembly whose recorded sequence equals the
+    subject's, and the sequences it compares come from `row["ags"]`,
+    which `collect` restricts to the entry's antigen chains that pass
+    the antigen filter. A copy that is in the assembly and is not itself
+    a passing antigen chain is not in that dictionary and is not kept
+
+  - the rule that built the free column, `freestrat.own_copies`, keeps
+    the chains of the declared assembly whose entity id equals the
+    subject's, read from the entry, with no antigen filter in between.
+    It is that rule, not the driver's, that meets the regulation above
+
+  - a third path answers it a third way: the predictor's own structure
+    module keeps every chain SIFTS maps to the antigen, with no assembly
+    condition, which is what `docs/METHODS.md` describes where it says
+    that all copies of the antigen are kept. That sentence is true of
+    the module it is about and is not corrected here
+
+  - the direction is one-sided. Where the two keep sets differ the
+    entity rule keeps a superset, so the copy buries surface and the
+    committed column is the more exposed of the two readings for every
+    moved residue
+
+  - the feature under test is not affected. The displacement parameter
+    is a per-residue property of the entry, it moves for no residue in
+    the count, and the three-frame reading reproduces the committed
+    column of both frames exactly for every residue it covers
+
+   the antigens whose accessibility moves
+
+     A0A2R4KP93, C6KNH7, G0UYF4, K4LM89, K9N5Q8, P12830, Q12884, Q16552,
+       Q6ZMJ4, Q9IH62, Q9WZ31
+
+   the largest single move: P12830 at UniProt 156, accessibility
+   0.9242 with the driver's keep set against 0.2143 with the rule's
+
+   what could not be established
+
+     - why a copy that is present was not among the entry's passing
+       antigen chains cannot be read from here: the field that records
+       it is in the per-entry table, and neither that table nor the
+       per-antigen feature table built from it is in this container
+
+     - the scored set of the bound-only arm is larger than the
+       population counted, and those same two files are what would
+       settle the count for the rest of it. No figure is extrapolated to
+       that set
+
+   where the column or the rule stands
+
+   analysis/feat/predicted_frame.txt
+     as published: "the 6 antigens whose recomputation differs beyond
+       that precision, named:"
+     corrected in the file itself, beside the published line
+
+   docs/feature_survey.md
+     as published: "the driver passes the same-sequence chains of the
+       antigen's declared assembly, so the particle measured is the one
+       the depositor declared"
+     a pointer to this ledger stands beside the line
+
+   analysis/feat/freetable.txt
+     as published: "incremental AUC over RSA 0.0997 0.0031 -0.0966"
+     left as published: it carries a main estimate, and no main estimate
+       is recomputed here
+
+   analysis/feat/hse_radius.txt
+     as published: "An identical accessibility column means the chain,
+       its assembly copies and the numbering are what the published run
+       used"
+     left as published: it passes the keep set the record carries, so it
+       reproduces the driver's column and the sentence is true of what
+       it did
+
+3. Corrections that stand in their own report
 ------------------------------------------------------------------------
 
    analysis/rescore/graphppis_boundfree.txt

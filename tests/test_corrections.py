@@ -200,3 +200,73 @@ def test_a_quotation_that_has_been_edited_away_fails_the_run():
     finally:
         corr.WITHDRAWN = kept
     assert (ROOT / "analysis" / "corrections.txt").read_text() == LEDGER
+
+
+def test_the_keep_set_correction_is_read_from_the_committed_tables():
+    """Its figures are the tables' figures, not text written in the ledger."""
+    got = corr.keep_counts()
+    rows = corr.table(corr.KEEP_TABLE)
+    assert got["read"] == len(rows)
+    assert got["differ"] == sum(1 for r in rows if r["same_rule"] == "no")
+    assert got["moved"] == sum(1 for r in rows if int(r["rsa_moved"]))
+    assert got["residues"] == sum(int(r["rsa_moved"]) for r in rows)
+    assert got["lower"] == got["residues"]
+    assert f"holds, {got['read']} of them, the two answers differ for " \
+        f"{got['differ']}" in corr.flat(LEDGER)
+    assert f"{got['residues']} residues of the accessibility column move" \
+        in corr.flat(LEDGER)
+
+
+def test_the_keep_set_correction_names_the_antigens_and_the_largest_move():
+    got = corr.keep_counts()
+    rows = corr.table(corr.KEEP_TABLE)
+    assert got["named"] == sorted(r["accession"] for r in rows
+                                  if int(r["rsa_moved"]))
+    for accession in got["named"]:
+        assert accession in LEDGER
+    big = got["largest"]
+    assert f"{big['accession']} at UniProt {big['position']}" in LEDGER
+    assert float(big["rsa_driver"]) > float(big["rsa_entity"])
+    assert f"{big['rsa_driver']} with the driver's keep set against " \
+        f"{big['rsa_entity']}" in corr.flat(LEDGER)
+
+
+def test_the_keep_set_correction_states_the_rule_it_is_measured_against():
+    path, quote, _ = corr.KEEP_RULE
+    assert path == "episieve/featurise.py"
+    assert corr.quoted(path, quote)
+    assert corr.flat(quote) in corr.flat(
+        (ROOT / "episieve" / "featurise.py").read_text())
+    assert "does\n   not meet the rule the featuriser's own docstring " \
+        "states" in LEDGER
+
+
+def test_the_keep_set_correction_leaves_the_feature_under_test_alone():
+    cells = corr.table("analysis/feat/keep_rule_features.tsv")
+    subject = [r for r in cells if r["feature"] == "bfactor_z"]
+    assert subject
+    assert sum(int(r["moved"]) for r in subject) == 0
+    assert "the feature under test is not affected" in corr.flat(LEDGER)
+    assert "it moves for no residue in the count" in corr.flat(LEDGER)
+
+
+def test_the_keep_set_correction_marks_each_place_and_says_what_was_done():
+    done = {path: what for path, _, what in corr.KEEP_PLACES}
+    assert done["analysis/feat/predicted_frame.txt"] == corr.IN_FILE
+    assert done["docs/feature_survey.md"] == corr.POINTER
+    assert done["analysis/feat/freetable.txt"] == corr.NO_MAIN
+    report = (ROOT / "analysis" / "feat" / "predicted_frame.txt").read_text()
+    assert "Correction." in report
+    assert "keep_rule.txt" in report and "../corrections.txt" in report
+    survey = (ROOT / "docs" / "feature_survey.md").read_text()
+    assert "**Correction.**" in survey
+    assert "../analysis/feat/keep_rule.txt" in survey
+    assert "../analysis/corrections.txt" in survey
+
+
+def test_the_keep_set_correction_says_what_it_could_not_establish():
+    said = corr.flat(LEDGER)
+    assert "why a copy that is present was not among the entry's passing " \
+        "antigen chains cannot be read from here" in said
+    assert "No figure is extrapolated to that set" in said
+    assert "no main estimate is recomputed here" in said

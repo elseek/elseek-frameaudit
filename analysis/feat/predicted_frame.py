@@ -352,6 +352,19 @@ def report(found):
          "columns would make the other nine features of those frames "
          "unreadable, and a reader is entitled to see that it does.", "")
     add()
+    para("Correction. The antigens named above are not a rounding effect. "
+         "The committed bound column was built with a keep set worked out "
+         "by a rule that can miss a copy of the antigen its own entry "
+         "declares, and the reading here keeps that copy, which buries "
+         "surface the committed column shows as exposed. Every one of "
+         "those residues is more exposed in the committed column than "
+         "here. `keep_rule.txt` counts the population the difference "
+         "reaches and `../corrections.txt` keys the correction to each "
+         "place it touches. The displacement parameter, which is the "
+         "feature this reading is about, does not depend on which chains "
+         "are in the model and reproduces the committed column exactly in "
+         "both frames.", "")
+    add()
 
     add("The column itself, in the three frames")
     add("-" * 74)
