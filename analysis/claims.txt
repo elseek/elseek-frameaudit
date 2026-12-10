@@ -1,5 +1,5 @@
 47 committed output files hold 183897 distinct numbers
-105 files of prose checked against them
+106 files of prose checked against them
 a number counts as a claim if it has a decimal point, or is an integer of at least 100
 
 2479 sentences assert a number
