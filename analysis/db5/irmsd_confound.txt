@@ -1,0 +1,282 @@
+The bound-against-free difference against how far the structure moves
+==========================================================================
+
+One feature of the eleven loses its whole apparent contribution when the
+coordinates are the free ones. If what produces that is the change of
+shape on binding, the loss has to be larger where the shape changes more.
+The benchmark measures that change per case, so the question can be put to
+it directly. This is a confounder check: intervals and no test, and no p
+value is formed anywhere below.
+
+The unit is the case, as the design fixes it: a case's increment is the
+mean over the sides it contributes, and its bound-against-free difference
+is the difference of those two means. That is the quantity whose
+cluster-robust mean the committed tables print, read back from them rather
+than recomputed.
+
+Where the bands come from
+--------------------------------------------------------------------------
+
+  - The benchmark's own publication, which the benchmark page committed at
+    `benchmark_page.txt` is the table of: Vreven et al. 2015,
+    doi:10.1016/j.jmb.2015.07.016, PMID 26231283, PMC4677049, J. Mol.
+    Biol. 427(19), 3031-3041. Its full text is served by the open-access
+    repository and the two sentences below are quoted from it.
+
+  - On what the quantity is: "The I-RMSD was calculated by superposing the
+    unbound component proteins onto their bound forms, using the C-alpha
+    atoms for residues that had any atom within 10 A of any atom of the
+    binding partner."
+
+  - On where the cuts are: "Complexes with I-RMSD > 2.2 A were considered
+    difficult, and complexes with I-RMSD < 1.5 A were considered
+    rigid-body if their f_non-nat were < 0.40. All other complexes were
+    considered to be of medium docking difficulty."
+
+  - So the benchmark's three classes are not a cut on displacement alone:
+    the rigid-body class carries a second condition, on the fraction of
+    non-native contacts, which the committed tables do not hold. The bands
+    below are the cut on displacement at the benchmark's two thresholds,
+    and the benchmark's own classes are tabled beside them, with the cases
+    the two groupings place differently counted rather than reconciled.
+
+  of the subject's cases, placed alike by both  171
+  placed differently                             6
+    in the below 1.5 A    band, called Medium Difficulty     6
+
+The rank correlation with displacement
+--------------------------------------------------------------------------
+
+  feature                cases   rho of the difference   rho of bound AUROC   rho of free AUROC
+  bfactor_z                177    -0.195 [-0.340,-0.047]  +0.169 [+0.022,+0.318] +0.001 [-0.147,+0.152]
+  ellipsoid_pi             180    +0.006 [-0.136,+0.152]  +0.006 [-0.144,+0.158] -0.022 [-0.172,+0.127]
+  cx                       180    -0.007 [-0.158,+0.139]  +0.133 [-0.020,+0.275] +0.036 [-0.119,+0.182]
+  hse_up                   180    +0.068 [-0.081,+0.222]  +0.154 [+0.008,+0.293] +0.036 [-0.113,+0.184]
+  hse_down                 180    +0.051 [-0.097,+0.190]  -0.000 [-0.148,+0.143] -0.033 [-0.168,+0.112]
+  hse_discotope2           180    +0.048 [-0.114,+0.209]  +0.077 [-0.071,+0.218] -0.027 [-0.173,+0.120]
+  parker                   180    +0.044 [-0.098,+0.185]  +0.030 [-0.121,+0.183] +0.040 [-0.106,+0.189]
+  emini                    180    +0.020 [-0.130,+0.158]  -0.082 [-0.229,+0.070] -0.079 [-0.225,+0.070]
+  flexibility              180    +0.028 [-0.112,+0.166]  -0.011 [-0.159,+0.138] -0.014 [-0.157,+0.130]
+  kolaskar_tongaonkar      180    -0.039 [-0.186,+0.112]  +0.087 [-0.063,+0.230] +0.084 [-0.063,+0.233]
+  chou_fasman_turn         180    +0.053 [-0.088,+0.183]  -0.018 [-0.174,+0.145] -0.023 [-0.179,+0.143]
+
+  The interval is a percentile interval over resampled cases, 2000 draws,
+  seed 17, the same function the resolution check uses. It is an interval
+  and not a test.
+
+  Beside each correlation, what is being correlated, on the whole set and
+  with the absolute figures first. The drop is the difference of the two
+  gains and not of the two areas under the curve: the gain is what the
+  design measures, and the areas are printed so that a drop is never read
+  without knowing where either reading stood.
+
+  feature                cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+  bfactor_z                177       0.3773      0.5655     +0.0829    -0.0005   +0.0833     [ +0.0695, +0.0972]
+  ellipsoid_pi             180       0.5933      0.5973     -0.0006    -0.0032   +0.0026     [ +0.0012, +0.0040]
+  cx                       180       0.6366      0.6356     -0.0003    -0.0007   +0.0004     [ -0.0003, +0.0010]
+  hse_up                   180       0.6268      0.6235     -0.0110    -0.0093   -0.0017     [ -0.0035, +0.0002]
+  hse_down                 180       0.5165      0.5163     -0.0003    -0.0002   -0.0001     [ -0.0005, +0.0003]
+  hse_discotope2           180       0.6284      0.6252     -0.0113    -0.0093   -0.0020     [ -0.0036, -0.0003]
+  parker                   180       0.5054      0.5037     -0.0016    -0.0015   -0.0001     [ -0.0010, +0.0008]
+  emini                    180       0.5057      0.5037     -0.0005    -0.0009   +0.0004     [ -0.0005, +0.0012]
+  flexibility              180       0.4876      0.4851     +0.0000    +0.0009   -0.0009     [ -0.0024, +0.0006]
+  kolaskar_tongaonkar      180       0.4697      0.4717     -0.0029    -0.0030   +0.0001     [ -0.0006, +0.0008]
+  chou_fasman_turn         180       0.5477      0.5471     -0.0018    -0.0008   -0.0010     [ -0.0021, +0.0001]
+
+The same difference inside the benchmark's displacement bands
+--------------------------------------------------------------------------
+
+  bfactor_z
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.3659      0.5625     +0.0922    -0.0006   +0.0928     [ +0.0764, +0.1091]
+    1.5 to 2.2 A              29       0.4026      0.5855     +0.0588    -0.0002   +0.0589     [ +0.0240, +0.0939]
+    above 2.2 A               30       0.3976      0.5579     +0.0694    -0.0004   +0.0698     [ +0.0329, +0.1067]
+
+  ellipsoid_pi
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.5938      0.5990     -0.0005    -0.0030   +0.0025     [ +0.0007, +0.0043]
+    1.5 to 2.2 A              31       0.6004      0.6122     -0.0003    -0.0011   +0.0008     [ -0.0018, +0.0033]
+    above 2.2 A               31       0.5843      0.5755     -0.0010    -0.0059   +0.0049     [ +0.0017, +0.0081]
+
+  cx
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.6310      0.6340     -0.0002    -0.0007   +0.0004     [ -0.0003, +0.0012]
+    1.5 to 2.2 A              31       0.6375      0.6396     +0.0003    -0.0002   +0.0006     [ -0.0009, +0.0020]
+    above 2.2 A               31       0.6571      0.6376     -0.0013    -0.0013   -0.0001     [ -0.0016, +0.0015]
+
+  hse_up
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.6204      0.6222     -0.0113    -0.0094   -0.0019     [ -0.0042, +0.0005]
+    1.5 to 2.2 A              31       0.6374      0.6334     -0.0087    -0.0060   -0.0026     [ -0.0075, +0.0023]
+    above 2.2 A               31       0.6404      0.6189     -0.0122    -0.0123   +0.0001     [ -0.0037, +0.0040]
+
+  hse_down
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.5181      0.5187     -0.0005    -0.0002   -0.0002     [ -0.0008, +0.0003]
+    1.5 to 2.2 A              31       0.4954      0.5032     -0.0002    -0.0001   -0.0000     [ -0.0010, +0.0009]
+    above 2.2 A               31       0.5314      0.5203     +0.0001    -0.0003   +0.0004     [ -0.0005, +0.0013]
+
+  hse_discotope2
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.6244      0.6256     -0.0102    -0.0079   -0.0023     [ -0.0043, -0.0002]
+    1.5 to 2.2 A              31       0.6290      0.6290     -0.0142    -0.0107   -0.0035     [ -0.0075, +0.0004]
+    above 2.2 A               31       0.6429      0.6197     -0.0126    -0.0134   +0.0008     [ -0.0032, +0.0048]
+
+  parker
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.4998      0.4978     -0.0016    -0.0015   -0.0001     [ -0.0013, +0.0011]
+    1.5 to 2.2 A              31       0.5206      0.5193     -0.0022    -0.0018   -0.0005     [ -0.0026, +0.0017]
+    above 2.2 A               31       0.5112      0.5107     -0.0010    -0.0012   +0.0002     [ -0.0012, +0.0017]
+
+  emini
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.5059      0.5035     -0.0011    -0.0014   +0.0003     [ -0.0008, +0.0013]
+    1.5 to 2.2 A              31       0.5134      0.5131     -0.0005    -0.0006   +0.0001     [ -0.0015, +0.0017]
+    above 2.2 A               31       0.4974      0.4954     +0.0017    +0.0008   +0.0009     [ -0.0011, +0.0029]
+
+  flexibility
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.4861      0.4829     -0.0015    -0.0001   -0.0014     [ -0.0034, +0.0005]
+    1.5 to 2.2 A              31       0.4921      0.4908     +0.0030    +0.0042   -0.0013     [ -0.0047, +0.0022]
+    above 2.2 A               31       0.4884      0.4879     +0.0031    +0.0014   +0.0017     [ -0.0014, +0.0048]
+
+  kolaskar_tongaonkar
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.4712      0.4737     -0.0029    -0.0031   +0.0002     [ -0.0007, +0.0011]
+    1.5 to 2.2 A              31       0.4501      0.4460     +0.0000    +0.0008   -0.0008     [ -0.0025, +0.0009]
+    above 2.2 A               31       0.4834      0.4897     -0.0058    -0.0065   +0.0006     [ -0.0009, +0.0022]
+
+  chou_fasman_turn
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    below 1.5 A              118       0.5482      0.5475     -0.0013    +0.0000   -0.0013     [ -0.0028, +0.0002]
+    1.5 to 2.2 A              31       0.5446      0.5474     -0.0019    -0.0020   +0.0001     [ -0.0024, +0.0026]
+    above 2.2 A               31       0.5488      0.5453     -0.0036    -0.0027   -0.0009     [ -0.0027, +0.0009]
+
+And inside the benchmark's own difficulty classes
+--------------------------------------------------------------------------
+
+  bfactor_z
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.3638      0.5605     +0.0928    -0.0006   +0.0934     [ +0.0763, +0.1105]
+    Medium Difficulty         35       0.4032      0.5880     +0.0626    -0.0002   +0.0628     [ +0.0328, +0.0928]
+    Difficult                 30       0.3976      0.5579     +0.0694    -0.0004   +0.0698     [ +0.0329, +0.1067]
+
+  ellipsoid_pi
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.5934      0.5987     -0.0005    -0.0030   +0.0025     [ +0.0007, +0.0044]
+    Medium Difficulty         37       0.6005      0.6112     -0.0005    -0.0014   +0.0009     [ -0.0014, +0.0032]
+    Difficult                 31       0.5843      0.5755     -0.0010    -0.0059   +0.0049     [ +0.0017, +0.0081]
+
+  cx
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.6290      0.6327     -0.0003    -0.0006   +0.0004     [ -0.0005, +0.0012]
+    Medium Difficulty         37       0.6425      0.6427     +0.0004    -0.0004   +0.0008     [ -0.0005, +0.0020]
+    Difficult                 31       0.6571      0.6376     -0.0013    -0.0013   -0.0001     [ -0.0016, +0.0015]
+
+  hse_up
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.6171      0.6198     -0.0121    -0.0102   -0.0018     [ -0.0043, +0.0007]
+    Medium Difficulty         37       0.6447      0.6387     -0.0067    -0.0041   -0.0026     [ -0.0068, +0.0015]
+    Difficult                 31       0.6404      0.6189     -0.0122    -0.0123   +0.0001     [ -0.0037, +0.0040]
+
+  hse_down
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.5206      0.5202     -0.0005    -0.0002   -0.0003     [ -0.0009, +0.0002]
+    Medium Difficulty         37       0.4917      0.5013     -0.0000    -0.0002   +0.0002     [ -0.0006, +0.0010]
+    Difficult                 31       0.5314      0.5203     +0.0001    -0.0003   +0.0004     [ -0.0005, +0.0013]
+
+  hse_discotope2
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.6226      0.6244     -0.0101    -0.0081   -0.0020     [ -0.0041, +0.0002]
+    Medium Difficulty         37       0.6336      0.6319     -0.0139    -0.0097   -0.0042     [ -0.0076, -0.0008]
+    Difficult                 31       0.6429      0.6197     -0.0126    -0.0134   +0.0008     [ -0.0032, +0.0048]
+
+  parker
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.4964      0.4945     -0.0014    -0.0014   +0.0000     [ -0.0012, +0.0013]
+    Medium Difficulty         37       0.5275      0.5259     -0.0029    -0.0021   -0.0008     [ -0.0027, +0.0011]
+    Difficult                 31       0.5112      0.5107     -0.0010    -0.0012   +0.0002     [ -0.0012, +0.0017]
+
+  emini
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.5034      0.5014     -0.0011    -0.0015   +0.0004     [ -0.0007, +0.0015]
+    Medium Difficulty         37       0.5197      0.5178     -0.0007    -0.0005   -0.0002     [ -0.0016, +0.0013]
+    Difficult                 31       0.4974      0.4954     +0.0017    +0.0008   +0.0009     [ -0.0011, +0.0029]
+
+  flexibility
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.4840      0.4809     -0.0010    +0.0003   -0.0013     [ -0.0033, +0.0007]
+    Medium Difficulty         37       0.4975      0.4956     +0.0005    +0.0022   -0.0017     [ -0.0047, +0.0014]
+    Difficult                 31       0.4884      0.4879     +0.0031    +0.0014   +0.0017     [ -0.0014, +0.0048]
+
+  kolaskar_tongaonkar
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.4739      0.4763     -0.0031    -0.0033   +0.0002     [ -0.0007, +0.0011]
+    Medium Difficulty         37       0.4453      0.4426     +0.0001    +0.0008   -0.0006     [ -0.0022, +0.0009]
+    Difficult                 31       0.4834      0.4897     -0.0058    -0.0065   +0.0006     [ -0.0009, +0.0022]
+
+  chou_fasman_turn
+    group                 cases  AUROC bound  AUROC free  gain bound  gain free      drop      95% CI of the drop
+    Rigid-body               112       0.5466      0.5464     -0.0014    +0.0000   -0.0014     [ -0.0029, +0.0001]
+    Medium Difficulty         37       0.5502      0.5507     -0.0015    -0.0017   +0.0002     [ -0.0021, +0.0025]
+    Difficult                 31       0.5488      0.5453     -0.0036    -0.0027   -0.0009     [ -0.0027, +0.0009]
+
+What this says
+--------------------------------------------------------------------------
+
+  For the subject, the correlation between a case's difference and its
+  interface displacement is -0.195 on 177 cases, interval [-0.340,-0.047],
+  which does not cover zero. The ten controls run from -0.039 to +0.068 on
+  their own 180 cases.
+
+  SO THE DIFFERENCE IS LARGER WHERE THE STRUCTURE MOVES LESS, WHICH IS THE
+  OPPOSITE OF THE CONFORMATIONAL ACCOUNT
+
+  Which of the two readings moves is in the same table. The bound area
+  under the curve correlates with the displacement at +0.169
+  [+0.022,+0.318] and the free one at +0.001 [-0.147,+0.152]. The bound
+  reading of this feature sits below chance in the declared direction, so
+  a correlation of that sign is the bound reading drifting towards chance
+  as the structure moves more, with the free reading staying where it is.
+
+  The sign is the other way round from the conformational account, which
+  predicts the largest difference where the structure moves most. What it
+  is consistent with is a refinement signature: the better ordered the
+  interface, the more of that order the temperature column records, and a
+  case whose two structures are most alike is a case whose interface is
+  tight. Consistent with, and not evidence for: this measurement was not
+  designed to separate a refinement signature from a rearrangement, and it
+  does not.
+
+  The band tables say it in the benchmark's own units, and they carry the
+  absolute areas under the curve beside every difference, so that a band
+  whose difference is small because both readings are poor cannot pass for
+  a band where the feature holds up.
+
+What is not here
+--------------------------------------------------------------------------
+
+  - The displacement is the benchmark's own figure for the case, one
+    number for the pair of partners, and it is not resolved per side. A
+    case whose one side moves and whose other does not carries the same
+    number on both, so a per-side account of the difference is not
+    available here.
+
+  - The rigid-body class of the benchmark carries a second condition, on
+    the fraction of non-native contacts, which the committed tables do not
+    hold. The displacement bands are therefore a cut on displacement
+    alone, and the cases the two groupings place differently are counted
+    above rather than reconciled.
+
+  - No main estimate is recomputed. Every figure here is formed from the
+    two committed per-side tables with the scoring module's own functions,
+    and the whole-set rows reproduce the committed ones.
+
+  - The resolutions of the benchmark entries are not collected, so
+    resolution cannot be held constant inside a displacement band. The
+    antigen arm's resolution check is the one place that question is
+    answered, and it is answered on that arm's own entries.
+
+  - This is a confounder check on one benchmark. It is not a test, no p
+    value is formed from it, and the intervals are percentile intervals
+    over resampled cases.
