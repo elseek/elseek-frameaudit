@@ -1,0 +1,244 @@
+Does the resolution of the two structures explain the displacement gap?
+======================================================================
+
+A CONFOUNDING CHECK, NOT A TEST. No p value is computed here. Every
+estimate carries an interval, and what the figures say is stated in
+words at the end, in whichever direction they say it.
+
+The worry is specific. `bfactor_z` separates the interface when it
+is read from the bound complex and does not when it is read from a
+separately solved structure of the same protein. Those are two
+experiments, and displacement parameters are known not to be
+comparable between experiments without standardisation, resolution
+being one of the things that affects them
+(doi:10.1007/s00726-018-2574-y, doi:10.1107/S2059798321011736). If
+the bound entries were systematically the better resolved ones, the
+gap could be a property of the diffraction data.
+
+What the feature already does about it, and what it does not. A
+within-chain z score removes any difference in the overall scale of
+B between the two entries, which is the standardisation those papers
+ask for. It does not remove a difference in within-chain contrast: a
+poorly resolved structure can flatten the differences between its
+own residues. That is the part this check is for.
+
+What was collected, and what could not be
+----------------------------------------------------------------------
+
+  antigen units in the set                    389
+  units with a resolution on both sides       382
+  units missing a resolution on one side      7
+
+  the missing ones, by the method of each side:
+    bound X-ray diffraction      free Solution NMR           6
+    bound Electron Microscopy    free Solution NMR           1
+
+  They are left blank rather than imputed or dropped from the set.
+  A solution structure has no resolution in the crystallographic
+  sense, so the blank is the honest entry.
+
+THE FREE-TEXT REFINEMENT STATISTIC WAS NOT COLLECTED. The free R
+factor is in the header of a deposited entry and in no committed
+table of this repository, so it cannot be read from what is
+committed. The coordinate files that carry it are not in this
+container either: of the entries these pairs need, the local cache
+holds 7 of 773. Collecting it would mean fetching every
+entry, which was not done here. It is recorded as not collected
+rather than reported as unavailable in principle: an entry's header
+has it, and a run with the entries in hand would read it.
+
+THE BENCHMARK'S RESOLUTIONS WERE NOT COLLECTED EITHER, for the same
+reason: no committed table of this repository carries a resolution
+for its entries. What is committed for them is the experimental
+method of each reference entry, and that is reported below for the
+177 cases the displacement table is computed on. The paired resolution
+comparison below is therefore the antigen set's alone, and the
+benchmark arm of this check is not done.
+
+The two sides' resolutions, paired
+----------------------------------------------------------------------
+
+The difference is bound minus free, in Angstroms. A SMALLER NUMBER
+IS A BETTER-RESOLVED STRUCTURE, so a NEGATIVE difference means the
+bound entry is the better resolved one, which is the direction the
+confound would need.
+
+  set                                 units     mean   median        95% CI of mean  bound better  free better  equal
+  every pair with both resolutions      382  -0.1092  -0.0290  [ -0.2278, +0.0093]           197          179      6
+  both sides X-ray diffraction          276  +0.1153  +0.1650  [ +0.0329, +0.1977]           116          155      5
+  bound X-ray, free not                  37  -1.2865  -0.7700  [ -2.1760, -0.3969]            32            5      0
+  free X-ray, bound not                  33  +0.0121  +0.0000  [ -0.2897, +0.3139]            16           16      1
+  neither side X-ray                     36  -0.7322  -0.6000  [ -0.9738, -0.4906]            33            3      0
+
+  Electron microscopy and solution work are counted apart from
+  diffraction, and not pooled with it, because a resolution figure
+  does not mean the same quantity across methods. The X-ray-only
+  row is the one to read as a resolution comparison; the others are
+  there so that the set is accounted for rather than filtered
+  silently.
+
+  method composition of the set, both sides:
+    bound X-ray diffraction        free X-ray diffraction        276
+    bound X-ray diffraction        free Electron Microscopy      37
+    bound Electron Microscopy      free Electron Microscopy      36
+    bound Electron Microscopy      free X-ray diffraction        33
+    bound X-ray diffraction        free Solution NMR             6
+    bound Electron Microscopy      free Solution NMR             1
+
+How the resolution difference relates to the displacement gap
+----------------------------------------------------------------------
+
+The gap is free minus bound, as the committed per-antigen table
+writes it. It is POSITIVE where the bound reading departs further
+from chance, which is what the headline figure reports. If the
+confound were doing the work, the gap would be largest where the
+resolution difference is most negative, and the rank correlation
+between the two would be clearly negative.
+
+  -- every pair with both resolutions, 382 units --
+     gap                                 rho         95% CI of rho  units
+     AUC (stratified)                +0.1354  [ +0.0340, +0.2365]    382
+     conditional AUC within RSA      +0.1045  [ +0.0014, +0.2055]    382
+     partial rho given RSA           +0.1453  [ +0.0439, +0.2448]    382
+
+  -- both sides X-ray diffraction, 276 units --
+     gap                                 rho         95% CI of rho  units
+     AUC (stratified)                +0.1015  [ -0.0169, +0.2159]    276
+     conditional AUC within RSA      +0.0670  [ -0.0504, +0.1844]    276
+     partial rho given RSA           +0.0754  [ -0.0444, +0.1935]    276
+
+  The interval is a percentile interval over resampled antigens,
+  2000 draws, seed 17. It is an interval and not a test, and
+  no p value is taken from it.
+
+The gap where the bound side is the better resolved one
+----------------------------------------------------------------------
+
+The same question without a correlation: split the pairs by which
+side is better resolved and by how much, and read the gap in each
+group with its interval.
+
+  -- every pair with both resolutions --
+     resolution difference               units                     AUC  conditional AUC within   partial rho given RSA
+     bound better by more than 0.5 A       105 +0.1506 [+0.099,+0.202] +0.1666 [+0.113,+0.220] +0.1914 [+0.129,+0.254]
+     bound better by up to 0.5 A            92 +0.1437 [+0.103,+0.185] +0.1610 [+0.119,+0.203] +0.2026 [+0.154,+0.251]
+     equal                                   6 +0.1429 [-0.025,+0.310] +0.1564 [-0.015,+0.328] +0.1963 [-0.002,+0.395]
+     free better by up to 0.5 A             84 +0.2294 [+0.182,+0.277] +0.2327 [+0.183,+0.282] +0.2948 [+0.234,+0.356]
+     free better by more than 0.5 A         95 +0.2063 [+0.163,+0.250] +0.2072 [+0.161,+0.254] +0.2756 [+0.219,+0.332]
+
+  -- both sides X-ray diffraction --
+     resolution difference               units                     AUC  conditional AUC within   partial rho given RSA
+     bound better by more than 0.5 A        51 +0.1963 [+0.140,+0.252] +0.2142 [+0.154,+0.275] +0.2711 [+0.194,+0.348]
+     bound better by up to 0.5 A            65 +0.1628 [+0.124,+0.202] +0.1839 [+0.145,+0.223] +0.2461 [+0.193,+0.300]
+     equal                                   5 +0.1906 [+0.020,+0.361] +0.2099 [+0.044,+0.376] +0.2481 [+0.039,+0.457]
+     free better by up to 0.5 A             71 +0.2631 [+0.212,+0.314] +0.2638 [+0.210,+0.317] +0.3389 [+0.274,+0.404]
+     free better by more than 0.5 A         84 +0.2097 [+0.162,+0.258] +0.2124 [+0.161,+0.264] +0.2867 [+0.224,+0.349]
+
+The gap by the resolution band of each side
+----------------------------------------------------------------------
+
+The bands are not ours. Both boundaries are statements of one
+review of what a crystal structure of a given resolution supports,
+doi:10.1111/j.1742-4658.2007.06178.x: that an anisotropic model of
+atomic displacements can be refined when the resolution is beyond
+about 1.4 Angstroms, and that the standard for medium resolution
+starts at about 2.7. One boundary is the point where the
+displacement model itself changes and the other is that review's
+stated standard, which is why these two and not another pair.
+Neither was chosen by looking at these figures. Diffraction only,
+since the bands are crystallographic.
+
+  -- by the band of the bound entry, both sides X-ray --
+     band                                units                     AUC  conditional AUC within   partial rho given RSA
+     better than 1.4 A                       3 +0.2429 [-0.146,+0.632] +0.2736 [-0.099,+0.646] +0.5102 [-0.132,+1.153]
+     1.4 to 2.7 A                          202 +0.2030 [+0.176,+0.230] +0.2086 [+0.181,+0.237] +0.2748 [+0.240,+0.309]
+     worse than 2.7 A                       71 +0.2267 [+0.172,+0.282] +0.2469 [+0.189,+0.305] +0.3122 [+0.240,+0.384]
+
+  -- by the band of the free entry, both sides X-ray --
+     band                                units                     AUC  conditional AUC within   partial rho given RSA
+     better than 1.4 A                      22 +0.1822 [+0.092,+0.272] +0.1683 [+0.068,+0.269] +0.2732 [+0.139,+0.407]
+     1.4 to 2.7 A                          192 +0.2182 [+0.189,+0.247] +0.2280 [+0.197,+0.259] +0.2962 [+0.259,+0.333]
+     worse than 2.7 A                       62 +0.1926 [+0.142,+0.243] +0.2100 [+0.157,+0.263] +0.2633 [+0.194,+0.332]
+
+The benchmark's entries, as far as what is committed says
+----------------------------------------------------------------------
+
+  cases the displacement table is computed on   177
+
+  experimental method, distinct entries:
+    bound complexes
+      not in the committed table        174
+    unbound references
+      x-ray                             294
+      nmr                               33
+
+  No resolution and no free R factor for either side. The method of
+  a bound complex is not in the committed table that carries the
+  references', which is why its rows read as they do. Nothing is
+  inferred from a method alone.
+
+What the figures say
+----------------------------------------------------------------------
+
+On the only comparison that is a resolution comparison - both sides
+solved by diffraction, 276 pairs - the bound entry is on average the
+WORSE resolved of the two, by +0.1153 Angstroms [+0.0329, +0.1977],
+and the free entry is the better resolved one in 155 of 276 pairs.
+That is the opposite of the direction the confound requires: a
+gap produced by better bound data would need the bound entries
+to be the better resolved ones, and within diffraction they are
+not.
+
+Where the two sides were solved by different methods the difference
+runs the other way, by about an Angstrom, because a microscopy
+reference is usually the lower-resolution structure. Those pairs are
+in the table above and they are not a resolution comparison: the
+number does not mean the same quantity on both sides of them.
+
+The rank correlation between the resolution difference and the gap
+is +0.1354 [+0.0340, +0.2365] over every pair with both resolutions,
+and +0.1015 [-0.0169, +0.2159] within diffraction.
+Neither is negative with an interval clear of zero, and
+negative is what the confound needs. Read as they stand they
+say the gap is larger where the bound entry is the WORSE
+resolved one.
+
+The grouped tables say it in counts rather than in a coefficient.
+  mean gap where the bound side is better resolved   +0.1781
+  mean gap where the free side is better resolved    +0.2341
+The gap is larger where the FREE entry is the better resolved
+one, which a resolution effect would not produce.
+
+One figure already committed, which was not computed for this
+check and points the same way. Restricting the set to the pairs
+with diffraction on both sides raises the headline difference
+rather than lowering it, from +0.1828 over the whole set to
++0.2095 over those 276 (`freetable_xray.txt`), and that subset is
+the one whose bound entries are on average the worse resolved. A
+confound that produced the gap would have to shrink it there.
+
+SO RESOLUTION IS NOT WHAT PRODUCES THE GAP, on this set and by
+this measurement: none of the three readings points that way.
+
+Four limits on that, none of them rhetorical:
+
+  1. The free R factor was not collected, so refinement quality is
+     checked here by resolution alone. The review cited above names
+     the refinement protocol separately from the resolution, and
+     this check cannot speak to it.
+  2. The benchmark arm of the check was not run at all, for want of
+     a committed resolution for its entries. What is above is about
+     the antigen set.
+  3. A pair whose sides were solved by different methods cannot be
+     compared on resolution. Those pairs are counted and set aside,
+     so the diffraction-only rows are a subset and not the set.
+  4. Resolution is one property of an experiment. Ruling it out is
+     not ruling out every difference between two experiments, and
+     the claim made here is the narrow one.
+
+What would have been reported had it come out the other way: that
+the bound entries are the better resolved ones, by how much, that
+the correlation is negative, and that the gap concentrates where
+the bound side is better resolved. The tables print both
+directions, and the direction was not chosen in advance.
+

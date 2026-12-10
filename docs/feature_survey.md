@@ -1190,3 +1190,22 @@ complexes alone. The 733 antigens with no usable reference are scored from
 complexes for the other eleven features, where the measured inflation is
 0.004 to 0.014 of AUC, and are not scored for the displacement parameter at
 all.
+
+**Resolution was checked as a confounder; the refinement statistic was
+not.** The displacement parameter is read from two different experiments,
+and displacement parameters are not comparable between experiments without
+standardisation, resolution being one of the things that affects them
+(doi:10.1007/s00726-018-2574-y, doi:10.1107/S2059798321011736). The
+within-chain z score removes any difference in the overall scale of B
+between the two entries; it does not remove a difference in within-chain
+contrast. `../analysis/feat/resolution_confound.txt` reports the paired
+resolution of both sides, over the 382 of the 389 pairs that have one on
+each side, with microscopy and solution work counted apart from
+diffraction because a resolution figure does not mean the same quantity
+across methods. Two things that check could not cover, and they bound what
+it establishes. The free R factor is in an entry's header and in no
+committed table here, so refinement quality is checked by resolution
+alone, which the first of those papers names as only one of the factors
+involved. And the benchmark's entries have no committed resolution, so the
+same comparison was not made for them at all: what the report establishes
+is about the antigen set.
