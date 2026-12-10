@@ -26,6 +26,17 @@ method beating another looked like in the literature these features come
 from, so each gain is also reported as a percentage of it. A feature worth 2%
 of the gap between the best and the next best is not a feature a user would
 notice.
+
+Correction, written after the fact and not an edit of the paragraph above.
+That scale is withdrawn as a standard of the field. Its bibliographic record
+is confirmed, but the sentence the two values are quoted from could not be
+checked at its source from this environment, and a number used as a standard
+of a field has to be. The percentage column stays in the table below, because
+it is the committed gain divided by that number and the division is what was
+published; the gains, the intervals and the tests stand untouched. What the
+sizes are read against instead is this work's own scale, which
+`analysis/corrections.txt` prints and which that file keys to every committed
+place the withdrawn standard stands.
 """
 import math
 import os
@@ -43,6 +54,11 @@ IN = Path(sys.argv[1]) if len(sys.argv) > 1 else \
 ALPHA = float(os.environ.get("ST_ALPHA", "0.05"))
 #: The gap between the best and the next-best algorithm in Rahman et al.
 #: 2016, in AUC. An external yardstick, not a threshold of ours.
+#:
+#: Withdrawn as a standard of the field, with its source unverified, and
+#: kept at the value it was published at: the column it produces is a
+#: committed figure divided by it, and that division is what the table
+#: carried. `analysis/corrections.txt` holds the withdrawal.
 YARDSTICK = 0.05
 
 
@@ -102,6 +118,16 @@ def main():
           "2016")
     print("  (IUPred-L 0.75 against BepiPred 0.70). It is their scale, not a "
           "threshold of ours.")
+    print("  SOURCE UNVERIFIED, AND WITHDRAWN AS A STANDARD. The three lines")
+    print("  above are kept as they were published; this is their")
+    print("  correction. The bibliographic record is confirmed, but the")
+    print("  sentence those two values are quoted from could not be checked")
+    print("  at its source from this environment, so the gap taken from them")
+    print("  cannot be either. The column stays because it is each gain")
+    print("  divided by that number, which is what was published, and the")
+    print("  gains and the tests are untouched; what it no longer carries is")
+    print("  a meaning outside this work. The scale read instead is internal")
+    print("  and is in `analysis/corrections.txt`.")
     big = [r for r in rows if abs(r["mean"]) >= YARDSTICK / 2]
     print(f"  features reaching half that gap: "
           f"{len(big)} ({', '.join(r['feature'] for r in big) or 'none'})")

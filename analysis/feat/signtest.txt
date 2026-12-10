@@ -18,6 +18,16 @@ sign test exact and two-sided over antigens, ties excluded; Holm correction acro
   'of gap' is the mean gain as a percentage of 0.05 of AUC, the measured distance
   between the best and the next-best algorithm in Rahman et al. 2016
   (IUPred-L 0.75 against BepiPred 0.70). It is their scale, not a threshold of ours.
+  SOURCE UNVERIFIED, AND WITHDRAWN AS A STANDARD. The three lines
+  above are kept as they were published; this is their
+  correction. The bibliographic record is confirmed, but the
+  sentence those two values are quoted from could not be checked
+  at its source from this environment, so the gap taken from them
+  cannot be either. The column stays because it is each gain
+  divided by that number, which is what was published, and the
+  gains and the tests are untouched; what it no longer carries is
+  a meaning outside this work. The scale read instead is internal
+  and is in `analysis/corrections.txt`.
   features reaching half that gap: 1 (bfactor_z)
   features whose sign test survives correction: 2 (bfactor_z, cx)
   nominally significant but not after correction: 1 (hse_down)

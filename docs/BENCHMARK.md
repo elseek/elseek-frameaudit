@@ -1357,6 +1357,14 @@ between the best-discriminating algorithm and the next best in Rahman et al.
 (AUC = 0.70), the next-best algorithm". That scale is theirs and published; no
 threshold of ours is used.
 
+**Correction.** That scale is withdrawn, its source unverified: the sentence
+the two values are quoted from could not be checked at its source from this
+environment. The column stays, because each entry is a committed drop divided
+by that number and the division is what was published, and the drops, the
+intervals and the tests are untouched; what the column no longer carries is a
+meaning outside this work. `../analysis/corrections.txt` holds the withdrawal
+and the internal scale read in its place.
+
 The denominators are not the same for every row, and the difference is the
 constant-B chains above. `bfactor_z` is measured on 177 of the 180 cases, 328
 of the 359 sides and 80,671 residues; the eight features that need neither a

@@ -180,6 +180,8 @@ def main():
               "0.05 of AUC, the")
         print("  distance between the best two algorithms in Rahman et al. "
               "2016.")
+        print("  That standard is withdrawn, its source unverified: see "
+              "`analysis/corrections.txt`.")
         print()
 
     print("== secondary statistics, main arm: the feature given "

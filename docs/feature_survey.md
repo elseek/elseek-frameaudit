@@ -523,6 +523,19 @@ CX's gain is 1.9% of that gap. The largest among the eleven, the ellipsoid
 index, is 11.0%. The only quantity that reaches half the gap is the
 displacement parameter read from the complex, which is the artefact.
 
+**Correction.** That scale is withdrawn, and the paragraph above stays as it
+was written. The bibliographic record of the source is confirmed, but the
+sentence the two values are quoted from could not be checked at its source
+from this environment: the reachable part of the record carries no area under
+the curve for any algorithm, and the open repository that holds the article
+serves no full text for it. A number used as a standard of a field has to be
+verifiable at its source, so it is read as one nowhere in this work any
+longer. The percentages in the table stay, because each is a committed gain
+divided by that number and the division is what was published; the gains, the
+intervals and the tests are untouched. What the sizes are read against instead
+is internal, and `../analysis/corrections.txt` prints it and keys the
+withdrawal to every committed place the number stands.
+
 A second external scale was sought and not obtained. Cia, G., Pucci, F. &
 Rooman, M. (2023) Critical review of conformational B-cell epitope prediction
 methods, *Brief. Bioinform.* **24**(1), bbac567, doi:10.1093/bib/bbac567,
@@ -532,6 +545,11 @@ record is confirmed in PubMed. The full text is not: the article has no PubMed
 Central deposit and the publisher's host is refused from this environment, so
 its numbers are not quoted. One yardstick that can be checked is worth more
 than a second one reconstructed from memory.
+
+**Correction.** Neither of the two could be checked in the end. The sentence
+this one's figures are quoted from is not in the reachable part of its record
+either, so the yardstick that was kept because it could be checked is
+withdrawn on the same ground as the one that was not quoted.
 
 ### Where the interval and the sign test disagree, and why
 
@@ -714,6 +732,13 @@ still in the file the feature was read from. That is why this is recorded
 here rather than treated as a new idea. The mechanism was stated a decade
 ago; what was missing was a number for it, measured on one set of residues
 with the coordinates as the only thing that changed.
+
+**Correction.** The quotations in this section are from the same source as the
+withdrawn yardstick and were not checked at their source either. They are
+statements in words, no figure of this work rests on them, and the measurement
+this section is about is argued from the measurement itself. They are listed
+beside the withdrawal in `../analysis/corrections.txt` so that the two uses of
+one source are not treated differently.
 
 ### Why this is not a B-factor problem
 

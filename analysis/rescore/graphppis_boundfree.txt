@@ -63,6 +63,47 @@ from.
   work measured between the best-discriminating algorithm and the
   next best)
 
+  SOURCE UNVERIFIED, AND WITHDRAWN AS A STANDARD. The four lines
+  above are kept as they were published rather than overwritten,
+  and this is their correction. The bibliographic record is
+  confirmed, but the two values that figure is the difference of
+  are not in the part of the record this environment can read: the
+  abstract carries no area under the curve for any algorithm, and
+  the repository that holds the article, PMC4938180, serves no
+  full text for it. So the quotation it was taken from could not
+  be checked at its source, and a number used as a standard of the
+  field has to be. Nothing below is read against it. What the
+  differences of this report are read against instead is this
+  work's own scale, from committed tables:
+
+  this method, the antigen arm                      +0.0149
+  this method, the benchmark arm, the full set      +0.0364
+  this method, the benchmark arm, overlap removed   +0.0282
+
+  the displacement parameter's incremental gain over
+    accessibility, 1054 antigens                     +0.1087
+  the ten control features, the same gain   -0.0030 to  +0.0055
+  the displacement parameter's own bound-free difference
+    in AUROC, 397 antigens                        -0.1713
+  the ten control features, the same        -0.0112 to  +0.0067
+  the displacement parameter's bound-free drop on the
+    benchmark's own cases                            +0.0833
+  the ten control features, the same        -0.0020 to  +0.0026
+
+  Read as sizes and not as the same measurement. An incremental
+  gain is what a feature adds to a fit that already has
+  accessibility; a bound-free difference in AUROC is the shape of
+  figure this report computes; the drop is that difference taken on
+  the benchmark's cases. The displacement parameter's difference
+  runs the other way in sign, because its bound reading sits below
+  chance, and its own tables say so. The sets are not identical
+  either: the gains are on the larger survey set, the bound-free
+  column on the antigen set of the feature study, and the drop on
+  the benchmark cases. What the comparison supports is an order of
+  magnitude: this method's difference is of the size of the control
+  features' figures and an order below the displacement
+  parameter's.
+
   units the arm was offered               389
   units scored on both sides              383
   units not scored                          6
@@ -200,6 +241,45 @@ settled before any bound-against-free figure was read:
   the family it was corrected over is printed beside it as the
   design requires. The benchmark arm carries no corrected p because
   it is not in the family; its uncorrected p is in its own table.
+
+Corrections to this report
+------------------------------------------------------------------------
+
+  1. the ground on which one subject is out of the family
+     the line as published: "the design forbids editing numerical code to port it"
+     The design forbids no edit. What it excludes is a subject: "Our own
+     implementation of a step of any method. It is not a substitute for
+     the method, and no figure from it is ever reported as a figure from
+     the tool." So a port may be written; what may not happen is that a
+     figure produced through our rewrite of that method's numerical code
+     is reported as a figure from that method, which is the only use a
+     port would have had here. The row's standing does not change: the
+     subject is out of the family because it could not be installed as
+     shipped, which `docs/install_survey.md` records with the pinned
+     dependencies and the two points where the compatibility stack
+     breaks.
+
+  2. the external yardstick
+     the line as published: "the yardstick this is read against"
+     Withdrawn as a standard of the field, and its source unverified.
+     The bibliographic record is confirmed; the two values the figure is
+     the difference of are not in the part of the record reachable from
+     here, the abstract of PMID 27189949 carrying no area under the
+     curve for any algorithm and the repository that holds the article,
+     PMC4938180, serving no full text for it, so the quotation could not
+     be checked at its source. Nothing in this report is read against
+     it; it is printed as source-unverified because the line it produced
+     is kept rather than overwritten. The comparisons that take its
+     place are internal and are printed beside it.
+     `analysis/corrections.txt` carries the same withdrawal for every
+     other committed file that presents the figure, each quoted where it
+     stands.
+
+  A correction does not remove what it corrects. Both lines above
+  stand where they were written, and a reader who has the earlier
+  version of this file can see what changed and why. The figures of
+  this report are untouched by either: neither correction is about
+  a measurement.
 
 What is not here
 ------------------------------------------------------------------------

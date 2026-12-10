@@ -1,0 +1,197 @@
+Corrections to committed files
+========================================================================
+
+  A correction does not remove what it corrects. Each entry below quotes
+  the line as it was published, says what is wrong with it, and says
+  what has been done about it. Where a file could be regenerated, the
+  correction is in the file as well as here.
+
+1. The external standard of 0.05 of AUC: source unverified, and
+   withdrawn as a standard of the field
+------------------------------------------------------------------------
+
+  - the record is confirmed: PMID 27189949, PMC4938180,
+    doi:10.1074/jbc.M116.729020, J. Biol. Chem. 291(28), 14585-14599
+  - the abstract of that record carries no area under the curve for any
+    algorithm. Its one figure of performance is an accuracy, and it
+    names the disorder scale as the recommended one without a figure
+    beside it
+  - the repository that holds the article, PMC4938180, serves no full
+    text for it, and no further host was tried: the decision below does
+    not turn on one
+
+  - the figure is a difference of two areas under the curve quoted in
+    one sentence of that article, taken here. Nothing in the quotation
+    reports that difference as a distance between methods; the
+    subtraction is ours
+  - so what could not be checked at its source is both the sentence the
+    two values come from and, with it, the difference taken from them
+
+  A number used as a standard of a field has to be verifiable at its
+  source, and this one is not from here. It is therefore withdrawn as a
+  standard. What is not withdrawn is any figure printed beside it: the
+  means, the intervals and the sign tests stand as committed. The
+  columns headed 'of gap' in the tables listed below are each figure
+  divided by that number; the division is still what it was, and what it
+  no longer carries is a meaning outside this work.
+
+  What the sizes are read against instead is this work's own scale, from
+  the committed table `analysis/feat/increment_gains.tsv`: the
+  incremental gain over accessibility of the ten control features, and
+  of the displacement parameter read from the complex. Cluster-robust on
+  the antigen, and read rather than recomputed.
+
+   feature                     units      gain over accessibility
+   bfactor_z                    1054                     +0.1087
+   ellipsoid_pi                 1055                     +0.0055
+   cx                           1055                     +0.0009
+   hse_up                       1055                     -0.0010
+   hse_down                     1055                     +0.0017
+   hse_discotope2               1055                     +0.0037
+   parker                       1055                     -0.0021
+   emini                        1055                     +0.0018
+   flexibility                  1055                     -0.0030
+   kolaskar_tongaonkar          1055                     +0.0033
+   chou_fasman_turn             1055                     -0.0027
+
+   the ten controls span            -0.0030 to +0.0055
+   the displacement parameter       +0.1087
+
+  So a difference of this work's own order is one of the size of the
+  control features' figures, and a difference an order larger is one of
+  the size of the displacement parameter's. That is a comparison of size
+  and not of the same measurement: an incremental gain is what a feature
+  adds to a fit that already has accessibility, and the quantities the
+  withdrawn standard was applied to are differences between two
+  coordinate states. The difference is named rather than smoothed over.
+
+   where the withdrawn standard stands
+
+   analysis/rescore/graphppis_boundfree.txt
+     as published: "the yardstick this is read against"
+     corrected in the file itself, beside the published line
+
+   analysis/feat/signtest.txt
+     as published: "'of gap' is the mean gain as a percentage of 0.05 of
+       AUC, the measured distance between the best and the next-best
+       algorithm in Rahman et al. 2016 (IUPred-L 0.75 against BepiPred
+       0.70). It is their scale, not a threshold of ours."
+     corrected in the file itself, beside the published line
+
+   analysis/feat/hse_radius.txt
+     as published: "-0.0037 of AUC, 7% of the 0.05 external yardstick"
+     left as published: regenerating it needs coordinates this container
+       does not hold
+
+   analysis/db5/hse_radius.txt
+     as published: "'of gap' is the drop as a percentage of 0.05 of AUC,
+       the distance between the best two algorithms in Rahman et al.
+       2016."
+     left as published: regenerating it needs coordinates this container
+       does not hold
+
+   analysis/db5/db5_tables.txt
+     as published: "'of gap' is the drop as a percentage of 0.05 of AUC,
+       the measured distance between the best-discriminating algorithm
+       and the next best in Rahman et al. 2016. Their scale, not a
+       threshold of ours."
+     left as published: it carries a main estimate, and no main estimate
+       is recomputed here
+
+   docs/db5_design.md
+     as published: "beside it the gain as a percentage of 0.05 of AUC,
+       the measured distance between the best-discriminating algorithm
+       and the next best in Rahman et al. 2016
+       (doi:10.1074/jbc.M116.729020), 0.75 for IUPred-L against 0.70 for
+       BepiPred. That scale is external and published."
+     left as written: a design document, fixed before the measurement it
+       governs
+
+   docs/rescore_design.md
+     as published: "the same external yardstick the rest of this work
+       uses, the 0.05 of AUC that Rahman et al. 2016
+       (doi:10.1074/jbc.M116.729020) measured between the
+       best-discriminating algorithm and the next best"
+     left as written: pre-registered, and nothing in it may be edited
+       again
+
+   docs/feature_survey.md
+     as published: "A gap of 0.05 of AUC is therefore what one method
+       beating another looked like in the literature these quantities
+       come from, and the table reports each gain as a percentage of
+       it."
+     a pointer to this ledger stands beside the line
+
+   docs/feature_survey.md
+     as published: "One yardstick that can be checked is worth more than
+       a second one reconstructed from memory."
+     a pointer to this ledger stands beside the line
+
+   docs/BENCHMARK.md
+     as published: ""Of gap" is the drop as a percentage of 0.05 of AUC,
+       the measured distance between the best-discriminating algorithm
+       and the next best in Rahman et al. (2016)"
+     a pointer to this ledger stands beside the line
+
+   docs/CHANGELOG.md
+     as published: "the quoted figures are verbatim in that paper, but
+       no such count is, so the gloss is gone and the quotation stands
+       on its own"
+     a pointer to this ledger stands beside the line
+
+  The same paper supplies one further quotation, used for a mechanism
+  and not for a figure. It is unchecked at its source in the same way,
+  and it is listed so that the two are not treated differently. No
+  measurement rests on it.
+
+   docs/feature_survey.md
+     as published: "in the same paper that supplies the yardstick used
+       above"
+     a pointer to this ledger stands beside the line
+
+   where the number is used without being a standard
+
+   docs/BENCHMARK.md
+     as published: "Taking a gap to be 0.05 or more"
+     stands: the sentence names the two values nothing falls between, so
+       the line is drawn from the distribution in front of it and not
+       from an external standard. Nothing is read off the number itself.
+
+2. Corrections that stand in their own report
+------------------------------------------------------------------------
+
+   analysis/rescore/graphppis_boundfree.txt
+     as published: "the design forbids editing numerical code to port
+       it"
+     corrected in that report: what the design excludes is a subject,
+       not an edit, and the row's standing is unchanged
+
+   analysis/feat/pair_sensitivity.txt
+     as published: "needs a refit from the residue-level records, which
+       are not in this container"
+     corrected in that report: true of the repository's working tree,
+       wrong about the machine, and the refit it called for is in
+       `analysis/feat/pair_refit.txt`
+
+What is not done here, and is a limit
+------------------------------------------------------------------------
+
+  - No main estimate is recomputed. Every figure quoted here is the
+    committed one, and the withdrawal changes none of them.
+
+  - The crystallographic free residual of the antigen entries is not
+    collected: the host that serves it is refused from this environment,
+    and the cache holds it for a small minority of the entries. The
+    resolution confound is therefore read on resolution alone.
+
+  - The resolutions of the benchmark entries are not collected either,
+    for the same reason, so the benchmark arm carries no resolution
+    stratification.
+
+How this file is kept honest
+------------------------------------------------------------------------
+
+  Every quotation above is checked against the file it is attributed to
+  before this file is written, white space aside. If one of them is
+  edited away, the run fails and this ledger is not rewritten, so it
+  cannot come to answer a sentence that is no longer there.

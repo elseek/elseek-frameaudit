@@ -148,7 +148,15 @@ ACCOUNTS = Path(__file__).resolve().parent / "claims_accounted.tsv"
 #: figures out of a file whose whole content is a copy of the prose's own
 #: numbers. The exclusion is the point of the file, not an oversight in it.
 CITED = Path(__file__).resolve().parent / "cited.txt"
-OWN = (REPORT, ACCOUNTS, CITED)
+#: Where `corrections.py` writes the ledger of corrections. It is on this
+#: list for the same reason, and it was put on it the moment it was first
+#: committed: a correction has to quote the line it answers, so the file's
+#: figures are a copy of the figures of the files it is about, and reading
+#: it would let a claim be answered by the sentence that withdraws it. It
+#: is checked against those files by its own run and by its own tests,
+#: which is where its honesty comes from, not from this audit.
+CORRECTIONS = Path(__file__).resolve().parent / "corrections.txt"
+OWN = (REPORT, ACCOUNTS, CITED, CORRECTIONS)
 #: An account opening with this word admits the number is a result that no
 #: committed output carries. It is listed, not excused: the run that would
 #: account for it needs a cache the repository does not hold.

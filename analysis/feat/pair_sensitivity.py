@@ -31,6 +31,33 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from episieve.featscore import binom_two_sided, cluster_mean    # noqa: E402
 
 SUBSET = "every comparable antigen"
+#: Corrections to this report, each quoting the line it answers. The wording
+#: is not overwritten: it stays where it was published and is answered at the
+#: end, which is what a correction is. `report` checks that every quotation
+#: still occurs in the text it has just built.
+CORRECTIONS = (
+    ("where the residue-level records are",
+     "needs a refit from the residue-level records, which are not in this "
+     "container",
+     "True of this repository's own work tree, which holds the per-antigen "
+     "tables and not the records they were built from, and wrong about the "
+     "machine: the records were found in the scratch directory of the "
+     "session that built them, under the same name and layout "
+     "`build_features.py` writes and whose root `EPISIEVE_WORK` selects. "
+     "The refit has since been run from them and is reported in "
+     "`pair_refit.txt`: the two units are taken out of the pool as well as "
+     "out of the average, and the same fit is run again with the held-out "
+     "set widened to every unit sharing an entry. The half this report "
+     "called not run is run there, and this table is left as it was."),
+    ("what is still not held",
+     "Settling it needs the entry's residue-level mapping, which this "
+     "container does not hold",
+     "Not corrected, and not the same thing as the line above. That "
+     "sentence is about the entry-numbered mapping that would say whether "
+     "the two accessions' residue ranges touch. The records the refit used "
+     "carry each unit's positions in its own accession's numbering, which "
+     "is the frame that cannot answer it, so that question is still open."),
+)
 #: The paired figures the per-antigen table carries, bound against free.
 PAIRED = (("AUC (stratified)", "auc_bound", "auc_free"),
           ("conditional AUC within RSA", "cond_bound", "cond_free"),
@@ -175,8 +202,40 @@ def report(rows, gain_rows, pair, out_path):
     add("  not only of the paired set above, which is why the denominators")
     add("  here are not those of the table before it.")
     add("")
+    add("Corrections to this report")
+    add("-" * 70)
+    add("")
+    for i, (what, quoted, correction) in enumerate(CORRECTIONS, start=1):
+        add(f"  {i}. {what}")
+        add(f"     the line as published: \"{quoted}\"")
+        for chunk in wrapped(correction, 5):
+            add(chunk)
+        add("")
+    add("  Neither line is removed. Both stand where they were written, and")
+    add("  no figure of this report changes: the corrections are about where")
+    add("  a file is and what a frame can answer, not about a measurement.")
+    add("")
+    flat = " ".join(" ".join(out).split())
+    for _, quoted, _ in CORRECTIONS:
+        if " ".join(quoted.split()) not in flat:
+            raise SystemExit("a correction answers a line this report no "
+                             "longer carries: " + quoted)
     pathlib.Path(out_path).write_text("\n".join(l.rstrip() for l in out)
                                       + "\n")
+
+
+def wrapped(text, indent, width=70):
+    """Fill to `width`, every line indented by `indent` spaces."""
+    lines, line = [], ""
+    for word in text.split():
+        if line and len(line) + 1 + len(word) > width - indent:
+            lines.append(" " * indent + line)
+            line = word
+        else:
+            line = (line + " " + word) if line else word
+    if line:
+        lines.append(" " * indent + line)
+    return lines
 
 
 def parser():

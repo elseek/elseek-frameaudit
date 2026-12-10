@@ -153,6 +153,15 @@ complexes. Three titles truncated at a colon are restored in full. SEMA's
 feature set was attributed to "SEMA" where it is version 1.0's, and the method
 had no citation at all; both are fixed.
 
+That correction is itself corrected. The quoted figures could not be checked
+at their source from this environment: the reachable part of the record
+carries no area under the curve for any algorithm, and the open repository
+that holds the article serves no full text for it, so "verbatim in that paper"
+was more than had been established. The yardstick is withdrawn as a standard
+of the field, every figure that was read against it stands, and
+`../analysis/corrections.txt` keys the withdrawal to each committed place the
+number appears.
+
 Six references could not be reached at the time of the audit. One of them has
 since been confirmed and its record pinned wherever it is cited: Cia, G.,
 Pucci, F. & Rooman, M. (2023) Critical review of conformational B-cell epitope

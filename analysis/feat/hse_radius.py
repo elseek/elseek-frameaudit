@@ -71,6 +71,11 @@ MIN_POSITIVE = 5
 MIN_NEGATIVE = 20
 #: The gap between the best and the next-best algorithm in Rahman et al.
 #: 2016, in AUC. An external yardstick, not a threshold of ours.
+#:
+#: Withdrawn as a standard of the field, with its source unverified,
+#: and kept at the value it was published at: the column it produces
+#: is a committed figure divided by it, and that division is what the
+#: table carried. `analysis/corrections.txt` holds the withdrawal.
 YARDSTICK = 0.05
 WORKERS = int(os.environ.get("HSE_WORKERS", "4"))
 
@@ -421,6 +426,10 @@ def report(radii, label):
     print(f"  {d['mean']:+.4f} of AUC, "
           f"{abs(d['mean']) / YARDSTICK:.0%} of the {YARDSTICK:.2f} external "
           f"yardstick, with a 95% interval")
+    print("  (SOURCE UNVERIFIED, AND WITHDRAWN AS A STANDARD: see")
+    print("  `analysis/corrections.txt`. The increment stands; the share of")
+    print("  the yardstick is kept as published and carries no meaning")
+    print("  outside this work.)")
     print(f"  [{d['lo']:+.4f},{d['hi']:+.4f}] that "
           f"{'covers' if covers else 'does not cover'} zero. Its sign test "
           f"is p {d['p']:.3f} nominal and")

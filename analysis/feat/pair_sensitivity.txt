@@ -81,3 +81,33 @@ and is not reported as though it were.
   not only of the paired set above, which is why the denominators
   here are not those of the table before it.
 
+Corrections to this report
+----------------------------------------------------------------------
+
+  1. where the residue-level records are
+     the line as published: "needs a refit from the residue-level records, which are not in this container"
+     True of this repository's own work tree, which holds the
+     per-antigen tables and not the records they were built from, and
+     wrong about the machine: the records were found in the scratch
+     directory of the session that built them, under the same name and
+     layout `build_features.py` writes and whose root `EPISIEVE_WORK`
+     selects. The refit has since been run from them and is reported
+     in `pair_refit.txt`: the two units are taken out of the pool as
+     well as out of the average, and the same fit is run again with
+     the held-out set widened to every unit sharing an entry. The half
+     this report called not run is run there, and this table is left
+     as it was.
+
+  2. what is still not held
+     the line as published: "Settling it needs the entry's residue-level mapping, which this container does not hold"
+     Not corrected, and not the same thing as the line above. That
+     sentence is about the entry-numbered mapping that would say
+     whether the two accessions' residue ranges touch. The records the
+     refit used carry each unit's positions in its own accession's
+     numbering, which is the frame that cannot answer it, so that
+     question is still open.
+
+  Neither line is removed. Both stand where they were written, and
+  no figure of this report changes: the corrections are about where
+  a file is and what a frame can answer, not about a measurement.
+

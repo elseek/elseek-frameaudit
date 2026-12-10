@@ -108,7 +108,7 @@ def test_an_output_number_is_collected_without_the_claim_rule():
 
 
 @pytest.mark.parametrize("own", [claims.REPORT, claims.ACCOUNTS,
-                                 claims.CITED])
+                                 claims.CITED, claims.CORRECTIONS])
 def test_the_audit_reads_neither_of_its_own_files(own):
     """Each quotes the numbers it is about, so either would answer every
     claim it names and the check would pass by reading itself.

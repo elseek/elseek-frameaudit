@@ -60,6 +60,11 @@ BASE = "rsa"
 #: next best in Rahman et al. 2016 (doi:10.1074/jbc.M116.729020), 0.75 for
 #: IUPred-L against 0.70 for BepiPred. An external scale, not a threshold of
 #: ours.
+#:
+#: Withdrawn as a standard of the field, with its source unverified,
+#: and kept at the value it was published at: the column it produces
+#: is a committed figure divided by it, and that division is what the
+#: table carried. `analysis/corrections.txt` holds the withdrawal.
 YARDSTICK = 0.05
 ALPHA = 0.05
 DIFFICULTY = ("Rigid-body", "Medium Difficulty", "Difficult")
@@ -498,6 +503,12 @@ def report(rows, srows, sides):
               "Rahman et al. 2016. Their scale,")
         print("  not a threshold of ours. * survives the Holm correction "
               f"at alpha {ALPHA}.")
+        print("  SOURCE UNVERIFIED, AND WITHDRAWN AS A STANDARD. The two "
+              "lines above are kept as")
+        print("  published; `analysis/corrections.txt` carries the "
+              "withdrawal and the internal")
+        print("  scale read in its place. The drops and the tests are "
+              "untouched by it.")
         print("  Denominators differ by feature: a chain whose B column holds "
               "one value throughout")
         print("  yields no within-chain z score, so `bfactor_z` is measured "

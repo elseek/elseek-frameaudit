@@ -73,11 +73,31 @@ BENCH_READINGS = (("bound", "bound_single"), ("free", "free_single"))
 #: The distributed file the method was fitted on.
 FITTED = "Train_335"
 
-#: The external yardstick the whole of this work reads effect sizes against:
-#: the difference in area under the curve Rahman et al. 2016
+#: The external yardstick this report was first written against: the
+#: difference in area under the curve Rahman et al. 2016
 #: (doi:10.1074/jbc.M116.729020) measured between the best-discriminating
 #: algorithm and the next best.
+#:
+#: WITHDRAWN AS A STANDARD, and kept here only because the line it produced
+#: is kept. The quotation that fixed it was read from an abstract-level
+#: record; the full text is not reachable from this environment, so the
+#: figure is not verified at the level a standard of the field needs. It is
+#: printed as source-unverified, nothing is read against it, and the
+#: comparisons the report makes are internal: the eleven features' own
+#: increments and their own bound-free differences, from committed tables.
 YARDSTICK = 0.05
+#: Where the internal scale is read from. Each is a committed output of this
+#: repository and none is recomputed here.
+SCALES = (("antigen increments", "analysis/feat/increment_gains.tsv"),
+          ("antigen bound-free", "analysis/feat/bftable.txt"),
+          ("benchmark increments", "analysis/db5/db5_tables.txt"))
+#: The control features, which are the ten the feature study reports beside
+#: the displacement parameter. `bfactor_z` is named apart from them because
+#: the comparison the report makes is against each separately.
+SUBJECT = "bfactor_z"
+CONTROLS = ("ellipsoid_pi", "cx", "hse_up", "hse_down", "hse_discotope2",
+            "parker", "emini", "flexibility", "kolaskar_tongaonkar",
+            "chou_fasman_turn")
 
 #: The three subjects of the design and what became of each. Settled before
 #: any bound-against-free figure of any of them was read; the two that are
@@ -91,6 +111,134 @@ FAMILY = (
     ("EquiPPIS", False,
      "not run; its preprocessing needs a sequence database and an embedding "
      "release this environment cannot reach"))
+
+#: Corrections to this report, each quoting what it corrects. The published
+#: wording is not overwritten: it stays where it was and is answered here,
+#: which is what a correction is. `report` checks that every quotation below
+#: still occurs in the text it has just built, so a correction cannot be left
+#: answering a sentence that is no longer there.
+CORRECTIONS = (
+    ("the ground on which one subject is out of the family",
+     "the design forbids editing numerical code to port it",
+     "The design forbids no edit. What it excludes is a subject: \"Our own "
+     "implementation of a step of any method. It is not a substitute for the "
+     "method, and no figure from it is ever reported as a figure from the "
+     "tool.\" So a port may be written; what may not happen is that a figure "
+     "produced through our rewrite of that method's numerical code is "
+     "reported as a figure from that method, which is the only use a port "
+     "would have had here. The row's standing does not change: the subject "
+     "is out of the family because it could not be installed as shipped, "
+     "which `docs/install_survey.md` records with the pinned dependencies "
+     "and the two points where the compatibility stack breaks."),
+    ("the external yardstick",
+     "the yardstick this is read against",
+     "Withdrawn as a standard of the field, and its source unverified. The "
+     "bibliographic record is confirmed; the two values the figure is the "
+     "difference of are not in the part of the record reachable from here, "
+     "the abstract of PMID 27189949 carrying no area under the curve for "
+     "any algorithm and the repository that holds the article, PMC4938180, "
+     "serving no full text for it, so the quotation could not be checked "
+     "at its source. Nothing in this report is read against it; it is "
+     "printed as source-unverified because the line it produced is kept "
+     "rather than overwritten. The comparisons that take its place are "
+     "internal and are printed beside it. `analysis/corrections.txt` "
+     "carries the same withdrawal for every other committed file that "
+     "presents the figure, each quoted where it stands."),
+)
+
+def _mean(cell):
+    return cell["mean"] if isinstance(cell, dict) else cell
+
+
+def gains_of(path):
+    """Mean incremental gain over accessibility per feature, cluster-robust
+    on the antigen, from the committed per-antigen table. Not recomputed:
+    the gains themselves are read."""
+    held = {}
+    with pathlib.Path(path).open() as handle:
+        header = handle.readline().rstrip("\n").split("\t")
+        for line in handle:
+            row = dict(zip(header, line.rstrip("\n").split("\t")))
+            held.setdefault(row["feature"], []).append(
+                (row["antigen"], float(row["gain"])))
+    return {f: (len(v), _mean(cluster_mean([g for _, g in v],
+                                           [a for a, _ in v])))
+            for f, v in held.items()}
+
+
+def bound_free_of(path, heading):
+    """Per-feature bound AUC, free AUC and their difference, from the block
+    of the committed table under `heading`."""
+    text = pathlib.Path(path).read_text()
+    block = text[text.index(heading) + len(heading):]
+    end = block.find("\n## ")
+    out = {}
+    for line in (block[:end] if end > 0 else block).splitlines():
+        if not line.startswith("| ") or "---" in line or "feature" in line:
+            continue
+        cell = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cell) < 5:
+            continue
+        try:
+            out[cell[0]] = (int(cell[1]), float(cell[2]), float(cell[3]),
+                            float(cell[4]))
+        except ValueError:
+            continue
+    return out
+
+
+def drops_of(path, heading):
+    """Per-feature bound reading, free reading and drop, from the block of
+    the committed benchmark table under `heading`."""
+    text = pathlib.Path(path).read_text()
+    block = text[text.index(heading) + len(heading):]
+    end = block.find("\n== ")
+    out = {}
+    for line in (block[:end] if end > 0 else block).splitlines():
+        field = line.split()
+        if len(field) < 4 or not line.startswith("  ") or field[0] == "feature":
+            continue
+        try:
+            out[field[0]] = (float(field[1]), float(field[2]),
+                             float(field[3]))
+        except ValueError:
+            continue
+    return out
+
+
+def internal_scales():
+    """This work's own figures, which the withdrawn yardstick is replaced
+    by. Every one is read from a committed output and none is recomputed.
+
+    Three scales, because the quantity this report measures is not the
+    quantity any of them measures and the difference is named rather than
+    smoothed over: an incremental gain over accessibility is what a feature
+    adds to a fit, a bound-free difference in AUROC is the same shape of
+    figure as this report's, and the benchmark drop is that difference taken
+    on the benchmark's own cases.
+    """
+    gains = gains_of(ROOT / "analysis" / "feat" / "increment_gains.tsv")
+    paired = bound_free_of(
+        ROOT / "analysis" / "feat" / "bftable.txt",
+        "## What the bound coordinates appear to add: completed labels")
+    drops = drops_of(ROOT / "analysis" / "db5" / "db5_tables.txt",
+                     "== bound_single against free_single ==")
+    out = {}
+    for name, table, pick in (("gain", gains, lambda v: v[1]),
+                              ("paired", paired, lambda v: v[3]),
+                              ("drop", drops, lambda v: v[2])):
+        missing = [f for f in (SUBJECT,) + CONTROLS if f not in table]
+        if missing:
+            raise SystemExit("%s: not in the committed table: %s"
+                             % (name, ", ".join(missing)))
+        control = sorted(pick(table[f]) for f in CONTROLS)
+        out[name] = {"subject": pick(table[SUBJECT]),
+                     "low": control[0], "high": control[-1],
+                     "n": len(control),
+                     "units": (table[SUBJECT][0]
+                               if name != "drop" else None)}
+    return out
+
 
 _LOADED = {}
 
@@ -464,6 +612,20 @@ def span(cell, places=4):
     return f"[{lo:+.{places}f},{hi:+.{places}f}]"
 
 
+def wrap(text, indent, width=72):
+    """Fill to `width`, every line indented by `indent` spaces."""
+    lines, line = [], ""
+    for word in text.split():
+        if line and len(line) + 1 + len(word) > width - indent:
+            lines.append(" " * indent + line)
+            line = word
+        else:
+            line = (line + " " + word) if line else word
+    if line:
+        lines.append(" " * indent + line)
+    return lines
+
+
 def head():
     return (f"  {'set':<32s}{'n':>4s} {'bound':>7s} {'free':>7s} "
             f"{'difference':>11s} {'95% CI':>20s} {'+/-':>9s} {'p':>9s}")
@@ -551,6 +713,57 @@ def report(found, out_path):
     add("  (Rahman et al. 2016, doi:10.1074/jbc.M116.729020: the gap that")
     add("  work measured between the best-discriminating algorithm and the")
     add("  next best)")
+    add()
+    add("  SOURCE UNVERIFIED, AND WITHDRAWN AS A STANDARD. The four lines")
+    add("  above are kept as they were published rather than overwritten,")
+    add("  and this is their correction. The bibliographic record is")
+    add("  confirmed, but the two values that figure is the difference of")
+    add("  are not in the part of the record this environment can read: the")
+    add("  abstract carries no area under the curve for any algorithm, and")
+    add("  the repository that holds the article, PMC4938180, serves no")
+    add("  full text for it. So the quotation it was taken from could not")
+    add("  be checked at its source, and a number used as a standard of the")
+    add("  field has to be. Nothing below is read against it. What the")
+    add("  differences of this report are read against instead is this")
+    add("  work's own scale, from committed tables:")
+    add()
+    scale = found["scales"]
+    add(f"  this method, the antigen arm                     "
+        f"{found['antigen']['difference']['mean']:+8.4f}")
+    add(f"  this method, the benchmark arm, the full set     "
+        f"{found['bench_full']['difference']['mean']:+8.4f}")
+    add(f"  this method, the benchmark arm, overlap removed  "
+        f"{found['bench_clean']['difference']['mean']:+8.4f}")
+    add()
+    add(f"  the displacement parameter's incremental gain over")
+    add(f"    accessibility, {scale['gain']['units']} antigens             "
+        f"       {scale['gain']['subject']:+8.4f}")
+    add(f"  the ten control features, the same gain  "
+        f"{scale['gain']['low']:+8.4f} to {scale['gain']['high']:+8.4f}")
+    add(f"  the displacement parameter's own bound-free difference")
+    add(f"    in AUROC, {scale['paired']['units']} antigens                "
+        f"       {scale['paired']['subject']:+8.4f}")
+    add(f"  the ten control features, the same       "
+        f"{scale['paired']['low']:+8.4f} to {scale['paired']['high']:+8.4f}")
+    add(f"  the displacement parameter's bound-free drop on the")
+    add(f"    benchmark's own cases                         "
+        f"  {scale['drop']['subject']:+8.4f}")
+    add(f"  the ten control features, the same       "
+        f"{scale['drop']['low']:+8.4f} to {scale['drop']['high']:+8.4f}")
+    add()
+    add("  Read as sizes and not as the same measurement. An incremental")
+    add("  gain is what a feature adds to a fit that already has")
+    add("  accessibility; a bound-free difference in AUROC is the shape of")
+    add("  figure this report computes; the drop is that difference taken on")
+    add("  the benchmark's cases. The displacement parameter's difference")
+    add("  runs the other way in sign, because its bound reading sits below")
+    add("  chance, and its own tables say so. The sets are not identical")
+    add("  either: the gains are on the larger survey set, the bound-free")
+    add("  column on the antigen set of the feature study, and the drop on")
+    add("  the benchmark cases. What the comparison supports is an order of")
+    add("  magnitude: this method's difference is of the size of the control")
+    add("  features' figures and an order below the displacement")
+    add("  parameter's.")
     add()
     add(f"  units the arm was offered            "
         f"{found['antigen_offered']:>6d}")
@@ -718,6 +931,21 @@ def report(found, out_path):
     add("  it is not in the family; its uncorrected p is in its own table.")
     add()
 
+    add("Corrections to this report")
+    add("-" * 72)
+    add()
+    for i, (what, quoted, correction) in enumerate(CORRECTIONS, start=1):
+        add(f"  {i}. {what}")
+        add(f"     the line as published: \"{quoted}\"")
+        for chunk in wrap(correction, 5):
+            add(chunk)
+        add()
+    add("  A correction does not remove what it corrects. Both lines above")
+    add("  stand where they were written, and a reader who has the earlier")
+    add("  version of this file can see what changed and why. The figures of")
+    add("  this report are untouched by either: neither correction is about")
+    add("  a measurement.")
+    add()
     add("What is not here")
     add("-" * 72)
     add()
@@ -746,6 +974,11 @@ def report(found, out_path):
     add("  is a reason to read them apart and is not corrected for.")
     add()
 
+    flat = " ".join(" ".join(out).split())
+    for _, quoted, _ in CORRECTIONS:
+        if " ".join(quoted.split()) not in flat:
+            raise SystemExit("a correction answers a line this report no "
+                             "longer carries: " + quoted)
     pathlib.Path(out_path).write_text("\n".join(out) + "\n")
     return out
 
@@ -822,6 +1055,7 @@ def run(args):
         "bench_dropped": bench_dropped,
         "swapped": swapped_sides(lookup, args.structures),
         "family": FAMILY,
+        "scales": internal_scales(),
         "family_size": family_size}
     found["antigen_holm"] = holm([(METHOD, found["antigen"]["p"])])[0]
 
