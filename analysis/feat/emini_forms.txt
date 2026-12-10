@@ -1,0 +1,37 @@
+The feature called emini, against Emini's own quantity
+======================================================================
+
+The scale is Emini's and the window is Emini's. The combination is
+not: the published quantity is the window's product of the
+accessibility values divided by the mean to the window's power, and
+this work's feature column is the window's arithmetic mean of the
+same values. Both are implemented in this repository, the
+multiplicative one in `episieve/bcell.py` for the sequence
+pipeline and the arithmetic one in `episieve/featurise.py` for the
+feature tables, and the feature tables carry the second.
+
+So the column is named for what it is, and the figure below is what
+the renaming rests on rather than an assurance that the difference
+is small.
+
+  the name used where it is named    Emini accessibility (window mean)
+  the key used where it is keyed     emini
+
+Spearman rank correlation of the two forms, per chain
+----------------------------------------------------------------------
+
+  chains, both readings of the set        778
+  chains with a rank correlation          778
+  residues they hold                   255733
+  median rho                           0.9740
+  lowest rho                           0.7985
+  highest rho                          0.9933
+  chains below 0.9                         19
+
+  The two forms are not the same quantity and the correlation is
+  not offered as evidence that they are. It says how far the
+  ranking the feature tables were built on is from the ranking
+  Emini's formula gives, which is the only thing a reader of those
+  tables needs in order to judge the substitution. No figure of the
+  feature study was recomputed to produce it.
+

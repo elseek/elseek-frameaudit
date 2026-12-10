@@ -81,18 +81,25 @@ were kept while the citation was corrected.
 | Scale | Reference | DOI |
 |---|---|---|
 | Parker hydrophilicity | Parker, Guo and Hodges 1986 | 10.1021/bi00367a013 |
-| Emini surface accessibility | Emini et al. 1985 | 10.1128/jvi.55.3.836-839.1985 |
+| Emini accessibility (window mean) | Emini et al. 1985 | 10.1128/jvi.55.3.836-839.1985 |
 | Vihinen flexibility | Vihinen, Torkkila and Riikonen 1994 (AAindex VINM940101) | 10.1002/prot.340190207 |
 | Kolaskar-Tongaonkar antigenicity | Kolaskar and Tongaonkar 1990 | 10.1016/0014-5793(90)80535-q |
 | Chou-Fasman beta-turn propensity | Chou and Fasman 1978, Adv Enzymol 47:45-148 (the twenty values of AAindex CHOP780203, under the assignment `episieve/scales.py:95-105` records) | 10.1002/9780470122921.ch2 |
 
 Three of these need a note. The flexibility table in `episieve/scales.py`
 was labelled Karplus and Schulz until it was checked against the source; it
-is not theirs, and the module records the correction. Emini's scale is
-multiplicative by construction and is standardised on the log before use.
-The Chou and Fasman values were compared residue by residue with the table
-the IEDB serves for its beta-turn method and all twenty agree, so what had
-to be corrected above was the AAindex entry number and not the numbers.
+is not theirs, and the module records the correction. The column named
+Emini accessibility (window mean) is the window's arithmetic mean of Emini's
+per-residue values and not the published quantity, which is their product
+divided by the mean to the window's power; the multiplicative form is what
+`episieve/bcell.py` computes for the sequence pipeline, where it is
+standardised on the log because it is multiplicative, and across the chains
+of the feature tables the two forms rank residues at a median Spearman rho
+of 0.9740, lowest 0.7985, with 19 of 778 chains below 0.9
+(`analysis/feat/emini_forms.txt`). The Chou and Fasman values were compared
+residue by residue with the table the IEDB serves for its beta-turn method
+and all twenty agree, so what had to be corrected above was the AAindex
+entry number and not the numbers.
 
 The epitope-derived log-odds propensity of DiscoTope 1.0
 (doi:10.1110/ps.062405906), because it is the only one of these scales

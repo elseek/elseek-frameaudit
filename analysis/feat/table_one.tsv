@@ -1,0 +1,111 @@
+method	feature	mark	note	document	locator
+BepiPred-2.0	ellipsoid_pi	-	a	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	cx	-	a	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	hse_up	-	a	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	hse_down	-	a	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	hse_discotope2	-	a	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	bfactor_z	-	a	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	parker	?	b	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	emini	-	c	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	flexibility	-	c	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	kolaskar_tongaonkar	-	c	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-2.0	chou_fasman_turn	-	c	docs/predictor_features.md	doi:10.1093/nar/gkx346, "Training a random forest prediction model"
+BepiPred-3.0	ellipsoid_pi	-	d	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" and "Feature engineering: adding sequence lengths improves performance"; code `bp3/bepipred3.py:34` and `:74`
+BepiPred-3.0	cx	-	d	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" and "Feature engineering: adding sequence lengths improves performance"; code `bp3/bepipred3.py:34` and `:74`
+BepiPred-3.0	hse_up	-	d	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" and "Feature engineering: adding sequence lengths improves performance"; code `bp3/bepipred3.py:34` and `:74`
+BepiPred-3.0	hse_down	-	d	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" and "Feature engineering: adding sequence lengths improves performance"; code `bp3/bepipred3.py:34` and `:74`
+BepiPred-3.0	hse_discotope2	-	d	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" and "Feature engineering: adding sequence lengths improves performance"; code `bp3/bepipred3.py:34` and `:74`
+BepiPred-3.0	bfactor_z	-	d	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" and "Feature engineering: adding sequence lengths improves performance"; code `bp3/bepipred3.py:34` and `:74`
+BepiPred-3.0	parker	-	e	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" 와 "Feature engineering"; code `bp3/bepipred3.py:34` (1281) 와 `:74` (1280)
+BepiPred-3.0	emini	-	e	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" 와 "Feature engineering"; code `bp3/bepipred3.py:34` (1281) 와 `:74` (1280)
+BepiPred-3.0	flexibility	-	e	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" 와 "Feature engineering"; code `bp3/bepipred3.py:34` (1281) 와 `:74` (1280)
+BepiPred-3.0	kolaskar_tongaonkar	-	e	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" 와 "Feature engineering"; code `bp3/bepipred3.py:34` (1281) 와 `:74` (1280)
+BepiPred-3.0	chou_fasman_turn	-	e	docs/predictor_features.md	doi:10.1002/pro.4497, "Residue encodings" 와 "Feature engineering"; code `bp3/bepipred3.py:34` (1281) 와 `:74` (1280)
+DiscoTope-2.0	ellipsoid_pi	-	f	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Predictions by surface measures" 와 "Using surface measures for epitope prediction"
+DiscoTope-2.0	cx	-	f	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Predictions by surface measures" 와 "Using surface measures for epitope prediction"
+DiscoTope-2.0	hse_up	+	g	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Using surface measures for epitope prediction"
+DiscoTope-2.0	hse_down	t	h	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Predictions by surface measures"
+DiscoTope-2.0	hse_discotope2	+	i	docs/feature_survey.md	doi:10.1371/journal.pcbi.1002829, Table S2, as `docs/feature_survey.md` reads it
+DiscoTope-2.0	bfactor_z	-	f	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Predictions by surface measures" 와 "Using surface measures for epitope prediction"
+DiscoTope-2.0	parker	-	j	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Using surface measures for epitope prediction" 와 "Combining log-odds and surface measure"
+DiscoTope-2.0	emini	-	j	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Using surface measures for epitope prediction" 와 "Combining log-odds and surface measure"
+DiscoTope-2.0	flexibility	-	j	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Using surface measures for epitope prediction" 와 "Combining log-odds and surface measure"
+DiscoTope-2.0	kolaskar_tongaonkar	-	j	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Using surface measures for epitope prediction" 와 "Combining log-odds and surface measure"
+DiscoTope-2.0	chou_fasman_turn	-	j	docs/predictor_features.md	doi:10.1371/journal.pcbi.1002829, "Using surface measures for epitope prediction" 와 "Combining log-odds and surface measure"
+DiscoTope-3.0	ellipsoid_pi	-	k	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1 과 "Feature calculation and data filtering"; code `discotope3/make_dataset.py:738-741`
+DiscoTope-3.0	cx	-	k	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1 과 "Feature calculation and data filtering"; code `discotope3/make_dataset.py:738-741`
+DiscoTope-3.0	hse_up	-	k	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1 과 "Feature calculation and data filtering"; code `discotope3/make_dataset.py:738-741`
+DiscoTope-3.0	hse_down	-	k	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1 과 "Feature calculation and data filtering"; code `discotope3/make_dataset.py:738-741`
+DiscoTope-3.0	hse_discotope2	-	k	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1 과 "Feature calculation and data filtering"; code `discotope3/make_dataset.py:738-741`
+DiscoTope-3.0	bfactor_z	c	l	docs/predictor_features.md	code `discotope3/make_dataset.py:735-741`, quoted in the document
+DiscoTope-3.0	parker	-	m	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1; code `discotope3/make_dataset.py:571-576` 와 `:755-762`
+DiscoTope-3.0	emini	-	m	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1; code `discotope3/make_dataset.py:571-576` 와 `:755-762`
+DiscoTope-3.0	flexibility	-	m	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1; code `discotope3/make_dataset.py:571-576` 와 `:755-762`
+DiscoTope-3.0	kolaskar_tongaonkar	-	m	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1; code `discotope3/make_dataset.py:571-576` 와 `:755-762`
+DiscoTope-3.0	chou_fasman_turn	-	m	docs/predictor_features.md	doi:10.3389/fimmu.2024.1322712, Table 1; code `discotope3/make_dataset.py:571-576` 와 `:755-762`
+SEPPA 3.0	ellipsoid_pi	-	n	docs/predictor_features.md	the document's note on the two protrusion indices
+SEPPA 3.0	cx	-	n	docs/predictor_features.md	the document's note on the two protrusion indices
+SEPPA 3.0	hse_up	-	o	docs/predictor_features.md	doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0" Step 2-4
+SEPPA 3.0	hse_down	-	o	docs/predictor_features.md	doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0" Step 2-4
+SEPPA 3.0	hse_discotope2	-	o	docs/predictor_features.md	doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0" Step 2-4
+SEPPA 3.0	bfactor_z	-	o	docs/predictor_features.md	doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0" Step 2-4
+SEPPA 3.0	parker	?	p	docs/predictor_features.md	doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0"
+SEPPA 3.0	emini	?	p	docs/predictor_features.md	doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0"
+SEPPA 3.0	flexibility	?	p	docs/predictor_features.md	doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0"
+SEPPA 3.0	kolaskar_tongaonkar	?	p	docs/predictor_features.md	doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0"
+SEPPA 3.0	chou_fasman_turn	?	p	docs/predictor_features.md	doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0"
+ElliPro	ellipsoid_pi	+	q	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "ElliPro Method"
+ElliPro	cx	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+ElliPro	hse_up	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+ElliPro	hse_down	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+ElliPro	hse_discotope2	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+ElliPro	bfactor_z	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+ElliPro	parker	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+ElliPro	emini	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+ElliPro	flexibility	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+ElliPro	kolaskar_tongaonkar	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+ElliPro	chou_fasman_turn	-	r	docs/predictor_features.md	doi:10.1186/1471-2105-9-514, "The tool input", "3D Structure Modeling", "ElliPro Method"
+EPSVR	ellipsoid_pi	-	n	docs/predictor_features.md	the document's note on the two protrusion indices
+EPSVR	cx	-	n	docs/predictor_features.md	the document's note on the two protrusion indices
+EPSVR	hse_up	-	s	docs/predictor_features.md	doi:10.1186/1471-2105-11-381, "Background" 와 "Support Vector Regression / Training procedure"
+EPSVR	hse_down	-	s	docs/predictor_features.md	doi:10.1186/1471-2105-11-381, "Background" 와 "Support Vector Regression / Training procedure"
+EPSVR	hse_discotope2	-	s	docs/predictor_features.md	doi:10.1186/1471-2105-11-381, "Background" 와 "Support Vector Regression / Training procedure"
+EPSVR	bfactor_z	-	s	docs/predictor_features.md	doi:10.1186/1471-2105-11-381, "Background" 와 "Support Vector Regression / Training procedure"
+EPSVR	parker	-	t	docs/predictor_features.md	doi:10.1186/1471-2105-11-381, "Background", "Datasets / Training set", "Prediction procedure"
+EPSVR	emini	-	t	docs/predictor_features.md	doi:10.1186/1471-2105-11-381, "Background", "Datasets / Training set", "Prediction procedure"
+EPSVR	flexibility	-	t	docs/predictor_features.md	doi:10.1186/1471-2105-11-381, "Background", "Datasets / Training set", "Prediction procedure"
+EPSVR	kolaskar_tongaonkar	-	t	docs/predictor_features.md	doi:10.1186/1471-2105-11-381, "Background", "Datasets / Training set", "Prediction procedure"
+EPSVR	chou_fasman_turn	-	t	docs/predictor_features.md	doi:10.1186/1471-2105-11-381, "Background", "Datasets / Training set", "Prediction procedure"
+BEpro (PEPITO)	ellipsoid_pi	?	u	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	cx	?	u	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	hse_up	+	v	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	hse_down	+	v	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	hse_discotope2	?	u	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	bfactor_z	?	u	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	parker	?	w	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	emini	?	w	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	flexibility	?	w	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	kolaskar_tongaonkar	?	w	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+BEpro (PEPITO)	chou_fasman_turn	?	w	docs/predictor_features.md	doi:10.1093/bioinformatics/btn199, title and summary; the full text was not read
+SEMA 2.0	ellipsoid_pi	-	x	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble" 와 "SEMA-3D ensemble"
+SEMA 2.0	cx	-	x	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble" 와 "SEMA-3D ensemble"
+SEMA 2.0	hse_up	-	x	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble" 와 "SEMA-3D ensemble"
+SEMA 2.0	hse_down	-	x	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble" 와 "SEMA-3D ensemble"
+SEMA 2.0	hse_discotope2	-	x	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble" 와 "SEMA-3D ensemble"
+SEMA 2.0	bfactor_z	-	y	docs/predictor_features.md	the document's note on what SEMA-3D encodes
+SEMA 2.0	parker	-	z	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble", "SEMA-3D ensemble", "Epitope prediction"
+SEMA 2.0	emini	-	z	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble", "SEMA-3D ensemble", "Epitope prediction"
+SEMA 2.0	flexibility	-	z	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble", "SEMA-3D ensemble", "Epitope prediction"
+SEMA 2.0	kolaskar_tongaonkar	-	z	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble", "SEMA-3D ensemble", "Epitope prediction"
+SEMA 2.0	chou_fasman_turn	-	z	docs/predictor_features.md	doi:10.1093/nar/gkae386, "SEMA-1D ensemble", "SEMA-3D ensemble", "Epitope prediction"
+epitope3D	ellipsoid_pi	?	A	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약만. 전문 미열람
+epitope3D	cx	?	A	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약만. 전문 미열람
+epitope3D	hse_up	?	A	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약만. 전문 미열람
+epitope3D	hse_down	?	A	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약만. 전문 미열람
+epitope3D	hse_discotope2	?	A	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약만. 전문 미열람
+epitope3D	bfactor_z	?	A	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약만. 전문 미열람
+epitope3D	parker	?	B	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약
+epitope3D	emini	?	B	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약
+epitope3D	flexibility	?	B	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약
+epitope3D	kolaskar_tongaonkar	?	B	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약
+epitope3D	chou_fasman_turn	?	B	docs/predictor_features.md	doi:10.1093/bib/bbab423, 요약

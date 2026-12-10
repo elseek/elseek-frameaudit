@@ -1,0 +1,324 @@
+Table 1. What the surveyed predictors take, against the features scored here
+========================================================================
+
+Ten published B-cell epitope predictors against the eleven features this
+work scores. Every cell is a reading of `docs/predictor_features.md`,
+which is the working behind the column of `docs/feature_survey.md`
+headed "Carried by which predictor"; the letter in a cell is the
+footnote that gives the document, the locator and the words the cell
+rests on. The control column of the feature study, relative solvent
+accessibility, is not one of the eleven and has no column here.
+
+===========================================================
+method           PI  CX UHS DHS  D2  Bz  Pk  Em  Fx  KT  CF
+-----------------------------------------------------------
+BepiPred-2.0     -a  -a  -a  -a  -a  -a  ?b  -c  -c  -c  -c
+BepiPred-3.0     -d  -d  -d  -d  -d  -d  -e  -e  -e  -e  -e
+DiscoTope-2.0    -f  -f  +g  th  +i  -f  -j  -j  -j  -j  -j
+DiscoTope-3.0    -k  -k  -k  -k  -k  cl  -m  -m  -m  -m  -m
+SEPPA 3.0        -n  -n  -o  -o  -o  -o  ?p  ?p  ?p  ?p  ?p
+ElliPro          +q  -r  -r  -r  -r  -r  -r  -r  -r  -r  -r
+EPSVR            -n  -n  -s  -s  -s  -s  -t  -t  -t  -t  -t
+BEpro (PEPITO)   ?u  ?u  +v  +v  ?u  ?u  ?w  ?w  ?w  ?w  ?w
+SEMA 2.0         -x  -x  -x  -x  -x  -y  -z  -z  -z  -z  -z
+epitope3D        ?A  ?A  ?A  ?A  ?A  ?A  ?B  ?B  ?B  ?B  ?B
+===========================================================
+
+The columns
+------------------------------------------------------------------------
+  PI   ellipsoid_pi           ellipsoid protrusion index
+  CX   cx                     CX protrusion index
+  UHS  hse_up                 upper half-sphere count
+  DHS  hse_down               lower half-sphere count
+  D2   hse_discotope2         DiscoTope 2.0's half-sphere combination
+  Bz   bfactor_z              B-factor, standardised within the chain
+  Pk   parker                 Parker hydrophilicity
+  Em   emini                  Emini accessibility (window mean)
+  Fx   flexibility            Vihinen flexibility
+  KT   kolaskar_tongaonkar    Kolaskar-Tongaonkar antigenicity
+  CF   chou_fasman_turn       Chou-Fasman beta-turn propensity
+
+The marks
+------------------------------------------------------------------------
+  + an input of the released method
+      cells: 5
+  - a verified absence, in the document's own sense: the paper and,
+      where it exists, the code name every input feature and this
+      quantity is not among them
+      cells: 77
+  t trained and tested as a candidate, and not in the released
+      method
+      cells: 1
+  c read on one input path only, and what is read there is not this
+      quantity
+      cells: 1
+  ? not established: the source was not reached, or the input list
+      names a term without naming its table, so the cell is neither a
+      presence nor an absence
+      cells: 26
+
+  10 methods, 11 features, 110 cells.
+
+The evidence, cell by cell
+------------------------------------------------------------------------
+  One entry per letter. The locator is the document's own; the quotation
+  is checked against the document word for word every time this table is
+  rebuilt, so a cell cannot outlive the sentence it came from.
+
+  (a) docs/predictor_features.md
+       locator: doi:10.1093/nar/gkx346, "Training a random forest
+       prediction model"
+       quoted: | BepiPred-2.0 | - | - | - | doi:10.1093/nar/gkx346
+       cells (6): BepiPred-2.0 ellipsoid_pi; BepiPred-2.0 cx;
+       BepiPred-2.0 hse_up; BepiPred-2.0 hse_down; BepiPred-2.0
+       hse_discotope2; BepiPred-2.0 bfactor_z
+
+  (b) docs/predictor_features.md
+       locator: doi:10.1093/nar/gkx346, "Training a random forest
+       prediction model"
+       quoted: 잔기 부피, hydrophobicity, polarity
+       cells (1): BepiPred-2.0 parker
+
+  (c) docs/predictor_features.md
+       locator: doi:10.1093/nar/gkx346, "Training a random forest
+       prediction model"
+       quoted: 잔기 부피, hydrophobicity, polarity, 그리고 NetSurfP 가 **예측한**
+       RSA 와 이차구조
+       cells (4): BepiPred-2.0 emini; BepiPred-2.0 flexibility;
+       BepiPred-2.0 kolaskar_tongaonkar; BepiPred-2.0 chou_fasman_turn
+
+  (d) docs/predictor_features.md
+       locator: doi:10.1002/pro.4497, "Residue encodings" and "Feature
+       engineering: adding sequence lengths improves performance"; code
+       `bp3/bepipred3.py:34` and `:74`
+       quoted: | BepiPred-3.0 | - | - | - | doi:10.1002/pro.4497
+       cells (6): BepiPred-3.0 ellipsoid_pi; BepiPred-3.0 cx;
+       BepiPred-3.0 hse_up; BepiPred-3.0 hse_down; BepiPred-3.0
+       hse_discotope2; BepiPred-3.0 bfactor_z
+
+  (e) docs/predictor_features.md
+       locator: doi:10.1002/pro.4497, "Residue encodings" 와 "Feature
+       engineering"; code `bp3/bepipred3.py:34` (1281) 와 `:74` (1280)
+       quoted: ESM-2 650M 잔기 임베딩(1280), 그리고 출시 모델에서는 항원 서열 길이 하나를 덧붙여
+       1281
+       cells (5): BepiPred-3.0 parker; BepiPred-3.0 emini; BepiPred-3.0
+       flexibility; BepiPred-3.0 kolaskar_tongaonkar; BepiPred-3.0
+       chou_fasman_turn
+
+  (f) docs/predictor_features.md
+       locator: doi:10.1371/journal.pcbi.1002829, "Predictions by
+       surface measures" 와 "Using surface measures for epitope
+       prediction"
+       quoted: | DiscoTope-2.0 | - | **후보였으나 채택되지 않음**
+       cells (3): DiscoTope-2.0 ellipsoid_pi; DiscoTope-2.0 cx;
+       DiscoTope-2.0 bfactor_z
+
+  (g) docs/predictor_features.md
+       locator: doi:10.1371/journal.pcbi.1002829, "Using surface
+       measures for epitope prediction"
+       quoted: the released method combines the log-odds score with UHS
+       cells (1): DiscoTope-2.0 hse_up
+
+  (h) docs/predictor_features.md
+       locator: doi:10.1371/journal.pcbi.1002829, "Predictions by
+       surface measures"
+       quoted: half-sphere exposure as Hamelryck defined it, RSA, and a
+       neighbour-count/RSA hybrid
+       cells (1): DiscoTope-2.0 hse_down
+
+  (i) docs/feature_survey.md
+       locator: doi:10.1371/journal.pcbi.1002829, Table S2, as
+       `docs/feature_survey.md` reads it
+       quoted: the combination its Table S2 defines, which is the
+       quantity `hse_discotope2` implements
+       cells (1): DiscoTope-2.0 hse_discotope2
+
+  (j) docs/predictor_features.md
+       locator: doi:10.1371/journal.pcbi.1002829, "Using surface
+       measures for epitope prediction" 와 "Combining log-odds and
+       surface measure"
+       quoted: 9-mer 창의 epitope/non-epitope log-odds propensity 를 공간
+       이웃에서 합한 값
+       cells (5): DiscoTope-2.0 parker; DiscoTope-2.0 emini;
+       DiscoTope-2.0 flexibility; DiscoTope-2.0 kolaskar_tongaonkar;
+       DiscoTope-2.0 chou_fasman_turn
+
+  (k) docs/predictor_features.md
+       locator: doi:10.3389/fimmu.2024.1322712, Table 1 과 "Feature
+       calculation and data filtering"; code
+       `discotope3/make_dataset.py:738-741`
+       quoted: | DiscoTope-3.0 | **예측 구조에 한해 읽는다.
+       cells (5): DiscoTope-3.0 ellipsoid_pi; DiscoTope-3.0 cx;
+       DiscoTope-3.0 hse_up; DiscoTope-3.0 hse_down; DiscoTope-3.0
+       hse_discotope2
+
+  (l) docs/predictor_features.md
+       locator: code `discotope3/make_dataset.py:735-741`, quoted in the
+       document
+       quoted: pdb_bfacs = np.full(len(IF1_tensor), 100)
+       cells (1): DiscoTope-3.0 bfactor_z
+
+  (m) docs/predictor_features.md
+       locator: doi:10.3389/fimmu.2024.1322712, Table 1; code
+       `discotope3/make_dataset.py:571-576` 와 `:755-762`
+       quoted: ESM-IF1 inverse-folding 임베딩(512), 서열 one-hot(20), 항원
+       길이(1), pLDDT(1), 구조 종류 플래그(1), Shrake-Rupley RSA(1)
+       cells (5): DiscoTope-3.0 parker; DiscoTope-3.0 emini;
+       DiscoTope-3.0 flexibility; DiscoTope-3.0 kolaskar_tongaonkar;
+       DiscoTope-3.0 chou_fasman_turn
+
+  (n) docs/predictor_features.md
+       locator: the document's note on the two protrusion indices
+       quoted: Those are density and compactness measures.
+       cells (4): SEPPA 3.0 ellipsoid_pi; SEPPA 3.0 cx; EPSVR
+       ellipsoid_pi; EPSVR cx
+
+  (o) docs/predictor_features.md
+       locator: doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0" Step
+       2-4
+       quoted: | SEPPA 3.0 | - | - | - | doi:10.1093/nar/gkz413
+       cells (4): SEPPA 3.0 hse_up; SEPPA 3.0 hse_down; SEPPA 3.0
+       hse_discotope2; SEPPA 3.0 bfactor_z
+
+  (p) docs/predictor_features.md
+       locator: doi:10.1093/nar/gkz413, "Algorithm of SEPPA 3.0"
+       quoted: 통합 AAindex 값, glycosylation 관련 AAindex
+       cells (5): SEPPA 3.0 parker; SEPPA 3.0 emini; SEPPA 3.0
+       flexibility; SEPPA 3.0 kolaskar_tongaonkar; SEPPA 3.0
+       chou_fasman_turn
+
+  (q) docs/predictor_features.md
+       locator: doi:10.1186/1471-2105-9-514, "ElliPro Method"
+       quoted: 열 가지 중 돌출도를 쓰는 유일한 방법이고, CX 가 아니라 ellipsoid 쪽이다
+       cells (1): ElliPro ellipsoid_pi
+
+  (r) docs/predictor_features.md
+       locator: doi:10.1186/1471-2105-9-514, "The tool input", "3D
+       Structure Modeling", "ElliPro Method"
+       quoted: 세 알고리즘뿐
+       cells (10): ElliPro cx; ElliPro hse_up; ElliPro hse_down; ElliPro
+       hse_discotope2; ElliPro bfactor_z; ElliPro parker; ElliPro emini;
+       ElliPro flexibility; ElliPro kolaskar_tongaonkar; ElliPro
+       chou_fasman_turn
+
+  (s) docs/predictor_features.md
+       locator: doi:10.1186/1471-2105-11-381, "Background" 와 "Support
+       Vector Regression / Training procedure"
+       quoted: | EPSVR | - | - | - | doi:10.1186/1471-2105-11-381
+       cells (4): EPSVR hse_up; EPSVR hse_down; EPSVR hse_discotope2;
+       EPSVR bfactor_z
+
+  (t) docs/predictor_features.md
+       locator: doi:10.1186/1471-2105-11-381, "Background", "Datasets /
+       Training set", "Prediction procedure"
+       quoted: 여섯 속성: residue epitope propensity, conservation score,
+       side chain energy score, 중심 잔기의 contact number, surface planarity
+       score, 이차구조 조성
+       cells (5): EPSVR parker; EPSVR emini; EPSVR flexibility; EPSVR
+       kolaskar_tongaonkar; EPSVR chou_fasman_turn
+
+  (u) docs/predictor_features.md
+       locator: doi:10.1093/bioinformatics/btn199, title and summary;
+       the full text was not read
+       quoted: 그 두 축 외에 무엇이 더 있는지는 전문을 보지 못해 확인 못 함
+       cells (4): BEpro (PEPITO) ellipsoid_pi; BEpro (PEPITO) cx; BEpro
+       (PEPITO) hse_discotope2; BEpro (PEPITO) bfactor_z
+
+  (v) docs/predictor_features.md
+       locator: doi:10.1093/bioinformatics/btn199, title and summary;
+       the full text was not read
+       quoted: **예 — 여러 거리에서의 HSE 가 두 축 중 하나다**
+       cells (2): BEpro (PEPITO) hse_up; BEpro (PEPITO) hse_down
+
+  (w) docs/predictor_features.md
+       locator: doi:10.1093/bioinformatics/btn199, title and summary;
+       the full text was not read
+       quoted: 아미노산 propensity 점수와 여러 거리 문턱에서의 half-sphere exposure 의 조합
+       cells (5): BEpro (PEPITO) parker; BEpro (PEPITO) emini; BEpro
+       (PEPITO) flexibility; BEpro (PEPITO) kolaskar_tongaonkar; BEpro
+       (PEPITO) chou_fasman_turn
+
+  (x) docs/predictor_features.md
+       locator: doi:10.1093/nar/gkae386, "SEMA-1D ensemble" 와 "SEMA-3D
+       ensemble"
+       quoted: | SEMA 2.0 | - | - | - | doi:10.1093/nar/gkae386
+       cells (5): SEMA 2.0 ellipsoid_pi; SEMA 2.0 cx; SEMA 2.0 hse_up;
+       SEMA 2.0 hse_down; SEMA 2.0 hse_discotope2
+
+  (y) docs/predictor_features.md
+       locator: the document's note on what SEMA-3D encodes
+       quoted: There is no stage at which a per-atom column of the file
+       is read
+       cells (1): SEMA 2.0 bfactor_z
+
+  (z) docs/predictor_features.md
+       locator: doi:10.1093/nar/gkae386, "SEMA-1D ensemble", "SEMA-3D
+       ensemble", "Epitope prediction"
+       quoted: SEMA-1D: ESM-2 3B 임베딩 앙상블.
+       cells (5): SEMA 2.0 parker; SEMA 2.0 emini; SEMA 2.0 flexibility;
+       SEMA 2.0 kolaskar_tongaonkar; SEMA 2.0 chou_fasman_turn
+
+  (A) docs/predictor_features.md
+       locator: doi:10.1093/bib/bbab423, 요약만. 전문 미열람
+       quoted: | epitope3D | 확인 못 함 | 확인 못 함 | 확인 못 함 |
+       cells (6): epitope3D ellipsoid_pi; epitope3D cx; epitope3D
+       hse_up; epitope3D hse_down; epitope3D hse_discotope2; epitope3D
+       bfactor_z
+
+  (B) docs/predictor_features.md
+       locator: doi:10.1093/bib/bbab423, 요약
+       quoted: 그 그래프가 무엇을 노드와 간선으로 세는지, 어떤 보조 속성이 붙는지는 읽지 못했다
+       cells (5): epitope3D parker; epitope3D emini; epitope3D
+       flexibility; epitope3D kolaskar_tongaonkar; epitope3D
+       chou_fasman_turn
+
+What the grid cannot carry
+------------------------------------------------------------------------
+  The document's rule on an unreached source, and two sentences that
+  depart from it
+    The document states that `확인 못 함` "is not a finding that the method
+    does not use the quantity". Its note on the protrusion indices then
+    says the CX index "appears in none of the ten", and its conclusion
+    says "not one carries the crystallographic B-factor or any
+    normalisation of it" - two statements that cover the ten including
+    the two methods whose own cells in its table are `확인 못 함`. This
+    table follows the per-method table, so those cells are `?` here and
+    the wider sentences are not applied. Which reading is right is a
+    question for the source document and is left open.
+
+  The D2 column is one method's own quantity
+    `hse_discotope2` is the combination of the two half-sphere counts
+    that DiscoTope 2.0's Table S2 defines, which is why that method's
+    cell is `+` and not an absence. The source document does not cite
+    that table; what it records is that the released model's surface
+    term is the upper count alone. `docs/feature_survey.md` carries the
+    combination, the radius this work used and the radius that table
+    reports for it. Both statements stand as they are.
+
+  A propensity term whose table is not named leaves a scale cell open
+    A propensity the document names as epitope-derived is none of the
+    five scales this work carries, and those cells are `-`: that covers
+    the log-odds propensity of one method and the residue epitope
+    propensity of another. Three input lists instead name a
+    physicochemical term without naming which published table supplies
+    it, and every scale this work carries is such a table. One names a
+    hydrophobicity and a polarity term, which leaves its hydrophilicity
+    cell open and no other; one names two AAindex terms and one an amino
+    acid propensity score, which leaves all five open. The absence of
+    that gap from the document's own list of what was not established is
+    recorded here and not filled in.
+
+  Two locators for one snippet
+    The per-method table cites `discotope3/make_dataset.py:738-741` for
+    the B column and the note quotes the same snippet as
+    `discotope3/make_dataset.py:735-741`. The quoted lines are what the
+    cell rests on; the three-line disagreement between the two locators
+    is left as found.
+
+  What the five scale columns are not a statement about
+    The source document puts the propensity-scale tools of the IEDB
+    outside its scope, on the ground that a scale is not a predictor
+    with an input list to enumerate. The five scale columns here are
+    therefore about the ten methods tabled above and about nothing else:
+    a `-` says that method's enumerated inputs do not include the scale,
+    not that the scale is unavailable or unused elsewhere.

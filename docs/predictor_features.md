@@ -177,3 +177,17 @@ instead, and not one carries the crystallographic B-factor or any
 normalisation of it — the single method that reads that column discards it
 for solved structures and finds a model confidence score there for
 predicted ones.
+
+## The grid this document is read as
+
+The ten methods against the eleven features `feature_survey.md` scores, one
+cell per pair, are in `analysis/feat/table_one.txt`, with the per-cell
+locators in `analysis/feat/table_one.tsv`. Both are built by
+`analysis/feat/table_one.py`, which checks every cell's quotation against
+this file before it writes a line, so a sentence removed here stops the
+table from building rather than leaving a cell standing on nothing. What
+that grid cannot hold is listed under it: that the half-sphere verdict of
+this document is one verdict split across three columns there, that one of
+those columns is a quantity one of the ten methods defines, that an input
+list naming a propensity without naming its table leaves a scale cell open,
+and two places where this document reads its own `확인 못 함` as an absence.
