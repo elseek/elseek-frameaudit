@@ -241,3 +241,121 @@ No file in any of the three repositories was edited except the one path
 variable their own README instructs, and the two diagnostic coercions above
 were made in the calling process and are recorded as diagnostics rather than
 as a build. The container image was not pulled.
+
+## 실행 불가, as a status
+
+`실행 불가` here says one thing: **the method cannot be run in this
+environment as its authors published it, and nothing of ours was substituted
+for it.** It is a statement about an installation in one environment. It is
+not a statement about the method, its correctness or its standing, and it is
+not a statement that the method cannot be run elsewhere: one of the two
+carries a container image its authors publish, which this session was not
+permitted to pull.
+
+| Method | Status | On what ground |
+|---|---|---|
+| GraphPPIS | runnable, and run | installed from the package index, one external program built from source, and it scored every chain handed to it |
+| EquiPPIS | 실행 불가 on our antigens, runnable on the example set it ships | its preprocessing needs a sequence database served over a protocol this environment cannot use and an embedding release behind a refused host |
+| ScanNet | 실행 불가 | three grounds, below: the pinned stack cannot be obtained, the compatibility port breaks inside the numerical code, and the design excludes the one thing that would make a port reportable |
+
+### The pinned dependencies, as the repository ships them
+
+Its own dependency file, quoted entire, and the interpreter its README names
+beside it:
+
+```
+numpy==1.19.5
+h5py==2.10.0
+keras==2.2.5
+tensorflow==1.14.0
+biopython==1.78
+numba==0.52.0
+pandas==1.1.5
+scipy==1.5.4
+matplotlib==3.3.3
+scikit-learn==0.24.2
+pythreejs
+ipywidgets==7.5.1
+ipywebrtc==0.5.0
+
+README: "ScanNet is implemented using Python 3.6.12"
+```
+
+What the index holds for the pinned framework, and what this environment has
+to offer it:
+
+```
+tensorflow 1.14.0 at the package index
+  files: 15, every one a built wheel
+  interpreter tags: cp27, cp33, cp34, cp35, cp36, cp37
+  source distribution: none
+
+numpy 1.19.5 at the package index
+  interpreter tags: cp36, cp37, cp38, cp39, pp36, and a source distribution
+
+this environment: Python 3.13.18, and no other interpreter obtainable
+```
+
+So the pin is not unmet for want of trying. There is no file at the index
+that any interpreter available here can install, and no source package to
+build one from, so the framework generation the code is written against
+cannot be put on this machine at all. The two reasons no older interpreter
+can be had are in the first table of this document: the version manager
+downloads its builds from a host the network policy refuses, and the
+distribution's archive carries neither an interpreter old enough nor an
+older TLS library to build one against. Of the pins, only the framework is
+decisive; the rest would follow an interpreter if one existed.
+
+### Where the compatibility port breaks
+
+The stack that does install is the newest framework generation whose
+companion library still provides the internal module the code imports. Every
+module of the repository imports under it, including the network
+definitions. The failures are one step further in, when the network is
+rebuilt from the shipped description so the published weights can be loaded
+into it:
+
+```
+network/embeddings.py:463, in a custom normalisation layer
+  TypeError: list indices must be integers or slices, not ListWrapper
+
+network/embeddings.py:417, in the masked-moments helper
+  TypeError: name_scope_v2.__init__() takes 2 positional arguments but 4
+  were given
+```
+
+Both sit in the numerical path and not in a wrapper around it: the first in
+a normalisation layer, the second inside the computation of the masked mean
+and variance. The first was reached by loading the shipped description, the
+second by coercing the first in the calling process to see how deep the
+incompatibility goes, without editing the repository. The search stopped at
+two, and two is not a count of the incompatibilities; it is where looking
+stopped, with no reason to believe they are the last.
+
+### Why a port is not simply made
+
+The design's exclusion list carries this, and it is what a port would have
+to answer:
+
+> **Our own implementation of a step of any method.** It is not a substitute
+> for the method, and no figure from it is ever reported as a figure from the
+> tool.
+
+What that forbids is not the act of editing. It is the thing the edit would
+be for: a rewritten normalisation layer is our implementation of a step of
+the method, so a figure produced through it is not a figure from the method,
+and reporting it as one is the one use a port would have here. The section
+above sets out the argument on both sides and leaves the choice where it
+belongs; this status records only the position as it stands, which is that no
+port exists, nothing was edited, and no reproduction check was run on this
+method, there being nothing installed to run one on.
+
+### What this status does not decide
+
+- **The container image.** The daemon starts here and the pull was refused by
+  this session's permission layer rather than by the network. That is a
+  decision for the user and it is not made in this document.
+- **A port.** Not begun, not planned here, and not costed. The two coercions
+  above were made in the calling process and are diagnostics, not a build.
+- **Anything by another route.** No mirror, proxy or substitute host was
+  tried for any refused host, and no refusal was retried.
