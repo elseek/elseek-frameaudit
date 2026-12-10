@@ -812,3 +812,226 @@ carried into a manuscript: a paper about the cost of substituting one
 coordinate set for another does not get to make an aside about somebody
 else's data split. Whoever writes that manuscript should take this section as
 an instruction not to use it.
+
+## Addition: a third coordinate frame, predicted
+
+**This section is an addition.** Nothing above it is altered. It fixes what a
+third reading of the same antigens measures and what will be concluded from
+it, before any model is fetched and before any figure of this frame is seen.
+It is committed first for that reason, as the design of the two frames before
+it was.
+
+It is hosted here because this document is the one that fixes the set, the
+unit and the mask this reading inherits: the 389 antigens of the committed
+bound-against-free pairing, the antigen as the unit of analysis, and each
+structure's own surface. The quantity itself is the feature study's, and it
+is reused rather than redefined.
+
+### The quantity is the one the other two frames are already reported on
+
+Out-of-sample incremental AUC of `rsa + feature` over `rsa` alone, one value
+per antigen, as `../analysis/feat/increment2.py` computes it: its own
+held-out fit, its own constants, its eleven `EXTRAS` over its `BASE`. No
+index is added and no measure is redefined. The predicted reading enters the
+same per-antigen record as a third set of feature columns on the same residue
+positions, so the estimator that reads it is the one that already read the
+other two, called and not rewritten.
+
+### The two comparisons, both paired inside the antigen
+
+**predicted against bound**, and **predicted against free**. Each is the
+per-antigen difference of two gains, averaged over antigens. Both are
+primary. Neither is a check on the other, and if they disagree both are
+reported and the disagreement is the finding.
+
+The residue set of a comparison is the set shared by its own two frames,
+built the way the Input section above builds the existing one: a residue
+enters only if accessibility and the feature are finite in both of the two
+readings being compared, with each structure's own surface as the mask. An
+antigen enters a comparison only if at least 5 labelled and at least 20
+unlabelled residues survive on both of its sides, which are
+`freetable.py`'s own `MIN_POSITIVE` and `MIN_NEGATIVE`, called from it rather
+than restated here. Where the three frames are tabled side by side, that
+table is built on the residues shared by all three and is labelled as such,
+because three columns read on three different residue sets would otherwise be
+read as comparable when they are not.
+
+### The interval and the test are the ones this design already fixes
+
+**Variance: `episieve.featscore.cluster_mean`, clustered on the antigen.**
+One antigen contributes one difference, so the cluster is the antigen, and the
+estimator is the same sandwich with the same small-sample factor and the same
+normal quantile that every interval in this work uses.
+
+**Test: the sign test over antigens, exact, two-sided, ties excluded**, which
+is `sign_test` in `../analysis/db5/score.py`, imported and not reimplemented,
+with the Holm correction across the features of one comparison and the family
+count stated beside every p value. The effect size comes first and the test
+after it, never instead of it.
+
+**The absolute AUC of each frame is reported beside every difference**, for
+all three frames, so that a difference is never read without knowing where
+either reading stood.
+
+### The population, and how an antigen is keyed to a model
+
+The 389 antigens of the committed pairing, restricted to those that have an
+entry in the AlphaFold database and that pass the shared-residue criterion
+above. The key is each antigen's own UniProt accession, which the committed
+pairing already carries for every row, so no antigen is identified afresh for
+this frame and no new mapping step enters the measurement.
+
+Every antigen that leaves the set is listed with the reason it left: no
+accession, no entry served for that accession, the host refusing the request,
+the model failing a floor of `../episieve/predicted.py`, or too few residues
+surviving the mask. The counts are reported, obtained against not obtained,
+and an antigen is never dropped silently and never dropped for its result.
+
+### What the B-factor column of a predicted model holds
+
+This is the declaration that matters most, and it is made before any number
+of this frame exists.
+
+According to PubMed, the database's own publication states both facts. On
+where the confidence is written: "AlphaFold DB stores these values in the
+B-factor fields of the mmCIF and PDB files available for download and uses
+confidence bands based on these values to colour-code the residues of the
+models in the 3D structure viewer on the structure pages." On what the values
+are: pLDDT, "the model's predicted per-residue scores on the lDDT-Calpha
+metric", a confidence estimate on a rising scale.
+
+- Varadi et al., Nucleic Acids Res 50(D1):D439-D444 (2022),
+  doi:10.1093/nar/gkab1061, PMID 34791371, PMC8728224.
+
+So `bfactor_z` read in this frame is **not** the displacement parameter the
+feature study measures. It is the within-chain z score of a model confidence
+estimate, carried in the column a crystallographic B factor occupies in a
+deposited entry. The two quantities share a column name and nothing else: one
+is refined against diffraction data and the other is a neural network's
+estimate of its own local accuracy. Wherever a figure of this frame is
+reported for that feature it is named as the z score of pLDDT, and the name
+`bfactor_z` appears only as the column the code reads.
+
+The same is true of the raw column: `bfactor` in this frame is pLDDT, and no
+figure of it is set beside a figure of a deposited entry's B factor as though
+the two were one series.
+
+### Direction is not changed, and what that makes this test
+
+`episieve.featscore.DIRECTION` is +1 for `bfactor_z`, from the mobility claim
+of the source paper: the more mobile residue is the more epitope-like one.
+That constant is not changed for this frame, not before the numbers and not
+after them. Read with it, a positive gain for this feature in the predicted
+frame says that the residues the model is **more** confident about are the
+more epitope-like ones.
+
+That is the opposite of what the mobility account would predict here, and the
+reason is in the same publication: the lower confidence bands "appear to
+correlate well with backbone flexibility and intrinsic disorder". If pLDDT
+stands in for mobility with its sign reversed, the mobility account predicts a
+negative gain under the fixed direction. Both outcomes are therefore
+interpretable in advance, which is the point of fixing the constant now: a
+sign that comes out against the account is not to be rescued by reversing the
+direction afterwards, and a feature that scores below the chance line is
+reported below it.
+
+### The ten controls are the test of the geometry, fixed now
+
+The other ten features are shape and exposure descriptors, and in this frame
+they carry the weight of the whole reading. The argument is fixed here, before
+the numbers:
+
+1. If the ten behave in the predicted frame about as they behave in the free
+   frame, with the intervals overlapping, the predicted geometry is usable for
+   this measurement. Then whatever the B column does in this frame is a
+   property of that column and not of the coordinates it came with.
+2. If the ten do not, the geometry is not usable for this measurement, and
+   nothing about the B column is concluded from this frame. The ten are then
+   the result, and what they measure is how far a predicted surface is from a
+   crystallographic one on the quantities this work reads.
+
+No numeric agreement threshold is set for that reading, because this design
+does not invent tolerances: each control's predicted-frame figure is reported
+beside its committed free-frame figure with both intervals, and the comparison
+is made on the intervals.
+
+### Exclusion by model confidence, at the database's published bands
+
+A threshold on model confidence is not chosen here. The bands are the
+database's own, quoted from the publication cited above: "Residues with pLDDT
+>= 90 have very high model confidence, while residues with 90 > pLDDT >= 70
+are classified as confident. Residues with 70 > pLDDT >= 50 have low
+confidence, and residues with pLDDT < 50 correspond to very low confidence."
+
+- **Whole-model exclusion.** An antigen whose model does not reach the
+  confident band on the mean is excluded, which is `MIN_GLOBAL_PLDDT` in
+  `../episieve/predicted.py`, already set at that band edge, together with
+  that module's `MIN_IDENTITY` and `MIN_MODELLED` floors as it already applies
+  them. Each exclusion is listed with its figure.
+- **No per-residue gate in the primary.** The per-residue floor that module
+  applies elsewhere is **not** applied here, and the reason is specific: it
+  would remove the low-confidence residues, which by the correlation quoted
+  above are the mobile and disordered ones, so it would thin exactly the part
+  of the surface this measurement is about, and it would leave the two frames
+  of a comparison on different residues.
+- **As a sensitivity, specified now**, the two comparisons are repeated on the
+  residues in the confident band or better in the predicted frame, at the same
+  published edge, and reported beside the primary. It does not replace the
+  primary and the primary is not dropped in favour of it.
+
+**pLDDT is reported, not only used.** The mean pLDDT of each model and the
+distribution of its residues across the four published bands are reported with
+the figures, for the set that enters and for the antigens excluded, so that a
+reader can see the confidence the frame was read at rather than infer it.
+
+### What this frame carries that the other two do not
+
+The database serves one chain per entry, so the predicted frame is a monomer.
+Every surface an assembly would bury reads as exposed in it. The committed
+pairing's own readings are not monomers by construction, and the transfer
+calibration in `BENCHMARK.md` already measures how far apart two readings of
+one protein in different assembly states fall. This is a limit of the frame
+and not a finding of it; it is stated with every table of this frame and it is
+one reason the ten controls carry the argument above rather than a single
+descriptor.
+
+A predicted model also has no experimental method and no resolution, so the
+strata this document and the benchmark design read by method or by resolution
+do not exist for it. No stratified figure of this frame is reported by either.
+
+### What will be concluded, written before the numbers
+
+- **The subject has no gain in the predicted frame, and the ten controls
+  behave as in the free frame.** The geometry is usable and a model confidence
+  estimate carries no epitope signal on these antigens. The bound-frame gain
+  then stands where the committed work puts it, as a property of the bound
+  reading of a crystallographic column.
+- **The subject has a gain in the predicted frame.** That is reported exactly
+  as it comes out, and it says that pLDDT carries epitope signal. It is not
+  reported as a recovery of the bound-frame figure, because it is a different
+  quantity under the same column name; it is reported as its own result, with
+  its sign, and read against the published correlation between the low bands
+  and flexibility and disorder.
+- **The ten controls disagree with the free frame.** The frame is not usable
+  for the subject, and that is said plainly rather than worked around.
+- **The two comparisons disagree with each other.** Both are reported with
+  their intervals and the disagreement is the finding.
+
+No outcome of this frame revises the committed bound-against-free estimate,
+which stands as published. This frame adds a third reading; it does not
+replace a measurement already made, and nothing above this addition is
+changed by what it returns.
+
+### What is not permitted in this reading
+
+No direction constant is reversed after a figure is seen. No antigen is
+dropped for its result, and every antigen that leaves the set leaves for a
+reason listed in advance. No threshold on model confidence is set by us; the
+only ones used are the database's published band edges and the floors already
+fixed in the code. No threshold-dependent figure is reported. No new index and
+no new tolerance is introduced. No figure of the predicted frame is set beside
+a figure of a deposited frame without the name of the quantity each column
+holds in that frame. If the host that serves the models refuses the request,
+the refusal is recorded as a refusal and no mirror, proxy or alternative host
+is sought, and the measurement is reported on the models obtained, with the
+count that were not.
