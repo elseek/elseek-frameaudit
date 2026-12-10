@@ -1,0 +1,230 @@
+GraphPPIS, the simplified model, on bound and on free coordinates
+========================================================================
+
+One published method, one measure, two collections of proteins each
+solved twice. The question is not whether the method is good. It is
+whether the figure it earns depends on its being handed the
+coordinates of the very complex it is asked to predict.
+
+WHAT WAS RUN. The simplified model, which is the method's own
+default and the only one that can run here: the full model needs two
+sequence profiles from databases this environment cannot hold. The
+weights are the distributed ones, unchanged, and the same file that
+reproduced the published ranking figure on the method's own held-out
+set inside the band fixed in advance.
+
+  model                                simplified (the method's own default)
+  weight file                          Model/fast_version/GraphPPIS_fast.pkl
+
+WHAT WAS GIVEN TO IT. One chain at a time, the antibody or the
+partner gone, which is the isolated-chain convention the feature
+study uses and the only form in which bound coordinates are a
+possible input rather than an impossible one. The chain was cut out
+by the method's own chain extractor. Three things in a deposited
+chain make the method refuse it, and none of the three is a property
+of the protein - a residue inserted under a letter, a numbering that
+jumps, a residue modelled without its alpha carbon - so the prepared
+file is renumbered from one and those residues are left out. No
+coordinate, residue name, atom or order is changed by that, and the
+original numbers are what every alignment below is keyed on.
+
+  chains prepared                         1590
+    numbering rewritten                    607
+    carrying an inserted residue            71
+    a residue had no alpha carbon           28
+  chains the method refused                  6
+    deposited as a bare backbone or less     5
+
+  A model deposited as alpha carbons alone, or as a backbone with
+  no carbonyl oxygen, carries nothing for the secondary-structure
+  program to find a hydrogen bond in, and that program is a step of
+  the method rather than of ours. Such a chain is counted on the
+  last line above and named where it costs a unit.
+
+The antigens: the set solved twice
+------------------------------------------------------------------------
+
+The residue set and the mask are the committed ones and are not
+rebuilt here: a residue enters only where exposure and the
+displacement parameter are valued in both readings, and the mask is
+each structure's own exposure at or above the gate the feature study
+fixed. The unit is the antigen, the interval is clustered on the
+antigen, the test is the exact two-sided sign test over antigens,
+and the absolute figure stands beside the difference everywhere
+below so that a difference cannot be read without the level it moved
+from.
+
+  set                                n   bound    free  difference               95% CI       +/-         p
+  every antigen scored both ways   383  0.5854  0.5705     +0.0149    [+0.0024,+0.0274]  201/182   3.58e-01
+  the one fitted-on unit dropped   382  0.5855  0.5703     +0.0152    [+0.0027,+0.0278]  201/181   3.31e-01
+
+  the yardstick this is read against   0.05 of AUC
+  (Rahman et al. 2016, doi:10.1074/jbc.M116.729020: the gap that
+  work measured between the best-discriminating algorithm and the
+  next best)
+
+  units the arm was offered               389
+  units scored on both sides              383
+  units not scored                          6
+
+  Why each unit is absent. Every one of these is a refusal by
+  the method or by its own input, and none is a unit removed for
+  its result.
+
+    P0A334     the method refused the free chain: RuntimeError: secondary-structure program wrote nothing: DSSP could not be created due to an error: empty protein, or no valid complete residues
+    P01563     the method refused the free chain: RuntimeError: secondary-structure program wrote nothing: DSSP could not be created due to an error: empty protein, or no valid complete residues
+    P60752     the method refused the free chain: RuntimeError: secondary-structure program wrote nothing: DSSP could not be created due to an error: empty protein, or no valid complete residues
+    Q14332     the method refused the free chain: RuntimeError: secondary-structure program wrote nothing: DSSP could not be created due to an error: empty protein, or no valid complete residues
+    P01887     too few labelled or unlabelled residues the method scored, on the free side
+    P09012     the method refused the free chain: RuntimeError: secondary-structure program wrote nothing: DSSP could not be created due to an error: empty protein, or no valid complete residues
+
+OVERLAP ON THIS ARM. By identifier only, so it is a floor and not
+an estimate: a close relative deposited under another code is not
+counted at all.
+
+  antigen chains the method was fitted on      1   3zkqA (Q9Y5Z0)
+  reference chains it was fitted on            0
+
+  The arm proceeds on the full set, with that unit in it, and the
+  second row of the table reports the set without it. Neither
+  replaces the other.
+
+The docking benchmark: the same measure, different proteins
+------------------------------------------------------------------------
+
+A replication, not a member of the family. It is reported here, it
+does not enter the correction below, and its result neither confirms
+nor overturns the antigen arm by arithmetic.
+
+  cases the arm was put on                177
+  which is the set the displacement-parameter figure of the feature
+  study is reported on, so that the two are the same cases. The main
+  arm of that study holds 190; the smaller number is the
+  consequence of one column of ours not being valued for every
+  structure. THAT IS A PROPERTY OF OUR FEATURE AND NOT A JUDGEMENT
+  ABOUT THE COMPLEX, so the larger number is context here and every
+  count below, the overlap included, is on the set actually used.
+
+  set                                n   bound    free  difference               95% CI       +/-         p
+  the full set                     177  0.7161  0.6797     +0.0364    [+0.0237,+0.0490]  118/59    1.09e-05
+  the fitted-on cases removed      136  0.6821  0.6538     +0.0282    [+0.0135,+0.0429]   86/50    2.56e-03
+
+NEITHER OF THOSE TWO ROWS IS THE PRIMARY. The design reports both
+with equal standing, and this says so rather than leaving a reader
+to infer which one was meant.
+
+AND THE FULL ROW IS BIASED UPWARD BY CONSTRUCTION. The overlap on
+this arm is one-sided. It falls on the bound structures and not at
+all on the unbound ones:
+
+  bound entries the method was fitted on      41
+  bound chains the method was fitted on       71
+  cases touched on the bound side             41
+  unbound entries the method was fitted on     0
+  cases touched on the unbound side            0
+
+  The measure is a difference within each case, bound minus free.
+  If having been fitted on a structure helps that structure's score,
+  it helps only the side it lands on. Here it lands on the bound
+  side, so it enters the difference with a positive sign: the full
+  row's difference is pushed UP by the overlap, and the row with
+  those cases removed is the row the overlap cannot push. An
+  overlap spread evenly over both sides would largely cancel inside
+  a within-case difference. This one cannot.
+
+  The direction above was fixed before any figure of this arm was
+  read, and is stated because it is directional, not because the
+  figures came out one way. Whether the two rows differ at all is a
+  separate question, and the rows answer it.
+
+  sides that entered, bound / free      348 / 349
+  readings not scored                       9
+
+  Why a reading is absent:
+
+       8  too few labelled or unlabelled residues the method scored inside the mask
+          1CLV_A:I ligand bound, 1CLV_A:I ligand free, 1GL1_A:I ligand bound, 1GL1_A:I ligand free (+4 more)
+       1  the method refused the chain: IndexError: list index out of range
+          3H11_BC:A receptor free
+
+One thing found in the benchmark's own labelling
+------------------------------------------------------------------------
+
+Found while preparing the coordinates, reported rather than
+corrected, and not a result of this measurement.
+
+  cases whose table and files order the two sides alike   163
+  cases where the two orderings are opposite               14
+
+  The benchmark's table names a receptor and a ligand; the files it
+  distributes name an r side and an l side. For the cases on the
+  second line the two namings are opposite, so the features our
+  pipeline reads out of the r file carry the metadata our table
+  holds for the receptor, which for those cases is the other side's
+  metadata: its unbound entry name, its unbound state and its
+  mapping loss.
+
+  WHAT IT DOES NOT CHANGE. A case's value is the mean over the
+  sides it contributes, so where both sides are present the case
+  value is the same whichever way round they are labelled. Every
+  one of these cases contributes both sides to the reported set, so
+  no case value and no difference reported anywhere moves because
+  of it. What it could change is which side a per-side filter keeps,
+  and the filter that could have done so - the unbound state - kept
+  both sides of every one of them.
+
+  It is recorded because it is a defect in the metadata our own
+  pipeline attaches, it outlives this measurement, and a reader of
+  the benchmark tables should know that it is there.
+
+  1A2K_C:AB, 1BKD_R:S, 1HE1_C:A, 1HE8_B:A, 1I4D_D:AB, 1IJK_A:BC, 1JTG_B:A, 1WQ1_R:G, 1Y64_A:B, 1Z5Y_D:E, 2B42_B:A, 2H7V_A:C, 2NZ8_A:B, 2OT3_B:A
+
+The test, and the family it is corrected over
+------------------------------------------------------------------------
+
+The sign tests above are exact, two-sided, over units, with ties set
+aside. The family the design corrects over is the methods that
+actually ran, and what became of each of the three subjects was
+settled before any bound-against-free figure was read:
+
+  GraphPPIS  in   ran; the simplified model, its reproduction check passed
+  ScanNet    out  not run; not installable as shipped, and the design forbids editing numerical code to port it
+  EquiPPIS   out  not run; its preprocessing needs a sequence database and an embedding release this environment cannot reach
+
+  methods in the family                     1
+  the antigen arm's p, uncorrected      3.58e-01
+  the antigen arm's p, Holm-corrected   3.58e-01   over a family of 1
+
+  With a family of one the correction leaves the figure where it
+  was. That is stated rather than left for a reader to work out, and
+  the family it was corrected over is printed beside it as the
+  design requires. The benchmark arm carries no corrected p because
+  it is not in the family; its uncorrected p is in its own table.
+
+What is not here
+------------------------------------------------------------------------
+
+  No accuracy, precision, recall, F1 or correlation coefficient, on
+  either arm. No figure read off the cut the method's prediction
+  script carries. No area under a precision-recall curve.
+
+  No parameter of the method was tuned, no model variant was
+  exchanged for another after a figure was seen, no label was
+  changed, and no unit was dropped for its result. Every absence
+  above is a refusal with its reason beside it.
+
+  The free side of the antigen arm is scored on the isolated chain,
+  while the exposure that masks it was computed with the antigen's
+  own oligomer present wherever the committed table had one. The
+  mask is the committed one by design, so that this measurement runs
+  on the residues the feature figures ran on; the asymmetry is
+  between the mask and the input, it will be the same for every
+  method put through this, and it is recorded rather than removed.
+
+  The labels are ours and are not the method's. It was fitted on
+  protein-protein interfaces; on the antigen arm it is asked about
+  antibody contacts, which is a different quantity, and on the
+  benchmark arm about protein-protein interfaces, which is the
+  quantity it was fitted on. That difference between the two arms
+  is a reason to read them apart and is not corrected for.
+

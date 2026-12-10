@@ -50,13 +50,12 @@ def load():
     return rows
 
 
-def side(rec, which):
-    """One AntigenFeatures for one coordinate set.
+def columns(rec):
+    """Both readings' control and feature columns, or None where either is absent.
 
-    The mask is that coordinate set's own exposure, not the other's: asking
-    what the feature does on the accessible surface of a structure means the
-    surface of that structure. Residues either side fails to value are
-    dropped from both, so the two columns run on identical residues.
+    Split out of `side` so that an analysis which puts a different column on
+    these residues - a published predictor's score, say - can take the residue
+    set from exactly here instead of rebuilding it and hoping the two agree.
     """
     b, f = rec["bound"], rec["free"]
     if "rsa" not in b or "rsa" not in f or FEATURE not in b or FEATURE not in f:
@@ -66,9 +65,29 @@ def side(rec, which):
         for name in ("rsa", FEATURE):
             arr[(tag, name)] = np.asarray(
                 [np.nan if v is None else v for v in src[name]], dtype=float)
+    return arr
+
+
+def shared(arr):
+    """Which residues both readings value, which is the residue set."""
     ok = np.ones(len(arr[("bound", "rsa")]), bool)
     for v in arr.values():
         ok &= np.isfinite(v)
+    return ok
+
+
+def side(rec, which):
+    """One AntigenFeatures for one coordinate set.
+
+    The mask is that coordinate set's own exposure, not the other's: asking
+    what the feature does on the accessible surface of a structure means the
+    surface of that structure. Residues either side fails to value are
+    dropped from both, so the two columns run on identical residues.
+    """
+    arr = columns(rec)
+    if arr is None:
+        return None
+    ok = shared(arr)
     if not ok.any():
         return None
     rsa = arr[(which, "rsa")][ok]

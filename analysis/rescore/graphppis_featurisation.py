@@ -195,30 +195,46 @@ class Build:
             self.evaluation / "Feature" / "dssp" / f"{entry}.npy")
 
 
+def loaded(build):
+    """The simplified model, on the processor, in evaluation mode.
+
+    One place where the weight file is named and the network is built, so that
+    the reproduction check and every later scoring run are the same model
+    rather than two readings of the same intention.
+    """
+    import torch
+    import GraphPPIS_model as module
+    model = module.GraphPPIS(module.LAYER, WIDTH, module.HIDDEN_DIM,
+                             module.NUM_CLASSES, module.DROPOUT,
+                             module.LAMBDA, module.ALPHA, module.VARIANT)
+    model.load_state_dict(torch.load(
+        build.evaluation / "Model" / "fast_version" / "GraphPPIS_fast.pkl",
+        map_location="cpu"))
+    model.eval()
+    return torch, model
+
+
+def probabilities(build, torch, model, seq, graph, dssp):
+    """One chain's per-residue probability, in the chain's own residue order."""
+    node = build.numpy.concatenate(
+        [build.encode(seq), dssp], axis=1).astype("float32")
+    with torch.no_grad():
+        out = torch.nn.Softmax(dim=1)(model(
+            torch.from_numpy(node),
+            torch.from_numpy(graph.astype("float32")))).numpy()
+    return [float(row[1]) for row in out]
+
+
 def score(build, built, labels):
     """Every residue's probability under the simplified model and our features."""
-    import torch
     sys.path.insert(0, str(build.evaluation))
     try:
-        import GraphPPIS_model as module
-        model = module.GraphPPIS(module.LAYER, WIDTH, module.HIDDEN_DIM,
-                                 module.NUM_CLASSES, module.DROPOUT,
-                                 module.LAMBDA, module.ALPHA, module.VARIANT)
-        model.load_state_dict(torch.load(
-            build.evaluation / "Model" / "fast_version" / "GraphPPIS_fast.pkl",
-            map_location="cpu"))
-        model.eval()
+        torch, model = loaded(build)
         truth, probability = [], []
-        with torch.no_grad():
-            for entry in sorted(built):
-                seq, graph, dssp = built[entry]
-                node = build.numpy.concatenate(
-                    [build.encode(seq), dssp], axis=1).astype("float32")
-                out = torch.nn.Softmax(dim=1)(model(
-                    torch.from_numpy(node),
-                    torch.from_numpy(graph.astype("float32")))).numpy()
-                probability += [float(row[1]) for row in out]
-                truth += [int(v) for v in labels[entry]]
+        for entry in sorted(built):
+            seq, graph, dssp = built[entry]
+            probability += probabilities(build, torch, model, seq, graph, dssp)
+            truth += [int(v) for v in labels[entry]]
         return truth, probability
     finally:
         sys.path.remove(str(build.evaluation))
@@ -226,29 +242,15 @@ def score(build, built, labels):
 
 def shipped_score(build, entries, labels):
     """The same model and the same labels, on the distributed features."""
-    import torch
     sys.path.insert(0, str(build.evaluation))
     try:
-        import GraphPPIS_model as module
-        model = module.GraphPPIS(module.LAYER, WIDTH, module.HIDDEN_DIM,
-                                 module.NUM_CLASSES, module.DROPOUT,
-                                 module.LAMBDA, module.ALPHA, module.VARIANT)
-        model.load_state_dict(torch.load(
-            build.evaluation / "Model" / "fast_version" / "GraphPPIS_fast.pkl",
-            map_location="cpu"))
-        model.eval()
+        torch, model = loaded(build)
         truth, probability = [], []
-        with torch.no_grad():
-            for entry in sorted(entries):
-                node = build.numpy.concatenate(
-                    [build.encode(entries[entry]), build.shipped_dssp(entry)],
-                    axis=1).astype("float32")
-                out = torch.nn.Softmax(dim=1)(model(
-                    torch.from_numpy(node),
-                    torch.from_numpy(
-                        build.shipped_graph(entry).astype("float32")))).numpy()
-                probability += [float(row[1]) for row in out]
-                truth += [int(v) for v in labels[entry]]
+        for entry in sorted(entries):
+            probability += probabilities(
+                build, torch, model, entries[entry],
+                build.shipped_graph(entry), build.shipped_dssp(entry))
+            truth += [int(v) for v in labels[entry]]
         return truth, probability
     finally:
         sys.path.remove(str(build.evaluation))

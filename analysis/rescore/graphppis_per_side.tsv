@@ -1,0 +1,700 @@
+case	side	state	arm	difficulty	stratum	bound_pdb	unbound_pdb	auc	n_positive	n_negative
+1A2K_C:AB	ligand	bound	main	Rigid-body	apo	1A2K	1OUN	0.6851	15	116
+1A2K_C:AB	receptor	bound	main	Rigid-body	apo	1A2K	1QG4	0.7076	19	171
+1ACB_E:I	ligand	bound	main	Difficult	apo	1ACB	1EGL	0.9024	13	41
+1ACB_E:I	receptor	bound	main	Difficult	homo_oligomer	1ACB	2CGA	0.8550	18	131
+1AK4_A:D	ligand	bound	main	Rigid-body	apo	1AK4	4J93	0.9989	9	100
+1AK4_A:D	receptor	bound	main	Rigid-body	apo	1AK4	2CPL	0.9484	10	95
+1ATN_A:D	ligand	bound	main	Difficult	apo	1ATN	3DNI	0.7824	20	128
+1ATN_A:D	receptor	bound	main	Difficult	apo	1ATN	1IJJ	0.8023	17	216
+1AVX_A:B	ligand	bound	main	Rigid-body	apo	1AVX	1BA7	0.7658	13	112
+1AVX_A:B	receptor	bound	main	Rigid-body	apo	1AVX	1QQU	0.8498	18	118
+1AY7_A:B	ligand	bound	main	Rigid-body	homo_oligomer	1AY7	1A19	0.9479	12	48
+1AY7_A:B	receptor	bound	main	Rigid-body	homo_oligomer	1AY7	1RGH	0.6386	13	63
+1AZS_AB:C	ligand	bound	main	Rigid-body	homo_oligomer	1AZS	1AZT	0.8867	16	209
+1AZS_AB:C	receptor	bound	main	Rigid-body	apo	1AZS	1AB8	0.8475	18	240
+1B6C_A:B	ligand	bound	main	Medium Difficulty	homo_oligomer	1B6C	1IAS	0.7770	19	186
+1B6C_A:B	receptor	bound	main	Medium Difficulty	apo	1B6C	1D6O	0.7979	16	64
+1BKD_R:S	ligand	bound	main	Difficult	apo	1BKD	2II0	0.6973	33	84
+1BKD_R:S	receptor	bound	main	Difficult	apo	1BKD	1CTQ	0.5703	37	261
+1BUH_A:B	ligand	bound	main	Rigid-body	homo_oligomer	1BUH	1DKS	0.4359	18	39
+1BUH_A:B	receptor	bound	main	Rigid-body	apo	1BUH	1HCL	0.7542	12	178
+1BVN_P:T	ligand	bound	main	Rigid-body	apo	1BVN	1HOE	0.9433	19	39
+1BVN_P:T	receptor	bound	main	Rigid-body	apo	1BVN	1PIG	0.6390	25	244
+1CGI_E:I	ligand	bound	main	Medium Difficulty	apo	1CGI	1HPT	0.7897	18	28
+1CGI_E:I	receptor	bound	main	Medium Difficulty	homo_oligomer	1CGI	2CGA	0.8591	26	128
+1CLV_A:I	receptor	bound	main	Rigid-body	apo	1CLV	1JAE	0.6947	24	235
+1D6R_A:I	ligand	bound	main	Rigid-body	apo	1D6R	1K9B	0.6300	14	39
+1D6R_A:I	receptor	bound	main	Rigid-body	apo	1D6R	2TGT	0.8896	19	123
+1DE4_AB:CF	ligand	bound	main	Difficult	apo	1DE4	1CX8	0.8664	21	689
+1DE4_AB:CF	receptor	bound	main	Difficult	apo	1DE4	1A6Z	0.5045	20	256
+1DFJ_E:I	ligand	bound	main	Rigid-body	apo	1DFJ	2BNH	0.9197	31	241
+1DFJ_E:I	receptor	bound	main	Rigid-body	homo_oligomer	1DFJ	9RSA	0.7767	25	67
+1E4K_AB:C	ligand	bound	main	Difficult	apo	1E4K	1FNL	0.8615	17	110
+1E4K_AB:C	receptor	bound	main	Difficult	apo	1E4K	3AVE	0.8646	22	314
+1E6E_A:B	ligand	bound	main	Rigid-body	homo_oligomer	1E6E	1CJE	0.9594	26	54
+1E6E_A:B	receptor	bound	main	Rigid-body	apo	1E6E	1E1N	0.7991	23	269
+1E96_A:B	ligand	bound	main	Rigid-body	apo	1E96	1HH8	0.4675	12	105
+1E96_A:B	receptor	bound	main	Rigid-body	apo	1E96	1MH1	0.8374	14	112
+1EAW_A:B	ligand	bound	main	Rigid-body	apo	1EAW	9PTI	0.9071	20	28
+1EAW_A:B	receptor	bound	main	Rigid-body	apo	1EAW	1EAX	0.8676	19	134
+1EFN_B:A	ligand	bound	main	Rigid-body	apo	1EFN	1G83	0.9069	14	33
+1EFN_B:A	receptor	bound	main	Rigid-body	apo	1EFN	1AVV	0.8994	13	65
+1EWY_A:C	ligand	bound	main	Rigid-body	apo	1EWY	1CZP	0.7571	15	59
+1EWY_A:C	receptor	bound	main	Rigid-body	apo	1EWY	1GJR	0.7733	17	178
+1EZU_C:AB	ligand	bound	main	Rigid-body	apo	1EZU	1ECZ	0.6886	27	201
+1EZU_C:AB	receptor	bound	main	Rigid-body	homo_oligomer	1EZU	1TRM	0.7510	28	108
+1F34_A:B	ligand	bound	main	Rigid-body	apo	1F34	1F32	0.8284	34	79
+1F34_A:B	receptor	bound	main	Rigid-body	apo	1F34	4PEP	0.6962	31	163
+1F51_AB:E	ligand	bound	main	Rigid-body	homo_oligomer	1F51	1SRR	0.9108	24	57
+1F51_AB:E	receptor	bound	main	Rigid-body	apo	1F51	1IXM	0.7149	30	246
+1F6M_A:C	ligand	bound	main	Difficult	apo	1F6M	2TIR	0.7557	21	54
+1F6M_A:C	receptor	bound	main	Difficult	apo	1F6M	1CL0	0.8311	16	195
+1FAK_HL:T	ligand	bound	main	Difficult	apo	1FAK	1TFH	0.5637	36	89
+1FAK_HL:T	receptor	bound	main	Difficult	apo	1FAK	1QFK	0.8106	36	225
+1FC2_C:D	ligand	bound	main	Medium Difficulty	apo	1FC2	1FC1	0.8958	14	148
+1FC2_C:D	receptor	bound	main	Medium Difficulty	apo	1FC2	1BDD	0.7130	13	26
+1FCC_AB:C	ligand	bound	main	Rigid-body	apo	1FCC	2IGG	0.4353	14	32
+1FCC_AB:C	receptor	bound	main	Rigid-body	apo	1FCC	1FC1	0.5879	12	311
+1FFW_A:B	ligand	bound	main	Rigid-body	apo	1FFW	1FWP	0.8736	13	42
+1FFW_A:B	receptor	bound	main	Rigid-body	apo	1FFW	3CHY	0.4365	13	80
+1FLE_E:I	ligand	bound	main	Rigid-body	apo	1FLE	2REL	0.9338	17	24
+1FLE_E:I	receptor	bound	main	Rigid-body	apo	1FLE	9EST	0.6394	21	131
+1FQ1_A:B	ligand	bound	main	Difficult	apo	1FQ1	1FPZ	0.7617	15	188
+1FQ1_A:B	receptor	bound	main	Difficult	apo	1FQ1	1B39	0.5796	17	95
+1FQJ_A:B	ligand	bound	main	Rigid-body	apo	1FQJ	1FQI	0.7932	21	76
+1FQJ_A:B	receptor	bound	main	Rigid-body	apo	1FQJ	1TND	0.6223	20	184
+1GCQ_B:C	ligand	bound	main	Rigid-body	apo	1GCQ	1GCP	0.8546	17	36
+1GCQ_B:C	receptor	bound	main	Rigid-body	homo_oligomer	1GCQ	1GRI	0.9310	12	35
+1GHQ_A:B	ligand	bound	main	Rigid-body	apo	1GHQ	1LY2	0.9370	9	97
+1GHQ_A:B	receptor	bound	main	Rigid-body	apo	1GHQ	1C3D	0.5608	9	169
+1GL1_A:I	receptor	bound	main	Rigid-body	apo	1GL1	1K2I	0.8895	19	131
+1GLA_G:F	ligand	bound	main	Rigid-body	apo	1GLA	1F3Z	0.8606	15	88
+1GLA_G:F	receptor	bound	main	Rigid-body	homo_oligomer	1GLA	1BU6	0.7845	16	237
+1GP2_A:BG	ligand	bound	main	Medium Difficulty	homo_oligomer	1GP2	1TBG	0.2669	31	229
+1GP2_A:BG	receptor	bound	main	Medium Difficulty	apo	1GP2	1GIA	0.8753	26	211
+1GPW_A:B	ligand	bound	main	Rigid-body	apo	1GPW	1K9V	0.9004	19	102
+1GPW_A:B	receptor	bound	main	Rigid-body	apo	1GPW	1THF	0.4902	23	138
+1GRN_A:B	ligand	bound	main	Medium Difficulty	apo	1GRN	1RGP	0.5440	25	110
+1GRN_A:B	receptor	bound	main	Medium Difficulty	homo_oligomer	1GRN	1A4R	0.6723	21	109
+1GXD_A:C	ligand	bound	main	Rigid-body	apo	1GXD	1BR9	0.7639	26	123
+1GXD_A:C	receptor	bound	main	Rigid-body	apo	1GXD	1CK7	0.2170	25	406
+1H1V_A:G	ligand	bound	main	Difficult	homo_oligomer	1H1V	1D0N	0.4414	23	191
+1H1V_A:G	receptor	bound	main	Difficult	apo	1H1V	1IJJ	0.5623	24	208
+1H9D_A:B	ligand	bound	main	Rigid-body	apo	1H9D	1ILF	0.6217	23	67
+1H9D_A:B	receptor	bound	main	Rigid-body	apo	1H9D	1EAN	0.5611	22	67
+1HCF_AB:X	ligand	bound	main	Rigid-body	apo	1HCF	1WWB	0.5172	22	58
+1HCF_AB:X	receptor	bound	main	Rigid-body	apo	1HCF	1B98	0.7149	32	177
+1HE1_C:A	ligand	bound	main	Rigid-body	apo	1HE1	1HE9	0.8547	21	97
+1HE1_C:A	receptor	bound	main	Rigid-body	apo	1HE1	1MH1	0.7088	23	73
+1HE8_B:A	ligand	bound	main	Medium Difficulty	apo	1HE8	1E8Z	0.8403	13	92
+1HE8_B:A	receptor	bound	main	Medium Difficulty	apo	1HE8	821P	0.4594	15	438
+1HIA_AB:I	ligand	bound	main	Rigid-body	apo	1HIA	1BX8	0.9005	12	31
+1HIA_AB:I	receptor	bound	main	Rigid-body	homo_oligomer	1HIA	2PKA	0.3307	22	167
+1I2M_A:B	ligand	bound	main	Medium Difficulty	homo_oligomer	1I2M	1A12	0.8056	35	177
+1I2M_A:B	receptor	bound	main	Medium Difficulty	apo	1I2M	1QG4	0.7395	24	87
+1I4D_D:AB	ligand	bound	main	Rigid-body	apo	1I4D	1I49	0.5886	16	103
+1I4D_D:AB	receptor	bound	main	Rigid-body	apo	1I4D	1MH1	0.7930	19	287
+1IB1_AB:E	ligand	bound	main	Medium Difficulty	apo	1IB1	1KUY	0.8302	27	99
+1IB1_AB:E	receptor	bound	main	Medium Difficulty	hetero	1IB1	1QJB	0.7094	34	282
+1IBR_A:B	ligand	bound	main	Difficult	hetero	1IBR	1F59	0.6888	38	249
+1IBR_A:B	receptor	bound	main	Difficult	apo	1IBR	1QG4	0.4202	33	83
+1IJK_A:BC	ligand	bound	main	Medium Difficulty	homo_oligomer	1IJK	1FVU	0.6926	14	102
+1IJK_A:BC	receptor	bound	main	Medium Difficulty	apo	1IJK	1AUQ	0.8609	19	176
+1IRA_Y:X	ligand	bound	main	Difficult	homo_oligomer	1IRA	1ILR	0.7545	35	64
+1IRA_Y:X	receptor	bound	main	Difficult	hetero	1IRA	1G0Y	0.5796	40	197
+1J2J_A:B	ligand	bound	main	Rigid-body	apo	1J2J	1OXZ	0.7877	13	25
+1J2J_A:B	receptor	bound	main	Rigid-body	apo	1J2J	1O3Y	0.6982	11	97
+1JIW_P:I	ligand	bound	main	Medium Difficulty	apo	1JIW	2RN4	0.9365	19	58
+1JIW_P:I	receptor	bound	main	Medium Difficulty	apo	1JIW	1AKL	0.6489	25	255
+1JK9_B:A	ligand	bound	main	Difficult	apo	1JK9	2JCW	0.7618	26	78
+1JK9_B:A	receptor	bound	main	Difficult	homo_oligomer	1JK9	1QUP	0.6646	27	141
+1JMO_A:HL	ligand	bound	main	Difficult	hetero	1JMO	2CN0	0.8274	39	163
+1JMO_A:HL	receptor	bound	main	Difficult	homo_oligomer	1JMO	1JMJ	0.7955	33	239
+1JTD_B:A	ligand	bound	main	Rigid-body	apo	1JTD	1BTL	0.7638	20	130
+1JTD_B:A	receptor	bound	main	Rigid-body	homo_oligomer	1JTD	3QI0	0.9781	27	149
+1JTG_B:A	ligand	bound	main	Rigid-body	apo	1JTG	1ZG4	0.8966	29	93
+1JTG_B:A	receptor	bound	main	Rigid-body	apo	1JTG	3GMU	0.6823	25	124
+1JWH_CD:A	ligand	bound	main	Rigid-body	apo	1JWH	3C13	0.5113	16	194
+1JWH_CD:A	receptor	bound	main	Rigid-body	apo	1JWH	3EED	0.8527	13	281
+1JZD_AB:C	ligand	bound	main	Difficult	apo	1JZD	1JPE	0.6871	23	66
+1JZD_AB:C	receptor	bound	main	Difficult	apo	1JZD	1JZO	0.7699	23	274
+1K5D_AB:C	ligand	bound	main	Medium Difficulty	apo	1K5D	1YRG	0.9544	28	180
+1K5D_AB:C	receptor	bound	main	Medium Difficulty	homo_oligomer	1K5D	1RRP	0.8716	25	242
+1K74_AB:DE	ligand	bound	main	Rigid-body	apo	1K74	1ZGY	0.7080	23	183
+1K74_AB:DE	receptor	bound	main	Rigid-body	homo_oligomer	1K74	1MZN	0.8446	23	148
+1KAC_A:B	ligand	bound	main	Rigid-body	homo_oligomer	1KAC	1F5W	0.8289	20	71
+1KAC_A:B	receptor	bound	main	Rigid-body	homo_oligomer	1KAC	1NOB	0.9176	14	111
+1KLU_AB:D	ligand	bound	main	Rigid-body	apo	1KLU	1STE	0.8796	12	137
+1KLU_AB:D	receptor	bound	main	Rigid-body	hetero	1KLU	1H15	0.6068	16	289
+1KTZ_A:B	ligand	bound	main	Rigid-body	apo	1KTZ	1M9Z	0.9523	10	65
+1KTZ_A:B	receptor	bound	main	Rigid-body	apo	1KTZ	1TGK	0.9751	9	67
+1KXP_A:D	ligand	bound	main	Rigid-body	apo	1KXP	1KW2	0.7014	42	280
+1KXP_A:D	receptor	bound	main	Rigid-body	apo	1KXP	1IJJ	0.7133	34	179
+1LFD_B:A	ligand	bound	main	Medium Difficulty	homo_oligomer	1LFD	1LXD	0.7222	13	54
+1LFD_B:A	receptor	bound	main	Medium Difficulty	apo	1LFD	5P21	0.7298	15	95
+1M10_A:B	ligand	bound	main	Medium Difficulty	apo	1M10	1M0Z	0.2397	27	148
+1M10_A:B	receptor	bound	main	Medium Difficulty	apo	1M10	1AUQ	0.7857	24	97
+1M27_AB:C	ligand	bound	main	Rigid-body	apo	1M27	3UA6	0.7840	7	41
+1M27_AB:C	receptor	bound	main	Rigid-body	apo	1M27	1D4T	0.6477	9	82
+1MAH_A:F	ligand	bound	main	Rigid-body	apo	1MAH	1FSC	0.9423	21	33
+1MAH_A:F	receptor	bound	main	Rigid-body	homo_oligomer	1MAH	1J06	0.8043	24	278
+1MQ8_A:B	ligand	bound	main	Medium Difficulty	apo	1MQ8	1MQ9	0.9463	14	105
+1MQ8_A:B	receptor	bound	main	Medium Difficulty	apo	1MQ8	1IAM	0.2262	11	129
+1N2C_ABCD:EF	ligand	bound	main	Medium Difficulty	apo	1N2C	2NIP	0.7232	47	277
+1N2C_ABCD:EF	receptor	bound	main	Medium Difficulty	apo	1N2C	3MIN	0.7299	44	1127
+1NW9_B:A	ligand	bound	main	Medium Difficulty	apo	1NW9	2OPY	0.8027	22	44
+1NW9_B:A	receptor	bound	main	Medium Difficulty	hetero	1NW9	1JXQ	0.8813	24	132
+1OC0_A:B	ligand	bound	main	Rigid-body	apo	1OC0	2JQ8	0.8528	11	21
+1OC0_A:B	receptor	bound	main	Rigid-body	apo	1OC0	1B3K	0.7725	14	195
+1OFU_XY:A	ligand	bound	main	Rigid-body	apo	1OFU	2VAW	0.7189	14	171
+1OFU_XY:A	receptor	bound	main	Rigid-body	homo_oligomer	1OFU	1OFT	0.4173	15	150
+1OPH_A:B	ligand	bound	main	Rigid-body	apo	1OPH	1UTQ	0.8290	15	122
+1OPH_A:B	receptor	bound	main	Rigid-body	apo	1OPH	1QLP	0.9475	12	211
+1OYV_A:I	ligand	bound	main	Rigid-body	homo_oligomer	1OYV	1PJU	0.3943	18	72
+1OYV_A:I	receptor	bound	main	Rigid-body	apo	1OYV	1SCD	0.6061	20	132
+1OYV_B:I	ligand	bound	main	Rigid-body	homo_oligomer	1OYV	1PJU	0.6937	10	80
+1OYV_B:I	receptor	bound	main	Rigid-body	apo	1OYV	1SCD	0.5411	15	138
+1PPE_E:I	receptor	bound	main	Rigid-body	apo	1PPE	1BTP	0.8244	16	121
+1PVH_A:B	ligand	bound	main	Rigid-body	apo	1PVH	1EMR	0.8286	16	109
+1PVH_A:B	receptor	bound	main	Rigid-body	homo_oligomer	1PVH	1BQU	0.5910	15	133
+1PXV_A:C	ligand	bound	main	Difficult	apo	1PXV	1NYC	0.9447	23	66
+1PXV_A:C	receptor	bound	main	Difficult	apo	1PXV	1X9Y	0.9132	21	107
+1QA9_A:B	ligand	bound	main	Rigid-body	apo	1QA9	1CCZ	0.5335	17	57
+1QA9_A:B	receptor	bound	main	Rigid-body	apo	1QA9	1HNF	0.6290	15	62
+1R0R_E:I	ligand	bound	main	Rigid-body	apo	1R0R	2GKR	0.9062	11	32
+1R0R_E:I	receptor	bound	main	Rigid-body	apo	1R0R	1SCN	0.5974	17	135
+1R6Q_A:C	ligand	bound	main	Medium Difficulty	hetero	1R6Q	2W9R	0.6400	19	50
+1R6Q_A:C	receptor	bound	main	Medium Difficulty	apo	1R6Q	1R6C	0.5057	20	79
+1R8S_A:E	ligand	bound	main	Difficult	apo	1R8S	1R8M	0.7126	31	99
+1R8S_A:E	receptor	bound	main	Difficult	homo_oligomer	1R8S	1HUR	0.8093	30	82
+1RKE_A:B	ligand	bound	main	Difficult	apo	1RKE	3MYI	0.9179	23	89
+1RKE_A:B	receptor	bound	main	Difficult	hetero	1RKE	1SYQ	0.6602	25	162
+1RV6_VW:X	ligand	bound	main	Rigid-body	apo	1RV6	1QSZ	0.6736	16	54
+1RV6_VW:X	receptor	bound	main	Rigid-body	apo	1RV6	1FZV	0.6348	19	149
+1S1Q_A:B	ligand	bound	main	Rigid-body	homo_oligomer	1S1Q	1YJ1	0.9009	16	41
+1S1Q_A:B	receptor	bound	main	Rigid-body	apo	1S1Q	2F0R	0.3504	16	89
+1SBB_A:B	ligand	bound	main	Rigid-body	apo	1SBB	1SE4	0.9374	11	138
+1SBB_A:B	receptor	bound	main	Rigid-body	apo	1SBB	1BEC	0.7355	11	165
+1SYX_A:B	ligand	bound	main	Medium Difficulty	hetero	1SYX	1L2Z	0.4188	12	39
+1SYX_A:B	receptor	bound	main	Medium Difficulty	apo	1SYX	1QGV	0.2404	13	72
+1T6B_X:Y	ligand	bound	main	Rigid-body	apo	1T6B	1SHU	0.7885	20	87
+1T6B_X:Y	receptor	bound	main	Rigid-body	apo	1T6B	1ACC	0.8363	24	405
+1TMQ_A:B	ligand	bound	main	Rigid-body	apo	1TMQ	1B1U	0.5676	26	58
+1TMQ_A:B	receptor	bound	main	Rigid-body	apo	1TMQ	1JAE	0.7136	24	231
+1UDI_E:I	ligand	bound	main	Rigid-body	apo	1UDI	2UGI	0.9026	21	45
+1UDI_E:I	receptor	bound	main	Rigid-body	apo	1UDI	1UDH	0.8043	25	120
+1US7_A:B	ligand	bound	main	Rigid-body	apo	1US7	2W0G	0.3094	13	139
+1US7_A:B	receptor	bound	main	Rigid-body	apo	1US7	2FXS	0.8809	15	122
+1WDW_BD:A	ligand	bound	main	Rigid-body	apo	1WDW	1GEQ	0.8743	36	112
+1WDW_BD:A	receptor	bound	main	Rigid-body	apo	1WDW	1V8Z	0.5835	36	392
+1WQ1_R:G	ligand	bound	main	Medium Difficulty	apo	1WQ1	1WER	0.7865	26	80
+1WQ1_R:G	receptor	bound	main	Medium Difficulty	homo_oligomer	1WQ1	6Q21	0.3890	29	175
+1XD3_A:B	ligand	bound	main	Rigid-body	homo_oligomer	1XD3	1YJ1	0.8559	21	38
+1XD3_A:B	receptor	bound	main	Rigid-body	apo	1XD3	1UCH	0.6093	27	120
+1XQS_A:C	ligand	bound	main	Medium Difficulty	apo	1XQS	1S3X	0.5657	17	102
+1XQS_A:C	receptor	bound	main	Medium Difficulty	apo	1XQS	1XQR	0.6575	25	144
+1XU1_ABD:T	receptor	bound	main	Rigid-body	apo	1XU1	1U5Y	0.5528	24	272
+1Y64_A:B	ligand	bound	main	Difficult	apo	1Y64	1UX5	0.6209	32	196
+1Y64_A:B	receptor	bound	main	Difficult	apo	1Y64	2FXU	0.6650	24	293
+1YVB_A:I	ligand	bound	main	Rigid-body	apo	1YVB	1CEW	0.9667	16	77
+1YVB_A:I	receptor	bound	main	Rigid-body	apo	1YVB	2GHU	0.6412	17	130
+1Z0K_A:B	ligand	bound	main	Rigid-body	apo	1Z0K	1YZM	0.6103	20	34
+1Z0K_A:B	receptor	bound	main	Rigid-body	apo	1Z0K	2BME	0.8304	19	90
+1Z5Y_D:E	ligand	bound	main	Rigid-body	apo	1Z5Y	2B1K	0.9338	12	78
+1Z5Y_D:E	receptor	bound	main	Rigid-body	apo	1Z5Y	1L6P	0.9119	14	77
+1ZHH_A:B	ligand	bound	main	Rigid-body	apo	1ZHH	2HJE	0.1906	23	120
+1ZHH_A:B	receptor	bound	main	Rigid-body	apo	1ZHH	1JX6	0.8356	20	187
+1ZHI_A:B	ligand	bound	main	Rigid-body	apo	1ZHI	1Z1A	0.8718	14	78
+1ZHI_A:B	receptor	bound	main	Rigid-body	homo_oligomer	1ZHI	1M4Z	0.7573	15	128
+1ZLI_A:B	ligand	bound	main	Difficult	apo	1ZLI	2JTO	0.8425	23	37
+1ZLI_A:B	receptor	bound	main	Difficult	apo	1ZLI	1KWM	0.7959	20	146
+1ZM4_A:B	ligand	bound	main	Medium Difficulty	apo	1ZM4	1XK9	0.8953	16	123
+1ZM4_A:B	receptor	bound	main	Medium Difficulty	apo	1ZM4	1N0V	0.7139	18	466
+2A1A_B:A	ligand	bound	main	Rigid-body	apo	2A1A	1Q46	0.7558	11	105
+2A1A_B:A	receptor	bound	main	Rigid-body	apo	2A1A	3UIU	0.6817	15	160
+2A5T_A:B	ligand	bound	main	Rigid-body	apo	2A5T	2A5S	0.6581	20	161
+2A5T_A:B	receptor	bound	main	Rigid-body	apo	2A5T	1Y20	0.8332	20	143
+2A9K_A:B	ligand	bound	main	Rigid-body	apo	2A9K	2C8B	0.8623	20	122
+2A9K_A:B	receptor	bound	main	Rigid-body	apo	2A9K	1U90	0.6156	20	93
+2ABZ_B:E	ligand	bound	main	Rigid-body	apo	2ABZ	1ZFI	0.8725	15	34
+2ABZ_B:E	receptor	bound	main	Rigid-body	apo	2ABZ	3I1U	0.6795	14	154
+2AJF_A:E	ligand	bound	main	Rigid-body	homo_oligomer	2AJF	2GHV	0.8493	18	115
+2AJF_A:E	receptor	bound	main	Rigid-body	apo	2AJF	1R42	0.7574	20	357
+2AYO_A:B	ligand	bound	main	Rigid-body	apo	2AYO	2FCN	0.8315	27	31
+2AYO_A:B	receptor	bound	main	Rigid-body	homo_oligomer	2AYO	2AYN	0.4602	36	208
+2B42_B:A	ligand	bound	main	Rigid-body	apo	2B42	1T6E	0.6388	22	92
+2B42_B:A	receptor	bound	main	Rigid-body	apo	2B42	2DCY	0.7029	26	196
+2B4J_AB:C	ligand	bound	main	Rigid-body	apo	2B4J	1Z9E	0.6546	13	49
+2B4J_AB:C	receptor	bound	main	Rigid-body	apo	2B4J	1BIZ	0.7908	15	174
+2BTF_A:P	ligand	bound	main	Rigid-body	apo	2BTF	1PNE	0.5864	19	78
+2BTF_A:P	receptor	bound	main	Rigid-body	apo	2BTF	1IJJ	0.5669	21	212
+2C0L_A:B	ligand	bound	main	Difficult	apo	2C0L	1C44	0.7479	17	70
+2C0L_A:B	receptor	bound	main	Difficult	hetero	2C0L	1FCH	0.7065	25	160
+2CFH_A:C	ligand	bound	main	Medium Difficulty	homo_oligomer	2CFH	2BJN	0.9136	24	82
+2CFH_A:C	receptor	bound	main	Medium Difficulty	apo	2CFH	1SZ7	0.9209	22	96
+2FJU_B:A	ligand	bound	main	Rigid-body	apo	2FJU	1MH1	0.8418	11	108
+2FJU_B:A	receptor	bound	main	Rigid-body	apo	2FJU	2ZKM	0.7688	12	400
+2G77_A:B	ligand	bound	main	Rigid-body	apo	2G77	1Z06	0.7232	23	93
+2G77_A:B	receptor	bound	main	Rigid-body	apo	2G77	1FKM	0.8404	26	175
+2GAF_D:A	ligand	bound	main	Rigid-body	apo	2GAF	1VPT	0.5518	38	165
+2GAF_D:A	receptor	bound	main	Rigid-body	apo	2GAF	3OWG	0.7622	34	246
+2GTP_A:D	ligand	bound	main	Rigid-body	apo	2GTP	2BV1	0.7830	19	81
+2GTP_A:D	receptor	bound	main	Rigid-body	apo	2GTP	1GFI	0.5946	16	185
+2H7V_A:C	ligand	bound	main	Medium Difficulty	apo	2H7V	2H7O	0.2966	15	109
+2H7V_A:C	receptor	bound	main	Medium Difficulty	apo	2H7V	1MH1	0.5640	17	182
+2HLE_A:B	ligand	bound	main	Rigid-body	apo	2HLE	1IKO	0.6895	20	76
+2HLE_A:B	receptor	bound	main	Rigid-body	hetero	2HLE	2BBA	0.6657	29	105
+2HQS_A:H	ligand	bound	main	Rigid-body	apo	2HQS	1OAP	0.8791	23	55
+2HQS_A:H	receptor	bound	main	Rigid-body	apo	2HQS	1CRZ	0.7481	29	230
+2HRK_A:B	ligand	bound	main	Medium Difficulty	apo	2HRK	2HQT	0.8443	17	65
+2HRK_A:B	receptor	bound	main	Medium Difficulty	apo	2HRK	2HRA	0.9771	13	104
+2I9B_E:A	ligand	bound	main	Difficult	apo	2I9B	2I9A	0.4805	21	77
+2I9B_E:A	receptor	bound	main	Difficult	hetero	2I9B	1YWH	0.6880	31	171
+2IDO_A:B	ligand	bound	main	Difficult	apo	2IDO	1SE7	0.5653	24	44
+2IDO_A:B	receptor	bound	main	Difficult	apo	2IDO	1J54	0.6383	18	100
+2J0T_A:D	ligand	bound	main	Rigid-body	apo	2J0T	1D2B	0.9629	14	79
+2J0T_A:D	receptor	bound	main	Rigid-body	apo	2J0T	966C	0.7183	17	90
+2J7P_A:D	ligand	bound	main	Difficult	apo	2J7P	2IYL	0.8589	32	128
+2J7P_A:D	receptor	bound	main	Difficult	apo	2J7P	1NG1	0.6288	31	144
+2MTA_HL:A	ligand	bound	main	Rigid-body	apo	2MTA	2RAC	0.9391	15	58
+2MTA_HL:A	receptor	bound	main	Rigid-body	homo_oligomer	2MTA	2BBK	0.7641	18	304
+2NZ8_A:B	ligand	bound	main	Medium Difficulty	apo	2NZ8	1NTY	0.6643	21	99
+2NZ8_A:B	receptor	bound	main	Medium Difficulty	apo	2NZ8	1MH1	0.6091	31	177
+2O3B_A:B	ligand	bound	main	Difficult	apo	2O3B	1J57	0.8815	16	86
+2O3B_A:B	receptor	bound	main	Difficult	apo	2O3B	1ZM8	0.7670	19	129
+2O8V_A:B	ligand	bound	main	Rigid-body	apo	2O8V	2TRX	0.9698	15	53
+2O8V_A:B	receptor	bound	main	Rigid-body	apo	2O8V	1SUR	0.9535	17	143
+2OOB_A:B	ligand	bound	main	Rigid-body	homo_oligomer	2OOB	1YJ1	0.9587	11	44
+2OOB_A:B	receptor	bound	main	Rigid-body	apo	2OOB	2OOA	0.4213	8	27
+2OOR_AB:C	ligand	bound	main	Rigid-body	apo	2OOR	1E3T	0.8734	22	84
+2OOR_AB:C	receptor	bound	main	Rigid-body	apo	2OOR	1L7E	0.6572	25	449
+2OT3_B:A	ligand	bound	main	Difficult	apo	2OT3	1TXU	0.9234	25	83
+2OT3_B:A	receptor	bound	main	Difficult	apo	2OT3	1YZU	0.9372	24	144
+2OUL_A:B	ligand	bound	main	Rigid-body	apo	2OUL	2NNR	0.9215	20	65
+2OUL_A:B	receptor	bound	main	Rigid-body	apo	2OUL	3BPF	0.5908	20	131
+2OZA_B:A	ligand	bound	main	Medium Difficulty	apo	2OZA	3FYK	0.7461	61	170
+2OZA_B:A	receptor	bound	main	Medium Difficulty	apo	2OZA	3HEC	0.7004	62	164
+2PCC_A:B	ligand	bound	main	Rigid-body	apo	2PCC	1YCC	0.8048	15	69
+2PCC_A:B	receptor	bound	main	Rigid-body	apo	2PCC	1CCP	0.7773	13	172
+2SIC_E:I	ligand	bound	main	Rigid-body	apo	2SIC	3SSI	0.9888	11	73
+2SIC_E:I	receptor	bound	main	Rigid-body	apo	2SIC	1SUP	0.7185	20	135
+2SNI_E:I	ligand	bound	main	Rigid-body	apo	2SNI	2CI2	0.9676	15	37
+2SNI_E:I	receptor	bound	main	Rigid-body	apo	2SNI	1UBN	0.6697	20	137
+2UUY_A:B	ligand	bound	main	Rigid-body	apo	2UUY	2UUX	0.8389	10	36
+2UUY_A:B	receptor	bound	main	Rigid-body	apo	2UUY	1HJ9	0.7783	14	126
+2VDB_A:B	ligand	bound	main	Rigid-body	apo	2VDB	2J5Y	0.5335	17	29
+2VDB_A:B	receptor	bound	main	Rigid-body	apo	2VDB	3CX9	0.5200	21	412
+2X9A_D:C	ligand	bound	main	Rigid-body	apo	2X9A	2X9B	0.8819	18	32
+2X9A_D:C	receptor	bound	main	Rigid-body	apo	2X9A	1S62	0.4706	17	54
+2YVJ_A:B	ligand	bound	main	Rigid-body	apo	2YVJ	2E4P	0.8203	14	64
+2YVJ_A:B	receptor	bound	main	Rigid-body	apo	2YVJ	2YVF	0.7351	16	248
+2Z0E_A:B	ligand	bound	main	Medium Difficulty	apo	2Z0E	1V49	0.9310	24	67
+2Z0E_A:B	receptor	bound	main	Medium Difficulty	apo	2Z0E	2D1I	0.6919	32	164
+3A4S_A:D	ligand	bound	main	Rigid-body	apo	3A4S	3A4R	0.4967	17	36
+3A4S_A:D	receptor	bound	main	Rigid-body	apo	3A4S	1A3S	0.6094	10	96
+3AAA_AB:C	ligand	bound	main	Medium Difficulty	apo	3AAA	1MYO	0.7319	18	63
+3AAA_AB:C	receptor	bound	main	Medium Difficulty	apo	3AAA	3AA7	0.7733	20	376
+3BIW_A:E	ligand	bound	main	Rigid-body	apo	3BIW	2R1D	0.6877	13	101
+3BIW_A:E	receptor	bound	main	Rigid-body	apo	3BIW	3BIX	0.5853	15	273
+3BP8_AB:C	ligand	bound	main	Rigid-body	apo	3BP8	3BP3	0.7349	15	42
+3BP8_AB:C	receptor	bound	main	Rigid-body	homo_oligomer	3BP8	1Z6R	0.5637	14	480
+3BX7_A:C	ligand	bound	main	Medium Difficulty	homo_oligomer	3BX7	3OSK	0.6165	25	63
+3BX7_A:C	receptor	bound	main	Medium Difficulty	apo	3BX7	3BX8	0.6737	27	95
+3CPH_G:A	ligand	bound	main	Medium Difficulty	homo_oligomer	3CPH	1G16	0.5153	16	102
+3CPH_G:A	receptor	bound	main	Medium Difficulty	apo	3CPH	3CPI	0.7349	19	245
+3D5S_A:C	ligand	bound	main	Rigid-body	homo_oligomer	3D5S	2GOM	0.5905	16	38
+3D5S_A:C	receptor	bound	main	Rigid-body	apo	3D5S	1C3D	0.3669	18	144
+3DAW_A:B	ligand	bound	main	Medium Difficulty	apo	3DAW	2HD7	0.7222	21	78
+3DAW_A:B	receptor	bound	main	Medium Difficulty	apo	3DAW	1IJJ	0.6750	27	208
+3F1P_A:B	ligand	bound	main	Difficult	apo	3F1P	1X0O	0.7827	22	59
+3F1P_A:B	receptor	bound	main	Difficult	apo	3F1P	1P97	0.5837	23	61
+3FN1_B:A	ligand	bound	main	Difficult	apo	3FN1	2LQ7	0.7128	26	47
+3FN1_B:A	receptor	bound	main	Difficult	apo	3FN1	2EDI	0.5829	19	94
+3H11_BC:A	ligand	bound	main	Difficult	apo	3H11	3H13	0.8444	31	102
+3H11_BC:A	receptor	bound	main	Difficult	apo	3H11	4JJ7	0.6535	35	103
+3H2V_A:E	ligand	bound	main	Rigid-body	apo	3H2V	1WI6	0.8109	10	46
+3H2V_A:E	receptor	bound	main	Rigid-body	apo	3H2V	3MYI	0.6371	14	100
+3K75_D:B	ligand	bound	main	Rigid-body	apo	3K75	3K77	0.5690	14	87
+3K75_D:B	receptor	bound	main	Rigid-body	apo	3K75	1BPB	0.7496	14	164
+3L89_ABC:M	ligand	bound	main	Difficult	apo	3L89	1CKL	0.7150	24	81
+3L89_ABC:M	receptor	bound	main	Difficult	apo	3L89	3L88	0.7356	23	362
+3P57_AB:P	ligand	bound	main	Rigid-body	apo	3P57	3IO2	0.4898	11	80
+3P57_AB:P	receptor	bound	main	Rigid-body	apo	3P57	3KOV	0.2049	15	162
+3P57_CD:P	ligand	bound	main	Rigid-body	apo	3P57	3IO2	0.4763	13	78
+3P57_CD:P	receptor	bound	main	Rigid-body	apo	3P57	3KOV	0.2000	11	165
+3P57_IJ:P	ligand	bound	main	Rigid-body	apo	3P57	3IO2	0.5633	12	79
+3P57_IJ:P	receptor	bound	main	Rigid-body	apo	3P57	3KOV	0.2301	14	163
+3PC8_A:C	ligand	bound	main	Rigid-body	apo	3PC8	3PC7	0.6632	13	45
+3PC8_A:C	receptor	bound	main	Rigid-body	homo_oligomer	3PC8	3PC6	0.8560	14	62
+3SGQ_E:I	ligand	bound	main	Rigid-body	apo	3SGQ	2OVO	0.8622	11	31
+3SGQ_E:I	receptor	bound	main	Rigid-body	hetero	3SGQ	2QA9	0.5006	16	107
+3SZK_DE:F	ligand	bound	main	Medium Difficulty	apo	3SZK	2H3K	0.8487	13	91
+3SZK_DE:F	receptor	bound	main	Medium Difficulty	homo_oligomer	3SZK	3ODQ	0.0956	14	189
+3VLB_A:B	ligand	bound	main	Rigid-body	apo	3VLB	3VL8	0.5557	24	122
+3VLB_A:B	receptor	bound	main	Rigid-body	apo	3VLB	3VLA	0.6577	21	234
+4CPA_A:I	receptor	bound	main	Rigid-body	apo	4CPA	8CPA	0.7996	11	166
+4FZA_A:B	ligand	bound	main	Medium Difficulty	homo_oligomer	4FZA	3GGF	0.5679	21	173
+4FZA_A:B	receptor	bound	main	Medium Difficulty	apo	4FZA	1UPL	0.6537	17	203
+4GAM_AFBGCH:D	ligand	bound	main	Difficult	apo	4GAM	1CKV	0.6150	71	36
+4GAM_AFBGCH:D	receptor	bound	main	Difficult	apo	4GAM	1XVB	0.5649	73	1241
+4H03_A:B	ligand	bound	main	Rigid-body	apo	4H03	1IJJ	0.5757	17	202
+4H03_A:B	receptor	bound	main	Rigid-body	apo	4H03	1GIQ	0.7914	14	264
+4IZ7_A:B	ligand	bound	main	Medium Difficulty	apo	4IZ7	2LS7	0.6142	12	54
+4IZ7_A:B	receptor	bound	main	Medium Difficulty	unresolved	4IZ7	1ERK	0.6881	11	202
+4JCV_ADBC:E	ligand	bound	main	Medium Difficulty	apo	4JCV	1W3S	0.5943	19	137
+4JCV_ADBC:E	receptor	bound	main	Medium Difficulty	apo	4JCV	1VDD	0.6577	22	627
+4M76_A:B	ligand	bound	main	Rigid-body	apo	4M76	1M1U	0.8601	12	106
+4M76_A:B	receptor	bound	main	Rigid-body	apo	4M76	1C3D	0.3268	13	149
+7CEI_A:B	ligand	bound	main	Rigid-body	homo_oligomer	7CEI	1M08	0.3214	16	84
+7CEI_A:B	receptor	bound	main	Rigid-body	homo_oligomer	7CEI	1UNK	0.9154	17	48
+1A2K_C:AB	ligand	free	main	Rigid-body	apo	1A2K	1OUN	0.5332	16	115
+1A2K_C:AB	receptor	free	main	Rigid-body	apo	1A2K	1QG4	0.7822	15	169
+1ACB_E:I	ligand	free	main	Difficult	apo	1ACB	1EGL	0.9231	13	42
+1ACB_E:I	receptor	free	main	Difficult	homo_oligomer	1ACB	2CGA	0.6446	16	131
+1AK4_A:D	ligand	free	main	Rigid-body	apo	1AK4	4J93	0.9910	9	99
+1AK4_A:D	receptor	free	main	Rigid-body	apo	1AK4	2CPL	0.7985	13	92
+1ATN_A:D	ligand	free	main	Difficult	apo	1ATN	3DNI	0.7462	20	132
+1ATN_A:D	receptor	free	main	Difficult	apo	1ATN	1IJJ	0.8267	16	216
+1AVX_A:B	ligand	free	main	Rigid-body	apo	1AVX	1BA7	0.7083	12	106
+1AVX_A:B	receptor	free	main	Rigid-body	apo	1AVX	1QQU	0.8223	18	121
+1AY7_A:B	ligand	free	main	Rigid-body	homo_oligomer	1AY7	1A19	0.8513	12	51
+1AY7_A:B	receptor	free	main	Rigid-body	homo_oligomer	1AY7	1RGH	0.7368	13	64
+1AZS_AB:C	ligand	free	main	Rigid-body	homo_oligomer	1AZS	1AZT	0.8676	17	200
+1AZS_AB:C	receptor	free	main	Rigid-body	apo	1AZS	1AB8	0.7562	14	213
+1B6C_A:B	ligand	free	main	Medium Difficulty	homo_oligomer	1B6C	1IAS	0.8166	18	196
+1B6C_A:B	receptor	free	main	Medium Difficulty	apo	1B6C	1D6O	0.8441	15	65
+1BKD_R:S	ligand	free	main	Difficult	apo	1BKD	2II0	0.6718	29	81
+1BKD_R:S	receptor	free	main	Difficult	apo	1BKD	1CTQ	0.5586	35	251
+1BUH_A:B	ligand	free	main	Rigid-body	homo_oligomer	1BUH	1DKS	0.3613	17	42
+1BUH_A:B	receptor	free	main	Rigid-body	apo	1BUH	1HCL	0.5385	13	172
+1BVN_P:T	ligand	free	main	Rigid-body	apo	1BVN	1HOE	0.9488	19	37
+1BVN_P:T	receptor	free	main	Rigid-body	apo	1BVN	1PIG	0.6052	23	239
+1CGI_E:I	ligand	free	main	Medium Difficulty	apo	1CGI	1HPT	0.9457	17	26
+1CGI_E:I	receptor	free	main	Medium Difficulty	homo_oligomer	1CGI	2CGA	0.6314	25	126
+1CLV_A:I	receptor	free	main	Rigid-body	apo	1CLV	1JAE	0.6702	21	230
+1D6R_A:I	ligand	free	main	Rigid-body	apo	1D6R	1K9B	0.5440	14	39
+1D6R_A:I	receptor	free	main	Rigid-body	apo	1D6R	2TGT	0.8086	20	122
+1DE4_AB:CF	ligand	free	main	Difficult	apo	1DE4	1CX8	0.8732	19	695
+1DE4_AB:CF	receptor	free	main	Difficult	apo	1DE4	1A6Z	0.7028	22	258
+1DFJ_E:I	ligand	free	main	Rigid-body	apo	1DFJ	2BNH	0.8926	30	234
+1DFJ_E:I	receptor	free	main	Rigid-body	homo_oligomer	1DFJ	9RSA	0.5618	25	66
+1E4K_AB:C	ligand	free	main	Difficult	apo	1E4K	1FNL	0.7064	17	108
+1E4K_AB:C	receptor	free	main	Difficult	apo	1E4K	3AVE	0.7589	20	298
+1E6E_A:B	ligand	free	main	Rigid-body	homo_oligomer	1E6E	1CJE	0.9390	23	52
+1E6E_A:B	receptor	free	main	Rigid-body	apo	1E6E	1E1N	0.7661	23	268
+1E96_A:B	ligand	free	main	Rigid-body	apo	1E96	1HH8	0.6535	11	106
+1E96_A:B	receptor	free	main	Rigid-body	apo	1E96	1MH1	0.8012	14	106
+1EAW_A:B	ligand	free	main	Rigid-body	apo	1EAW	9PTI	0.8352	20	27
+1EAW_A:B	receptor	free	main	Rigid-body	apo	1EAW	1EAX	0.8544	18	132
+1EFN_B:A	ligand	free	main	Rigid-body	apo	1EFN	1G83	0.7500	13	32
+1EFN_B:A	receptor	free	main	Rigid-body	apo	1EFN	1AVV	0.8035	11	62
+1EWY_A:C	ligand	free	main	Rigid-body	apo	1EWY	1CZP	0.7268	14	57
+1EWY_A:C	receptor	free	main	Rigid-body	apo	1EWY	1GJR	0.7727	17	169
+1EZU_C:AB	ligand	free	main	Rigid-body	apo	1EZU	1ECZ	0.7190	26	199
+1EZU_C:AB	receptor	free	main	Rigid-body	homo_oligomer	1EZU	1TRM	0.7642	26	108
+1F34_A:B	ligand	free	main	Rigid-body	apo	1F34	1F32	0.6512	27	72
+1F34_A:B	receptor	free	main	Rigid-body	apo	1F34	4PEP	0.6086	32	162
+1F51_AB:E	ligand	free	main	Rigid-body	homo_oligomer	1F51	1SRR	0.7984	24	56
+1F51_AB:E	receptor	free	main	Rigid-body	apo	1F51	1IXM	0.6693	30	237
+1F6M_A:C	ligand	free	main	Difficult	apo	1F6M	2TIR	0.8272	21	54
+1F6M_A:C	receptor	free	main	Difficult	apo	1F6M	1CL0	0.6213	17	194
+1FAK_HL:T	ligand	free	main	Difficult	apo	1FAK	1TFH	0.3570	39	91
+1FAK_HL:T	receptor	free	main	Difficult	apo	1FAK	1QFK	0.7378	31	212
+1FC2_C:D	ligand	free	main	Medium Difficulty	apo	1FC2	1FC1	0.8119	13	146
+1FC2_C:D	receptor	free	main	Medium Difficulty	apo	1FC2	1BDD	0.7382	11	25
+1FCC_AB:C	ligand	free	main	Rigid-body	apo	1FCC	2IGG	0.3971	14	34
+1FCC_AB:C	receptor	free	main	Rigid-body	apo	1FCC	1FC1	0.6817	12	311
+1FFW_A:B	ligand	free	main	Rigid-body	apo	1FFW	1FWP	0.7610	15	41
+1FFW_A:B	receptor	free	main	Rigid-body	apo	1FFW	3CHY	0.6403	12	79
+1FLE_E:I	ligand	free	main	Rigid-body	apo	1FLE	2REL	0.7451	17	27
+1FLE_E:I	receptor	free	main	Rigid-body	apo	1FLE	9EST	0.6095	20	132
+1FQ1_A:B	ligand	free	main	Difficult	apo	1FQ1	1FPZ	0.4564	12	170
+1FQ1_A:B	receptor	free	main	Difficult	apo	1FQ1	1B39	0.5188	17	94
+1FQJ_A:B	ligand	free	main	Rigid-body	apo	1FQJ	1FQI	0.5048	19	76
+1FQJ_A:B	receptor	free	main	Rigid-body	apo	1FQJ	1TND	0.7780	20	189
+1GCQ_B:C	ligand	free	main	Rigid-body	apo	1GCQ	1GCP	0.4111	15	36
+1GCQ_B:C	receptor	free	main	Rigid-body	homo_oligomer	1GCQ	1GRI	0.8623	11	33
+1GHQ_A:B	ligand	free	main	Rigid-body	apo	1GHQ	1LY2	0.7906	9	95
+1GHQ_A:B	receptor	free	main	Rigid-body	apo	1GHQ	1C3D	0.5556	9	151
+1GL1_A:I	receptor	free	main	Rigid-body	apo	1GL1	1K2I	0.8554	17	129
+1GLA_G:F	ligand	free	main	Rigid-body	apo	1GLA	1F3Z	0.9594	16	80
+1GLA_G:F	receptor	free	main	Rigid-body	homo_oligomer	1GLA	1BU6	0.6513	15	230
+1GP2_A:BG	ligand	free	main	Medium Difficulty	homo_oligomer	1GP2	1TBG	0.2990	31	233
+1GP2_A:BG	receptor	free	main	Medium Difficulty	apo	1GP2	1GIA	0.5428	15	190
+1GPW_A:B	ligand	free	main	Rigid-body	apo	1GPW	1K9V	0.7952	18	102
+1GPW_A:B	receptor	free	main	Rigid-body	apo	1GPW	1THF	0.3369	21	133
+1GRN_A:B	ligand	free	main	Medium Difficulty	apo	1GRN	1RGP	0.2929	21	106
+1GRN_A:B	receptor	free	main	Medium Difficulty	homo_oligomer	1GRN	1A4R	0.7113	21	111
+1GXD_A:C	ligand	free	main	Rigid-body	apo	1GXD	1BR9	0.5387	18	119
+1GXD_A:C	receptor	free	main	Rigid-body	apo	1GXD	1CK7	0.5581	23	402
+1H1V_A:G	ligand	free	main	Difficult	homo_oligomer	1H1V	1D0N	0.3606	20	174
+1H1V_A:G	receptor	free	main	Difficult	apo	1H1V	1IJJ	0.5573	23	213
+1H9D_A:B	ligand	free	main	Rigid-body	apo	1H9D	1ILF	0.6581	25	62
+1H9D_A:B	receptor	free	main	Rigid-body	apo	1H9D	1EAN	0.6900	23	61
+1HCF_AB:X	ligand	free	main	Rigid-body	apo	1HCF	1WWB	0.4336	17	54
+1HCF_AB:X	receptor	free	main	Rigid-body	apo	1HCF	1B98	0.3905	22	149
+1HE1_C:A	ligand	free	main	Rigid-body	apo	1HE1	1HE9	0.6851	21	98
+1HE1_C:A	receptor	free	main	Rigid-body	apo	1HE1	1MH1	0.6915	22	66
+1HE8_B:A	ligand	free	main	Medium Difficulty	apo	1HE8	1E8Z	0.7370	13	98
+1HE8_B:A	receptor	free	main	Medium Difficulty	apo	1HE8	821P	0.2731	12	397
+1HIA_AB:I	ligand	free	main	Rigid-body	apo	1HIA	1BX8	0.8737	12	33
+1HIA_AB:I	receptor	free	main	Rigid-body	homo_oligomer	1HIA	2PKA	0.3901	21	167
+1I2M_A:B	ligand	free	main	Medium Difficulty	homo_oligomer	1I2M	1A12	0.8052	34	175
+1I2M_A:B	receptor	free	main	Medium Difficulty	apo	1I2M	1QG4	0.6709	24	79
+1I4D_D:AB	ligand	free	main	Rigid-body	apo	1I4D	1I49	0.5163	14	105
+1I4D_D:AB	receptor	free	main	Rigid-body	apo	1I4D	1MH1	0.7564	20	283
+1IB1_AB:E	ligand	free	main	Medium Difficulty	apo	1IB1	1KUY	0.7245	23	89
+1IB1_AB:E	receptor	free	main	Medium Difficulty	hetero	1IB1	1QJB	0.6841	33	280
+1IBR_A:B	ligand	free	main	Difficult	hetero	1IBR	1F59	0.6234	38	240
+1IBR_A:B	receptor	free	main	Difficult	apo	1IBR	1QG4	0.2306	29	83
+1IJK_A:BC	ligand	free	main	Medium Difficulty	homo_oligomer	1IJK	1FVU	0.6581	14	103
+1IJK_A:BC	receptor	free	main	Medium Difficulty	apo	1IJK	1AUQ	0.7804	17	172
+1IRA_Y:X	ligand	free	main	Difficult	homo_oligomer	1IRA	1ILR	0.7571	35	64
+1IRA_Y:X	receptor	free	main	Difficult	hetero	1IRA	1G0Y	0.5179	37	190
+1J2J_A:B	ligand	free	main	Rigid-body	apo	1J2J	1OXZ	0.7236	11	25
+1J2J_A:B	receptor	free	main	Rigid-body	apo	1J2J	1O3Y	0.6484	11	98
+1JIW_P:I	ligand	free	main	Medium Difficulty	apo	1JIW	2RN4	0.8476	14	60
+1JIW_P:I	receptor	free	main	Medium Difficulty	apo	1JIW	1AKL	0.7306	26	259
+1JK9_B:A	ligand	free	main	Difficult	apo	1JK9	2JCW	0.6660	26	79
+1JK9_B:A	receptor	free	main	Difficult	homo_oligomer	1JK9	1QUP	0.5985	19	137
+1JMO_A:HL	ligand	free	main	Difficult	hetero	1JMO	2CN0	0.5329	34	145
+1JMO_A:HL	receptor	free	main	Difficult	homo_oligomer	1JMO	1JMJ	0.5659	23	201
+1JTD_B:A	ligand	free	main	Rigid-body	apo	1JTD	1BTL	0.6091	20	138
+1JTD_B:A	receptor	free	main	Rigid-body	homo_oligomer	1JTD	3QI0	0.9750	26	146
+1JTG_B:A	ligand	free	main	Rigid-body	apo	1JTG	1ZG4	0.9062	28	96
+1JTG_B:A	receptor	free	main	Rigid-body	apo	1JTG	3GMU	0.7074	23	133
+1JWH_CD:A	ligand	free	main	Rigid-body	apo	1JWH	3C13	0.7016	16	182
+1JWH_CD:A	receptor	free	main	Rigid-body	apo	1JWH	3EED	0.9191	12	243
+1JZD_AB:C	ligand	free	main	Difficult	apo	1JZD	1JPE	0.6430	20	64
+1JZD_AB:C	receptor	free	main	Difficult	apo	1JZD	1JZO	0.8082	22	279
+1K5D_AB:C	ligand	free	main	Medium Difficulty	apo	1K5D	1YRG	0.9332	27	177
+1K5D_AB:C	receptor	free	main	Medium Difficulty	homo_oligomer	1K5D	1RRP	0.6131	24	227
+1K74_AB:DE	ligand	free	main	Rigid-body	apo	1K74	1ZGY	0.5220	23	174
+1K74_AB:DE	receptor	free	main	Rigid-body	homo_oligomer	1K74	1MZN	0.6442	23	141
+1KAC_A:B	ligand	free	main	Rigid-body	homo_oligomer	1KAC	1F5W	0.6438	19	69
+1KAC_A:B	receptor	free	main	Rigid-body	homo_oligomer	1KAC	1NOB	0.8887	14	111
+1KLU_AB:D	ligand	free	main	Rigid-body	apo	1KLU	1STE	0.8263	11	134
+1KLU_AB:D	receptor	free	main	Rigid-body	hetero	1KLU	1H15	0.5172	15	281
+1KTZ_A:B	ligand	free	main	Rigid-body	apo	1KTZ	1M9Z	0.9141	10	64
+1KTZ_A:B	receptor	free	main	Rigid-body	apo	1KTZ	1TGK	0.8380	9	59
+1KXP_A:D	ligand	free	main	Rigid-body	apo	1KXP	1KW2	0.8178	42	269
+1KXP_A:D	receptor	free	main	Rigid-body	apo	1KXP	1IJJ	0.6013	34	180
+1LFD_B:A	ligand	free	main	Medium Difficulty	homo_oligomer	1LFD	1LXD	0.6054	13	54
+1LFD_B:A	receptor	free	main	Medium Difficulty	apo	1LFD	5P21	0.7433	14	96
+1M10_A:B	ligand	free	main	Medium Difficulty	apo	1M10	1M0Z	0.3072	27	149
+1M10_A:B	receptor	free	main	Medium Difficulty	apo	1M10	1AUQ	0.7038	24	91
+1M27_AB:C	ligand	free	main	Rigid-body	apo	1M27	3UA6	0.8078	9	37
+1M27_AB:C	receptor	free	main	Rigid-body	apo	1M27	1D4T	0.8126	9	83
+1MAH_A:F	ligand	free	main	Rigid-body	apo	1MAH	1FSC	0.9508	21	31
+1MAH_A:F	receptor	free	main	Rigid-body	homo_oligomer	1MAH	1J06	0.8033	22	268
+1MQ8_A:B	ligand	free	main	Medium Difficulty	apo	1MQ8	1MQ9	0.9604	14	92
+1MQ8_A:B	receptor	free	main	Medium Difficulty	apo	1MQ8	1IAM	0.4135	12	130
+1N2C_ABCD:EF	ligand	free	main	Medium Difficulty	apo	1N2C	2NIP	0.7621	46	272
+1N2C_ABCD:EF	receptor	free	main	Medium Difficulty	apo	1N2C	3MIN	0.7569	43	1124
+1NW9_B:A	ligand	free	main	Medium Difficulty	apo	1NW9	2OPY	0.7593	22	44
+1NW9_B:A	receptor	free	main	Medium Difficulty	hetero	1NW9	1JXQ	0.7829	20	129
+1OC0_A:B	ligand	free	main	Rigid-body	apo	1OC0	2JQ8	0.8429	10	21
+1OC0_A:B	receptor	free	main	Rigid-body	apo	1OC0	1B3K	0.7444	14	197
+1OFU_XY:A	ligand	free	main	Rigid-body	apo	1OFU	2VAW	0.4473	13	167
+1OFU_XY:A	receptor	free	main	Rigid-body	homo_oligomer	1OFU	1OFT	0.5073	14	156
+1OPH_A:B	ligand	free	main	Rigid-body	apo	1OPH	1UTQ	0.8311	18	124
+1OPH_A:B	receptor	free	main	Rigid-body	apo	1OPH	1QLP	0.9558	12	211
+1OYV_A:I	ligand	free	main	Rigid-body	homo_oligomer	1OYV	1PJU	0.4851	16	67
+1OYV_A:I	receptor	free	main	Rigid-body	apo	1OYV	1SCD	0.5780	20	132
+1OYV_B:I	ligand	free	main	Rigid-body	homo_oligomer	1OYV	1PJU	0.7943	9	74
+1OYV_B:I	receptor	free	main	Rigid-body	apo	1OYV	1SCD	0.5888	14	136
+1PPE_E:I	receptor	free	main	Rigid-body	apo	1PPE	1BTP	0.7915	17	125
+1PVH_A:B	ligand	free	main	Rigid-body	apo	1PVH	1EMR	0.7556	10	108
+1PVH_A:B	receptor	free	main	Rigid-body	homo_oligomer	1PVH	1BQU	0.8132	15	131
+1PXV_A:C	ligand	free	main	Difficult	apo	1PXV	1NYC	0.9041	23	68
+1PXV_A:C	receptor	free	main	Difficult	apo	1PXV	1X9Y	0.6871	19	91
+1QA9_A:B	ligand	free	main	Rigid-body	apo	1QA9	1CCZ	0.5873	16	53
+1QA9_A:B	receptor	free	main	Rigid-body	apo	1QA9	1HNF	0.6644	15	58
+1R0R_E:I	ligand	free	main	Rigid-body	apo	1R0R	2GKR	0.9250	10	32
+1R0R_E:I	receptor	free	main	Rigid-body	apo	1R0R	1SCN	0.6489	16	136
+1R6Q_A:C	ligand	free	main	Medium Difficulty	hetero	1R6Q	2W9R	0.6531	19	49
+1R6Q_A:C	receptor	free	main	Medium Difficulty	apo	1R6Q	1R6C	0.4147	21	79
+1R8S_A:E	ligand	free	main	Difficult	apo	1R8S	1R8M	0.6068	35	97
+1R8S_A:E	receptor	free	main	Difficult	homo_oligomer	1R8S	1HUR	0.4172	24	74
+1RKE_A:B	ligand	free	main	Difficult	apo	1RKE	3MYI	0.7914	23	79
+1RKE_A:B	receptor	free	main	Difficult	hetero	1RKE	1SYQ	0.6005	23	170
+1RV6_VW:X	ligand	free	main	Rigid-body	apo	1RV6	1QSZ	0.6106	16	52
+1RV6_VW:X	receptor	free	main	Rigid-body	apo	1RV6	1FZV	0.5222	19	152
+1S1Q_A:B	ligand	free	main	Rigid-body	homo_oligomer	1S1Q	1YJ1	0.9135	15	37
+1S1Q_A:B	receptor	free	main	Rigid-body	apo	1S1Q	2F0R	0.4164	16	83
+1SBB_A:B	ligand	free	main	Rigid-body	apo	1SBB	1SE4	0.9252	10	139
+1SBB_A:B	receptor	free	main	Rigid-body	apo	1SBB	1BEC	0.5074	11	165
+1SYX_A:B	ligand	free	main	Medium Difficulty	hetero	1SYX	1L2Z	0.3246	12	38
+1SYX_A:B	receptor	free	main	Medium Difficulty	apo	1SYX	1QGV	0.5769	15	72
+1T6B_X:Y	ligand	free	main	Rigid-body	apo	1T6B	1SHU	0.8293	20	87
+1T6B_X:Y	receptor	free	main	Rigid-body	apo	1T6B	1ACC	0.8756	20	405
+1TMQ_A:B	ligand	free	main	Rigid-body	apo	1TMQ	1B1U	0.6881	25	54
+1TMQ_A:B	receptor	free	main	Rigid-body	apo	1TMQ	1JAE	0.6722	20	232
+1UDI_E:I	ligand	free	main	Rigid-body	apo	1UDI	2UGI	0.8571	21	46
+1UDI_E:I	receptor	free	main	Rigid-body	apo	1UDI	1UDH	0.7958	24	120
+1US7_A:B	ligand	free	main	Rigid-body	apo	1US7	2W0G	0.6985	14	77
+1US7_A:B	receptor	free	main	Rigid-body	apo	1US7	2FXS	0.8161	15	124
+1WDW_BD:A	ligand	free	main	Rigid-body	apo	1WDW	1GEQ	0.9018	34	112
+1WDW_BD:A	receptor	free	main	Rigid-body	apo	1WDW	1V8Z	0.5946	34	367
+1WQ1_R:G	ligand	free	main	Medium Difficulty	apo	1WQ1	1WER	0.7151	25	81
+1WQ1_R:G	receptor	free	main	Medium Difficulty	homo_oligomer	1WQ1	6Q21	0.5341	28	178
+1XD3_A:B	ligand	free	main	Rigid-body	homo_oligomer	1XD3	1YJ1	0.5361	17	35
+1XD3_A:B	receptor	free	main	Rigid-body	apo	1XD3	1UCH	0.4412	20	108
+1XQS_A:C	ligand	free	main	Medium Difficulty	apo	1XQS	1S3X	0.6519	18	94
+1XQS_A:C	receptor	free	main	Medium Difficulty	apo	1XQS	1XQR	0.6449	26	146
+1XU1_ABD:T	ligand	free	main	Rigid-body	apo	1XU1	1XUT	0.5567	15	20
+1XU1_ABD:T	receptor	free	main	Rigid-body	apo	1XU1	1U5Y	0.5244	21	263
+1Y64_A:B	ligand	free	main	Difficult	apo	1Y64	1UX5	0.4326	33	186
+1Y64_A:B	receptor	free	main	Difficult	apo	1Y64	2FXU	0.6715	23	286
+1YVB_A:I	ligand	free	main	Rigid-body	apo	1YVB	1CEW	0.9323	13	75
+1YVB_A:I	receptor	free	main	Rigid-body	apo	1YVB	2GHU	0.7960	18	125
+1Z0K_A:B	ligand	free	main	Rigid-body	apo	1Z0K	1YZM	0.5728	15	27
+1Z0K_A:B	receptor	free	main	Rigid-body	apo	1Z0K	2BME	0.8022	20	91
+1Z5Y_D:E	ligand	free	main	Rigid-body	apo	1Z5Y	2B1K	0.8808	10	73
+1Z5Y_D:E	receptor	free	main	Rigid-body	apo	1Z5Y	1L6P	0.8429	13	71
+1ZHH_A:B	ligand	free	main	Rigid-body	apo	1ZHH	2HJE	0.2189	21	114
+1ZHH_A:B	receptor	free	main	Rigid-body	apo	1ZHH	1JX6	0.7285	15	179
+1ZHI_A:B	ligand	free	main	Rigid-body	apo	1ZHI	1Z1A	0.9154	13	70
+1ZHI_A:B	receptor	free	main	Rigid-body	homo_oligomer	1ZHI	1M4Z	0.7602	15	124
+1ZLI_A:B	ligand	free	main	Difficult	apo	1ZLI	2JTO	0.7547	23	39
+1ZLI_A:B	receptor	free	main	Difficult	apo	1ZLI	1KWM	0.5396	15	149
+1ZM4_A:B	ligand	free	main	Medium Difficulty	apo	1ZM4	1XK9	0.9121	16	123
+1ZM4_A:B	receptor	free	main	Medium Difficulty	apo	1ZM4	1N0V	0.6849	18	475
+2A1A_B:A	ligand	free	main	Rigid-body	apo	2A1A	1Q46	0.8270	11	103
+2A1A_B:A	receptor	free	main	Rigid-body	apo	2A1A	3UIU	0.6813	14	160
+2A5T_A:B	ligand	free	main	Rigid-body	apo	2A5T	2A5S	0.7432	18	164
+2A5T_A:B	receptor	free	main	Rigid-body	apo	2A5T	1Y20	0.8566	19	142
+2A9K_A:B	ligand	free	main	Rigid-body	apo	2A9K	2C8B	0.8360	19	121
+2A9K_A:B	receptor	free	main	Rigid-body	apo	2A9K	1U90	0.6859	21	89
+2ABZ_B:E	ligand	free	main	Rigid-body	apo	2ABZ	1ZFI	0.4508	16	33
+2ABZ_B:E	receptor	free	main	Rigid-body	apo	2ABZ	3I1U	0.7253	13	156
+2AJF_A:E	ligand	free	main	Rigid-body	homo_oligomer	2AJF	2GHV	0.7832	17	105
+2AJF_A:E	receptor	free	main	Rigid-body	apo	2AJF	1R42	0.7567	19	353
+2AYO_A:B	ligand	free	main	Rigid-body	apo	2AYO	2FCN	0.7707	25	30
+2AYO_A:B	receptor	free	main	Rigid-body	homo_oligomer	2AYO	2AYN	0.5461	34	190
+2B42_B:A	ligand	free	main	Rigid-body	apo	2B42	1T6E	0.7452	21	94
+2B42_B:A	receptor	free	main	Rigid-body	apo	2B42	2DCY	0.5298	25	187
+2B4J_AB:C	ligand	free	main	Rigid-body	apo	2B4J	1Z9E	0.3253	13	48
+2B4J_AB:C	receptor	free	main	Rigid-body	apo	2B4J	1BIZ	0.7661	15	173
+2BTF_A:P	ligand	free	main	Rigid-body	apo	2BTF	1PNE	0.6680	20	75
+2BTF_A:P	receptor	free	main	Rigid-body	apo	2BTF	1IJJ	0.5284	22	218
+2C0L_A:B	ligand	free	main	Difficult	apo	2C0L	1C44	0.5269	17	70
+2C0L_A:B	receptor	free	main	Difficult	hetero	2C0L	1FCH	0.6808	25	157
+2CFH_A:C	ligand	free	main	Medium Difficulty	homo_oligomer	2CFH	2BJN	0.9216	24	76
+2CFH_A:C	receptor	free	main	Medium Difficulty	apo	2CFH	1SZ7	0.9391	22	91
+2FJU_B:A	ligand	free	main	Rigid-body	apo	2FJU	1MH1	0.6657	10	108
+2FJU_B:A	receptor	free	main	Rigid-body	apo	2FJU	2ZKM	0.8485	12	385
+2G77_A:B	ligand	free	main	Rigid-body	apo	2G77	1Z06	0.7701	21	87
+2G77_A:B	receptor	free	main	Rigid-body	apo	2G77	1FKM	0.7659	27	171
+2GAF_D:A	ligand	free	main	Rigid-body	apo	2GAF	1VPT	0.6248	36	146
+2GAF_D:A	receptor	free	main	Rigid-body	apo	2GAF	3OWG	0.6782	35	243
+2GTP_A:D	ligand	free	main	Rigid-body	apo	2GTP	2BV1	0.6557	18	81
+2GTP_A:D	receptor	free	main	Rigid-body	apo	2GTP	1GFI	0.6165	16	184
+2H7V_A:C	ligand	free	main	Medium Difficulty	apo	2H7V	2H7O	0.5708	15	105
+2H7V_A:C	receptor	free	main	Medium Difficulty	apo	2H7V	1MH1	0.6797	16	177
+2HLE_A:B	ligand	free	main	Rigid-body	apo	2HLE	1IKO	0.8174	21	73
+2HLE_A:B	receptor	free	main	Rigid-body	hetero	2HLE	2BBA	0.7945	28	106
+2HQS_A:H	ligand	free	main	Rigid-body	apo	2HQS	1OAP	0.8491	23	53
+2HQS_A:H	receptor	free	main	Rigid-body	apo	2HQS	1CRZ	0.6641	27	228
+2HRK_A:B	ligand	free	main	Medium Difficulty	apo	2HRK	2HQT	0.7785	17	64
+2HRK_A:B	receptor	free	main	Medium Difficulty	apo	2HRK	2HRA	0.9474	14	110
+2I9B_E:A	ligand	free	main	Difficult	apo	2I9B	2I9A	0.6750	20	78
+2I9B_E:A	receptor	free	main	Difficult	hetero	2I9B	1YWH	0.7955	33	159
+2IDO_A:B	ligand	free	main	Difficult	apo	2IDO	1SE7	0.5147	15	43
+2IDO_A:B	receptor	free	main	Difficult	apo	2IDO	1J54	0.6134	17	96
+2J0T_A:D	ligand	free	main	Rigid-body	apo	2J0T	1D2B	0.8993	14	83
+2J0T_A:D	receptor	free	main	Rigid-body	apo	2J0T	966C	0.7624	20	89
+2J7P_A:D	ligand	free	main	Difficult	apo	2J7P	2IYL	0.7549	29	139
+2J7P_A:D	receptor	free	main	Difficult	apo	2J7P	1NG1	0.6160	30	146
+2MTA_HL:A	ligand	free	main	Rigid-body	apo	2MTA	2RAC	0.9538	15	62
+2MTA_HL:A	receptor	free	main	Rigid-body	homo_oligomer	2MTA	2BBK	0.7527	18	288
+2NZ8_A:B	ligand	free	main	Medium Difficulty	apo	2NZ8	1NTY	0.5384	19	100
+2NZ8_A:B	receptor	free	main	Medium Difficulty	apo	2NZ8	1MH1	0.7134	32	168
+2O3B_A:B	ligand	free	main	Difficult	apo	2O3B	1J57	0.5880	15	83
+2O3B_A:B	receptor	free	main	Difficult	apo	2O3B	1ZM8	0.7653	18	125
+2O8V_A:B	ligand	free	main	Rigid-body	apo	2O8V	2TRX	0.9345	15	59
+2O8V_A:B	receptor	free	main	Rigid-body	apo	2O8V	1SUR	0.8351	8	144
+2OOB_A:B	ligand	free	main	Rigid-body	homo_oligomer	2OOB	1YJ1	0.7792	11	42
+2OOB_A:B	receptor	free	main	Rigid-body	apo	2OOB	2OOA	0.2100	8	25
+2OOR_AB:C	ligand	free	main	Rigid-body	apo	2OOR	1E3T	0.8550	22	84
+2OOR_AB:C	receptor	free	main	Rigid-body	apo	2OOR	1L7E	0.7299	25	431
+2OT3_B:A	ligand	free	main	Difficult	apo	2OT3	1TXU	0.9307	23	79
+2OT3_B:A	receptor	free	main	Difficult	apo	2OT3	1YZU	0.7124	25	148
+2OUL_A:B	ligand	free	main	Rigid-body	apo	2OUL	2NNR	0.9023	20	64
+2OUL_A:B	receptor	free	main	Rigid-body	apo	2OUL	3BPF	0.6777	21	121
+2OZA_B:A	ligand	free	main	Medium Difficulty	apo	2OZA	3FYK	0.7355	30	153
+2OZA_B:A	receptor	free	main	Medium Difficulty	apo	2OZA	3HEC	0.5153	56	173
+2PCC_A:B	ligand	free	main	Rigid-body	apo	2PCC	1YCC	0.7592	15	67
+2PCC_A:B	receptor	free	main	Rigid-body	apo	2PCC	1CCP	0.7828	13	170
+2SIC_E:I	ligand	free	main	Rigid-body	apo	2SIC	3SSI	0.9408	12	69
+2SIC_E:I	receptor	free	main	Rigid-body	apo	2SIC	1SUP	0.6733	22	134
+2SNI_E:I	ligand	free	main	Rigid-body	apo	2SNI	2CI2	0.9463	15	36
+2SNI_E:I	receptor	free	main	Rigid-body	apo	2SNI	1UBN	0.6091	19	138
+2UUY_A:B	ligand	free	main	Rigid-body	apo	2UUY	2UUX	0.9556	10	36
+2UUY_A:B	receptor	free	main	Rigid-body	apo	2UUY	1HJ9	0.7748	13	125
+2VDB_A:B	ligand	free	main	Rigid-body	apo	2VDB	2J5Y	0.4563	18	28
+2VDB_A:B	receptor	free	main	Rigid-body	apo	2VDB	3CX9	0.5638	21	406
+2X9A_D:C	ligand	free	main	Rigid-body	apo	2X9A	2X9B	0.8961	18	31
+2X9A_D:C	receptor	free	main	Rigid-body	apo	2X9A	1S62	0.2665	14	52
+2YVJ_A:B	ligand	free	main	Rigid-body	apo	2YVJ	2E4P	0.5782	14	63
+2YVJ_A:B	receptor	free	main	Rigid-body	apo	2YVJ	2YVF	0.7452	16	249
+2Z0E_A:B	ligand	free	main	Medium Difficulty	apo	2Z0E	1V49	0.8781	22	69
+2Z0E_A:B	receptor	free	main	Medium Difficulty	apo	2Z0E	2D1I	0.6422	26	149
+3A4S_A:D	ligand	free	main	Rigid-body	apo	3A4S	3A4R	0.6810	16	29
+3A4S_A:D	receptor	free	main	Rigid-body	apo	3A4S	1A3S	0.6943	11	102
+3AAA_AB:C	ligand	free	main	Medium Difficulty	apo	3AAA	1MYO	0.7651	20	63
+3AAA_AB:C	receptor	free	main	Medium Difficulty	apo	3AAA	3AA7	0.7468	20	355
+3BIW_A:E	ligand	free	main	Rigid-body	apo	3BIW	2R1D	0.7565	13	103
+3BIW_A:E	receptor	free	main	Rigid-body	apo	3BIW	3BIX	0.5090	14	263
+3BP8_AB:C	ligand	free	main	Rigid-body	apo	3BP8	3BP3	0.8985	15	44
+3BP8_AB:C	receptor	free	main	Rigid-body	homo_oligomer	3BP8	1Z6R	0.4827	15	470
+3BX7_A:C	ligand	free	main	Medium Difficulty	homo_oligomer	3BX7	3OSK	0.5749	24	64
+3BX7_A:C	receptor	free	main	Medium Difficulty	apo	3BX7	3BX8	0.8856	22	93
+3CPH_G:A	ligand	free	main	Medium Difficulty	homo_oligomer	3CPH	1G16	0.9014	15	98
+3CPH_G:A	receptor	free	main	Medium Difficulty	apo	3CPH	3CPI	0.6901	17	238
+3D5S_A:C	ligand	free	main	Rigid-body	homo_oligomer	3D5S	2GOM	0.5919	16	34
+3D5S_A:C	receptor	free	main	Rigid-body	apo	3D5S	1C3D	0.4173	18	139
+3DAW_A:B	ligand	free	main	Medium Difficulty	apo	3DAW	2HD7	0.4427	20	82
+3DAW_A:B	receptor	free	main	Medium Difficulty	apo	3DAW	1IJJ	0.6271	26	206
+3F1P_A:B	ligand	free	main	Difficult	apo	3F1P	1X0O	0.8103	22	58
+3F1P_A:B	receptor	free	main	Difficult	apo	3F1P	1P97	0.4290	23	60
+3FN1_B:A	ligand	free	main	Difficult	apo	3FN1	2LQ7	0.5149	26	44
+3FN1_B:A	receptor	free	main	Difficult	apo	3FN1	2EDI	0.6224	17	100
+3H11_BC:A	ligand	free	main	Difficult	apo	3H11	3H13	0.7359	29	103
+3H2V_A:E	ligand	free	main	Rigid-body	apo	3H2V	1WI6	0.3638	13	48
+3H2V_A:E	receptor	free	main	Rigid-body	apo	3H2V	3MYI	0.7518	12	95
+3K75_D:B	ligand	free	main	Rigid-body	apo	3K75	3K77	0.4412	15	89
+3K75_D:B	receptor	free	main	Rigid-body	apo	3K75	1BPB	0.9064	14	161
+3L89_ABC:M	ligand	free	main	Difficult	apo	3L89	1CKL	0.5551	23	82
+3L89_ABC:M	receptor	free	main	Difficult	apo	3L89	3L88	0.8629	24	364
+3P57_AB:P	ligand	free	main	Rigid-body	apo	3P57	3IO2	0.5956	11	78
+3P57_AB:P	receptor	free	main	Rigid-body	apo	3P57	3KOV	0.1624	15	163
+3P57_CD:P	ligand	free	main	Rigid-body	apo	3P57	3IO2	0.4522	11	78
+3P57_CD:P	receptor	free	main	Rigid-body	apo	3P57	3KOV	0.1320	11	166
+3P57_IJ:P	ligand	free	main	Rigid-body	apo	3P57	3IO2	0.5054	12	77
+3P57_IJ:P	receptor	free	main	Rigid-body	apo	3P57	3KOV	0.2248	14	163
+3PC8_A:C	ligand	free	main	Rigid-body	apo	3PC8	3PC7	0.8318	14	48
+3PC8_A:C	receptor	free	main	Rigid-body	homo_oligomer	3PC8	3PC6	0.3602	12	62
+3SGQ_E:I	ligand	free	main	Rigid-body	apo	3SGQ	2OVO	0.9339	11	33
+3SGQ_E:I	receptor	free	main	Rigid-body	hetero	3SGQ	2QA9	0.5012	16	105
+3SZK_DE:F	ligand	free	main	Medium Difficulty	apo	3SZK	2H3K	0.7019	13	96
+3SZK_DE:F	receptor	free	main	Medium Difficulty	homo_oligomer	3SZK	3ODQ	0.2405	16	185
+3VLB_A:B	ligand	free	main	Rigid-body	apo	3VLB	3VL8	0.6043	23	119
+3VLB_A:B	receptor	free	main	Rigid-body	apo	3VLB	3VLA	0.6116	22	213
+4CPA_A:I	ligand	free	main	Rigid-body	apo	4CPA	1H20	0.4250	10	20
+4CPA_A:I	receptor	free	main	Rigid-body	apo	4CPA	8CPA	0.8155	10	168
+4FZA_A:B	ligand	free	main	Medium Difficulty	homo_oligomer	4FZA	3GGF	0.5367	17	177
+4FZA_A:B	receptor	free	main	Medium Difficulty	apo	4FZA	1UPL	0.6938	17	195
+4GAM_AFBGCH:D	ligand	free	main	Difficult	apo	4GAM	1CKV	0.4321	71	37
+4GAM_AFBGCH:D	receptor	free	main	Difficult	apo	4GAM	1XVB	0.5689	74	1234
+4H03_A:B	ligand	free	main	Rigid-body	apo	4H03	1IJJ	0.3383	18	203
+4H03_A:B	receptor	free	main	Rigid-body	apo	4H03	1GIQ	0.9476	15	261
+4IZ7_A:B	ligand	free	main	Medium Difficulty	apo	4IZ7	2LS7	0.7247	12	56
+4IZ7_A:B	receptor	free	main	Medium Difficulty	unresolved	4IZ7	1ERK	0.7739	9	203
+4JCV_ADBC:E	ligand	free	main	Medium Difficulty	apo	4JCV	1W3S	0.2656	18	128
+4JCV_ADBC:E	receptor	free	main	Medium Difficulty	apo	4JCV	1VDD	0.5653	21	619
+4M76_A:B	ligand	free	main	Rigid-body	apo	4M76	1M1U	0.9521	12	94
+4M76_A:B	receptor	free	main	Rigid-body	apo	4M76	1C3D	0.2472	13	145
+7CEI_A:B	ligand	free	main	Rigid-body	homo_oligomer	7CEI	1M08	0.2525	16	75
+7CEI_A:B	receptor	free	main	Rigid-body	homo_oligomer	7CEI	1UNK	0.8333	18	50

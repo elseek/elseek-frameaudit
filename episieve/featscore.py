@@ -65,6 +65,15 @@ SOURCES: Dict[str, Tuple[str, str]] = {
     "flexibility": ("10.1002/prot.340190207", ""),
     "kolaskar_tongaonkar": ("10.1016/0014-5793(90)80535-q", ""),
     "chou_fasman_turn": ("10.1002/9780470122921.ch2", ""),
+    # The three published predictors of `docs/rescore_design.md`. Each is a
+    # whole method rather than a feature, so the paper that introduced it and
+    # the predictor that carries it are one and the same.
+    "scannet": ("10.1038/s41592-022-01490-7",
+                "10.1038/s41592-022-01490-7"),
+    "graphppis": ("10.1093/bioinformatics/btab643",
+                  "10.1093/bioinformatics/btab643"),
+    "equippis": ("10.1371/journal.pcbi.1011435",
+                 "10.1371/journal.pcbi.1011435"),
 }
 
 #: +1 where the source paper's claim is that epitope residues score higher,
@@ -85,6 +94,13 @@ DIRECTION: Dict[str, int] = {
     "flexibility": +1,
     "kolaskar_tongaonkar": +1,
     "chou_fasman_turn": +1,
+    # The three published predictors of `docs/rescore_design.md`. Each claims
+    # that a higher value means more binding-site-like, so each is +1, and the
+    # three sit here rather than arriving by default because the design fixes
+    # them before any of their scores is read.
+    "scannet": +1,
+    "graphppis": +1,
+    "equippis": +1,
 }
 
 #: The four surface measures, as one list, so that none can be left out of a

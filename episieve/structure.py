@@ -404,7 +404,16 @@ def sifts_residue_map(cif_text: str, uniprot: str) -> Dict[Tuple[str, str], int]
     """
     from Bio.PDB.MMCIF2Dict import MMCIF2Dict
 
-    d = MMCIF2Dict(io.StringIO(cif_text))
+    return sifts_map_of(MMCIF2Dict(io.StringIO(cif_text)), uniprot)
+
+
+def sifts_map_of(d, uniprot: str) -> Dict[Tuple[str, str], int]:
+    """The same map, from an entry already parsed.
+
+    Separate from the text form because a caller that also reads the atom
+    records would otherwise parse the same file twice, and an entry of a few
+    hundred thousand atoms takes long enough for that to matter.
+    """
     try:
         label_asym = d["_atom_site.label_asym_id"]
         label_seq = d["_atom_site.label_seq_id"]
