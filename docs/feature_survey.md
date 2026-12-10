@@ -265,6 +265,22 @@ over every entry of that antigen. Nothing else about the comparison changes
 between the two, which is what makes the difference between them readable as
 the cost of the single-entry habit.
 
+**Three totals, and which one the figure is.** The same table gives a
+different total at each level the rows can be read at, and a figure quoted
+without naming its level is not checkable. Counted in
+`analysis/feat/population_units.txt`: 389 distinct accessions, 388 distinct
+chains of entries, 384 distinct entries. The row count equals the accession
+count, because no accession appears twice, so a count of antigens is a count
+of distinct proteins and the unit above is the unit the figure is in. The
+other two are lower because five entries carry two accessions each. Four of
+those five carry them on different chains, which is just how a complex is
+deposited and leaves the two sets of coordinates separate. The fifth carries
+both on one chain, a construct with a fusion partner, so those two rows are
+read off the same coordinates and are not separate observations of a structure
+in the way the rest are. That pair is named there rather than dropped: no
+antigen is removed for a property of how it was deposited once the figures
+exist.
+
 ### Which chains are in the coordinate model
 
 The antibody is always removed before a feature is read; that is the whole

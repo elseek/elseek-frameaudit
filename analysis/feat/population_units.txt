@@ -1,0 +1,66 @@
+What the antigen count counts
+====================================================
+
+The same table gives three different totals depending on what a row
+is taken to be. All three are below. A figure quoted anywhere has to
+name which of them it is.
+
+  rows in the set                389
+  distinct accession             389
+  distinct chain of an entry     388
+  distinct entry                 384
+
+The unit of analysis is the accession, as `docs/feature_survey.md`
+fixed before any of this was measured, and the row count equals the
+accession count: no accession appears twice. So a count of antigens
+is a count of distinct proteins, and it is defensible as that.
+
+Where the levels disagree
+----------------------------------------------------
+
+  one chain carrying more than one accession   1
+  one entry carrying more than one accession   5
+
+Every entry that carries more than one of them, and how:
+
+  5nbl  2 accessions, different chains
+      P80428   chain A   read against 3qb0A (apo)
+      P60010   chain D   read against 9go5A (homo_oligomer)
+  6ibl  2 accessions, the SAME chain
+      P07700   chain A   read against 2vt4A (homo_oligomer)
+      P0AA25   chain A   read against 6lurA (homo_oligomer)
+  8caf  2 accessions, different chains
+      Q15843   chain F   read against 1nddA (homo_oligomer)
+      Q13616   chain E   read against 5v89C (apo)
+  9avo  2 accessions, different chains
+      P19909   chain C   read against 2iggA (apo)
+      P32447   chain A   read against 1wg3A (apo)
+  9uaq  2 accessions, different chains
+      Q9WXS1   chain C   read against 9fo30 (homo_oligomer)
+      Q6YGZ0   chain G   read against 3lvcA (homo_oligomer)
+
+What this costs, stated rather than left implicit
+----------------------------------------------------
+
+The antigens are distinct proteins but they do not come from as many
+distinct crystals. Where two accessions share an entry on different
+chains they are different proteins of one complex, which is ordinary
+and is how a complex is deposited; their coordinates are separate
+even though the crystal is one.
+
+One case is not that. Where two accessions share a chain, the two
+rows are read off the same coordinates, because one expressed
+chain carries two proteins - a construct with a fusion partner.
+Those two rows are therefore not independent observations of a
+structure in the way the rest are:
+
+  6ibl chain A: P07700, P0AA25
+
+It is one pair out of the set, and no analysis here is changed by
+it. It is named because a paired test over antigens assumes the
+pairs are separate observations, and for this pair that
+assumption is weaker than for the others. Nothing is dropped on
+account of it: dropping an antigen for a property of its
+deposition, after the figures exist, is the kind of move this
+work does not make.
+
