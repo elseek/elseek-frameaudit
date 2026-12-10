@@ -1,0 +1,101 @@
+The pair sensitivity refitted, and the same fit by component
+======================================================================
+
+`pair_sensitivity.txt` reported the incremental gains with the two units
+of the doubly-mapped chain out of the average and said that taking them
+out of the pool as well needed a refit from the residue-level records.
+This is that refit, and beside it the same fit with the held-out set
+widened from the antigen to every unit sharing its entry.
+
+The pre-registered figure is unchanged and is not recomputed here: its
+column below is read from the committed table. Neither sensitivity
+replaces it.
+
+The records the fit ran on
+----------------------------------------------------------------------
+
+  records in the residue-level file     1124
+  bytes                                 133842549
+  antigens the corpus builder keeps     1055
+  antigens in the committed gains table 1055
+  residues in the stratified mask       200468
+
+  The corpus is built by calling `increment2.py`'s own builder, so the
+  two counts above agree by construction where they agree at all; they
+  are printed because a disagreement would mean the file is not the one
+  the committed table came from.
+
+  chains of the corpus carrying more than one unit:
+    5xez chain A  P00720, P47871
+    6ibl chain A  P07700, P0AA25  <- the audited pair
+    6os0 chain A  P0ABE7, P30556
+
+  The audit in `../db5/fold_check.txt` was taken on the comparable set
+  of the bound-free study and found one such chain there. This fit runs
+  over the larger survey set, where there are more; only the audited
+  pair is dropped by the pair run, because widening it would be a new
+  decision rather than the sensitivity that was specified. The component
+  run below covers all of them.
+
+  entries carrying more than one unit   34
+  units in such entries                 70
+  component sizes                       4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2
+
+The pair out of the pool as well as out of the average
+----------------------------------------------------------------------
+
+  feature                    n  mean gain     n  mean gain     n  mean gain  refit moved by
+                          full       full  less       less refit      refit       from less
+  bfactor_z               1054    +0.1087  1052    +0.1090  1052    +0.1090       +0.000000
+  ellipsoid_pi            1055    +0.0055  1053    +0.0055  1053    +0.0055       +0.000001
+  hse_discotope2          1055    +0.0037  1053    +0.0035  1053    +0.0035       +0.000016
+  kolaskar_tongaonkar     1055    +0.0033  1053    +0.0032  1053    +0.0032       +0.000048
+  emini                   1055    +0.0018  1053    +0.0017  1053    +0.0017       +0.000056
+  hse_down                1055    +0.0017  1053    +0.0017  1053    +0.0017       +0.000010
+  cx                      1055    +0.0009  1053    +0.0009  1053    +0.0009       -0.000028
+  hse_up                  1055    -0.0010  1053    -0.0011  1053    -0.0011       +0.000029
+  parker                  1055    -0.0021  1053    -0.0022  1053    -0.0021       +0.000089
+  chou_fasman_turn        1055    -0.0027  1053    -0.0028  1053    -0.0027       +0.000031
+  flexibility             1055    -0.0030  1053    -0.0031  1053    -0.0031       +0.000072
+
+  full: the committed figure, every unit in the average and in the pool.
+  less: the committed per-antigen gains with the two units out of the
+  average alone, which is what `pair_sensitivity.txt` could compute.
+  refit: the two units out of the pool as well. The last column is what
+  the pool contributed, which is the half that was missing.
+
+Each antigen scored by a fit that excludes its whole entry
+----------------------------------------------------------------------
+
+  feature                    n  mean gain     n  mean gain      moved by
+                          unit       unit  comp       comp              
+  bfactor_z               1054    +0.1087  1054    +0.1087     -0.000005
+  ellipsoid_pi            1055    +0.0055  1055    +0.0055     -0.000004
+  hse_discotope2          1055    +0.0037  1055    +0.0037     +0.000002
+  kolaskar_tongaonkar     1055    +0.0033  1055    +0.0033     -0.000004
+  emini                   1055    +0.0018  1055    +0.0018     -0.000006
+  hse_down                1055    +0.0017  1055    +0.0017     +0.000005
+  cx                      1055    +0.0009  1055    +0.0009     +0.000004
+  hse_up                  1055    -0.0010  1055    -0.0010     +0.000000
+  parker                  1055    -0.0021  1055    -0.0021     -0.000003
+  chou_fasman_turn        1055    -0.0027  1055    -0.0027     -0.000001
+  flexibility             1055    -0.0030  1055    -0.0031     -0.000005
+
+  unit: the committed figure, the scored antigen held out and every
+  other antigen pooled. comp: the scored antigen and every unit sharing
+  its entry held out. The evaluation set is the same in both, so the
+  counts move only where a component leaves too little to fit on.
+
+What these two runs do not do
+----------------------------------------------------------------------
+
+  They do not touch the primary estimate, which stays the figure the
+  design fixed, on the unit the design fixed. They do not widen the pair
+  run beyond the audited pair. They remove only the sharing identifier
+  matching can see: two entries of one protein under different codes,
+  and homologues of any kind, are invisible to both groupings, so each
+  is a floor. No identity threshold was introduced, because choosing one
+  with the figures in hand would be a new free parameter.
+
+  The per-antigen gains of both runs are written to `pair_refit.tsv`, so
+  any test over them can be computed without refitting.
