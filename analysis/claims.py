@@ -141,7 +141,14 @@ ACCOUNTS = Path(__file__).resolve().parent / "claims_accounted.tsv"
 #: check would pass by reading itself. The report was caught before it was
 #: committed; the ledger was not, and passed for one commit because an
 #: untracked file is not an output either. Hence a set and a test.
-OWN = (REPORT, ACCOUNTS)
+#: Where `cited.py` writes the provenance index. It is an output by every
+#: test the glob applies - a `.txt` under `analysis/` - and it must not be
+#: one, for the reason the two above must not: it quotes every figure it
+#: locates, so committing it would let the audit answer each of those
+#: figures out of a file whose whole content is a copy of the prose's own
+#: numbers. The exclusion is the point of the file, not an oversight in it.
+CITED = Path(__file__).resolve().parent / "cited.txt"
+OWN = (REPORT, ACCOUNTS, CITED)
 #: An account opening with this word admits the number is a result that no
 #: committed output carries. It is listed, not excused: the run that would
 #: account for it needs a cache the repository does not hold.
