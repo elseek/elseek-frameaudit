@@ -188,6 +188,7 @@ build. Every command below is run from the repository root:
 | `feat/bftable.txt` | `python3 analysis/feat/bftable.py` |
 | `feat/freetable.txt`, `feat/freetable_per_antigen.tsv` | `python3 analysis/feat/freetable.py` |
 | `feat/freetable_xray.txt` | `python3 analysis/feat/freexray.py` |
+| `db5/citation.txt` | `python3 analysis/db5/citation.py` |
 | `claims.txt` | `python3 analysis/claims.py` |
 
 `feat/bftable.txt`, `feat/freetable.txt` and `feat/freetable_xray.txt` read an
