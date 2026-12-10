@@ -755,3 +755,41 @@ described, and it is not narrowed by restating it more favourably.
 The structure archive the method's own script fetches from is refused by this
 environment's network policy. The refusal is recorded as a refusal. No mirror,
 proxy or alternative host was sought for it.
+
+### A disclosed departure from the order of work
+
+This document's own rule is that no figure of ours is read until the checks
+before the measurement are committed. One line of a figure was read early and
+the fact is recorded here rather than left out.
+
+While locating which columns of our per-antigen table hold identifiers, the
+first two lines of that file were printed. The second of those lines is a data
+row, and it carries two measured ranking figures for one antigen. They were
+seen. They were used for nothing: no threshold, no band, no set membership, no
+ordering and no wording anywhere in this work rests on them, and they are not
+reproduced in any file. Reading them did not advance the measurement by
+anything, and it is reported because a reader cannot tell from the result
+whether it happened.
+
+What followed it is also on the record. From that point the table was read by
+selecting identifier columns only, never a column holding a measured figure.
+That this is a property of the counting code and not of the care taken on the
+day is fixed by a test: the overlap counter is given a table whose measured
+columns contain text that is not a number, and it must still produce the same
+counts. A counter that needed those columns would fail that test.
+
+The departure is not retrospectively permitted. It is a departure, it is
+disclosed, and the rule above it stands unchanged for the rest of this work.
+
+### One observation that stays in this document
+
+The chain-level structure of the method's own split - that for most of its
+first held-out set a chain of the same crystal is in the file the model was
+fitted on - belongs here and goes no further. It is recorded because it
+settles whether an absolute figure of theirs is the right yardstick for an
+absolute figure of ours, which is a question this design has to answer. It is
+not a result of this work, it is not this work's subject, and it is not to be
+carried into a manuscript: a paper about the cost of substituting one
+coordinate set for another does not get to make an aside about somebody
+else's data split. Whoever writes that manuscript should take this section as
+an instruction not to use it.
