@@ -128,6 +128,48 @@ def per_case(feature, gains, aucs):
     return out
 
 
+#: The per-case table's columns, in the order it writes them. The two
+#: increments are named for what they are, a gain over accessibility read
+#: from one coordinate state, because `bound` and `free` alone would read
+#: as areas beside the two areas in the same row.
+PER_CASE = ("case", "i_rmsd", "difficulty", "band", "auc_bound", "auc_free",
+            "gain_bound", "gain_free", "drop")
+
+
+def write_per_case(records, path):
+    """The subject's cases, one per line, as the report's figures are formed.
+
+    The report prints means; this is what it takes them of. Written at the
+    precision the two committed per-side tables are stored at, six places,
+    because a case's value is the mean over its sides of figures rounded
+    there and a seventh place would be invented here.
+
+    A case with no area on one side would leave that cell empty rather
+    than drop the row, since the row's increments would still be real.
+    None occurs on this set, and the test says so.
+
+    Each of the three increment columns is the rounding of its own
+    quantity, so the row's drop is not always the difference of the row's
+    two gains: in the sixth place the two roundings can part, and on this
+    set they do for some of the cases. The drop is written as the drop is
+    formed, from the unrounded increments, rather than as the subtraction
+    of two printed cells, because the figure the design takes the mean of
+    is the former. The difference this leaves between the columns is one
+    unit of the last place written.
+    """
+    def cell(value, places=6):
+        return "" if value is None else f"{value:.{places}f}"
+
+    lines = ["\t".join(PER_CASE)]
+    for r in sorted(records, key=lambda r: r["case"]):
+        lines.append("\t".join((
+            r["case"], cell(r["irmsd"], 2), r["difficulty"], r["band"],
+            cell(r["auc_bound"]), cell(r["auc_free"]),
+            cell(r["bound"]), cell(r["free"]), cell(r["drop"]))))
+    pathlib.Path(path).write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return len(lines) - 1
+
+
 def denominators(feature, gains, aucs):
     """How many cases and sides each path averages the area over.
 
@@ -295,6 +337,13 @@ def report(found):
          "means. That is the quantity whose cluster-robust mean the "
          "committed tables print, read back from them rather than "
          "recomputed.", "")
+    add()
+    para("Those per-case quantities are written out beside this report, at "
+         "`irmsd_per_case.tsv`: one line per case of the subject, with its "
+         "displacement, the class and the band that displacement puts it "
+         "in, both absolute areas and both increments. Every mean in the "
+         "tables below is a mean of that file's lines, and a test takes "
+         "them to check that it is.", "")
     add()
 
     add("Where the bands come from")
@@ -544,6 +593,8 @@ def run(args):
     pathlib.Path(args.out).write_text("\n".join(text).rstrip() + "\n",
                                       encoding="utf-8")
     print("\n".join(text))
+    n = write_per_case(records[SUBJECT], args.per_case)
+    print(f"\n{n} cases of {SUBJECT} -> {args.per_case}")
     return 0
 
 
@@ -552,6 +603,7 @@ def parser():
     ask.add_argument("--increments", default=HERE / "db5_increments.tsv.gz")
     ask.add_argument("--secondary", default=HERE / "db5_secondary.tsv.gz")
     ask.add_argument("--out", default=HERE / "irmsd_confound.txt")
+    ask.add_argument("--per-case", default=HERE / "irmsd_per_case.tsv")
     return ask
 
 

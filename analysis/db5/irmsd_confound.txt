@@ -14,6 +14,12 @@ is the difference of those two means. That is the quantity whose
 cluster-robust mean the committed tables print, read back from them rather
 than recomputed.
 
+Those per-case quantities are written out beside this report, at
+`irmsd_per_case.tsv`: one line per case of the subject, with its
+displacement, the class and the band that displacement puts it in, both
+absolute areas and both increments. Every mean in the tables below is a
+mean of that file's lines, and a test takes them to check that it is.
+
 Where the bands come from
 --------------------------------------------------------------------------
 

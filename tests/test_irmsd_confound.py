@@ -40,10 +40,64 @@ BENCHMARK = (ROOT / "docs" / "BENCHMARK.md").read_text()
 FLAT = " ".join(REPORT.split())
 
 
+HELD = {}
+
+
 def records(feature):
-    gains, aucs = irmsd.tables(ROOT / "analysis/db5/db5_increments.tsv.gz",
-                               ROOT / "analysis/db5/db5_secondary.tsv.gz")
-    return irmsd.per_case(feature, gains, aucs)
+    """The per-case records, read once per feature for the whole module."""
+    if feature not in HELD:
+        gains, aucs = irmsd.tables(
+            ROOT / "analysis/db5/db5_increments.tsv.gz",
+            ROOT / "analysis/db5/db5_secondary.tsv.gz")
+        HELD[feature] = irmsd.per_case(feature, gains, aucs)
+    return HELD[feature]
+
+
+def per_case_table(path=None):
+    """The committed per-case table as a header and a list of rows."""
+    text = (path or ROOT / "analysis/db5/irmsd_per_case.tsv").read_text()
+    lines = text.splitlines()
+    head = lines[0].split("\t")
+    return head, [dict(zip(head, line.split("\t"))) for line in lines[1:]]
+
+
+def mean(rows, column):
+    return sum(float(r[column]) for r in rows) / len(rows)
+
+
+def rendered(rows):
+    """The table's own means in the form the report prints them in.
+
+    The widths are dropped and the places kept: `plain` for an area and
+    `fmt` for an increment, which is where the signs come from.
+    """
+    return (f"{len(rows)}",
+            f"{mean(rows, 'auc_bound'):.4f}", f"{mean(rows, 'auc_free'):.4f}",
+            f"{mean(rows, 'gain_bound'):+.4f}",
+            f"{mean(rows, 'gain_free'):+.4f}", f"{mean(rows, 'drop'):+.4f}")
+
+
+def printed_whole_set():
+    """The subject's row of the report's whole-set table of figures."""
+    for line in REPORT.splitlines():
+        field = line.split()
+        if len(field) == 10 and field[0] == irmsd.SUBJECT:
+            return tuple(field[1:7])
+    raise AssertionError("the report prints no whole-set row for the subject")
+
+
+def printed_groups(heading):
+    """The subject's group rows under one heading, keyed by group name."""
+    lines = REPORT.splitlines()
+    start = lines.index(heading)
+    at = lines.index(f"  {irmsd.SUBJECT}", start)
+    out = {}
+    for line in lines[at + 2:]:
+        field = line.split()
+        if len(field) < 10:
+            break
+        out[" ".join(field[:-9])] = tuple(field[-9:-3])
+    return out
 
 
 def test_the_band_edges_are_the_two_the_quoted_sentence_names():
@@ -209,3 +263,104 @@ def test_the_unpaired_figures_are_the_committed_ones():
     assert len(row) == 1
     field = row[0].split()
     assert field[1] == "0.3772" and field[2] == "0.5650"
+
+
+def test_the_per_case_table_is_what_the_report_takes_its_means_of(tmp_path):
+    """The committed table is the one the script writes, line for line.
+
+    Written again from the same two committed per-side tables and
+    compared as bytes, so the file cannot drift from the script that
+    forms it, and so the row order and the precision are pinned too.
+    """
+    again = tmp_path / "per_case.tsv"
+    assert irmsd.write_per_case(records(irmsd.SUBJECT), again) == 177
+    assert again.read_bytes() == (
+        ROOT / "analysis/db5/irmsd_per_case.tsv").read_bytes()
+
+
+def test_the_table_holds_one_full_line_for_each_case_of_the_pair():
+    head, rows = per_case_table()
+    assert head == list(irmsd.PER_CASE)
+    assert len(rows) == 177
+    assert len({r["case"] for r in rows}) == 177
+    assert {r["case"] for r in rows} == {r["case"]
+                                        for r in records(irmsd.SUBJECT)}
+    assert not [r for r in rows if "" in r.values()]
+    assert {r["band"] for r in rows} == {name for name, _, _ in irmsd.BANDS}
+
+
+def test_the_whole_set_means_of_the_table_are_the_committed_estimate():
+    """The table's own means, taken here, against what is published.
+
+    Both committed paths are read rather than restated: the increment
+    and the drop from the main table of `db5_tables.txt`, and those with
+    the two absolute areas from the report's whole-set row.
+    """
+    _, rows = per_case_table()
+    assert rendered(rows) == printed_whole_set()
+
+    block = TABLES[TABLES.index("== bound_single against free_single =="):]
+    main = None
+    for line in block.splitlines()[2:]:
+        field = line.split()
+        if not line.startswith("  ") or len(field) < 6:
+            break
+        if field[0] == irmsd.SUBJECT:
+            main = (field[1], field[2], field[3], field[-3])
+    assert main == ("+0.0829", "-0.0005", "+0.0833", "177")
+    assert rendered(rows)[3:] == main[:3]
+    assert rendered(rows)[0] == main[3]
+
+
+def test_each_group_of_the_table_is_the_committed_group_row():
+    """The same means taken inside each band and each benchmark class.
+
+    The group a case belongs to is read from the table, not recomputed,
+    so what is checked is that the committed file carries the grouping
+    the committed report grouped by.
+    """
+    _, rows = per_case_table()
+    for heading, column in (
+            ("The same difference inside the benchmark's displacement bands",
+             "band"),
+            ("And inside the benchmark's own difficulty classes",
+             "difficulty")):
+        printed = printed_groups(heading)
+        assert len(printed) == 3
+        assert sum(int(figure[0]) for figure in printed.values()) == 177
+        for group, figure in printed.items():
+            inside = [r for r in rows if r[column] == group]
+            assert rendered(inside) == figure, (heading, group)
+
+
+def test_the_class_drops_of_the_table_are_the_ones_the_document_carries():
+    _, rows = per_case_table()
+    row = [l for l in BENCHMARK.splitlines()
+           if l.startswith("| `bfactor_z` | +0.09")]
+    assert len(row) == 1
+    cells = [c.strip() for c in row[0].strip().strip("|").split("|")]
+    carried = [c.split()[0] for c in cells[1:]]
+    assert carried == ["+0.0934", "+0.0628", "+0.0698"]
+    got = [f"{mean([r for r in rows if r['difficulty'] == name], 'drop'):+.4f}"
+           for name in ("Rigid-body", "Medium Difficulty", "Difficult")]
+    assert got == carried
+
+
+def test_the_three_increment_columns_part_only_in_the_place_they_end():
+    """The row's drop against the row's two gains subtracted.
+
+    Each of the three is the rounding of its own quantity, so the
+    subtraction of two printed cells need not give the third printed
+    cell. The check is that where they part it is by one unit of the
+    last place the file writes and never by two, and that the writer
+    says as much where it writes them.
+    """
+    _, rows = per_case_table()
+    unit = 1e-6
+    apart = [abs(float(r["drop"])
+                 - (float(r["gain_bound"]) - float(r["gain_free"])))
+             for r in rows]
+    assert max(round(d, 6) for d in apart) == unit
+    assert sum(1 for d in apart if round(d, 6) == unit) == 48
+    said = " ".join(irmsd.write_per_case.__doc__.split())
+    assert "one unit of the last place written" in said
