@@ -1,0 +1,83 @@
+The antigen set with its one doubly-mapped chain dropped as a pair
+======================================================================
+
+The audit in `../db5/fold_check.txt` found no accession of this set
+appearing twice, and found one chain of one entry carrying two of
+the accessions. This is the sensitivity for that one pair, as
+`../../docs/rescore_design.md` specifies it. The set is not reduced:
+  units in the set                       389
+  chains carrying more than one unit     1
+  units dropped by the sensitivity       2
+
+What the pair actually is
+----------------------------------------------------------------------
+
+  6ibl chain A
+    P07700  reference 2vt4A  state homo_oligomer  shared residues 270
+    P0AA25  reference 6lurA  state homo_oligomer  shared residues 106
+
+READ THAT BEFORE THE FIGURES. The two units share a chain, but they
+are not one measurement entered twice: each has its own reference
+entry, its own unbound coordinates and its own set of shared
+residues. A chain mapping to two accessions over two sequence ranges
+is what a fusion or tagged construct looks like in the mapping, and
+the one thing the two units certainly share is the bound entry.
+
+Whether their residue ranges touch cannot be settled from the
+committed tables: the positions recorded for each unit are numbered
+in that unit's own accession, not in the entry, so the two lists are
+in different frames and comparing them would produce a number that
+means nothing. Settling it needs the entry's residue-level mapping,
+which this container does not hold.
+
+Figures computed on the antigen alone
+----------------------------------------------------------------------
+
+Each of these is computed on one antigen's residues, so dropping a
+unit removes it completely and the sensitivity is exact.
+
+  figure                            set    bound     free difference                95% CI         +/-/tie          p
+  AUC (stratified)                  389  +0.3616  +0.5444    -0.1828  [ -0.2060, -0.1596]    80/ 308/   1   1.19e-32
+                                    387  +0.3604  +0.5446    -0.1843  [ -0.2071, -0.1614]    79/ 307/   1   7.79e-33
+
+  conditional AUC within RSA        389  +0.3321  +0.5236    -0.1916  [ -0.2155, -0.1676]    79/ 310/   0   1.92e-33
+                                    387  +0.3308  +0.5239    -0.1931  [ -0.2167, -0.1696]    78/ 309/   0   1.24e-33
+
+  partial rho given RSA             389  -0.2189  +0.0223    -0.2412  [ -0.2700, -0.2124]    79/ 310/   0   1.92e-33
+                                    387  -0.2207  +0.0221    -0.2428  [ -0.2713, -0.2144]    78/ 309/   0   1.24e-33
+
+  Absolute bound and free values stand beside every difference. The
+  interval is cluster-robust on the unit and the test is the exact
+  two-sided sign test over units, both as the design fixes them; no
+  tolerance and no threshold is introduced here.
+
+Figures fitted across antigens
+----------------------------------------------------------------------
+
+The incremental gain of each feature over accessibility is fitted
+with the scored antigen held out and every other antigen pooled.
+Dropping the pair from the average is therefore HALF of the
+sensitivity: it removes the two units from the figure, and leaves
+them in the pool every remaining antigen was fitted on. Removing
+them from the pool as well needs a refit from the residue-level
+records, which are not in this container, so that half is not run
+and is not reported as though it were.
+
+  feature                      n  mean gain     n  mean gain   moved by
+                            full       full  less       less
+  bfactor_z                 1054    +0.1087  1052    +0.1090  +0.000381
+  ellipsoid_pi              1055    +0.0055  1053    +0.0055  -0.000003
+  hse_discotope2            1055    +0.0037  1053    +0.0035  -0.000146
+  kolaskar_tongaonkar       1055    +0.0033  1053    +0.0032  -0.000105
+  emini                     1055    +0.0018  1053    +0.0017  -0.000131
+  hse_down                  1055    +0.0017  1053    +0.0017  -0.000008
+  cx                        1055    +0.0009  1053    +0.0009  -0.000010
+  hse_up                    1055    -0.0010  1053    -0.0011  -0.000134
+  parker                    1055    -0.0021  1053    -0.0022  -0.000144
+  chou_fasman_turn          1055    -0.0027  1053    -0.0028  -0.000117
+  flexibility               1055    -0.0030  1053    -0.0031  -0.000102
+
+  The two units are among the antigens of this larger survey set,
+  not only of the paired set above, which is why the denominators
+  here are not those of the table before it.
+
