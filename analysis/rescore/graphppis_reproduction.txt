@@ -1,0 +1,267 @@
+GraphPPIS, measured against the figures its own authors report
+==============================================================
+
+What this is. `docs/rescore_design.md` will not let a published
+predictor be used here before it has reproduced a figure of its own,
+inside a tolerance that document fixed in advance.
+`docs/reproduction_targets.md` recorded the published figures, and
+committed them, before any of this was computed. This is the answer.
+
+Two models, and the difference between them matters:
+
+  GraphPPIS*  the simplified model, sequence profiles replaced by a
+              substitution matrix. THIS IS THE MODEL THIS WORK USES
+              on its own antigens, because the profiles need sequence
+              databases that cannot be reached from this environment.
+              Its authors report four figures for it and no others.
+
+  GraphPPIS   the full model. NOT used on our antigens, and no figure
+              from it enters anything else. It is run here only
+              because its profiles ship precomputed for exactly these
+              sets, which widens the check from a ranking pair to
+              every metric the article prints.
+
+Before anything was predicted: are these the article's sets?
+--------------------------------------------------------------
+
+The article's dataset table prints an interacting-residue count and a
+total for three of the four sets. The distributed sets were counted
+and compared before a model was loaded, because a check against the
+right numbers on the wrong data proves nothing.
+
+  set          chains   residues   positive   article's counts    agrees
+  Test_60          60      13144       2075   2075 of 13144       yes
+  Test_315        315      65331       9355   9355 of 65331       yes
+  Btest_31         31       6569        869   not printed separately  -
+  UBtest_31        31       6654        841   841 of 6654         yes
+
+The fourth is not printed separately: the article defines it as the
+bound members of the first that have known monomeric structures, and
+it is built here exactly as the authors' own evaluation code builds
+it, from the mapping file they ship. It and the last set are the same
+proteins in two coordinate states, so their residue counts differ -
+the two structures of one protein do not resolve the same residues.
+That is a property of the sets, not a discrepancy, and the last set's
+counts are the ones the article prints.
+
+The threshold, which decides five of the seven metrics
+--------------------------------------------------------------
+
+The article's methods say the threshold was chosen by maximising F1
+for each model. Their evaluation module implements that as a grid
+search over the probability range, and their own test script calls it
+with no threshold, so the search runs. That search was run here
+rather than taking the constant their prediction script hardcodes.
+
+It returned, independently:
+
+  GraphPPIS*  0.24
+  GraphPPIS   0.18
+
+Those are the same two constants their prediction script carries.
+The constants were not used; the rule was run, and it reproduced
+them. That also says where the constants came from: they are the F1
+maxima on the first independent set, not values held out from
+training.
+
+"For each model" leaves one thing open: whether the threshold is
+chosen once per model, or afresh on every set. Both were computed.
+The table below holds it fixed per model, because that is the reading
+the article's printed figures follow - under it two of the three
+further sets reproduce to the last digit printed, and under the other
+reading they do not. The other reading is reported lower down as a
+sensitivity. Neither reading touches the two ranking measures, which
+need no threshold at all.
+
+The comparison
+--------------------------------------------------------------
+
+A dash in the published column means the article reports no figure
+for that model on that set, so there is nothing to compare and no
+verdict is claimed. Those rows are printed rather than dropped so
+that the gaps in what the authors published are visible.
+
+model       set        metric     published  ours    difference  band  verdict
+----------  ---------  ---------  ---------  ------  ----------  ----  -------
+GraphPPIS*  Test_60    ACC        -          0.7712  -           -     -      
+GraphPPIS*  Test_60    Precision  -          0.3545  -           -     -      
+GraphPPIS*  Test_60    Recall     -          0.5480  -           -     -      
+GraphPPIS*  Test_60    F1         -          0.4305  -           -     -      
+GraphPPIS*  Test_60    MCC        -          0.3064  -           -     -      
+GraphPPIS*  Test_60    AUROC      0.768      0.7708  0.0028      0.01  pass   
+GraphPPIS*  Test_60    AUPRC      0.388      0.3943  0.0063      0.02  pass   
+GraphPPIS*  Test_315   ACC        -          0.7357  -           -     -      
+GraphPPIS*  Test_315   Precision  -          0.2981  -           -     -      
+GraphPPIS*  Test_315   Recall     -          0.6243  -           -     -      
+GraphPPIS*  Test_315   F1         -          0.4035  -           -     -      
+GraphPPIS*  Test_315   MCC        -          0.2894  -           -     -      
+GraphPPIS*  Test_315   AUROC      -          0.7713  -           -     -      
+GraphPPIS*  Test_315   AUPRC      -          0.3601  -           -     -      
+GraphPPIS*  Btest_31   ACC        -          0.7916  -           -     -      
+GraphPPIS*  Btest_31   Precision  -          0.3257  -           -     -      
+GraphPPIS*  Btest_31   Recall     -          0.5374  -           -     -      
+GraphPPIS*  Btest_31   F1         -          0.4056  -           -     -      
+GraphPPIS*  Btest_31   MCC        -          0.3016  -           -     -      
+GraphPPIS*  Btest_31   AUROC      -          0.7851  -           -     -      
+GraphPPIS*  Btest_31   AUPRC      -          0.3741  -           -     -      
+GraphPPIS*  UBtest_31  ACC        -          0.7770  -           -     -      
+GraphPPIS*  UBtest_31  Precision  -          0.2784  -           -     -      
+GraphPPIS*  UBtest_31  Recall     -          0.4804  -           -     -      
+GraphPPIS*  UBtest_31  F1         -          0.3525  -           -     -      
+GraphPPIS*  UBtest_31  MCC        -          0.2416  -           -     -      
+GraphPPIS*  UBtest_31  AUROC      -          0.7284  -           -     -      
+GraphPPIS*  UBtest_31  AUPRC      -          0.2691  -           -     -      
+GraphPPIS   Test_60    ACC        0.776      0.7759  0.0001      0.02  pass   
+GraphPPIS   Test_60    Precision  0.368      0.3679  0.0001      0.02  pass   
+GraphPPIS   Test_60    Recall     0.584      0.5836  0.0004      0.02  pass   
+GraphPPIS   Test_60    F1         0.451      0.4513  0.0003      0.02  pass   
+GraphPPIS   Test_60    MCC        0.333      0.3329  0.0001      0.02  pass   
+GraphPPIS   Test_60    AUROC      0.786      0.7856  0.0004      0.01  pass   
+GraphPPIS   Test_60    AUPRC      0.429      0.4294  0.0004      0.02  pass   
+GraphPPIS   Test_315   ACC        -          0.7386  -           -     -      
+GraphPPIS   Test_315   Precision  -          0.3128  -           -     -      
+GraphPPIS   Test_315   Recall     -          0.6895  -           -     -      
+GraphPPIS   Test_315   F1         -          0.4303  -           -     -      
+GraphPPIS   Test_315   MCC        0.336      0.3288  0.0072      0.02  pass   
+GraphPPIS   Test_315   AUROC      -          0.7981  -           -     -      
+GraphPPIS   Test_315   AUPRC      0.423      0.4232  0.0002      0.02  pass   
+GraphPPIS   Btest_31   ACC        -          0.7863  -           -     -      
+GraphPPIS   Btest_31   Precision  -          0.3302  -           -     -      
+GraphPPIS   Btest_31   Recall     -          0.5984  -           -     -      
+GraphPPIS   Btest_31   F1         -          0.4255  -           -     -      
+GraphPPIS   Btest_31   MCC        0.328      0.3280  0.0000      0.02  pass   
+GraphPPIS   Btest_31   AUROC      -          0.7929  -           -     -      
+GraphPPIS   Btest_31   AUPRC      0.395      0.3946  0.0004      0.02  pass   
+GraphPPIS   UBtest_31  ACC        -          0.7752  -           -     -      
+GraphPPIS   UBtest_31  Precision  -          0.2931  -           -     -      
+GraphPPIS   UBtest_31  Recall     -          0.5517  -           -     -      
+GraphPPIS   UBtest_31  F1         -          0.3828  -           -     -      
+GraphPPIS   UBtest_31  MCC        0.280      0.2803  0.0003      0.02  pass   
+GraphPPIS   UBtest_31  AUROC      -          0.7574  -           -     -      
+GraphPPIS   UBtest_31  AUPRC      0.323      0.3231  0.0001      0.02  pass   
+
+Bands, from `docs/rescore_design.md`, unchanged:
+
+  ranking measure                     AUROC                  0.01
+  measure needing a threshold         AUPRC, MCC, F1,
+                                      precision, recall      0.02
+
+Accuracy is not named in the design's list. It needs a threshold, so
+it is given the threshold band, and the fact that the design did not
+name it is recorded here rather than left for a reader to notice.
+
+The design files the area under the precision-recall curve among
+measures that depend on a threshold, and it does not depend on one.
+The band is applied as the design wrote it, because a tolerance
+adjusted after the figures are read is not a tolerance. The band in
+question is the wider of the two, so applying it as written can only
+let a reproduction pass more easily, never fail one that would
+otherwise pass. Every figure it covers lands far inside the tighter
+band as well, so nothing here turns on the mislabel.
+
+The other reading of the threshold rule
+--------------------------------------------------------------
+
+Re-choosing the threshold on each set instead of holding it fixed per
+model. The ranking measures are identical and are left out.
+
+  model        set         metric     fixed    per-set  published
+  GraphPPIS    Test_60     ACC        0.7759   0.7759   0.776
+  GraphPPIS    Test_60     Precision  0.3679   0.3679   0.368
+  GraphPPIS    Test_60     Recall     0.5836   0.5836   0.584
+  GraphPPIS    Test_60     F1         0.4513   0.4513   0.451
+  GraphPPIS    Test_60     MCC        0.3329   0.3329   0.333
+  GraphPPIS    Test_315    MCC        0.3288   0.3464   0.336
+  GraphPPIS    Btest_31    MCC        0.3280   0.3354   0.328
+  GraphPPIS    UBtest_31   MCC        0.2803   0.2937   0.280
+
+  threshold the per-set search chose:
+    GraphPPIS*   Test_60      0.24
+    GraphPPIS*   Test_315     0.25
+    GraphPPIS*   Btest_31     0.24
+    GraphPPIS*   UBtest_31    0.20
+    GraphPPIS    Test_60      0.18
+    GraphPPIS    Test_315     0.27
+    GraphPPIS    Btest_31     0.24
+    GraphPPIS    UBtest_31    0.24
+
+What was run, and how it differs from what was published
+--------------------------------------------------------------
+
+The authors state the versions they developed against. None of them
+can be installed here: the interpreter they name predates what this
+environment can obtain, and the index that serves processor-only
+tensor builds is refused by the network policy. So every library
+below is newer than the one the figures were produced with, and the
+agreement in the table above holds across that gap rather than
+because the gap was closed.
+
+  library        published against   run here
+  python         3.7.7               3.11.18
+  torch          1.6.0               2.15.0+cu132
+  numpy          1.19.1              2.4.6
+  pandas         1.1.0               3.1.2
+  scikit-learn   0.23.2              1.9.1
+  scipy          not stated          1.17.1
+
+Model settings, read from the authors' own module and not overridden:
+
+  HIDDEN_DIM   256
+  LAYER        8
+  MAP_CUTOFF   14
+  MAP_TYPE     d
+  VARIANT      True
+  device       cpu
+
+One line of the authors' code could not run as written: their graph
+loader uses an array-library alias dropped after the version they
+published against. It was restored in the calling process, so no
+distributed file was edited. Nothing else was patched, and the metric
+arithmetic is imported from their evaluation module rather than
+rewritten, so a disagreement could not come from our reading of what
+these measures are.
+
+Only files that ship with the method were used. No sequence database
+was queried, no language model was run, and no structure was
+featurised here: the profiles, the secondary-structure features and
+the distance maps are the authors' own precomputed ones. The
+prediction script that moves a file it is handed is not on this path
+at all, and in any case the checkout was copied before anything ran,
+so the distributed tree is as it was.
+
+What was not reproduced, and why
+--------------------------------------------------------------
+
+  cross-validation figures, both models
+      Would need the model retrained. The weights distributed are
+      trained models, not a training run, and a reproduction check is
+      not a retraining. Not a target, and said so before computing.
+
+  the simplified model outside the first independent set
+      The article reports nothing there, so there is nothing to
+      reproduce. Our figures are in the table, with no verdict.
+
+  the ablation row with the contact map removed
+      A different model, whose weights are not distributed. It was
+      listed as a possible target when the figures were read; it is
+      not one, and this is the correction.
+
+  anything in the supplementary material
+      Not served as text to this environment, so never read.
+
+Outcome
+--------------------------------------------------------------
+
+PASSES. All 15 published targets reproduce inside the band fixed in advance,
+the two that decide the model this work actually uses among them.
+
+This is the design's first outcome: the method is used, and it
+joins the pre-specified test family.
+
+The check covers the model this work uses on two ranking
+measures, which is everything its authors publish about it, and
+the full model on every metric the article prints across four
+sets. The second is not evidence about the first. What the
+simplified model does outside those two measures is unpublished,
+and the design's record of that gap stands unchanged.
+
