@@ -304,6 +304,17 @@ Corrections to committed files
        settle the count for the rest of it. No figure is extrapolated to
        that set
 
+  How far that reaches the two estimates which read the column is
+  measured in `analysis/feat/keep_sensitivity.txt`, which puts the two
+  readings beside each other and changes no committed figure. The paired
+  estimate, whose committed column is the driver's, is -0.096644 as
+  published and -0.096655 on the column the rule prescribes. The
+  three-frame difference against the bound frame, whose committed column
+  already follows the rule, is -0.118750 as committed and -0.118462 with
+  the driver's set put back, each at the six places that table carries.
+  The pre-registered figure stays the estimate in both, and the
+  corrected reading stands beside it as a sensitivity.
+
    where the column or the rule stands
 
    analysis/feat/predicted_frame.txt
@@ -320,7 +331,8 @@ Corrections to committed files
    analysis/feat/freetable.txt
      as published: "incremental AUC over RSA 0.0997 0.0031 -0.0966"
      left as published: it carries a main estimate, and no main estimate
-       is recomputed here
+       is recomputed here, and the corrected column is measured beside
+       it in `analysis/feat/keep_sensitivity.txt`
 
    analysis/feat/hse_radius.txt
      as published: "An identical accessibility column means the chain,

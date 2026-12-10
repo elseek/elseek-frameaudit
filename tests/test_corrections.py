@@ -254,7 +254,8 @@ def test_the_keep_set_correction_marks_each_place_and_says_what_was_done():
     done = {path: what for path, _, what in corr.KEEP_PLACES}
     assert done["analysis/feat/predicted_frame.txt"] == corr.IN_FILE
     assert done["docs/feature_survey.md"] == corr.POINTER
-    assert done["analysis/feat/freetable.txt"] == corr.NO_MAIN
+    assert done["analysis/feat/freetable.txt"].startswith(corr.NO_MAIN)
+    assert corr.KEEP_SIZE in done["analysis/feat/freetable.txt"]
     report = (ROOT / "analysis" / "feat" / "predicted_frame.txt").read_text()
     assert "Correction." in report
     assert "keep_rule.txt" in report and "../corrections.txt" in report
@@ -262,6 +263,30 @@ def test_the_keep_set_correction_marks_each_place_and_says_what_was_done():
     assert "**Correction.**" in survey
     assert "../analysis/feat/keep_rule.txt" in survey
     assert "../analysis/corrections.txt" in survey
+
+
+def test_the_keep_set_correction_points_at_where_its_size_is_measured():
+    """The sentence of sizes is the sensitivity table's own figures."""
+    got = corr.keep_size()
+    said = corr.flat(LEDGER)
+    assert corr.KEEP_SIZE in said
+    rows = corr.table(corr.KEEP_SIZE_TABLE)
+    held = {(r["table"], r["reading"], r["subset"]): r["drop"] for r in rows
+            if r["feature"] == corr.SUBJECT}
+    assert got["paired_published"] == held[
+        ("bound against free", "preregistered", "every comparable antigen")]
+    assert got["paired_corrected"] == held[
+        ("bound against free", "corrected", "every comparable antigen")]
+    assert got["frames_committed"] == held[
+        ("predicted against bound", "as committed",
+         "scorable in all three frames")]
+    assert got["frames_driver"] == held[
+        ("predicted against bound", "driver keep set",
+         "scorable in all three frames")]
+    for figure in got.values():
+        assert figure in said
+        assert len(figure.split(".")[1]) == 6
+    assert "The pre-registered figure stays the estimate in both" in said
 
 
 def test_the_keep_set_correction_says_what_it_could_not_establish():

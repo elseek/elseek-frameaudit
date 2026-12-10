@@ -125,7 +125,14 @@ def stats(data):
     return summary, inc, scored
 
 
-def report(name, recs, fh=None):
+def figures(recs):
+    """The pairs, and both sides' figures, for one subset of records.
+
+    Split out of `report` so that an analysis which puts a different
+    column on these residues, a corrected accessibility say, can take the
+    pair selection and the statistics from exactly here instead of
+    rebuilding them and hoping the two agree.
+    """
     pairs = []
     for rec in recs:
         bd, fr = side(rec, "bound"), side(rec, "free")
@@ -134,14 +141,21 @@ def report(name, recs, fh=None):
         if not (enough(bd) and enough(fr)):
             continue
         pairs.append((rec, bd, fr))
-    print(f"\n=== {name} ===")
-    print(f"antigens comparable both ways {len(pairs)}")
     if not pairs:
-        return
+        return pairs, {}
     out = {}
     for which, idx in (("bound", 1), ("free", 2)):
         data = [p[idx] for p in pairs]
         out[which] = stats(data)
+    return pairs, out
+
+
+def report(name, recs, fh=None):
+    pairs, out = figures(recs)
+    print(f"\n=== {name} ===")
+    print(f"antigens comparable both ways {len(pairs)}")
+    if not pairs:
+        return
     s_b, i_b, sc_b = out["bound"]
     s_f, i_f, sc_f = out["free"]
     print(f"  {'figure':28} {'bound':>9} {'free':>9} {'difference':>11}")

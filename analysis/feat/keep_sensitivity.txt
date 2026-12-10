@@ -1,0 +1,230 @@
+The corrected keep set, carried through the figures it reaches
+==========================================================================
+
+The committed bound accessibility column was built with a keep set that
+can be smaller than the copies the entry declares, which `keep_rule.txt`
+counts and `../corrections.txt` records. This is what the correction does
+to the two estimates that read that column. The pre-registered figure
+stays the estimate; the corrected column is a sensitivity and is labelled
+as one throughout.
+
+What was substituted
+--------------------------------------------------------------------------
+
+  antigens whose two keep sets differ                       12
+  of those, whose accessibility moves                       11
+  accessibility values replaced in the paired file         757
+  antigens of the three-frame file read again                7
+
+In the paired file the substitution is a lookup: the committed column
+carries one of the two readings at four places and the residue table
+carries both, so the corrected column is the committed one with those
+cells exchanged and nothing else touched. In the three-frame file the
+bound frame of the affected antigens is read again from coordinates with
+the driver's keep set, because the ten shape and exposure features move
+with that argument too and no committed file carries them. Every other
+frame is the committed file's own.
+
+The paired estimate, bound against free
+--------------------------------------------------------------------------
+
+  every comparable antigen
+    reading          antigens  AUROC bound   AUROC free   gain bound    gain free   difference
+    preregistered       389       0.3616       0.5444      +0.0997      +0.0031      -0.0966
+    corrected           389       0.3612       0.5444      +0.0997      +0.0031      -0.0967
+    the difference moves by -0.000011
+    residues in the bound mask 70521 against 70344, labelled 11891 against 11879
+
+  reference state: apo
+    reading          antigens  AUROC bound   AUROC free   gain bound    gain free   difference
+    preregistered       234       0.3396       0.5373      +0.1217      +0.0005      -0.1212
+    corrected           234       0.3396       0.5373      +0.1216      +0.0005      -0.1212
+    the difference moves by +0.000047
+    residues in the bound mask 39820 against 39819, labelled 6878 against 6878
+
+  reference state: homo_oligomer
+    reading          antigens  AUROC bound   AUROC free   gain bound    gain free   difference
+    preregistered       155       0.3947       0.5550      +0.0622      +0.0068      -0.0554
+    corrected           155       0.3939       0.5550      +0.0628      +0.0068      -0.0560
+    the difference moves by -0.000598
+    residues in the bound mask 30701 against 30525, labelled 5013 against 5001
+
+The feature is the displacement parameter and the control is
+accessibility, so the correction reaches this table twice: through the
+control column of the bound fit, and through the mask, which is that
+column against the committed gate. The free side cannot move and is
+printed to show that it does not.
+
+The three-frame reading
+--------------------------------------------------------------------------
+
+  predicted against bound
+    feature              reading            antigens    gain pred   gain bound         drop       95% CI of the drop    signs
+    cx                   as committed         303      +0.0044      +0.0034      +0.0009  [  -0.0016,  +0.0035]    171/132 
+    cx                   driver keep set      303      +0.0044      +0.0034      +0.0009  [  -0.0017,  +0.0035]    171/132 
+
+    hse_discotope2       as committed         303      +0.0061      +0.0049      +0.0012  [  -0.0039,  +0.0063]    156/147 
+    hse_discotope2       driver keep set      303      +0.0061      +0.0049      +0.0012  [  -0.0038,  +0.0063]    158/145 
+
+    hse_up               as committed         303      -0.0012      -0.0019      +0.0008  [  -0.0023,  +0.0039]    161/142 
+    hse_up               driver keep set      303      -0.0012      -0.0019      +0.0008  [  -0.0023,  +0.0038]    161/142 
+
+    hse_down             as committed         303      +0.0040      +0.0040      +0.0000  [  -0.0035,  +0.0035]    158/145 
+    hse_down             driver keep set      303      +0.0040      +0.0039      +0.0001  [  -0.0034,  +0.0036]    158/145 
+
+    ellipsoid_pi         as committed         303      +0.0097      +0.0039      +0.0058  [  -0.0016,  +0.0132]    175/128 
+    ellipsoid_pi         driver keep set      303      +0.0097      +0.0044      +0.0053  [  -0.0020,  +0.0127]    173/130 
+
+    bfactor_z            as committed         303      -0.0031      +0.1157      -0.1188  [  -0.1362,  -0.1013]     70/233 
+    bfactor_z            driver keep set      303      -0.0031      +0.1154      -0.1185  [  -0.1359,  -0.1010]     69/234 
+
+    emini                as committed         303      +0.0035      +0.0017      +0.0018  [  -0.0007,  +0.0043]    157/146 
+    emini                driver keep set      303      +0.0035      +0.0019      +0.0016  [  -0.0009,  +0.0041]    159/144 
+
+    parker               as committed         303      -0.0061      -0.0062      +0.0001  [  -0.0025,  +0.0026]    148/155 
+    parker               driver keep set      303      -0.0061      -0.0060      -0.0001  [  -0.0027,  +0.0025]    145/158 
+
+    flexibility          as committed         303      -0.0037      -0.0046      +0.0010  [  -0.0015,  +0.0034]    157/146 
+    flexibility          driver keep set      303      -0.0037      -0.0044      +0.0008  [  -0.0017,  +0.0032]    156/147 
+
+    chou_fasman_turn     as committed         303      -0.0008      -0.0010      +0.0003  [  -0.0020,  +0.0026]    152/151 
+    chou_fasman_turn     driver keep set      303      -0.0008      -0.0008      +0.0001  [  -0.0022,  +0.0023]    150/153 
+
+    kolaskar_tongaonkar  as committed         303      +0.0029      +0.0022      +0.0007  [  -0.0012,  +0.0025]    155/148 
+    kolaskar_tongaonkar  driver keep set      303      +0.0029      +0.0023      +0.0005  [  -0.0013,  +0.0023]    150/152 
+
+
+  predicted against free
+    feature              reading            antigens    gain pred    gain free         drop       95% CI of the drop    signs
+    cx                   as committed         303      +0.0044      +0.0000      +0.0043  [  +0.0010,  +0.0076]    159/143 
+    cx                   driver keep set      303      +0.0044      +0.0000      +0.0043  [  +0.0010,  +0.0076]    159/143 
+
+    hse_discotope2       as committed         299      +0.0064      +0.0088      -0.0024  [  -0.0075,  +0.0027]    142/157 
+    hse_discotope2       driver keep set      299      +0.0064      +0.0088      -0.0024  [  -0.0075,  +0.0027]    142/157 
+
+    hse_up               as committed         299      -0.0012      +0.0002      -0.0014  [  -0.0054,  +0.0026]    128/171 
+    hse_up               driver keep set      299      -0.0012      +0.0002      -0.0014  [  -0.0054,  +0.0026]    128/171 
+
+    hse_down             as committed         299      +0.0045      +0.0063      -0.0018  [  -0.0058,  +0.0021]    148/151 
+    hse_down             driver keep set      299      +0.0045      +0.0063      -0.0018  [  -0.0058,  +0.0021]    148/151 
+
+    ellipsoid_pi         as committed         303      +0.0097      +0.0088      +0.0009  [  -0.0075,  +0.0093]    152/151 
+    ellipsoid_pi         driver keep set      303      +0.0097      +0.0088      +0.0009  [  -0.0075,  +0.0093]    152/151 
+
+    bfactor_z            as committed         303      -0.0031      +0.0008      -0.0039  [  -0.0101,  +0.0023]    155/148 
+    bfactor_z            driver keep set      303      -0.0031      +0.0008      -0.0039  [  -0.0101,  +0.0023]    155/148 
+
+    emini                as committed         303      +0.0035      +0.0015      +0.0020  [  -0.0007,  +0.0046]    163/140 
+    emini                driver keep set      303      +0.0035      +0.0015      +0.0020  [  -0.0007,  +0.0046]    163/140 
+
+    parker               as committed         303      -0.0061      -0.0067      +0.0006  [  -0.0018,  +0.0030]    155/148 
+    parker               driver keep set      303      -0.0061      -0.0067      +0.0006  [  -0.0018,  +0.0030]    155/148 
+
+    flexibility          as committed         303      -0.0037      -0.0046      +0.0009  [  -0.0016,  +0.0034]    154/149 
+    flexibility          driver keep set      303      -0.0037      -0.0046      +0.0009  [  -0.0016,  +0.0034]    154/149 
+
+    chou_fasman_turn     as committed         303      -0.0008      -0.0017      +0.0009  [  -0.0016,  +0.0034]    155/148 
+    chou_fasman_turn     driver keep set      303      -0.0008      -0.0017      +0.0009  [  -0.0016,  +0.0034]    155/148 
+
+    kolaskar_tongaonkar  as committed         303      +0.0029      +0.0020      +0.0008  [  -0.0014,  +0.0031]    153/150 
+    kolaskar_tongaonkar  driver keep set      303      +0.0029      +0.0020      +0.0008  [  -0.0014,  +0.0031]    153/150 
+
+
+  all three frames side by side
+    feature              reading            antigens   gain bound    gain free    gain pred
+    cx                   as committed         303      +0.0034      +0.0000      +0.0044
+    cx                   driver keep set      303      +0.0034      +0.0000      +0.0044
+
+    hse_discotope2       as committed         299      +0.0051      +0.0088      +0.0064
+    hse_discotope2       driver keep set      299      +0.0051      +0.0088      +0.0064
+
+    hse_up               as committed         299      -0.0021      +0.0002      -0.0012
+    hse_up               driver keep set      299      -0.0021      +0.0002      -0.0012
+
+    hse_down             as committed         299      +0.0043      +0.0063      +0.0045
+    hse_down             driver keep set      299      +0.0042      +0.0063      +0.0045
+
+    ellipsoid_pi         as committed         303      +0.0039      +0.0088      +0.0097
+    ellipsoid_pi         driver keep set      303      +0.0044      +0.0088      +0.0097
+
+    bfactor_z            as committed         303      +0.1157      +0.0008      -0.0031
+    bfactor_z            driver keep set      303      +0.1154      +0.0008      -0.0031
+
+    emini                as committed         303      +0.0017      +0.0015      +0.0035
+    emini                driver keep set      303      +0.0019      +0.0015      +0.0035
+
+    parker               as committed         303      -0.0062      -0.0067      -0.0061
+    parker               driver keep set      303      -0.0060      -0.0067      -0.0061
+
+    flexibility          as committed         303      -0.0046      -0.0046      -0.0037
+    flexibility          driver keep set      303      -0.0044      -0.0046      -0.0037
+
+    chou_fasman_turn     as committed         303      -0.0010      -0.0017      -0.0008
+    chou_fasman_turn     driver keep set      303      -0.0008      -0.0017      -0.0008
+
+    kolaskar_tongaonkar  as committed         303      +0.0022      +0.0020      +0.0029
+    kolaskar_tongaonkar  driver keep set      303      +0.0023      +0.0020      +0.0029
+
+
+  the absolute areas, by frame and reading
+
+    feature              reading           AUROC bound   AUROC free   AUROC pred
+    cx                   as committed           0.5734       0.5749       0.5739
+    cx                   driver keep set        0.5732       0.5749       0.5739
+
+    hse_discotope2       as committed           0.5745       0.5758       0.5752
+    hse_discotope2       driver keep set        0.5744       0.5758       0.5752
+
+    hse_up               as committed           0.5604       0.5619       0.5573
+    hse_up               driver keep set        0.5604       0.5619       0.5573
+
+    hse_down             as committed           0.5344       0.5388       0.5387
+    hse_down             driver keep set        0.5342       0.5388       0.5387
+
+    ellipsoid_pi         as committed           0.5584       0.5656       0.5688
+    ellipsoid_pi         driver keep set        0.5595       0.5656       0.5688
+
+    bfactor_z            as committed           0.3452       0.5360       0.4452
+    bfactor_z            driver keep set        0.3456       0.5360       0.4452
+
+    emini                as committed           0.5319       0.5308       0.5351
+    emini                driver keep set        0.5320       0.5308       0.5351
+
+    parker               as committed           0.5087       0.5087       0.5114
+    parker               driver keep set        0.5088       0.5087       0.5114
+
+    flexibility          as committed           0.5122       0.5151       0.5174
+    flexibility          driver keep set        0.5124       0.5151       0.5174
+
+    chou_fasman_turn     as committed           0.5233       0.5223       0.5237
+    chou_fasman_turn     driver keep set        0.5234       0.5223       0.5237
+
+    kolaskar_tongaonkar  as committed           0.4712       0.4708       0.4684
+    kolaskar_tongaonkar  driver keep set        0.4709       0.4708       0.4684
+
+
+The committed reading is the one with the rule's keep set, so it is the
+corrected one here and the sensitivity is the driver's set put back. The
+comparison against the free frame and the ten controls against it are
+unaffected by construction: neither touches the bound frame.
+
+What this does and does not decide
+--------------------------------------------------------------------------
+
+  - The paired estimate the design pre-registered is -0.0966 and the same
+    estimate on the corrected column is -0.0967, a move of -0.000011. The
+    pre-registered figure stays the estimate.
+
+  - The three-frame difference of the displacement parameter against the
+    bound frame is -0.1188 as committed and -0.1185 with the driver's keep
+    set put back, a move of +0.000288. The committed reading is the one
+    the design's rule gives.
+
+  - The comparison against the free frame and the ten controls against it
+    do not touch the bound frame, so they are the same in both readings by
+    construction and are not a result of this sensitivity.
+
+  - No direction, threshold or conclusion is changed here. Which reading
+    the manuscript carries is a decision about the keep rule, not about
+    these figures, and the figures are printed so that the decision can be
+    taken with the size of it in view.

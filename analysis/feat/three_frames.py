@@ -93,10 +93,18 @@ def own_copies(cif_text, chain):
                    if c != chain and ent_of.get(c) == want})
 
 
-def deposited(accession, pdb, chain, cache):
-    """One deposited frame, keyed by the antigen's own UniProt position."""
+def deposited(accession, pdb, chain, cache, keep=None):
+    """One deposited frame, keyed by the antigen's own UniProt position.
+
+    `keep` names the copies to put in the model. Left out, it is the set
+    this script's own rule works out, which is what every reading written
+    here uses. A sensitivity that wants the set another rule worked out
+    passes it, so that the two readings differ in that argument and in
+    nothing else.
+    """
     text = structure.fetch_cif(pdb, cache_dir=cache)
-    keep = own_copies(text, chain)
+    if keep is None:
+        keep = own_copies(text, chain)
     feat = featurise.chain_features(text, chain, pdb_id=pdb, keep=keep)
     frame = structure.sifts_entity_map(text).get(accession, {})
     if not frame:

@@ -1,0 +1,73 @@
+estimate	subset	table	feature	reading	antigens	auc_bound	auc_free	auc_predicted	gain_bound	gain_free	gain_predicted	drop	lo	hi	signs
+paired	every comparable antigen	bound against free	bfactor_z	preregistered	389	0.361569	0.544362		0.099725	0.003081		-0.096644			
+paired	every comparable antigen	bound against free	bfactor_z	corrected	389	0.361237	0.544362		0.099736	0.003081		-0.096655			
+paired	reference state: apo	bound against free	bfactor_z	preregistered	234	0.339633	0.537329		0.121687	0.000476		-0.121211			
+paired	reference state: apo	bound against free	bfactor_z	corrected	234	0.339624	0.537329		0.121640	0.000476		-0.121164			
+paired	reference state: homo_oligomer	bound against free	bfactor_z	preregistered	155	0.394685	0.554981		0.062201	0.006828		-0.055373			
+paired	reference state: homo_oligomer	bound against free	bfactor_z	corrected	155	0.393866	0.554981		0.062799	0.006828		-0.055971			
+three frames	scorable in all three frames	predicted against bound	cx	as committed	303	0.573405		0.573938	0.003410		0.004354	0.000943	-0.001630	0.003516	171/132
+three frames	scorable in all three frames	predicted against bound	cx	driver keep set	303	0.573210		0.573938	0.003444		0.004354	0.000909	-0.001667	0.003486	171/132
+three frames	scorable in all three frames	predicted against bound	hse_discotope2	as committed	303	0.574197		0.574304	0.004895		0.006111	0.001216	-0.003868	0.006301	156/147
+three frames	scorable in all three frames	predicted against bound	hse_discotope2	driver keep set	303	0.574113		0.574304	0.004882		0.006111	0.001229	-0.003847	0.006306	158/145
+three frames	scorable in all three frames	predicted against bound	hse_up	as committed	303	0.560610		0.557050	-0.001948		-0.001153	0.000795	-0.002283	0.003874	161/142
+three frames	scorable in all three frames	predicted against bound	hse_up	driver keep set	303	0.560599		0.557050	-0.001930		-0.001153	0.000777	-0.002279	0.003833	161/142
+three frames	scorable in all three frames	predicted against bound	hse_down	as committed	303	0.533290		0.537369	0.003993		0.004004	0.000011	-0.003491	0.003514	158/145
+three frames	scorable in all three frames	predicted against bound	hse_down	driver keep set	303	0.533090		0.537369	0.003889		0.004004	0.000116	-0.003382	0.003613	158/145
+three frames	scorable in all three frames	predicted against bound	ellipsoid_pi	as committed	303	0.558390		0.568785	0.003858		0.009685	0.005827	-0.001588	0.013241	175/128
+three frames	scorable in all three frames	predicted against bound	ellipsoid_pi	driver keep set	303	0.559528		0.568785	0.004369		0.009685	0.005316	-0.002046	0.012678	173/130
+three frames	scorable in all three frames	predicted against bound	bfactor_z	as committed	303	0.345212		0.445212	0.115676		-0.003074	-0.118750	-0.136224	-0.101277	70/233
+three frames	scorable in all three frames	predicted against bound	bfactor_z	driver keep set	303	0.345582		0.445212	0.115388		-0.003074	-0.118462	-0.135911	-0.101014	69/234
+three frames	scorable in all three frames	predicted against bound	emini	as committed	303	0.531867		0.535074	0.001688		0.003497	0.001809	-0.000706	0.004325	157/146
+three frames	scorable in all three frames	predicted against bound	emini	driver keep set	303	0.531995		0.535074	0.001892		0.003497	0.001604	-0.000895	0.004103	159/144
+three frames	scorable in all three frames	predicted against bound	parker	as committed	303	0.508686		0.511383	-0.006165		-0.006074	0.000091	-0.002466	0.002648	148/155
+three frames	scorable in all three frames	predicted against bound	parker	driver keep set	303	0.508769		0.511383	-0.005972		-0.006074	-0.000102	-0.002667	0.002462	145/158
+three frames	scorable in all three frames	predicted against bound	flexibility	as committed	303	0.512202		0.517432	-0.004647		-0.003675	0.000971	-0.001492	0.003435	157/146
+three frames	scorable in all three frames	predicted against bound	flexibility	driver keep set	303	0.512363		0.517432	-0.004430		-0.003675	0.000755	-0.001702	0.003213	156/147
+three frames	scorable in all three frames	predicted against bound	chou_fasman_turn	as committed	303	0.523339		0.523701	-0.001043		-0.000767	0.000276	-0.002018	0.002571	152/151
+three frames	scorable in all three frames	predicted against bound	chou_fasman_turn	driver keep set	303	0.523409		0.523701	-0.000832		-0.000767	0.000065	-0.002204	0.002335	150/153
+three frames	scorable in all three frames	predicted against bound	kolaskar_tongaonkar	as committed	303	0.471175		0.468421	0.002187		0.002859	0.000672	-0.001163	0.002507	155/148
+three frames	scorable in all three frames	predicted against bound	kolaskar_tongaonkar	driver keep set	303	0.470942		0.468421	0.002345		0.002859	0.000513	-0.001305	0.002332	150/152
+three frames	scorable in all three frames	predicted against free	cx	as committed	303		0.574940	0.573938		0.000034	0.004354	0.004320	0.000995	0.007644	159/143
+three frames	scorable in all three frames	predicted against free	cx	driver keep set	303		0.574940	0.573938		0.000034	0.004354	0.004320	0.000995	0.007644	159/143
+three frames	scorable in all three frames	predicted against free	hse_discotope2	as committed	299		0.575746	0.575203		0.008803	0.006371	-0.002432	-0.007532	0.002668	142/157
+three frames	scorable in all three frames	predicted against free	hse_discotope2	driver keep set	299		0.575746	0.575203		0.008803	0.006371	-0.002432	-0.007532	0.002668	142/157
+three frames	scorable in all three frames	predicted against free	hse_up	as committed	299		0.561838	0.557284		0.000193	-0.001222	-0.001414	-0.005420	0.002591	128/171
+three frames	scorable in all three frames	predicted against free	hse_up	driver keep set	299		0.561838	0.557284		0.000193	-0.001222	-0.001414	-0.005420	0.002591	128/171
+three frames	scorable in all three frames	predicted against free	hse_down	as committed	299		0.538769	0.538726		0.006287	0.004470	-0.001818	-0.005773	0.002138	148/151
+three frames	scorable in all three frames	predicted against free	hse_down	driver keep set	299		0.538769	0.538726		0.006287	0.004470	-0.001818	-0.005773	0.002138	148/151
+three frames	scorable in all three frames	predicted against free	ellipsoid_pi	as committed	303		0.565585	0.568785		0.008795	0.009685	0.000890	-0.007548	0.009329	152/151
+three frames	scorable in all three frames	predicted against free	ellipsoid_pi	driver keep set	303		0.565585	0.568785		0.008795	0.009685	0.000890	-0.007548	0.009329	152/151
+three frames	scorable in all three frames	predicted against free	bfactor_z	as committed	303		0.536039	0.445212		0.000810	-0.003074	-0.003884	-0.010117	0.002349	155/148
+three frames	scorable in all three frames	predicted against free	bfactor_z	driver keep set	303		0.536039	0.445212		0.000810	-0.003074	-0.003884	-0.010117	0.002349	155/148
+three frames	scorable in all three frames	predicted against free	emini	as committed	303		0.530753	0.535074		0.001536	0.003497	0.001961	-0.000683	0.004604	163/140
+three frames	scorable in all three frames	predicted against free	emini	driver keep set	303		0.530753	0.535074		0.001536	0.003497	0.001961	-0.000683	0.004604	163/140
+three frames	scorable in all three frames	predicted against free	parker	as committed	303		0.508711	0.511383		-0.006717	-0.006074	0.000643	-0.001758	0.003043	155/148
+three frames	scorable in all three frames	predicted against free	parker	driver keep set	303		0.508711	0.511383		-0.006717	-0.006074	0.000643	-0.001758	0.003043	155/148
+three frames	scorable in all three frames	predicted against free	flexibility	as committed	303		0.515094	0.517432		-0.004591	-0.003675	0.000915	-0.001568	0.003399	154/149
+three frames	scorable in all three frames	predicted against free	flexibility	driver keep set	303		0.515094	0.517432		-0.004591	-0.003675	0.000915	-0.001568	0.003399	154/149
+three frames	scorable in all three frames	predicted against free	chou_fasman_turn	as committed	303		0.522261	0.523701		-0.001664	-0.000767	0.000897	-0.001632	0.003426	155/148
+three frames	scorable in all three frames	predicted against free	chou_fasman_turn	driver keep set	303		0.522261	0.523701		-0.001664	-0.000767	0.000897	-0.001632	0.003426	155/148
+three frames	scorable in all three frames	predicted against free	kolaskar_tongaonkar	as committed	303		0.470787	0.468421		0.002049	0.002859	0.000810	-0.001437	0.003057	153/150
+three frames	scorable in all three frames	predicted against free	kolaskar_tongaonkar	driver keep set	303		0.470787	0.468421		0.002049	0.002859	0.000810	-0.001437	0.003057	153/150
+three frames	scorable in all three frames	all three frames side by side	cx	as committed	303	0.573405	0.574940	0.573938	0.003410	0.000034	0.004354				
+three frames	scorable in all three frames	all three frames side by side	cx	driver keep set	303	0.573210	0.574940	0.573938	0.003444	0.000034	0.004354				
+three frames	scorable in all three frames	all three frames side by side	hse_discotope2	as committed	299	0.574499	0.575760	0.575217	0.005132	0.008795	0.006370				
+three frames	scorable in all three frames	all three frames side by side	hse_discotope2	driver keep set	299	0.574414	0.575760	0.575217	0.005085	0.008795	0.006370				
+three frames	scorable in all three frames	all three frames side by side	hse_up	as committed	299	0.560393	0.561858	0.557305	-0.002053	0.000203	-0.001219				
+three frames	scorable in all three frames	all three frames side by side	hse_up	driver keep set	299	0.560382	0.561858	0.557305	-0.002075	0.000203	-0.001219				
+three frames	scorable in all three frames	all three frames side by side	hse_down	as committed	299	0.534437	0.538760	0.538716	0.004281	0.006286	0.004485				
+three frames	scorable in all three frames	all three frames side by side	hse_down	driver keep set	299	0.534234	0.538760	0.538716	0.004204	0.006286	0.004485				
+three frames	scorable in all three frames	all three frames side by side	ellipsoid_pi	as committed	303	0.558390	0.565585	0.568785	0.003858	0.008795	0.009685				
+three frames	scorable in all three frames	all three frames side by side	ellipsoid_pi	driver keep set	303	0.559528	0.565585	0.568785	0.004369	0.008795	0.009685				
+three frames	scorable in all three frames	all three frames side by side	bfactor_z	as committed	303	0.345212	0.536039	0.445212	0.115676	0.000810	-0.003074				
+three frames	scorable in all three frames	all three frames side by side	bfactor_z	driver keep set	303	0.345582	0.536039	0.445212	0.115388	0.000810	-0.003074				
+three frames	scorable in all three frames	all three frames side by side	emini	as committed	303	0.531867	0.530753	0.535074	0.001688	0.001536	0.003497				
+three frames	scorable in all three frames	all three frames side by side	emini	driver keep set	303	0.531995	0.530753	0.535074	0.001892	0.001536	0.003497				
+three frames	scorable in all three frames	all three frames side by side	parker	as committed	303	0.508686	0.508711	0.511383	-0.006165	-0.006717	-0.006074				
+three frames	scorable in all three frames	all three frames side by side	parker	driver keep set	303	0.508769	0.508711	0.511383	-0.005972	-0.006717	-0.006074				
+three frames	scorable in all three frames	all three frames side by side	flexibility	as committed	303	0.512202	0.515094	0.517432	-0.004647	-0.004591	-0.003675				
+three frames	scorable in all three frames	all three frames side by side	flexibility	driver keep set	303	0.512363	0.515094	0.517432	-0.004430	-0.004591	-0.003675				
+three frames	scorable in all three frames	all three frames side by side	chou_fasman_turn	as committed	303	0.523339	0.522261	0.523701	-0.001043	-0.001664	-0.000767				
+three frames	scorable in all three frames	all three frames side by side	chou_fasman_turn	driver keep set	303	0.523409	0.522261	0.523701	-0.000832	-0.001664	-0.000767				
+three frames	scorable in all three frames	all three frames side by side	kolaskar_tongaonkar	as committed	303	0.471175	0.470787	0.468421	0.002187	0.002049	0.002859				
+three frames	scorable in all three frames	all three frames side by side	kolaskar_tongaonkar	driver keep set	303	0.470942	0.470787	0.468421	0.002345	0.002049	0.002859				

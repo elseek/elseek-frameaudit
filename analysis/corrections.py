@@ -230,6 +230,10 @@ STANDS = (
 #: it is written out here.
 KEEP_TABLE = "analysis/feat/keep_rule.tsv"
 KEEP_RESIDUES = "analysis/feat/keep_rule_residues.tsv"
+#: Where the size of this correction is measured, and the table that
+#: measurement writes. Every figure of it quoted below is read from there.
+KEEP_SIZE = "analysis/feat/keep_sensitivity.txt"
+KEEP_SIZE_TABLE = "analysis/feat/keep_sensitivity.tsv"
 
 #: The rule the featuriser's own docstring states, quoted from it. This is
 #: the regulation the committed bound column does not meet.
@@ -293,7 +297,8 @@ KEEP_PLACES = (
      POINTER),
     ("analysis/feat/freetable.txt",
      "incremental AUC over RSA        0.0997    0.0031     -0.0966",
-     NO_MAIN),
+     NO_MAIN + ", and the corrected column is measured beside it in "
+     f"`{KEEP_SIZE}`"),
     ("analysis/feat/hse_radius.txt",
      "An identical accessibility column means the chain, its assembly "
      "copies and the numbering are what the published run used",
@@ -367,6 +372,37 @@ def table(path):
     lines = (ROOT / path).read_text(encoding="utf-8").splitlines()
     head = lines[0].split("\t")
     return [dict(zip(head, row.split("\t"))) for row in lines[1:]]
+
+
+def keep_size():
+    """The two estimates on both readings, read from the sensitivity table.
+
+    Each figure is taken from the committed table rather than written
+    here, so this ledger says how large the question is without becoming
+    a second place where the figures live. Each is passed on exactly as
+    that table writes it, at six places, because a figure of this size
+    sits on the boundary of the four the reports print and rounding it
+    again here would put two spellings of one number in the repository.
+    """
+    rows = table(KEEP_SIZE_TABLE)
+
+    def drop(where, feature, reading, subset=None):
+        for row in rows:
+            if (row["table"] == where and row["feature"] == feature
+                    and row["reading"] == reading
+                    and (subset is None or row["subset"] == subset)):
+                return row["drop"]
+        raise SystemExit(f"{KEEP_SIZE_TABLE} carries no {where} "
+                         f"{feature} {reading}")
+
+    paired = "bound against free"
+    every = "every comparable antigen"
+    frames = "predicted against bound"
+    return {"paired_published": drop(paired, SUBJECT, "preregistered",
+                                     every),
+            "paired_corrected": drop(paired, SUBJECT, "corrected", every),
+            "frames_committed": drop(frames, SUBJECT, "as committed"),
+            "frames_driver": drop(frames, SUBJECT, "driver keep set")}
 
 
 def keep_counts():
@@ -567,6 +603,21 @@ def report(scale):
     for item in KEEP_UNKNOWN:
         bullet(item, "     ")
         add()
+    size = keep_size()
+    para("How far that reaches the two estimates which read the column is "
+         f"measured in `{KEEP_SIZE}`, which puts the two readings beside "
+         "each other and changes no committed figure. The paired "
+         "estimate, whose committed column is the driver's, is "
+         f"{size['paired_published']} as published and "
+         f"{size['paired_corrected']} on the column the rule prescribes. "
+         "The three-frame difference against the bound frame, whose "
+         "committed column already follows the rule, is "
+         f"{size['frames_committed']} as committed and "
+         f"{size['frames_driver']} with the driver's set put back, each "
+         "at the six places that table carries. "
+         "The pre-registered figure stays the estimate in both, and the "
+         "corrected reading stands beside it as a sensitivity.")
+    add()
     add("   where the column or the rule stands")
     add()
     for path, quote, what in KEEP_PLACES:
