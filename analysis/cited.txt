@@ -180,43 +180,43 @@ stream.
       0.231        analysis/feat/cells.txt:58, analysis/feat/cells.txt:59, analysis/feat/cells.txt:78  (+58 more)
 
 == what the bound state was worth, on the antigen set ==
-   docs/feature_survey.md, lines 762 to 933
+   docs/feature_survey.md, lines 834 to 1005
 
-  docs/feature_survey.md:782
+  docs/feature_survey.md:854
     Of 816 antigen accessions with candidates to search, 564 (69.1%) have an
       every figure of this line is on one output line: analysis/full/walk_resume.txt:59, analysis/feat/freestrat.jsonl.gz:208
       816          analysis/full/walk_resume.txt:5, analysis/full/walk_resume.txt:48, analysis/full/walk_resume.txt:53  (+36 more)
       564          analysis/full/walk_resume.txt:49, analysis/full/walk_resume.txt:59, analysis/db5/db5_mechanism.tsv:964  (+59 more)
       69.1         analysis/full/walk_resume.txt:49, analysis/full/walk_resume.txt:59, analysis/feat/freestrat.jsonl.gz:53  (+13 more)
 
-  docs/feature_survey.md:783
+  docs/feature_survey.md:855
     antibody-free structure within fifty candidates, 348 of them apo and 216
       every figure of this line is on one output line: analysis/feat/freestrat.jsonl.gz:2, analysis/feat/freestrat.jsonl.gz:6
       348          analysis/full/walk_resume.txt:50, analysis/full/walk_resume.txt:64, analysis/rescore/graphppis_boundfree.txt:181  (+173 more)
       216          analysis/feat/bftable.txt:37, analysis/feat/concentrate.txt:10, analysis/full/walk_resume.txt:51  (+249 more)
 
-  docs/feature_survey.md:784
+  docs/feature_survey.md:856
     homo-oligomeric. Of the 1,122 antigens the features were built for, 526 have
       every figure of this line is on one output line: analysis/feat/boundfree.txt:1, analysis/feat/freestrat.txt:1
       1,122        analysis/feat/boundfree.txt:1, analysis/feat/cells.txt:1, analysis/feat/cells.txt:4  (+29 more)
       526          analysis/feat/boundfree.txt:1, analysis/feat/boundfree.txt:2, analysis/feat/boundfree.txt:3  (+122 more)
 
-  docs/feature_survey.md:785
+  docs/feature_survey.md:857
     such a reference and 440 share enough positions with it to compare, 272
       every figure of this line is on one output line: analysis/feat/freestrat.jsonl.gz:2, analysis/feat/freestrat.jsonl.gz:5
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
       272          analysis/feat/bftable.txt:8, analysis/db5/db5_increments.tsv.gz:395, analysis/db5/db5_increments.tsv.gz:870  (+294 more)
 
-  docs/feature_survey.md:786
+  docs/feature_survey.md:858
     against an apo reference and 168 against a homo-oligomer, over 118,845
       168          analysis/feat/bftable.txt:8, analysis/feat/hse_radius.txt:61, analysis/db5/db5_increments.tsv.gz:13  (+377 more)
       118,845      analysis/feat/bftable.txt:9
 
-  docs/feature_survey.md:787
+  docs/feature_survey.md:859
     shared residues, a median of 214 per antigen. The remaining 86 are reported
       214          analysis/feat/bftable.txt:9, analysis/feat/bftable.txt:36, analysis/feat/hse_radius.txt:69  (+324 more)
 
-  docs/feature_survey.md:796
+  docs/feature_survey.md:868
     | parker | 440 | 0.984 | 0.991 | -0.0017 | -0.001 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:24
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
@@ -225,7 +225,7 @@ stream.
       0.0017       analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:88, analysis/db5/db5_tables.txt:171  (+55 more)
       0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+96 more)
 
-  docs/feature_survey.md:797
+  docs/feature_survey.md:869
     | emini | 440 | 0.984 | 0.991 | +0.0001 | +0.001 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:25
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
@@ -234,7 +234,7 @@ stream.
       0.0001       analysis/db5/db5_generated_sensitivity.txt:9, analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13  (+82 more)
       0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+96 more)
 
-  docs/feature_survey.md:798
+  docs/feature_survey.md:870
     | kolaskar_tongaonkar | 440 | 0.982 | 0.991 | +0.0000 | +0.000 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:27, analysis/feat/freestrat.jsonl.gz:484
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
@@ -242,7 +242,7 @@ stream.
       0.991        analysis/feat/bftable.txt:24, analysis/feat/bftable.txt:25, analysis/feat/bftable.txt:27  (+11 more)
       0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+69249 more)
 
-  docs/feature_survey.md:799
+  docs/feature_survey.md:871
     | chou_fasman_turn | 440 | 0.981 | 0.989 | -0.0003 | -0.002 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:28
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
@@ -251,7 +251,7 @@ stream.
       0.0003       analysis/db5/db5_generated_sensitivity.txt:26, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:13  (+91 more)
       0.002        analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+198 more)
 
-  docs/feature_survey.md:800
+  docs/feature_survey.md:872
     | flexibility | 440 | 0.977 | 0.989 | -0.0000 | -0.001 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:26
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
@@ -260,7 +260,7 @@ stream.
       0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+69249 more)
       0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+96 more)
 
-  docs/feature_survey.md:801
+  docs/feature_survey.md:873
     | cx | 440 | 0.880 | 0.924 | -0.1689 | -0.279 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:18
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
@@ -269,7 +269,7 @@ stream.
       0.1689       analysis/feat/bftable.txt:18, analysis/db5/db5_mechanism.tsv:570, analysis/db5/db5_mechanism.tsv:637  (+54 more)
       0.279        analysis/feat/bftable.txt:18, analysis/db5/db5_mechanism.tsv:587, analysis/db5/db5_mechanism.tsv:690  (+29 more)
 
-  docs/feature_survey.md:802
+  docs/feature_survey.md:874
     | hse_discotope2 | 433 | 0.877 | 0.919 | +0.2105 | +0.063 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:21
       433          analysis/feat/bftable.txt:19, analysis/feat/bftable.txt:20, analysis/feat/bftable.txt:21  (+384 more)
@@ -278,7 +278,7 @@ stream.
       0.2105       analysis/feat/bftable.txt:21, analysis/db5/db5_mechanism.tsv:155, analysis/db5/db5_mechanism.tsv:370  (+33 more)
       0.063        analysis/db5/irmsd_confound.txt:60, analysis/feat/bftable.txt:21, analysis/db5/db5_secondary.tsv.gz:6398  (+25 more)
 
-  docs/feature_survey.md:803
+  docs/feature_survey.md:875
     | hse_up | 433 | 0.861 | 0.902 | -0.3211 | -0.046 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:19
       433          analysis/feat/bftable.txt:19, analysis/feat/bftable.txt:20, analysis/feat/bftable.txt:21  (+384 more)
@@ -287,7 +287,7 @@ stream.
       0.3211       analysis/feat/bftable.txt:19, analysis/feat/freestrat.jsonl.gz:2, analysis/feat/freestrat.jsonl.gz:7  (+46 more)
       0.046        analysis/feat/bftable.txt:19, analysis/db5/db5_mechanism.tsv:371, analysis/db5/db5_mechanism.tsv:453  (+66 more)
 
-  docs/feature_survey.md:804
+  docs/feature_survey.md:876
     | rsa | 440 | 0.840 | 0.889 | +0.0041 | +0.018 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:16
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
@@ -296,7 +296,7 @@ stream.
       0.0041       analysis/db5/db5_tables.txt:36, analysis/db5/db5_tables.txt:60, analysis/db5/fold_sensitivity.txt:98  (+253 more)
       0.018        analysis/db5/hse_radius.txt:38, analysis/db5/irmsd_confound.txt:61, analysis/feat/bftable.txt:16  (+256 more)
 
-  docs/feature_survey.md:805
+  docs/feature_survey.md:877
     | hse_down | 433 | 0.822 | 0.869 | -0.1997 | -0.037 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:20
       433          analysis/feat/bftable.txt:19, analysis/feat/bftable.txt:20, analysis/feat/bftable.txt:21  (+384 more)
@@ -305,7 +305,7 @@ stream.
       0.1997       analysis/feat/bftable.txt:20, analysis/db5/db5_mechanism.tsv:526, analysis/feat/freestrat.jsonl.gz:7  (+55 more)
       0.037        analysis/feat/bftable.txt:20, analysis/db5/db5_mechanism.tsv:144, analysis/db5/db5_mechanism.tsv:210  (+20 more)
 
-  docs/feature_survey.md:806
+  docs/feature_survey.md:878
     | ellipsoid_pi | 440 | 0.723 | 0.805 | -0.0030 | -0.005 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:17
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
@@ -314,7 +314,7 @@ stream.
       0.0030       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:80  (+44 more)
       0.005        analysis/db5/db5_tables.txt:84, analysis/db5/db5_tables.txt:88, analysis/feat/bftable.txt:17  (+386 more)
 
-  docs/feature_survey.md:807
+  docs/feature_survey.md:879
     | bfactor_z | 414 | 0.454 | 0.514 | -0.0060 | -0.012 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:22, analysis/feat/freestrat.jsonl.gz:5
       414          analysis/db5/db5_tables.txt:226, analysis/feat/bftable.txt:22, analysis/feat/bftable.txt:23  (+224 more)
@@ -323,15 +323,15 @@ stream.
       0.0060       analysis/db5/db5_tables.txt:127, analysis/db5/irmsd_confound.txt:52, analysis/db5/irmsd_confound.txt:110  (+733 more)
       0.012        analysis/db5/db5_tables.txt:36, analysis/db5/fold_sensitivity.txt:98, analysis/db5/fold_sensitivity.txt:99  (+301 more)
 
-  docs/feature_survey.md:811
+  docs/feature_survey.md:883
     0.98 with a shift of a thousandth of a standard deviation. They are not
       0.98         analysis/db5/benchmark_page.txt:605, analysis/db5/benchmark_page.txt:1322, analysis/db5/benchmark_table.json:838  (+383 more)
 
-  docs/feature_survey.md:815
+  docs/feature_survey.md:887
     far below everything, at rho 0.454: it is the one feature in the list that
       0.454        analysis/feat/bftable.txt:22, analysis/feat/bftable.txt:23, analysis/db5/db5_mechanism.tsv:848  (+42 more)
 
-  docs/feature_survey.md:824
+  docs/feature_survey.md:896
     | rsa | 0.678 | 0.664 | +0.0138 | 248/423 | 0.00045 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:52
       0.678        analysis/feat/bftable.txt:52, analysis/db5/db5_mechanism.tsv:672, analysis/feat/freestrat.jsonl.gz:41  (+22 more)
@@ -340,7 +340,7 @@ stream.
       248          analysis/feat/bftable.txt:52, analysis/db5/db5_increments.tsv.gz:111, analysis/db5/db5_increments.tsv.gz:254  (+385 more)
       0.00045      analysis/feat/bftable.txt:52, analysis/db5/db5_increments.tsv.gz:5307, analysis/db5/db5_increments.tsv.gz:7913  (+4 more)
 
-  docs/feature_survey.md:825
+  docs/feature_survey.md:897
     | cx | 0.674 | 0.667 | +0.0067 | 219/423 | 0.50 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:53
       0.674        analysis/feat/bftable.txt:53, analysis/db5/db5_increments.tsv.gz:10175, analysis/db5/fold_sensitivity.tsv.gz:10175  (+28 more)
@@ -349,7 +349,7 @@ stream.
       219          analysis/feat/bftable.txt:53, analysis/full/trendtest.txt:13, analysis/db5/db5_mechanism.tsv:614  (+239 more)
       0.50         analysis/db5/benchmark_page.txt:221, analysis/db5/benchmark_page.txt:969, analysis/db5/db5_tables.txt:76  (+715 more)
 
-  docs/feature_survey.md:826
+  docs/feature_survey.md:898
     | hse_discotope2 | 0.670 | 0.666 | +0.0043 | 209/416 | 0.96 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:54
       0.670        analysis/feat/bftable.txt:36, analysis/feat/bftable.txt:54, analysis/full/trendtest.txt:21  (+45 more)
@@ -358,7 +358,7 @@ stream.
       209          analysis/feat/bftable.txt:54, analysis/rescore/graphppis_overlap.txt:24, analysis/db5/db5_increments.tsv.gz:429  (+329 more)
       0.96         analysis/db5/benchmark_page.txt:403, analysis/db5/benchmark_page.txt:532, analysis/feat/bftable.txt:39  (+389 more)
 
-  docs/feature_survey.md:827
+  docs/feature_survey.md:899
     | hse_up | 0.660 | 0.653 | +0.0066 | 212/416 | 0.73 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:55
       0.660        analysis/db5/benchmark_page.txt:1303, analysis/feat/bftable.txt:55, analysis/db5/benchmark_table.json:1874  (+221 more)
@@ -367,7 +367,7 @@ stream.
       212          analysis/db5/archive.txt:118, analysis/feat/bftable.txt:55, analysis/feat/hse_radius.txt:48  (+353 more)
       0.73         analysis/db5/benchmark_page.txt:194, analysis/db5/benchmark_page.txt:313, analysis/db5/benchmark_page.txt:1293  (+572 more)
 
-  docs/feature_survey.md:828
+  docs/feature_survey.md:900
     | ellipsoid_pi | 0.639 | 0.632 | +0.0067 | 200/423 | 0.28 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:56
       0.639        analysis/feat/bftable.txt:56, analysis/feat/freestrat.jsonl.gz:6, analysis/feat/freestrat.jsonl.gz:11  (+32 more)
@@ -376,7 +376,7 @@ stream.
       200          analysis/db5/subset_power.txt:3, analysis/db5/subset_power.txt:11, analysis/db5/subset_power.txt:12  (+394 more)
       0.28         analysis/feat/bftable.txt:56, analysis/rescore/graphppis_reproduction.txt:139, analysis/rescore/graphppis_reproduction.txt:176  (+43 more)
 
-  docs/feature_survey.md:829
+  docs/feature_survey.md:901
     | emini | 0.559 | 0.559 | +0.0005 | 202/423 | 0.45 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:57
       0.559        analysis/feat/bftable.txt:57, analysis/feat/cells.txt:114, analysis/feat/cells.txt:131  (+32 more)
@@ -384,7 +384,7 @@ stream.
       202          analysis/feat/bftable.txt:57, analysis/feat/bftable.txt:58, analysis/feat/resolution_confound.txt:154  (+247 more)
       0.45         analysis/db5/benchmark_page.txt:714, analysis/db5/benchmark_page.txt:1507, analysis/feat/bftable.txt:44  (+430 more)
 
-  docs/feature_survey.md:830
+  docs/feature_survey.md:902
     | flexibility | 0.550 | 0.550 | -0.0006 | 202/423 | 0.42 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:58
       0.550        analysis/feat/bftable.txt:39, analysis/feat/bftable.txt:58, analysis/db5/db5_increments.tsv.gz:2539  (+138 more)
@@ -392,7 +392,7 @@ stream.
       202          analysis/feat/bftable.txt:57, analysis/feat/bftable.txt:58, analysis/feat/resolution_confound.txt:154  (+247 more)
       0.42         analysis/feat/bftable.txt:58, analysis/db5/db5_secondary.tsv.gz:6122, analysis/db5/db5_secondary.tsv.gz:6636  (+54 more)
 
-  docs/feature_survey.md:831
+  docs/feature_survey.md:903
     | chou_fasman_turn | 0.549 | 0.549 | +0.0002 | 206/423 | 0.24 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:59
       0.549        analysis/feat/bftable.txt:59, analysis/feat/bftable.txt:60, analysis/db5/db5_mechanism.tsv:699  (+32 more)
@@ -400,7 +400,7 @@ stream.
       206          analysis/feat/bftable.txt:38, analysis/feat/bftable.txt:59, analysis/feat/hse_radius.txt:52  (+388 more)
       0.24         analysis/feat/bftable.txt:59, analysis/feat/cells.txt:152, analysis/feat/resolution_confound.txt:154  (+66 more)
 
-  docs/feature_survey.md:832
+  docs/feature_survey.md:904
     | hse_down | 0.549 | 0.560 | -0.0112 | 181/416 | 0.011 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:60
       0.549        analysis/feat/bftable.txt:59, analysis/feat/bftable.txt:60, analysis/db5/db5_mechanism.tsv:699  (+32 more)
@@ -409,7 +409,7 @@ stream.
       181          analysis/feat/bftable.txt:60, analysis/feat/freetable.txt:23, analysis/feat/hse_radius.txt:45  (+280 more)
       0.011        analysis/db5/db5_tables.txt:17, analysis/db5/fold_sensitivity.txt:45, analysis/db5/fold_sensitivity.txt:46  (+478 more)
 
-  docs/feature_survey.md:833
+  docs/feature_survey.md:905
     | parker | 0.548 | 0.548 | -0.0005 | 208/423 | 0.15 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:61
       0.548        analysis/feat/bftable.txt:61, analysis/rescore/graphppis_reproduction.txt:88, analysis/db5/db5_increments.tsv.gz:17822  (+37 more)
@@ -417,7 +417,7 @@ stream.
       208          analysis/db5/db5_tables.txt:225, analysis/feat/bftable.txt:61, analysis/db5/db5_increments.tsv.gz:95  (+431 more)
       0.15         analysis/db5/archive.txt:44, analysis/feat/bftable.txt:61, analysis/feat/cells.txt:29  (+43 more)
 
-  docs/feature_survey.md:834
+  docs/feature_survey.md:906
     | kolaskar_tongaonkar | 0.442 | 0.442 | +0.0009 | 195/423 | 1.00 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:62, analysis/feat/freestrat.jsonl.gz:7
       0.442        analysis/feat/bftable.txt:23, analysis/feat/bftable.txt:62, analysis/db5/db5_mechanism.tsv:491  (+46 more)
@@ -425,7 +425,7 @@ stream.
       195          analysis/db5/subset_power.txt:31, analysis/feat/bftable.txt:62, analysis/feat/hse_radius.txt:44  (+280 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+28611 more)
 
-  docs/feature_survey.md:835
+  docs/feature_survey.md:907
     | bfactor_z | 0.437 | 0.608 | **-0.1713** | 81/397 | 1.1e-33 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:63
       0.437        analysis/feat/bftable.txt:63, analysis/feat/freestrat.jsonl.gz:7, analysis/feat/freestrat.jsonl.gz:11  (+37 more)
@@ -433,113 +433,113 @@ stream.
       0.1713       analysis/feat/bftable.txt:63, analysis/rescore/graphppis_boundfree.txt:87, analysis/db5/db5_mechanism.tsv:59  (+43 more)
       1.1e-33      analysis/feat/bftable.txt:63
 
-  docs/feature_survey.md:838
+  docs/feature_survey.md:910
     signs, RSA +0.0188 (p 1.5e-05) and the displacement parameter -0.2118
       0.0188       analysis/feat/bftable.txt:34, analysis/db5/db5_increments.tsv.gz:429, analysis/db5/db5_increments.tsv.gz:904  (+162 more)
       1.5e-05      analysis/feat/bftable.txt:34, analysis/db5/db5_secondary.tsv.gz:9163
       0.2118       analysis/feat/bftable.txt:45, analysis/feat/freestrat.jsonl.gz:9, analysis/feat/freestrat.jsonl.gz:27  (+54 more)
 
-  docs/feature_survey.md:839
+  docs/feature_survey.md:911
     (p 4.7e-34).
       4.7e-34      analysis/feat/bftable.txt:45
 
-  docs/feature_survey.md:844
+  docs/feature_survey.md:916
     both half-sphere counts and the ellipsoid index move by 0.004 to 0.007 of
       every figure of this line is on one output line: analysis/db5/db5_tables.txt:82, analysis/feat/freestrat.jsonl.gz:7
       0.004        analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:80, analysis/db5/db5_tables.txt:82  (+206 more)
       0.007        analysis/db5/db5_tables.txt:82, analysis/db5/db5_tables.txt:151, analysis/db5/irmsd_confound.txt:53  (+528 more)
 
-  docs/feature_survey.md:846
+  docs/feature_survey.md:918
     and it is a small one: +0.0138 of AUC, significant at p 0.00045 over 423
       every figure of this line is on one output line: analysis/feat/bftable.txt:52
       0.0138       analysis/db5/db5_tables.txt:37, analysis/db5/fold_sensitivity.txt:106, analysis/db5/fold_sensitivity.txt:107  (+168 more)
       0.00045      analysis/feat/bftable.txt:52, analysis/db5/db5_increments.tsv.gz:5307, analysis/db5/db5_increments.tsv.gz:7913  (+4 more)
       423          analysis/feat/bftable.txt:52, analysis/feat/bftable.txt:53, analysis/feat/bftable.txt:56  (+224 more)
 
-  docs/feature_survey.md:853
+  docs/feature_survey.md:925
     0.437, below chance and against Westhof's direction; read from an
       0.437        analysis/feat/bftable.txt:63, analysis/feat/freestrat.jsonl.gz:7, analysis/feat/freestrat.jsonl.gz:11  (+37 more)
 
-  docs/feature_survey.md:855
+  docs/feature_survey.md:927
     0.608, above chance and in Westhof's direction. The gap is 0.17 of AUC with
       every figure of this line is on one output line: analysis/feat/freestrat.jsonl.gz:300
       0.608        analysis/db5/hse_radius.txt:57, analysis/feat/bftable.txt:63, analysis/db5/db5_mechanism.tsv:400  (+23 more)
       0.17         analysis/feat/freestrat.jsonl.gz:7, analysis/feat/freestrat.jsonl.gz:32, analysis/feat/freestrat.jsonl.gz:50  (+27 more)
 
-  docs/feature_survey.md:856
+  docs/feature_survey.md:928
     the free reading better in 316 of 397 antigens at p 1.1e-33. So the +0.1456
       316          analysis/db5/db5_increments.tsv.gz:12245, analysis/db5/db5_increments.tsv.gz:12759, analysis/db5/db5_increments.tsv.gz:13273  (+205 more)
       397          analysis/feat/bftable.txt:63, analysis/rescore/graphppis_boundfree.txt:87, analysis/db5/db5_increments.tsv.gz:271  (+241 more)
       1.1e-33      analysis/feat/bftable.txt:63
       0.1456       analysis/feat/score_v2.txt:162, analysis/feat/freestrat.jsonl.gz:3, analysis/feat/freestrat.jsonl.gz:6  (+39 more)
 
-  docs/feature_survey.md:860
+  docs/feature_survey.md:932
     of the answer. The lysozyme illustration in the design section, 14.7 against
       14.7         analysis/feat/freestrat.jsonl.gz:1, analysis/feat/freestrat.jsonl.gz:40, analysis/feat/freestrat.jsonl.gz:41  (+14 more)
 
-  docs/feature_survey.md:861
+  docs/feature_survey.md:933
     28.7, turns out to describe the whole set.
       28.7         analysis/feat/freestrat.jsonl.gz:6, analysis/feat/freestrat.jsonl.gz:13, analysis/feat/freestrat.jsonl.gz:23  (+30 more)
 
-  docs/feature_survey.md:864
+  docs/feature_survey.md:936
     beat exposure.** At 0.608 against RSA's 0.664, measured on antibody-free
       0.608        analysis/db5/hse_radius.txt:57, analysis/feat/bftable.txt:63, analysis/db5/db5_mechanism.tsv:400  (+23 more)
       0.664        analysis/feat/bftable.txt:35, analysis/feat/bftable.txt:36, analysis/feat/bftable.txt:52  (+31 more)
 
-  docs/feature_survey.md:865
+  docs/feature_survey.md:937
     coordinates over 397 antigens, segmental mobility separates epitope residues
       397          analysis/feat/bftable.txt:63, analysis/rescore/graphppis_boundfree.txt:87, analysis/db5/db5_increments.tsv.gz:271  (+241 more)
 
-  docs/feature_survey.md:874
+  docs/feature_survey.md:946
     coordinates differing. Of the 526 antigens with a free reference, 440 share
       every figure of this line is on one output line: analysis/feat/freetable.txt:1, analysis/feat/freetable_xray.txt:1
       526          analysis/feat/boundfree.txt:1, analysis/feat/boundfree.txt:2, analysis/feat/boundfree.txt:3  (+122 more)
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+218 more)
 
-  docs/feature_survey.md:875
+  docs/feature_survey.md:947
     at least thirty positions with it and 389 carry enough labelled and unlabelled
       389          analysis/db5/fold_check.txt:21, analysis/db5/fold_check.txt:23, analysis/feat/freetable.txt:5  (+168 more)
 
-  docs/feature_survey.md:876
+  docs/feature_survey.md:948
     residues inside both masks to be scored both ways, over 70,521 bound and
       70,521       analysis/feat/freetable.txt:13, analysis/feat/freetable_xray.txt:55
 
-  docs/feature_survey.md:877
+  docs/feature_survey.md:949
     70,493 free residues in the mask and 11,891 and 11,635 labelled ones. The
       every figure of this line is on one output line: analysis/feat/freetable.txt:13, analysis/feat/freetable_xray.txt:55
       70,493       analysis/feat/freetable.txt:13, analysis/feat/freetable_xray.txt:55
       11,891       analysis/feat/freetable.txt:13, analysis/feat/freetable_xray.txt:55
       11,635       analysis/feat/freetable.txt:13, analysis/feat/freetable_xray.txt:55
 
-  docs/feature_survey.md:883
+  docs/feature_survey.md:955
     | AUC, stratified | 0.3616 | 0.5444 | +0.1828 |
       every figure of this line is on one output line: analysis/feat/freetable.txt:7, analysis/feat/freetable_xray.txt:49
       0.3616       analysis/feat/freetable.txt:7, analysis/feat/freetable_xray.txt:49, analysis/feat/pair_sensitivity.txt:40  (+53 more)
       0.5444       analysis/feat/freetable.txt:7, analysis/feat/freetable_xray.txt:49, analysis/feat/pair_sensitivity.txt:40  (+41 more)
       0.1828       analysis/feat/freetable.txt:7, analysis/feat/freetable_xray.txt:49, analysis/feat/pair_sensitivity.txt:40  (+39 more)
 
-  docs/feature_survey.md:884
+  docs/feature_survey.md:956
     | conditional AUC within RSA deciles | 0.3321 | 0.5236 | +0.1916 |
       every figure of this line is on one output line: analysis/feat/freetable.txt:8, analysis/feat/freetable_xray.txt:50
       0.3321       analysis/feat/freetable.txt:8, analysis/feat/freetable_xray.txt:50, analysis/feat/pair_sensitivity.txt:43  (+42 more)
       0.5236       analysis/feat/freetable.txt:8, analysis/feat/freetable_xray.txt:50, analysis/feat/pair_sensitivity.txt:43  (+32 more)
       0.1916       analysis/feat/freetable.txt:8, analysis/feat/freetable_xray.txt:50, analysis/feat/pair_sensitivity.txt:43  (+51 more)
 
-  docs/feature_survey.md:885
+  docs/feature_survey.md:957
     | partial Spearman given RSA | -0.2189 | +0.0223 | +0.2412 |
       every figure of this line is on one output line: analysis/feat/freetable.txt:9, analysis/feat/freetable_xray.txt:51
       0.2189       analysis/feat/freetable.txt:9, analysis/feat/freetable_xray.txt:51, analysis/feat/pair_sensitivity.txt:46  (+43 more)
       0.0223       analysis/feat/freetable.txt:9, analysis/feat/freetable_xray.txt:51, analysis/feat/pair_sensitivity.txt:46  (+58 more)
       0.2412       analysis/feat/freetable.txt:9, analysis/feat/freetable_xray.txt:51, analysis/feat/pair_sensitivity.txt:46  (+47 more)
 
-  docs/feature_survey.md:886
+  docs/feature_survey.md:958
     | incremental AUC over RSA | +0.0997 | +0.0031 | -0.0966 |
       every figure of this line is on one output line: analysis/feat/freetable.txt:10, analysis/feat/freetable_xray.txt:52
       0.0997       analysis/feat/concentrate.txt:14, analysis/feat/freetable.txt:10, analysis/feat/freetable_xray.txt:52  (+55 more)
       0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+175 more)
       0.0966       analysis/feat/freetable.txt:10, analysis/feat/freetable_xray.txt:52, analysis/db5/db5_mechanism.tsv:610  (+60 more)
 
-  docs/feature_survey.md:887
+  docs/feature_survey.md:959
     | antigens the gain holds for | 292/389 (75.1%) | 205/389 (52.7%) | |
       every figure of this line is on one output line: analysis/feat/freetable.txt:12, analysis/feat/freetable_xray.txt:54
       292          analysis/db5/archive.txt:51, analysis/db5/db5_tables.txt:182, analysis/feat/freetable.txt:12  (+391 more)
@@ -547,7 +547,7 @@ stream.
       205          analysis/feat/freetable.txt:12, analysis/feat/freetable_xray.txt:54, analysis/feat/boundfree.jsonl.gz:145  (+248 more)
       52.7         analysis/feat/freetable.txt:12, analysis/feat/freetable_xray.txt:54, analysis/feat/freestrat.jsonl.gz:16  (+23 more)
 
-  docs/feature_survey.md:890
+  docs/feature_survey.md:962
     all 1,054 scorable antigens, 0.320, -0.225 and +0.1087, agree with it to
       every figure of this line is on one output line: analysis/feat/freestrat.jsonl.gz:489
       1,054        analysis/feat/cells.txt:67, analysis/feat/cells.txt:87, analysis/feat/cells.txt:121  (+24 more)
@@ -555,7 +555,7 @@ stream.
       0.225        analysis/db5/irmsd_confound.txt:58, analysis/feat/cells.txt:42, analysis/feat/cells.txt:67  (+58 more)
       0.1087       analysis/feat/concentrate.txt:5, analysis/feat/increment.txt:7, analysis/feat/increment.txt:15  (+39 more)
 
-  docs/feature_survey.md:899
+  docs/feature_survey.md:971
     | every comparable antigen | 389 | 0.5236 | +0.0223 | +0.0031 | 52.7% |
       389          analysis/db5/fold_check.txt:21, analysis/db5/fold_check.txt:23, analysis/feat/freetable.txt:5  (+168 more)
       0.5236       analysis/feat/freetable.txt:8, analysis/feat/freetable_xray.txt:50, analysis/feat/pair_sensitivity.txt:43  (+32 more)
@@ -563,7 +563,7 @@ stream.
       0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+175 more)
       52.7         analysis/feat/freetable.txt:12, analysis/feat/freetable_xray.txt:54, analysis/feat/freestrat.jsonl.gz:16  (+23 more)
 
-  docs/feature_survey.md:900
+  docs/feature_survey.md:972
     | apo reference | 234 | 0.5172 | +0.0183 | +0.0005 | 53.4% |
       234          analysis/feat/freetable.txt:16, analysis/feat/freetable.txt:23, analysis/db5/db5_increments.tsv.gz:134  (+325 more)
       0.5172       analysis/feat/freetable.txt:19, analysis/feat/freestrat.jsonl.gz:7, analysis/feat/freestrat.jsonl.gz:10  (+36 more)
@@ -571,7 +571,7 @@ stream.
       0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+70 more)
       53.4         analysis/feat/freetable.txt:23, analysis/feat/freestrat.jsonl.gz:5, analysis/feat/freestrat.jsonl.gz:7  (+21 more)
 
-  docs/feature_survey.md:901
+  docs/feature_survey.md:973
     | homo-oligomeric reference | 155 | 0.5333 | +0.0282 | +0.0068 | 49.7% |
       155          analysis/feat/freetable.txt:27, analysis/feat/freetable.txt:34, analysis/feat/resolution_confound.txt:68  (+372 more)
       0.5333       analysis/feat/freetable.txt:30, analysis/db5/db5_mechanism.tsv:419, analysis/feat/freestrat.jsonl.gz:2  (+41 more)
@@ -579,7 +579,7 @@ stream.
       0.0068       analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/irmsd_confound.txt:179, analysis/feat/freetable.txt:32  (+419 more)
       49.7         analysis/feat/concentrate.txt:14, analysis/feat/freetable.txt:34, analysis/feat/increment.txt:11  (+28 more)
 
-  docs/feature_survey.md:902
+  docs/feature_survey.md:974
     | reference solved by diffraction | 309 | 0.5215 | +0.0187 | +0.0010 | 52.1% |
       309          analysis/feat/freetable.txt:38, analysis/feat/freetable.txt:45, analysis/feat/freetable_xray.txt:10  (+283 more)
       0.5215       analysis/feat/freetable.txt:41, analysis/feat/freetable_xray.txt:61, analysis/feat/freestrat.jsonl.gz:6  (+36 more)
@@ -587,7 +587,7 @@ stream.
       0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+96 more)
       52.1         analysis/feat/concentrate.txt:7, analysis/feat/freetable.txt:45, analysis/feat/freetable_xray.txt:65  (+30 more)
 
-  docs/feature_survey.md:903
+  docs/feature_survey.md:975
     | both sides diffraction | 276 | 0.5171 | +0.0150 | +0.0002 | 53.3% |
       every figure of this line is on one output line: analysis/feat/freestrat.jsonl.gz:500
       276          analysis/db5/db5_tables.txt:223, analysis/feat/freetable.txt:49, analysis/feat/freetable.txt:56  (+392 more)
@@ -596,28 +596,28 @@ stream.
       0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+87 more)
       53.3         analysis/feat/freetable.txt:56, analysis/feat/freetable_xray.txt:76, analysis/feat/freestrat.jsonl.gz:78  (+17 more)
 
-  docs/feature_survey.md:911
+  docs/feature_survey.md:983
     hand-designed quantity here: conditional AUC 0.5236, partial rank
       0.5236       analysis/feat/freetable.txt:8, analysis/feat/freetable_xray.txt:50, analysis/feat/pair_sensitivity.txt:43  (+32 more)
 
-  docs/feature_survey.md:912
+  docs/feature_survey.md:984
     correlation 0.0223, out-of-sample gain over RSA +0.0031 holding for 52.7% of
       0.0223       analysis/feat/freetable.txt:9, analysis/feat/freetable_xray.txt:51, analysis/feat/pair_sensitivity.txt:46  (+58 more)
       0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+175 more)
       52.7         analysis/feat/freetable.txt:12, analysis/feat/freetable_xray.txt:54, analysis/feat/freestrat.jsonl.gz:16  (+23 more)
 
-  docs/feature_survey.md:913
+  docs/feature_survey.md:985
     antigens. Those are the figures CX returns (0.528, 0.024, +0.0009, 53.8%),
       0.528        analysis/feat/cells.txt:10, analysis/feat/cells.txt:44, analysis/feat/cells.txt:56  (+58 more)
       0.024        analysis/db5/irmsd_confound.txt:92, analysis/feat/cells.txt:33, analysis/feat/cells.txt:56  (+245 more)
       0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+72 more)
       53.8         analysis/feat/concentrate.txt:11, analysis/feat/increment.txt:3, analysis/feat/increment.txt:21  (+25 more)
 
-  docs/feature_survey.md:914
+  docs/feature_survey.md:986
     and the DiscoTope 2.0 combination, and the ellipsoid index. An earlier draft
       2.0          analysis/db5/archive.txt:4, analysis/db5/archive.txt:24, analysis/db5/archive.txt:25  (+2807 more)
 
-  docs/feature_survey.md:916
+  docs/feature_survey.md:988
     restatement of exposure, on the strength of the unstratified 0.608. The
       0.608        analysis/db5/hse_radius.txt:57, analysis/feat/bftable.txt:63, analysis/db5/db5_mechanism.tsv:400  (+23 more)
 
@@ -1140,25 +1140,25 @@ told there are some.
     | labelled residues | 19,266 | 17,442 | 31,803 | 28,229 |
   docs/feature_survey.md:446
     | labelled share | 6.75% | 9.00% | 10.74% | 14.08% |
-  docs/feature_survey.md:786
+  docs/feature_survey.md:858
     against an apo reference and 168 against a homo-oligomer, over 118,845
-  docs/feature_survey.md:838
+  docs/feature_survey.md:910
     signs, RSA +0.0188 (p 1.5e-05) and the displacement parameter -0.2118
-  docs/feature_survey.md:856
+  docs/feature_survey.md:928
     the free reading better in 316 of 397 antigens at p 1.1e-33. So the +0.1456
-  docs/feature_survey.md:864
+  docs/feature_survey.md:936
     beat exposure.** At 0.608 against RSA's 0.664, measured on antibody-free
-  docs/feature_survey.md:899
+  docs/feature_survey.md:971
     | every comparable antigen | 389 | 0.5236 | +0.0223 | +0.0031 | 52.7% |
-  docs/feature_survey.md:900
+  docs/feature_survey.md:972
     | apo reference | 234 | 0.5172 | +0.0183 | +0.0005 | 53.4% |
-  docs/feature_survey.md:901
+  docs/feature_survey.md:973
     | homo-oligomeric reference | 155 | 0.5333 | +0.0282 | +0.0068 | 49.7% |
-  docs/feature_survey.md:902
+  docs/feature_survey.md:974
     | reference solved by diffraction | 309 | 0.5215 | +0.0187 | +0.0010 | 52.1% |
-  docs/feature_survey.md:912
+  docs/feature_survey.md:984
     correlation 0.0223, out-of-sample gain over RSA +0.0031 holding for 52.7% of
-  docs/feature_survey.md:913
+  docs/feature_survey.md:985
     antigens. Those are the figures CX returns (0.528, 0.024, +0.0009, 53.8%),
   docs/BENCHMARK.md:1342
     | `bfactor_z` | +0.0829 | -0.0005 | **+0.0833** | +0.0695, +0.0972 | +167% | 143/34 | 4.61e-16 |

@@ -740,6 +740,78 @@ this section is about is argued from the measurement itself. They are listed
 beside the withdrawal in `../analysis/corrections.txt` so that the two uses of
 one source are not treated differently.
 
+### What three other reports measured, and on what unit
+
+Three published reports touch the mechanism named just above. None of them
+is the measurement this document reports, and in each case the reason is
+the unit, so the unit is what this record is of.
+
+Ren et al. (doi:10.1186/1471-2105-16-S18-S12, PMID 26681157, PMC4682424)
+name the quantity in nearly the words used here: "These bound structures
+may contain unfair binding information such as bound-state B-factors and
+protrusion index which could exaggerate the epitope prediction
+performance", and, of feature analysis in particular, "Traditional feature
+analysis has usually been conducted on bound-state structure data sets
+which introduced bias to the investigation of structural features such as
+RSA, ASA, PI and B-factor". The bias is named and not measured. Their
+figures are from one frame only: "All the results were assessed on a
+newly-established data set of antigen structures not bound by antibodies,
+instead of on antibody-bound antigen structures" (PMC4682424). So no
+bound-state figure stands beside the unbound ones for a difference to be
+taken between.
+
+The descriptor itself is in their feature set, read from PDB files, and it
+ranks inside the top twenty of that set by their own rank-sum test
+(PMC4682424). They standardise it within the antigen for the reason this
+work also acts on: "Normalized B-factor on each antigen was used here,
+because B-factor may be influenced by the experimental conditions, such as
+resolution" (PMC4682424). What their unbound set is not is an antigen
+paired with its own free form. A candidate enters it by similarity to the
+bound set rather than by identity to one entry of it. The rule is "if it
+has more than 70% sequence similarity to any antigen in bound state
+(i.e., the 598 bound structures)" (PMC4682424). One unbound structure can
+carry the epitopes of several complexes, and their mapping step places
+308 epitopes onto 92 structures (PMC4682424). Performance is by
+complex-based 10-fold cross-validation and is scored by recall, precision,
+F-score and MCC; no AUC of any kind appears in the article (PMC4682424).
+
+Zhang et al. (doi:10.1186/1471-2105-12-341, PMID 21846404, PMC3228550) do
+set a bound result beside an unbound one, across two different sets of
+structures. The bound set is "the dataset published by Rubinstein", which
+"consists of 66 non-redundant Ag-Ab structures"; the unbound set is
+Liang's, from which "a total of 48 complexes and their unbound structures
+were retained" (PMC3228550). The displacement parameter is not among their
+descriptors, and their list of them is exhaustive: each residue of a patch
+"can be represented as a feature vector of 7 dimensions (1 for relative
+accessible surface area, evolutionary conservation, the adjacent residue
+distance, and amino acid composition, respectively, 3 for secondary
+structure)" (PMC3228550). Their own pair of figures runs opposite to the
+inflation named above, in their Table 3, which gives a mean AUC of
+0.633 bound against 0.654 unbound (PMC3228550), the unbound figure the
+higher of the two. Since the two sets hold different structures, that
+difference is a difference between sets as much as between frames, which
+is why it is neither a confirmation of the measurement above nor a
+counter-example to it.
+
+Wu et al. (arXiv 2606.23830) is recorded as supplied and was not checked at
+its source. The host serving the preprint does not resolve from this
+container; the refusal is recorded as a refusal, and no other host, mirror
+or proxy was tried. As supplied, it evaluates on the bound, unbound and
+predicted frames of Docking Benchmark 5.5 (arXiv 2606.23830), accounts for
+what is lost by conformational change, and reports no figure in the
+predicted frame. The falls and the discrimination are as supplied too:
+6.7% overall and 15.6% on flexible antigens (arXiv 2606.23830), and
+AUC-ROC 0.886 on rigid against 0.793 on flexible (arXiv 2606.23830). Its
+unit is a fitted method's performance across frames, stratified by how far
+the antigen moves. The band table for this descriptor over the benchmark's
+own displacement thresholds is a separate measurement and is in
+`../analysis/db5/irmsd_confound.txt`.
+
+**None of the three measures one descriptor's frame dependence on antigens
+paired with themselves.** Ren et al. read the descriptor in one frame only,
+Zhang et al. read two frames but neither this descriptor nor one set of
+antigens, and Wu et al. read a fitted method rather than a descriptor.
+
 ### Why this is not a B-factor problem
 
 The displacement parameter is where the effect is large enough to see at a
