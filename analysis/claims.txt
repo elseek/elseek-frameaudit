@@ -1,4 +1,4 @@
-69 committed output files hold 195147 distinct numbers
+72 committed output files hold 204436 distinct numbers
 126 files of prose checked against them
 a number counts as a claim if it has a decimal point, or is an integer of at least 100
 

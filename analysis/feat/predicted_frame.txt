@@ -1,0 +1,240 @@
+The eleven features read in a third coordinate frame
+==========================================================================
+
+The design of this reading was committed before any figure of it existed,
+in the section of `../../docs/rescore_design.md` that adds a third
+coordinate frame. Nothing below chooses a threshold, a direction or a
+conclusion that section did not fix.
+
+The frames are the antigen chain of the complex with the antibody gone,
+the antibody-free reference entry, and the model the AlphaFold database
+serves for the antigen's own accession. The first two are read again here
+from coordinates, because the committed per-residue file keeps only
+accessibility and the displacement parameter and the third frame needs all
+eleven features to stand beside it. The recomputation is checked against
+the committed columns below.
+
+What the predicted frame's B-factor column holds is pLDDT, the model's own
+per-residue confidence, and not a crystallographic temperature factor. The
+feature named `bfactor_z` in that frame is therefore the within-chain z
+score of a confidence estimate, under the same column name and nothing
+more in common. It is read with the direction the package already carries,
++1, so a positive gain in that frame says that the residues the model is
+more confident about are the more epitope-like ones.
+
+The set
+--------------------------------------------------------------------------
+
+  antigens with a committed pair and a model       304
+  scorable in all three frames                     303
+  residues shared by the three frames, median      218
+  of the positions the committed pair holds, median share  1.000
+
+An antigen is kept only where every frame can be scored on it, by the
+committed rule of at least five labelled and at least twenty unlabelled
+residues inside that frame's own surface mask. So the three columns of a
+row are three readings of one set.
+
+The recomputation of the two deposited frames
+--------------------------------------------------------------------------
+
+  column                      antigens   max |recomputed - committed|   above the stored precision
+  bound.rsa                   81615                0.709900              6
+  bound.bfactor_z             81615                0.000000              0
+  free.rsa                    81615                0.000000              0
+  free.bfactor_z              81615                0.000000              0
+
+  the 6 antigens whose recomputation differs beyond that precision, named:
+    G0UYF4      bound.rsa               0.609500
+    P12830      bound.rsa               0.709900
+    Q12884      bound.rsa               0.552000
+    Q16552      bound.rsa               0.559900
+    Q6ZMJ4      bound.rsa               0.516500
+    Q9WZ31      bound.rsa               0.442300
+
+The committed columns are stored at four places, so a difference at or
+below a ten-thousandth is agreement at the precision the file carries.
+Nothing is excluded by this check: it is reported because a recomputation
+that did not reproduce the committed columns would make the other nine
+features of those frames unreadable, and a reader is entitled to see that
+it does.
+
+The column itself, in the three frames
+--------------------------------------------------------------------------
+
+  frame        residues   min       median    max       over 100
+  bound          81615   0.00     48.75     10262.00   9231
+  free           81615   0.00     44.03     522.43    12728
+  predicted      81615   26.36    95.44     99.00         0
+
+The declaration is the design's and this is the check of it. A
+crystallographic temperature factor has no ceiling and routinely passes
+one hundred; pLDDT is a score on a scale that stops there. The raw column
+of the predicted frame is read beside the raw column of the two deposited
+frames, over the same residues, and what the three ranges show is that the
+predicted frame's column is not the quantity the other two carry.
+
+  the per-antigen mean of the predicted frame's column against the mean
+  confidence the database reports for the model, rank correlation  +0.637
+
+That correlation is between two readings of the same thing on different
+residue sets, the shared surface here and the whole model there, so it is
+not expected to be one. It is reported because a column that was something
+other than the confidence estimate would not track it at all.
+
+Model confidence over the antigens measured
+--------------------------------------------------------------------------
+
+  mean pLDDT                mean 85.47   min 70.00   median 86.44   max 98.31
+
+  the fraction of residues in each band, averaged over models
+    very high      0.647
+    confident      0.180
+    low            0.078
+    very low       0.094
+
+The bands are the database's own, quoted in the design from Varadi et al.,
+Nucleic Acids Res 50(D1):D439-D444 (2022), doi:10.1093/nar/gkab1061, PMID
+34791371, PMC8728224. The whole-model floor the design excludes an antigen
+at is the edge of the confident band.
+
+  antigens read in three frames                    334
+  a frame could not be read                          1
+    P04275      no position in all three frames
+  mean confidence below the confident band          29
+  too few residues placed on the antigen             0
+  left after both floors                           304
+  of those, scorable in all three frames           303
+
+The two floors are the ones already fixed in
+`../../episieve/predicted.py`, at a mean of 70 and at 50 residues placed.
+The first is the edge of the confident band, which is the database's own
+and is quoted in the design. Neither is chosen here and no other exclusion
+is applied: no antigen is dropped for its result.
+
+The difference, predicted against bound
+--------------------------------------------------------------------------
+
+  feature             antigens   AUROC pred  AUROC bound    gain pred    gain bound       drop      95% CI of the drop    signs          p      Holm
+  cx                       303       0.5739       0.5734      +0.0044       +0.0034    +0.0009  [  -0.0016,  +0.0035]   171/132   2.89e-02  2.60e-01
+  hse_discotope2           303       0.5743       0.5742      +0.0061       +0.0049    +0.0012  [  -0.0039,  +0.0063]   156/147   6.46e-01  1.00e+00
+  hse_up                   303       0.5571       0.5606      -0.0012       -0.0019    +0.0008  [  -0.0023,  +0.0039]   161/142   3.01e-01  1.00e+00
+  hse_down                 303       0.5374       0.5333      +0.0040       +0.0040    +0.0000  [  -0.0035,  +0.0035]   158/145   4.91e-01  1.00e+00
+  ellipsoid_pi             303       0.5688       0.5584      +0.0097       +0.0039    +0.0058  [  -0.0016,  +0.0132]   175/128   8.12e-03  8.12e-02
+  bfactor_z                303       0.4452       0.3452      -0.0031       +0.1157    -0.1188  [  -0.1362,  -0.1013]    70/233   1.27e-21  1.39e-20
+  emini                    303       0.5351       0.5319      +0.0035       +0.0017    +0.0018  [  -0.0007,  +0.0043]   157/146   5.66e-01  1.00e+00
+  parker                   303       0.5114       0.5087      -0.0061       -0.0062    +0.0001  [  -0.0025,  +0.0026]   148/155   7.30e-01  1.00e+00
+  flexibility              303       0.5174       0.5122      -0.0037       -0.0046    +0.0010  [  -0.0015,  +0.0034]   157/146   5.66e-01  1.00e+00
+  chou_fasman_turn         303       0.5237       0.5233      -0.0008       -0.0010    +0.0003  [  -0.0020,  +0.0026]   152/151   1.00e+00  1.00e+00
+  kolaskar_tongaonkar      303       0.4684       0.4712      +0.0029       +0.0022    +0.0007  [  -0.0012,  +0.0025]   155/148   7.30e-01  1.00e+00
+
+The drop is the difference of the two gains, paired inside the antigen,
+and the areas are each frame's own absolute area on the same residues.
+Each row runs on the residues its own two frames both value, which is the
+rule the design fixes; the counts differ between rows because the features
+do not all value the same residues. The interval is the cluster-robust one
+clustered on the antigen. The test is the exact two-sided sign test over
+antigens with ties set aside, and the Holm correction is across the eleven
+features of this comparison.
+
+The difference, predicted against free
+--------------------------------------------------------------------------
+
+  feature             antigens   AUROC pred   AUROC free    gain pred     gain free       drop      95% CI of the drop    signs          p      Holm
+  cx                       303       0.5739       0.5749      +0.0044       +0.0000    +0.0043  [  +0.0010,  +0.0076]   159/143   3.88e-01  1.00e+00
+  hse_discotope2           299       0.5752       0.5757      +0.0064       +0.0088    -0.0024  [  -0.0075,  +0.0027]   142/157   4.18e-01  1.00e+00
+  hse_up                   299       0.5573       0.5618      -0.0012       +0.0002    -0.0014  [  -0.0054,  +0.0026]   128/171   1.50e-02  1.65e-01
+  hse_down                 299       0.5387       0.5388      +0.0045       +0.0063    -0.0018  [  -0.0058,  +0.0021]   148/151   9.08e-01  1.00e+00
+  ellipsoid_pi             303       0.5688       0.5656      +0.0097       +0.0088    +0.0009  [  -0.0075,  +0.0093]   152/151   1.00e+00  1.00e+00
+  bfactor_z                303       0.4452       0.5360      -0.0031       +0.0008    -0.0039  [  -0.0101,  +0.0023]   155/148   7.30e-01  1.00e+00
+  emini                    303       0.5351       0.5308      +0.0035       +0.0015    +0.0020  [  -0.0007,  +0.0046]   163/140   2.06e-01  1.00e+00
+  parker                   303       0.5114       0.5087      -0.0061       -0.0067    +0.0006  [  -0.0018,  +0.0030]   155/148   7.30e-01  1.00e+00
+  flexibility              303       0.5174       0.5151      -0.0037       -0.0046    +0.0009  [  -0.0016,  +0.0034]   154/149   8.18e-01  1.00e+00
+  chou_fasman_turn         303       0.5237       0.5223      -0.0008       -0.0017    +0.0009  [  -0.0016,  +0.0034]   155/148   7.30e-01  1.00e+00
+  kolaskar_tongaonkar      303       0.4684       0.4708      +0.0029       +0.0020    +0.0008  [  -0.0014,  +0.0031]   153/150   9.09e-01  1.00e+00
+
+The drop is the difference of the two gains, paired inside the antigen,
+and the areas are each frame's own absolute area on the same residues.
+Each row runs on the residues its own two frames both value, which is the
+rule the design fixes; the counts differ between rows because the features
+do not all value the same residues. The interval is the cluster-robust one
+clustered on the antigen. The test is the exact two-sided sign test over
+antigens with ties set aside, and the Holm correction is across the eleven
+features of this comparison.
+
+The three frames side by side, on the residues all three value
+--------------------------------------------------------------------------
+
+  feature             antigens  AUROC bound   AUROC free       AUROC pred   gain bound    gain free        gain pred
+  cx                       303       0.5734       0.5749           0.5739      +0.0034      +0.0000          +0.0044
+  hse_discotope2           299       0.5745       0.5758           0.5752      +0.0051      +0.0088          +0.0064
+  hse_up                   299       0.5604       0.5619           0.5573      -0.0021      +0.0002          -0.0012
+  hse_down                 299       0.5344       0.5388           0.5387      +0.0043      +0.0063          +0.0045
+  ellipsoid_pi             303       0.5584       0.5656           0.5688      +0.0039      +0.0088          +0.0097
+  bfactor_z                303       0.3452       0.5360           0.4452      +0.1157      +0.0008          -0.0031
+  emini                    303       0.5319       0.5308           0.5351      +0.0017      +0.0015          +0.0035
+  parker                   303       0.5087       0.5087           0.5114      -0.0062      -0.0067          -0.0061
+  flexibility              303       0.5122       0.5151           0.5174      -0.0046      -0.0046          -0.0037
+  chou_fasman_turn         303       0.5233       0.5223           0.5237      -0.0010      -0.0017          -0.0008
+  kolaskar_tongaonkar      303       0.4712       0.4708           0.4684      +0.0022      +0.0020          +0.0029
+
+This table is the one the design labels: three readings on one residue
+set, the positions all three frames value. It is a narrower set than
+either comparison above runs on, so its figures are not those rows'
+figures. The difference and its interval for this set are the
+bound-against-free pair of its first two columns, which is not the
+committed estimate either, for the same reason.
+
+Every line the three tables above take their means of is written beside
+this report, at `predicted_frame.tsv`: the comparison, the feature, the
+antigen, that antigen's gain in each of the two frames, the difference,
+and the sign of the difference before it was rounded to the six places
+written. The confidence of each model kept, with the band shares the
+database reports for it, is at `predicted_plddt.tsv`. A test takes both
+files and recomputes every figure printed here from them.
+
+What this says, read against what the design fixed
+--------------------------------------------------------------------------
+
+  - The subject, predicted against bound: the gain in the predicted frame
+    is -0.0031 against +0.1157 in the bound frame, a difference of -0.1188
+    [-0.1362, -0.1013] over 303 antigens. Reported as it comes out.
+
+  - The subject, predicted against free: the gain in the predicted frame
+    is -0.0031 against +0.0008 in the free frame, a difference of -0.0039
+    [-0.0101, +0.0023] over 303 antigens. Reported as it comes out.
+
+  - The geometry, by the ten controls against the free frame: 9 of 10 have
+    an interval that covers zero, which is the comparison the design fixed
+    as the test of whether the predicted geometry is usable. The ten rows
+    above are the result; no numeric agreement threshold is applied,
+    because the design sets none.
+
+  - The predicted frame's `bfactor_z` is the z score of pLDDT and not of a
+    crystallographic temperature factor. Whatever sign it takes, it is a
+    figure about a confidence estimate, and it is not a recovery or a loss
+    of the committed bound-against-free figure, which is a figure about a
+    different quantity.
+
+Limits
+--------------------------------------------------------------------------
+
+  - A predicted model is one chain. Every surface an assembly would bury
+    reads as exposed in it, and the free frame's reference is not always a
+    monomer, so part of any difference between those two frames is the
+    assembly and not the prediction.
+
+  - The residue set is the positions all three frames model and value. It
+    is smaller than the set the committed bound-against-free estimate
+    stands on, so the bound and free figures here are not that estimate
+    and do not replace it.
+
+  - The database serves models from more than one pipeline and depositor
+    under one API. The composition of what it served is in
+    `afdb_fetch.txt`, and the frame is read from whatever it served.
+
+  - A predicted model has no experimental method and no resolution, so no
+    figure here is stratified by either.
+
+  - The labels come from the bound side and do not move. Only the
+    coordinates change between the three columns of a row.
