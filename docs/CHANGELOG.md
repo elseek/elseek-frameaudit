@@ -6,6 +6,102 @@ cited here are reproduced in full in `docs/BENCHMARK.md`.
 
 ## 0.3.0
 
+### The re-scoring design was amended once, before any predictor was run
+
+`docs/rescore_design.md` was fixed before the measurement and allowed itself
+one edit, to be made before any number was seen and recorded here. This is
+that edit, and the provision is now spent. Nothing had been installed and no
+predictor figure existed when it was made.
+
+**The subjects changed.** The design named the two methods the IEDB Analysis
+Resource serves for structure input. Neither can be run by this author as
+things stand: one is distributed under a non-commercial licence and the
+other's standalone is free for non-profit and academic use with industry use
+at a fee, and the hosts that serve them answer this environment with a policy
+denial besides. A design whose subjects cannot be run yields no measurement,
+so the primary subjects are now three methods that anyone may install and
+run, each of which takes coordinates, returns a per-residue continuous score
+and ships its own weights, under Apache 2.0, MIT and GPL-3.0 respectively.
+The licence text of each was read from the repository's own file at a named
+commit and is quoted in `docs/open_predictor_survey.md`. The question being
+asked is unchanged, and the change also means a reader can repeat the
+measurement without asking anyone for permission.
+
+**The two displaced methods became conditional, under a rule written before
+the fact.** If permission to run either arrives before any bound-against-free
+number has been read, it joins the primary subjects and the test family. If
+it arrives afterwards it does not join, and is reported as a separate
+post-hoc analysis with the order of events stated. The window closes on the
+first primary figure, for both.
+
+**The settings of each new subject were fixed, not left to the moment.**
+Which trained model, read from the mapping in the distributed prediction
+script rather than from a README: the antibody-antigen model, not the
+protein-protein one, because the antigens are antibody-antigen. Ensemble
+over the five cross-validation folds rather than a single fold, because that
+is the tool's own default. The alignment-free variant, because the alignment
+variant needs a sequence database that cannot be had here, a choice made on
+what can be run and not on what scores better. Single chains, and the
+coordinate file we hand it rather than a fetched assembly. For the second
+method, the simplified model that needs only secondary-structure input,
+which is its own shipped default, with the full profile model run once on
+the method's own test sets as part of the reproduction check and nowhere
+else.
+
+**A mismatch was recorded rather than engineered away.** Two of the three
+new subjects were trained on protein-protein interfaces while the labels
+here are antibody contacts. The labels are not changed to match any method
+and no method's definition is adopted for its own arm, because this
+measurement is not a ranking of methods: it is one method's difference
+between two coordinate sets of the same antigen. The consequence that cuts
+against the measurement is written down with the rest, that a method scoring
+near chance has little room to fall, so a null result for an interface
+method is weaker evidence than a null result for an antibody method.
+
+**The test family was fixed.** It is the methods actually run, three
+pre-specified and at most five if the conditional rule admits the others.
+Its composition is settled before any difference is read, by two rules that
+can only act beforehand, and it is closed once the first difference is read:
+not widened to dilute a p-value and not narrowed to rescue one, with the
+count stated beside every p-value.
+
+**A rule was written for dropping the third new subject.** Its preprocessing
+needs a profile from a sequence database served over a protocol this
+environment cannot use, and an embedding whose weights sit behind a denied
+host. If that preprocessing cannot be installed it is dropped, and the
+judgement is made on installability alone, before any number is read, and
+may not be revisited after one is; the reason is reported as the step that
+failed and the resource that was missing.
+
+**A reproduction check was added, and it was absent before.** This is an
+addition and not the strengthening of an existing item: the first version of
+the document carried no reproduction check at all, which is recorded as an
+omission rather than dressed up. Each of the three is a new installation
+here, so each must first reproduce a figure its own authors report, on a
+split and with labels its own repository ships, before it is used. All three
+ship what that needs. The tolerance is fixed in advance at 0.01 absolute for
+a ranking measure and 0.02 absolute for a measure that depends on a decision
+threshold, the wider band because a threshold measure also depends on tie
+handling and on where the threshold sits. A method that misses is not used,
+and both figures are reported with the miss. A method for which no runnable
+published figure exists is run but reported apart, outside the primary table
+and outside the family, with the absence stated. The published figure is
+read from each paper at the time of the check rather than written into the
+design now, because no abstract of the three carries an absolute figure for
+a named split and a number from memory has no place in a pre-specification.
+
+**Training-set membership became checkable, which it was not.** The two
+displaced methods put the question out of reach, one having no training set
+and the other's list being unobtainable. All three new subjects ship the
+chains they were trained on, so the entry and chain of each of the 389
+antigens is looked up in each method's own shipped dataset, on both sides of
+the pair, and the count is reported beside that method's figures and drives
+one pre-specified sensitivity analysis. For the ensemble, membership is read
+against the union of the folds, because a chain in one fold trained four of
+the five models. What the check cannot answer is still named: a chain
+matching no training entry may be a close relative of one, and that needs a
+clustering tool this environment does not hold.
+
 ### Every citation in the repository was looked up, and six were wrong
 
 Each DOI, bibliographic entry and number attributed to a source was resolved

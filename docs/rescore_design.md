@@ -1,4 +1,4 @@
-# Re-scoring two published predictors on the same coordinate change
+# Re-scoring published predictors on the same coordinate change
 
 Kwangkook Lee
 
@@ -6,10 +6,17 @@ This document fixes the design before the measurement is made. Every choice
 below was settled from what is already committed — the bound-against-free
 pairing in `../analysis/feat/freetable.txt`, the method split in
 `../analysis/feat/freetable_xray.txt`, and the input surveys in
-`predictor_survey.md`, `predictor_features.md` and `feature_provenance.md` —
+`predictor_survey.md`, `open_predictor_survey.md`,
+`predictor_features.md` and `feature_provenance.md` —
 and none of it may be changed once the numbers are in. It is committed first
 for that reason. No predictor has been installed or run at the time of
 writing, and nothing below was chosen with a result in view.
+
+It has since been amended once, and once only, under the rule it set itself
+below: the subjects were changed while no predictor had been installed and no
+number from any predictor had been seen. What changed and why is recorded in
+`CHANGELOG.md` as an edit to a pre-specified design. The provision that
+allowed that edit is spent, and nothing in this document may be edited again.
 
 ## What is being asked
 
@@ -31,17 +38,170 @@ incremental figures above and no such comparison is made.
 
 ## Methods in scope
 
-**ElliPro and DiscoTope-3.0, and no others.** They are the two methods the
-IEDB Analysis Resource serves for structure input, as `feature_provenance.md`
-records from the resource's own documentation, so between them they are what
-a reader who takes a structure to the obvious place today can run. One is
-geometric and untrained, the other is a trained model on inverse-folding
-representations, which is the widest contrast two methods can give on the
-question being asked.
+**ScanNet, GraphPPIS and EquiPPIS, and no others at the outset.** Three
+methods, each of which takes coordinates, returns a per-residue continuous
+score, ships its own trained weights, and carries a licence that does not
+restrict who may run it: ScanNet under Apache 2.0, GraphPPIS under MIT,
+EquiPPIS under GPL-3.0. `open_predictor_survey.md` records the licence text
+of each, read from the repository's own file at a named commit rather than
+from a badge or a README claim.
 
-Excluded, with the reason stated now rather than after the fact:
+**Why these, and not the two this document first named.** Its first version
+named ElliPro and DiscoTope-3.0, on the ground that they are what the IEDB
+Analysis Resource serves for structure input and therefore what a reader who
+takes a structure to the obvious place today can run. That ground still
+holds, and it is not what changed. What changed is that neither can be run
+here as things stand. DiscoTope-3.0 is distributed under CC BY-NC 4.0, which
+excludes commercial use, and ElliPro's standalone is free for non-profit and
+academic use with industry use at a fee through the IEDB; the author of this
+work is commercial, so each needs a licence before it is run for this
+measurement, and ElliPro's standalone and the resource's own API host are
+both behind a policy denial in this environment besides. A design whose
+subjects cannot be run yields no measurement, and a design that waits on
+correspondence yields none either. The three methods above can be installed
+and run by anyone, which also means a reader can repeat this measurement
+without asking anyone for anything, and the question is unchanged: does the
+coordinate change move a published method's score, or only ours.
 
-- **The five propensity scales** of the same resource. They read a sequence,
+### The two conditional subjects
+
+ElliPro and DiscoTope-3.0 are not abandoned. They are conditional, under a
+rule written now so that the timing cannot be arranged afterwards.
+
+> If permission to run either method for this measurement arrives **before
+> any bound-against-free number for any method has been read**, that method
+> joins the primary subjects on the same footing as the three, and the test
+> family grows to include it. If it arrives afterwards it does not join: the
+> method is run as a separate post-hoc analysis, reported in its own table,
+> labelled post-hoc wherever it appears, excluded from the family and from
+> the Holm correction, and the order in which the two things happened is
+> stated.
+
+Permission here means a licence or written consent from the rights holder
+covering this use by this author, not an opinion of ours about whether a
+clause applies. "Before any number has been read" is a statement about the
+whole measurement and not about that method's own figures: once the first
+primary difference is visible the window is shut for both. Either method, if
+it joins, is subject to the reproduction check below on the same terms as the
+three.
+
+### Which ScanNet model, and the settings fixed now
+
+`models/` ships three families of weights and the prediction script maps each
+to a mode:
+
+| Mode | Models loaded | What it was trained to predict |
+|---|---|---|
+| `interface`, the script's default | `ScanNet_PPI` | protein-protein binding sites |
+| `epitope` | `ScanNet_PAI_0` to `ScanNet_PAI_4` | protein-antibody binding sites |
+| `idp` | `ScanNet_PIDPI_0` to `ScanNet_PIDPI_4` | disordered-protein binding sites |
+
+`predict_bindingsites.py:39-57`, at the commit `open_predictor_survey.md`
+names, is where that mapping is written, and it settles the question this
+amendment was asked to settle: **the 389 antigens are antibody-antigen, so
+the model is `ScanNet_PAI`, reached with `--mode epitope`.** The script's own
+default is `interface`; the flag has to be given, and running the default
+here would score a different quantity, which would be a mistake of ours
+rather than a property of the method.
+
+Three further settings are fixed here and not after.
+
+- **The five-fold ensemble, aggregated, not a single fold.** The five
+  `ScanNet_PAI` files are the cross-validation fold models, and the script
+  averages their outputs because its `aggregate_models` is true by default.
+  Running the ensemble is running the tool as it ships, which is this
+  measurement's rule for every subject. No single-fold reading is primary,
+  and no fold is chosen for an antigen on the basis of anything about that
+  antigen.
+- **`--noMSA`, not the alignment variant.** The alignment variant needs
+  HH-blits and a local sequence database, and neither the database nor a
+  reachable host that serves one is available in this environment, so the
+  choice is made on what can be run rather than on what scores better. The
+  script's own help calls the variant "less accurate, faster". That bears on
+  the level and not on the difference, which is the quantity being measured,
+  and the level is reported as it comes out.
+- **Single chains, and the file we hand it.** `--assembly` stays off, which
+  is the script's default and is the isolated-chain convention below, and
+  `--pdb` is given so the tool reads the coordinate file it is handed instead
+  of fetching a biological assembly. The input is the antigen chain with the
+  antibody removed, and nothing else may be.
+
+`ScanNet_PPI` is not run, although running it beside `ScanNet_PAI` would make
+ScanNet comparable to the two interface methods on the label point below. It
+is declined because it would add a subject to a family fixed at three, and
+because the comparison it would buy is a comparison between methods rather
+than the quantity being measured.
+
+### Which GraphPPIS model
+
+The repository ships two sets of weights: the full model, which reads a PSSM,
+an HMM profile and DSSP, and a simplified model which replaces the two
+profiles with BLOSUM62 and reads DSSP alone. Its README states that "the
+program uses the fast model in default" and that "if you use the fast version
+of GraphPPIS, only DSSP is needed".
+
+**The simplified model is what runs on the 389**, because the full model
+needs PSI-BLAST against UniRef90 and HH-blits against Uniclust30 and neither
+database can be built in this environment. The choice is the tool's own
+default, it is made on what can be run, and it is fixed here. The full model
+is run once, on the method's own shipped test sets, where the profiles ship
+precomputed: that is part of the reproduction check below and it is the only
+place the full model appears. Nothing from it enters the primary table, and
+the simplified model is described as its authors describe it rather than as a
+reduction of ours.
+
+### EquiPPIS, and the rule that may drop it
+
+EquiPPIS ships its weights and its licence is GPL-3.0, but a coordinate file
+is not its input: `EquiPPIS.py` reads a directory of precomputed node
+features and distance maps, and the preprocessing that builds them needs two
+things this environment does not hold. `Preprocessing/input_details` names
+both: a PSSM from BLAST+ against UniRef90, and an ESM-2 embedding from the
+`facebookresearch/esm` release. The sequence database is served over FTP and
+this environment reaches outward only through an HTTPS proxy; the hosts that
+serve the embedding weights answer it with a policy denial.
+
+> If that preprocessing cannot be installed and run on the 389 antigens,
+> EquiPPIS is dropped from the measurement. The judgement is made on
+> installability alone; it is made and recorded **before** any
+> bound-against-free number for any method is read; and it may not be made,
+> revisited or reversed after one is. The reason for dropping it is stated as
+> the preprocessing step that failed and the database or host that was
+> missing, never as a property of the method.
+
+If it is dropped the family is the methods that remain, under the family rule
+below, and the drop is reported in the same table as the methods that ran.
+Its reproduction check is a separate matter and is possible either way,
+because the repository ships a preprocessed test set; the check tests the
+weights and the installation, not the ability to featurise new antigens.
+
+### The labels these methods were trained against, and ours
+
+`ScanNet_PAI` was trained on protein-antibody interfaces. GraphPPIS and
+EquiPPIS were trained on protein-protein interfaces. Our labels are antibody
+contacts. **The labels are not changed to match any method, and no method's
+own label definition is adopted for its own arm.**
+
+The mismatch is a limitation and it is written here rather than left for
+review to find. Two of the three subjects are being asked for a quantity they
+were not trained to produce, and their absolute AUC against antibody contacts
+is to be read as nothing more than that. This measurement is not a ranking of
+methods and no sentence of it may be written so as to read like one: what it
+measures is one method's difference between two coordinate sets of the same
+antigen, with the antigens, the residues and the labels held still, and that
+difference is defined whether the method suits the label or not.
+
+One consequence cuts against the measurement, and it is stated with the rest
+rather than kept back. A method that scores near chance on this label set has
+little room to fall, so a null result for an interface method is weaker
+evidence than a null result for an antibody method. That is why `ScanNet_PAI`
+is named first among the three and read first, and why the absolute AUC of
+each arm is reported beside every difference, so that a reader can see how
+much room there was to lose.
+
+### Still excluded, with the reasons unchanged
+
+- **The five propensity scales** of the IEDB resource. They read a sequence,
   so their score is identical on both readings by construction and the
   difference is zero without any measurement. The scales are already scored
   as features in their own right.
@@ -49,36 +209,94 @@ Excluded, with the reason stated now rather than after the fact:
   One of them would make a sound positive control — a method that reads no
   coordinates must return a difference of exactly zero, which would test the
   pipeline rather than the method — and it is named here as an option so that
-  nobody mistakes it for a third subject if it is ever added.
-- **Methods whose host or weights this environment cannot reach**, as
-  `predictor_survey.md` lists them.
+  nobody mistakes it for a subject if it is ever added.
+- **Methods whose host or weights this environment cannot reach**, and
+  methods whose licence establishes no grant, as `predictor_survey.md` and
+  `open_predictor_survey.md` list them.
+- **Our own implementation of a step of any method.** It is not a substitute
+  for the method, and no figure from it is ever reported as a figure from the
+  tool.
 
-**A third method may be added only once**, after the installation survey, and
-only if it can be run here on both readings. If one is added, this document
-is edited to name it before any number from it is seen, and the edit is
-recorded in `CHANGELOG.md` as an edit to a pre-specified design, with what
-was added and when in the order of work it happened. No method is added after
-its figures are known.
+**No further subject is added.** The provision for adding a third method that
+the first version of this document carried is spent: this amendment is the one
+edit it allowed, and it is recorded in `CHANGELOG.md` as an edit to a
+pre-specified design. The subject list can still change by two routes and no
+others, both of them written above and both of them acting before any number
+is read: the conditional rule, which can admit at most the two conditional
+methods, and the installability rule, which can remove EquiPPIS. The
+reproduction check below can also remove a method, on the same terms.
 
-**This measurement is conditional on two things that this document does not
-settle: whether each tool can be run here, and whether it may be.**
-`predictor_survey.md` already records where that stands. DiscoTope-3.0 is the
-one surveyed method it finds installs and runs in this environment, with its
-weights in its own repository; its remaining dependency is the inverse-folding
-encoder, and whether that is fetchable is for the installation survey to
-settle and not for this document. ElliPro's standalone sits behind a denied
-host, and the resource's own API host is denied too, so running it needs a
-host opened or the licence route below.
+## Reproduction before use
 
-The licences bear on both, and on this affiliation in particular, so they are
-stated here rather than discovered later: DiscoTope-3.0 is CC BY-NC 4.0, which
-excludes commercial use, and ElliPro's standalone is free for non-profit and
-academic use with industry use at a fee through the IEDB. A commercial author
-needs a licence for each before either is run for this measurement. If a tool
-cannot be run, or may not be, the measurement is not made for it and that is
-reported as a limitation rather than worked around. Our own implementation of
-a step of either method is **not** a substitute for the method, and no figure
-from it is ever reported as a figure from the tool.
+All three subjects are new installations here, and an installation that is
+subtly wrong produces a number that looks like a result. So each method is
+first made to reproduce a figure its own authors report, and a method that
+does not reproduce it is not used.
+
+What makes that checkable is that all three ship what the check needs, labels
+included. ScanNet ships the labelled dataset of its antibody model, with
+per-residue labels for each of the five cross-validation folds and a table
+assigning every chain to a fold. According to PubMed,
+doi:10.1038/s41592-022-01490-7, that table holds 3,756 chain rows drawn from
+2,033 distinct entries. GraphPPIS ships its four datasets as labelled
+sequence files, each sequence followed by a per-residue label line, together
+with precomputed profiles and distance maps covering 741 chains, which is
+exactly the union of those four datasets, and its README offers all of it
+"for those interested in reproducing our paper"
+(doi:10.1093/bioinformatics/btab643). EquiPPIS ships its preprocessing
+directory already populated for sixty targets, and those sixty are, chain for
+chain, the same sixty as GraphPPIS's smaller test set, so their labels ship
+too (doi:10.1371/journal.pcbi.1011435).
+
+**What is compared.** For each method, the figure its paper reports for the
+model and the split being run, against the same figure computed here from the
+shipped weights, the shipped split and the shipped labels. Which figure that
+is, is read from the paper at the time of the check and is deliberately not
+transcribed into this document now: none of the three abstracts carries an
+absolute figure for a named split — GraphPPIS's reports an improvement over
+other methods rather than a value, and the other two report none — so writing
+a number here would mean writing one from memory into a pre-specified design,
+which is the one thing a pre-specified design must not contain. Where the
+authors' own evaluation code is obtainable it is used in preference to ours,
+since a reproduction is best measured the way its authors measured it; for
+GraphPPIS the README points that code at a separate repository, and whether
+it is reachable and under what licence is for the installation survey.
+
+**The tolerance, fixed now.**
+
+> A reproduction passes if the figure computed here falls within ±0.01 of the
+> published figure for a ranking measure (AUC, AUROC), and within ±0.02 for a
+> measure that depends on a decision threshold (AUPRC, MCC, F1, precision,
+> recall). The wider band on the second kind is because a threshold measure
+> also depends on where the threshold sits and on how ties are broken, which
+> differ between implementations, while a ranking measure does not. Both
+> bands are absolute, not relative, and they are not widened for any method.
+
+Three outcomes, each with its consequence settled here.
+
+1. **The check passes.** The method is used and it is in the test family.
+2. **The check runs and misses the tolerance.** The method is **not used**.
+   Both figures, published and computed, are reported with the difference
+   between them, and the miss is reported whether or not it is understood.
+   No band is widened, no other split is tried in search of a pass, and no
+   figure from that method appears anywhere else in this work.
+3. **The paper reports no figure for any variant that can be run here.** The
+   method is run but reported apart: its own table, outside the primary
+   table, outside the test family and outside the Holm correction, with the
+   absence of the check stated in the same place as its figures and in the
+   limitations.
+
+Each of those decisions is made and written down before any
+bound-against-free number for any method is read, and none of them may be
+made, revisited or reversed afterwards. The reproduction figures are
+committed as an output beside the measurement, so that a reader can see which
+subjects earned their place and on what.
+
+**This section is an addition.** The first version of this document contained
+no reproduction check at all. The omission is recorded as an omission rather
+than presented as the strengthening of something that was already there,
+because the difference matters to anyone reading the two versions against
+each other.
 
 ## Input
 
@@ -92,8 +310,8 @@ distinct entries and the free side 389, and the two sets do not intersect.
 **The residue set is the one `freetable.py` builds**, and it is built from
 both readings at once: a residue enters only if accessibility and the
 displacement parameter are finite in the bound reading *and* in the free one.
-That rule is kept even though neither predictor reads the displacement
-parameter, and the reason is the only one that matters here — it makes the
+That rule is kept even though no subject reads the displacement parameter as
+an input, and the reason is the only one that matters here — it makes the
 residue set identical to the set the published comparison ran on, so a
 difference between this measurement and that one cannot be a difference of
 residues. The alternative, every residue the predictor returns a score for,
@@ -112,7 +330,7 @@ unlabelled residues survive inside the mask **on both sides**. Those are
 `freetable.py`'s own constants, called from it rather than restated in new
 code.
 
-**The antibody is removed from the bound coordinates** before either tool
+**The antibody is removed from the bound coordinates** before any tool
 sees them, which is what the feature study does and the only thing that makes
 the bound reading a possible input rather than an impossible one. Each tool
 is given the antigen chain alone, in the same isolated-chain convention the
@@ -127,55 +345,72 @@ antibody heavy atom, taken as the union over every entry of that antigen. The
 labels come from one place for both readings, so they cannot move when the
 coordinates do.
 
-DiscoTope-3.0's training labels were defined differently — an antigen residue
-with at least one heavy atom within 4 A of an antibody heavy atom (According
-to PubMed, doi:10.3389/fimmu.2024.1322712) — and that difference is **not**
-reconciled. Changing our labels to match a predictor would make the
-comparison to the published feature figures invalid, and changing them per
-predictor would make the two predictors incomparable. The mismatch is
-recorded as a limitation and enters the discussion, not the pipeline.
+Every subject was trained against some other definition, and none of those
+definitions is adopted here. Two of the three primary subjects were trained
+on protein-protein interfaces rather than antibody contacts at all, which is
+the larger mismatch and is set out under the subjects above. Of the
+conditional pair, DiscoTope-3.0's training labels were defined as an antigen
+residue with at least one heavy atom within 4 A of an antibody heavy atom
+(According to PubMed, doi:10.3389/fimmu.2024.1322712), a closer definition
+than ours but not the same one.
+
+None of it is reconciled, and the reason is the same in each case. Changing
+our labels to match a predictor would make the comparison to the published
+feature figures invalid, and changing them per predictor would make the
+subjects incomparable with each other. Every mismatch is recorded as a
+limitation and enters the discussion, not the pipeline.
 
 ## Scores, and their direction
 
-| Method | The score read | Direction |
-|---|---|---|
-| ElliPro | the per-residue protrusion index the tool reports | +1 |
-| DiscoTope-3.0 | the per-residue score the tool writes, uncalibrated | +1 |
+| Method | The score read | Precision as written | Direction |
+|---|---|---|---|
+| ScanNet, `ScanNet_PAI`, ensemble, `--noMSA` | the binding-site probability column of the per-residue CSV | three decimal places | +1 |
+| GraphPPIS, simplified model | the probability column of the per-residue result file | four decimal places | +1 |
+| EquiPPIS | the one value per line of the per-target output file | as written, unrounded | +1 |
 
-Both directions are fixed now, from each method's own claim that a higher
-score means more epitope-like, and both names are to be added to
-`episieve.featscore.DIRECTION` with +1 **before** the first score is read, so
-that the sign sits in code rather than arriving by default. A method that
-scores below 0.5 is reported below 0.5 and not reversed.
+Each is the quantity the tool writes for a residue, taken as written and not
+transformed. Each direction is fixed now, from the method's own claim that a
+higher value means more binding-site-like, and all three names are to be
+added to `episieve.featscore.DIRECTION` with +1 **before** the first score is
+read, so that the sign sits in code rather than arriving by default. A method
+that scores below 0.5 is reported below 0.5 and not reversed.
 
-Two readings of these choices need stating, because each has a defensible
-alternative that is being declined in advance.
+Two things that ship beside those columns are **not** read. The binary column
+each tool writes next to its score, and the threshold it applies to produce
+it — 0.24 for GraphPPIS's simplified model and 0.18 for its full one — are a
+decision rule rather than a score, and a thresholded prediction cannot carry
+an ROC curve. The displacement-parameter field that ScanNet overwrites in its
+annotated coordinate output holds the same probability as the CSV at lower
+precision, and the CSV is read instead; writing scores into that field is a
+viewer convenience of the tool's and is not a second reading.
 
-**ElliPro's clustering output is secondary.** The tool's third step groups
-residues into discontinuous patches and scores each patch by the mean
+Two conventions of the conditional pair stay recorded, so that nothing has to
+be decided in the moment if either joins.
+
+**ElliPro's clustering output would be secondary.** The tool's third step
+groups residues into discontinuous patches and scores each patch by the mean
 protrusion index of its residues (doi:10.1186/1471-2105-9-514), so the patch
 output is not a per-residue continuous score and cannot carry an ROC curve
 without a convention of ours for the residues in no patch. The per-residue
-index is therefore primary, and the patch-level reading is reported beside it
-under a stated convention rather than folded in. One consequence is worth
-naming before it is observed: the per-residue index is the quantity
-`feature_survey.md` already scores as `ellipsoid_pi` through our own
-implementation, so this measurement doubles as a check of our implementation
-against the tool. If the two disagree materially, that is a finding about our
-code and it is reported as one.
+index would therefore be primary, and the patch-level reading would be
+reported beside it under a stated convention rather than folded in. One
+consequence is worth naming before it is observed: the per-residue index is
+the quantity `feature_survey.md` already scores as `ellipsoid_pi` through our
+own implementation, so running the tool would double as a check of that
+implementation against it. If the two disagreed materially, that would be a
+finding about our code and would be reported as one.
 
-**DiscoTope-3.0's calibrated score is secondary.** The calibration divides by
-a standard deviation predicted from the antigen's length and the mean score
-of its own surface residues (According to PubMed,
+**DiscoTope-3.0's calibrated score would be secondary.** The calibration
+divides by a standard deviation predicted from the antigen's length and the
+mean score of its own surface residues (According to PubMed,
 doi:10.3389/fimmu.2024.1322712), and the surface it reads is the surface of
 whichever structure it was given. A normalisation that is itself a function of
 the coordinates would mix the thing being measured into the scale. The raw
-per-residue score is primary; the calibrated score is reported beside it.
-
-One column of that tool's feature tensor cannot enter the difference at all:
-for a solved structure the model-confidence column is set to the constant 100,
-as `predictor_features.md` quotes from the distributed code, so it carries the
-same value on both readings.
+per-residue score would be primary and the calibrated score reported beside
+it. One column of that tool's feature tensor could not enter the difference at
+all: for a solved structure the model-confidence column is set to the
+constant 100, as `predictor_features.md` quotes from the distributed code, so
+it carries the same value on both readings.
 
 ## Primary measure
 
@@ -205,9 +440,18 @@ same small-sample factor and the same normal quantile.
 **Sign test over antigens, exact, two-sided, ties excluded.** The function is
 `sign_test` in `../analysis/db5/score.py`, imported rather than reimplemented,
 so this measurement and the benchmark measurement are tested by one piece of
-code. The family for the Holm correction is **the predictors tested** — two,
-or three if one is added under the rule above — and it is fixed here so that
-it cannot be widened or narrowed once the p-values are visible.
+code.
+
+**The family for the Holm correction is the methods actually run, and its
+composition is settled before any bound-against-free number is read.** The
+pre-specified list is three. It can grow to at most five, and only through
+the conditional rule above. It can shrink, and only through the two rules
+above that act before any number is seen: a method that misses its
+reproduction tolerance, and EquiPPIS if its preprocessing cannot be
+installed. Once the first difference is read the family is closed. It is not
+widened afterwards to dilute a p-value and not narrowed afterwards to rescue
+one, and the count it was corrected over is stated beside every p-value, so
+that a reader can see the family rather than infer it.
 
 **No stratified or subset test.** No test by stratum, by difficulty, by
 experimental method or by any post-hoc subset. Where a subset is reported
@@ -216,36 +460,99 @@ effect size is reported first, and the test after it, never instead of it.
 
 ## What will be concluded, written before the numbers
 
-Four outcomes are possible and each already has its reading.
+Four outcomes are possible and each already has its reading, written for the
+subjects as they now stand rather than for a convenient number of them.
 
-1. **Both methods drop, and the intervals exclude zero.** Then the result is
+1. **Every method drops, and the intervals exclude zero.** Then the result is
    general: the circularity is a property of scoring on bound coordinates and
    not of the quantity we chose, and the published method figures that rest
    on bound complexes are read in that light.
-2. **Neither drops.** Then the result is that the published methods are
+2. **No method drops.** Then the result is that these published methods are
    robust to the coordinate change on this label set, and the feature result
    stands as a statement about the displacement parameter and about that
    quantity alone. This is reported as the headline it would be, not as a
    failed experiment, and the feature figures are not restated to soften it.
-3. **One drops and the other does not.** Then the difference between the two
-   methods is the finding, and the most likely reading — a geometric method
-   reading a shape that binding changes little, against a trained model that
-   has seen bound complexes — is offered as a reading and not as a
-   demonstration, because two methods cannot separate a mechanism.
+3. **Some drop and others do not.** Then the split is the finding, and the
+   first thing asked of it is whether it follows the training target — the
+   antibody-trained model on one side, the two interface-trained methods on
+   the other — because that is the one structured difference among the
+   subjects and it is already named above. Whatever the split follows is
+   offered as a reading and not as a demonstration: three methods cannot
+   separate a mechanism, and with the label mismatch running alongside the
+   training target they cannot separate those two explanations from each
+   other either.
 4. **An interval covers zero.** Then no claim is made in either direction and
    the width of the interval is reported, so a reader can see what the
-   measurement could and could not have detected.
+   measurement could and could not have detected. For an interface-trained
+   method this is read together with its absolute AUC, because a method with
+   little discrimination to lose cannot be shown to have lost any.
 
 **A small or absent drop is reported as measured.** If the difference is near
 zero, or negative, the estimate and its interval are published as they come
 out, in the same table and with the same prominence a large drop would have
-had. No predictor is re-run with other settings, other input conventions or
-another score column in search of a drop; no subset is selected after the
-numbers are seen; no outcome is moved to a supplementary position because of
-its sign. If the measurement contradicts the feature result, the contradiction
-is stated in the same place the feature result is stated.
+had. No predictor is re-run with other settings, other input conventions,
+another model variant or another score column in search of a drop; no subset
+is selected after the numbers are seen; no outcome is moved to a
+supplementary position because of its sign. If the measurement contradicts
+the feature result, the contradiction is stated in the same place the feature
+result is stated.
 
 ## Training-set membership
+
+Membership is handled per method, and the change of subjects changes what can
+be done about it rather than only who is measured. The two methods this
+document first named put the question out of reach: one has no training set
+at all, and the other's training list is not obtainable. All three of the
+methods now named ship the chains they were trained on.
+
+**So the check is made, and it is pre-specified here.** For each subject, the
+entry and chain of each of the 389 antigens is looked up in that method's own
+shipped dataset, on both sides of the pair, and the number that match is
+reported beside that method's figures. The lookup is by entry and chain, which
+is exact and needs no tool; overlap by sequence identity is a different and
+weaker question and is treated at the end of this section.
+
+- **ScanNet** ships the table that assigns every chain of its
+  antibody-antigen dataset to one of five cross-validation folds, and the
+  per-fold label files beside it. Because the model run here is the ensemble
+  of all five fold models, a chain in any one fold was in the training data
+  of four of the five, so membership is read against the union of the folds
+  and not against a single one. Its protein-protein dataset table ships too,
+  with its own training, validation and test splits, and is read as well,
+  since the two datasets overlap in antigens even though only one of them
+  trained the model being run.
+- **GraphPPIS** ships its training set and its three test sets as labelled
+  sequence files, so membership is read against the training set and against
+  each test set separately. The two profile-free inputs of the simplified
+  model do not change what it was trained on.
+- **EquiPPIS** ships the preprocessed inputs for one test set and names its
+  benchmark in its paper. Membership is read against what the repository
+  actually ships; if the training set itself is not among it, that is stated
+  as a gap, and the gap is not described as an absence of overlap.
+
+**What the counts are for, decided now.** They are reported, and they drive
+one pre-specified sensitivity analysis: the measurement repeated on the
+antigens matching no training chain of the method in question, with the full
+and the reduced figures both reported and the number excluded stated. They do
+not drive the primary, and no antigen is dropped from the primary for
+membership.
+
+**Why the measurement survives membership either way.** Both readings are of
+the same antigen with the same labels and the same residues, so membership
+raises or lowers the level of both arms together and cannot by itself produce
+a difference between them. Leakage inflates an absolute AUC; it does not
+manufacture a bound-minus-free drop. This is the reason the primary quantity
+is the difference and not the level, and it is the argument the paper makes
+rather than a claim of a clean benchmark.
+
+**What an entry-level check cannot answer.** A chain matching no training
+entry may still be a close relative of one. Answering that needs the training
+sequences, which do ship, and a clustering tool, which this environment does
+not hold, so the identity question is named as unanswered rather than
+estimated, and no entry-level count is ever described as establishing that a
+method has not seen a homologue of one of our antigens.
+
+### The conditional pair
 
 **ElliPro cannot leak, and this is published rather than assumed.** Its own
 paper states that the method "is based on the geometrical properties of
@@ -288,31 +595,24 @@ antigen is not in the training set by its authors' own standard, and it does
 not mean the predictor has not seen a homologue. That distinction is written
 into whatever is reported, not left for a reader to notice.
 
-Until the list is reachable, three things are done instead, and all three are
-reported whatever they show.
+Until the list is reachable, two things are done instead of the entry-level
+check the three primary subjects allow, and both are reported whatever they
+show.
 
 1. **Membership is assumed present, not absent.** Our 389 antigens come from
    solved antibody-antigen complexes curated in the same public sources the
    BepiPred-3.0 set was drawn from, so an unknown fraction of them is in that
-   training data by construction. The assumption is stated in the paper.
-2. **The paired design is why the measurement survives it.** Both readings
-   are of the same antigen with the same labels and the same residues, so
-   membership raises or lowers the level of both arms together and cannot by
-   itself produce a difference between them. Leakage inflates an absolute
-   AUC; it does not manufacture a bound-minus-free drop. This is the reason
-   the primary quantity is the difference and not the level, and it is the
-   argument the paper makes rather than a claim of a clean benchmark.
-3. **The published test set is checked for overlap.** Of the 24 external test
+   training data by construction. The assumption is stated in the paper, and
+   the paired-design argument above is what the measurement rests on instead
+   of a clean split.
+2. **The published test set is checked for overlap.** Of the 24 external test
    chains that tool's repository distributes, none has an entry in common with
    either side of the 389 pairs, so that set offers no leakage-free subset of
-   our antigens to fall back on. Overlap by sequence identity rather than by
-   entry is a different question and is not answerable from here, because it
-   needs the training sequences and a clustering tool this environment does
-   not hold; it is named as unanswered rather than estimated.
+   our antigens to fall back on.
 
 If the list later becomes reachable, the exclusion above is applied, the
 measurement is repeated on the reduced set, and **both** the full and the
-reduced figures are reported, with the count excluded.
+reduced figures are reported, with the number excluded.
 
 ## Sensitivity analyses, specified now
 
@@ -324,16 +624,32 @@ reduced figures are reported, with the count excluded.
    residue set costs.
 3. **The reference state**, apo against homo-oligomer, as the committed
    pairing already splits it, with estimates and intervals and no test.
-4. **The patch-level and calibrated readings**, as declared above.
+4. **The membership-excluded subset of each method**, as the training-set
+   section specifies: the antigens matching no training chain of that method,
+   with the number excluded reported beside each estimate.
+5. **ScanNet's five fold models read singly**, reported only as a spread
+   around the ensemble, to show how much of any difference is the averaging.
+   No single fold is ever primary and no test is run on one.
+6. **GraphPPIS's full model on the shipped test sets**, which is the one place
+   it appears, reported beside the simplified model's figures there so that a
+   reader can see what the profile-free input costs on a set where both can
+   be run.
+7. **The patch-level and calibrated readings** of the conditional pair, as
+   declared above, if either joins.
 
 ## Reporting
 
 One table: method by (bound AUC, free AUC, difference, 95% CI, sign test, n
-antigens). The per-antigen values to `../analysis/feat/`, as a committed table,
-because the coordinate caches do not survive the container and the figures
-have to be recomputable without them. The sensitivity analyses as their own
-tables, each with its count. Every figure that reaches prose is to be carried
-by a committed output, which `../analysis/claims.py` enforces.
+antigens), one row per method that passed its reproduction check, with the
+methods reported apart listed below it under their own heading. The
+per-antigen values to `../analysis/feat/`, as a committed table, because the
+coordinate caches do not survive the container and the figures have to be
+recomputable without them. The reproduction figures as a committed table of
+their own: method, the model and split checked, the published figure, the
+figure computed here, the difference and the verdict. The sensitivity
+analyses as their own tables, each with its count. Every figure that reaches
+prose is to be carried by a committed output, which `../analysis/claims.py`
+enforces.
 
 Effect size first, and beside it the same external yardstick the rest of this
 work uses, the 0.05 of AUC that Rahman et al. 2016
@@ -342,9 +658,15 @@ algorithm and the next best. No threshold of our own is used.
 
 ## What is not permitted in this measurement
 
-No parameter of either tool is tuned, and both run at their shipped defaults.
-No label is changed, added or dropped. No antigen is dropped for its result.
-No score column is swapped after the fact. No negative result is dropped, and
-no interval is narrowed by changing the unit of analysis from the antigen to
-the residue. Our own implementation of a step of a method is never reported as
-that method. No unpublished manuscript is cited.
+No parameter of any tool is tuned, and every tool runs at the shipped
+defaults this document has fixed. No mode, model variant or weight file is
+exchanged for another after a number has been seen: the mode, the ensemble,
+the alignment setting and the profile setting are all fixed above, and a
+change to any of them is a new measurement under a new design and is reported
+as one. No score column is exchanged for a tool's binary column. No label is
+changed, added or dropped. No antigen is dropped for its result. No method is
+added to or removed from the family after the first difference is read. No
+negative result is dropped, and no interval is narrowed by changing the unit
+of analysis from the antigen to the residue. Our own implementation of a step
+of a method is never reported as that method. No unpublished manuscript is
+cited.
