@@ -184,6 +184,7 @@ build. Every command below is run from the repository root:
 | `feat/concentrate.txt` | `python3 analysis/feat/concentrate.py analysis/feat/increment_gains.tsv` |
 | `db5/components_bm55.tsv` | `python3 analysis/db5/components.py analysis/db5/benchmark_table.json analysis/db5/cases_bm55.tsv OUT` |
 | `db5/crosstab.txt` | `python3 analysis/db5/crosstab.py analysis/db5/components_bm55.tsv analysis/db5/unbound_states.jsonl --table analysis/db5/benchmark_table.json` |
+| `db5/db5_generated_sensitivity.txt` | `python3 analysis/db5/generated_sensitivity.py` |
 | `feat/bftable.txt` | `python3 analysis/feat/bftable.py` |
 | `feat/freetable.txt`, `feat/freetable_per_antigen.tsv` | `python3 analysis/feat/freetable.py` |
 | `feat/freetable_xray.txt` | `python3 analysis/feat/freexray.py` |

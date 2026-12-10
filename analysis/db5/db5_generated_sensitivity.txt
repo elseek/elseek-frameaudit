@@ -1,0 +1,28 @@
+Docking Benchmark 5.5: the generated-assembly cases on their own
+feature bfactor_z   reading bound_single against free_single
+the stratum filter of the main analysis changes nothing here: every generated side falls in a known stratum
+no p-value by design; the estimate and its cluster-robust interval only
+
+  subset                 cases sides  residues     bound      free      drop           95% CI of drop
+  main arm                  10    17      7350  +0.0331  -0.0005  +0.0336   [ -0.0381,  +0.1053]
+  antibody arm               6    12      5622  +0.0764  -0.0010  +0.0774   [ +0.0173,  +0.1376]
+  both arms together        16    29     12972  +0.0493  -0.0007  +0.0500   [ +0.0001,  +0.1000]
+
+  per case
+    case                   arm       difficulty         stratum        sides     bound      free      drop
+    1AKJ_AB:DE             main      Rigid-body         hetero             2  +0.0857  -0.0006  +0.0863
+    1EER_A:BC              main      Difficult          apo                2  +0.2017  -0.0010  +0.2028
+    1EXB_ABDC:EGFH         main      Rigid-body         apo                2  +0.0866  -0.0051  +0.0917
+    1KKL_ABC:H             main      Medium Difficulty  apo                2  +0.0068  +0.0006  +0.0062
+    1ML0_AB:D              main      Rigid-body         apo                2  +0.0772  -0.0042  +0.0814
+    1RLB_ABCD:E            main      Rigid-body         apo                1  -0.1481  +0.0091  -0.1572
+    2FJG_HL:VW             antibody  Difficult          apo                2  +0.0274  -0.0026  +0.0300
+    2VIS_AB:C              antibody  Rigid-body         apo                2  +0.0868  -0.0025  +0.0894
+    3EO1_AB:CF             antibody  Medium Difficulty  apo                2  +0.0833  -0.0036  +0.0869
+    3LVK_AC:B              main      Rigid-body         apo                1  -0.0811  -0.0031  -0.0779
+    3R9A_AC:B              main      Medium Difficulty  apo                2  -0.0165  +0.0009  -0.0174
+    3WD5_HL:ABC            antibody  Rigid-body         apo                2  +0.1181  -0.0042  +0.1223
+    4FQI_HL:ABEFCD         antibody  Rigid-body         apo                2  +0.1785  +0.0019  +0.1766
+    4HX3_BD:A              main      Rigid-body         apo                2  +0.1821  -0.0003  +0.1823
+    4LW4_AB:C              main      Medium Difficulty  homo_oligomer      1  -0.0635  -0.0016  -0.0620
+    5Y9J_HL:ABC            antibody  Rigid-body         apo                2  -0.0357  +0.0049  -0.0406
