@@ -96,6 +96,75 @@ than one is a group the fold had no business splitting:
   2: 3D5S_A:C, 4M76_A:B
   2: 3DAW_A:B, 4H03_A:B
 
+Which side the recurrence sits on
+
+Each case holds two structures: the bound complex, which the bound
+reading is taken from, and the unbound reference, which the free
+reading is taken from. A recurring chain belongs to one of the two,
+so it belongs to one of the two readings. That assignment is
+recorded here and nothing is concluded from it: which way a
+one-sided recurrence would move a bound-minus-free difference is
+not inferred, and no figure was read to write this section.
+
+  recurring chains on the bound side     3
+  recurring chains on the unbound side   16
+  cases touched on the bound side        7
+  cases touched on the unbound side      27
+  cases touched on both sides            7
+
+  the reading each of them belongs to:
+
+  bound    3 chains    -> the bound reading
+           1oyvI
+           3aadA
+           3p57P
+  unbound  16 chains   -> the free reading
+           1c3dA
+           1eqfA
+           1fc1A
+           1fc1B
+           1ijjA
+           1ijjB
+           1pjuA
+           1qg4A
+           1scdA
+           1teyA
+           1yj1A
+           2cgaB
+           3io2A
+           3kovA
+           3kovB
+           3myiA
+
+Which side linked each group of cases:
+
+  4: 1ATN_A:D, 1H1V_A:G, 1KXP_A:D, 2BTF_A:P
+     linked by: unbound  (1 chain)
+  3: 1A2K_C:AB, 1I2M_A:B, 1IBR_A:B
+     linked by: unbound  (1 chain)
+  3: 1S1Q_A:B, 1XD3_A:B, 2OOB_A:B
+     linked by: unbound  (1 chain)
+  3: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+     linked by: bound, unbound  (4 chains)
+  2: 1ACB_E:I, 1CGI_E:I
+     linked by: unbound  (1 chain)
+  2: 1FC2_C:D, 1FCC_AB:C
+     linked by: unbound  (2 chains)
+  2: 1OYV_A:I, 1OYV_B:I
+     linked by: bound, unbound  (3 chains)
+  2: 1RKE_A:B, 3H2V_A:E
+     linked by: unbound  (1 chain)
+  2: 3AAD_A:B, 3AAD_A:D
+     linked by: bound, unbound  (3 chains)
+  2: 3D5S_A:C, 4M76_A:B
+     linked by: unbound  (1 chain)
+  2: 3DAW_A:B, 4H03_A:B
+     linked by: unbound  (1 chain)
+
+  groups linked by an unbound chain alone  8
+  groups linked by a bound chain alone     0
+  groups linked on both sides              3
+
 The benchmark's own redundancy flag marks 6 sides. It is a different notion and
 does not capture this: a flag for family-level redundancy is not
 a record of which chains are literally the same file.
@@ -115,6 +184,72 @@ one protein's identity is small, and the recurring chains enter
 that pool with labels from a different partner. That makes the
 leakage mild in kind. It does not make the figure out of sample,
 and the size of the effect has not been measured here.
+
+The same audit on the sets the tables report
+----------------------------------------------------------
+
+The counts above are over the whole main arm. The printed tables
+are not: a feature is reported on the cases where both readings
+give it a value, and a chain whose B column holds one value
+throughout yields no within-chain z score, so `bfactor_z` has a
+smaller set than the other ten. The audit is therefore taken again
+on each reported set. The whole-arm figure stays above as context,
+because it is the arm the sets are drawn from, not a set any table
+is computed on.
+
+  set                                 cases  chains  touched  groups  group sizes
+  bfactor_z, 177 cases                  177      16       25      10  4,3,3,3,2,2,2,2,2,2
+  the other 10, 180 cases               180      19       27      11  4,3,3,3,2,2,2,2,2,2,2
+
+  chains:  chains appearing in more than one case of the set
+  touched: cases those chains belong to
+  groups:  cases linked into one set by a shared chain, counting
+           only sets of more than one case
+
+  -- bfactor_z, 177 cases --
+     unbound  1ijjB  in 4 cases: 1ATN_A:D, 1H1V_A:G, 1KXP_A:D, 2BTF_A:P
+     bound    3p57P  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+     unbound  1qg4A  in 3 cases: 1A2K_C:AB, 1I2M_A:B, 1IBR_A:B
+     unbound  1yj1A  in 3 cases: 1S1Q_A:B, 1XD3_A:B, 2OOB_A:B
+     unbound  3io2A  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+     unbound  3kovA  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+     unbound  3kovB  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+     bound    1oyvI  in 2 cases: 1OYV_A:I, 1OYV_B:I
+     unbound  1c3dA  in 2 cases: 3D5S_A:C, 4M76_A:B
+     unbound  1fc1A  in 2 cases: 1FC2_C:D, 1FCC_AB:C
+     unbound  1fc1B  in 2 cases: 1FC2_C:D, 1FCC_AB:C
+     unbound  1ijjA  in 2 cases: 3DAW_A:B, 4H03_A:B
+     unbound  1pjuA  in 2 cases: 1OYV_A:I, 1OYV_B:I
+     unbound  1scdA  in 2 cases: 1OYV_A:I, 1OYV_B:I
+     unbound  2cgaB  in 2 cases: 1ACB_E:I, 1CGI_E:I
+     unbound  3myiA  in 2 cases: 1RKE_A:B, 3H2V_A:E
+
+     bound-side chains 2   unbound-side chains 14
+     cases touched on the bound side 5   on the unbound side 25
+
+  -- the other 10, 180 cases --
+     unbound  1ijjB  in 4 cases: 1ATN_A:D, 1H1V_A:G, 1KXP_A:D, 2BTF_A:P
+     bound    3p57P  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+     unbound  1qg4A  in 3 cases: 1A2K_C:AB, 1I2M_A:B, 1IBR_A:B
+     unbound  1yj1A  in 3 cases: 1S1Q_A:B, 1XD3_A:B, 2OOB_A:B
+     unbound  3io2A  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+     unbound  3kovA  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+     unbound  3kovB  in 3 cases: 3P57_AB:P, 3P57_CD:P, 3P57_IJ:P
+     bound    1oyvI  in 2 cases: 1OYV_A:I, 1OYV_B:I
+     bound    3aadA  in 2 cases: 3AAD_A:B, 3AAD_A:D
+     unbound  1c3dA  in 2 cases: 3D5S_A:C, 4M76_A:B
+     unbound  1eqfA  in 2 cases: 3AAD_A:B, 3AAD_A:D
+     unbound  1fc1A  in 2 cases: 1FC2_C:D, 1FCC_AB:C
+     unbound  1fc1B  in 2 cases: 1FC2_C:D, 1FCC_AB:C
+     unbound  1ijjA  in 2 cases: 3DAW_A:B, 4H03_A:B
+     unbound  1pjuA  in 2 cases: 1OYV_A:I, 1OYV_B:I
+     unbound  1scdA  in 2 cases: 1OYV_A:I, 1OYV_B:I
+     unbound  1teyA  in 2 cases: 3AAD_A:B, 3AAD_A:D
+     unbound  2cgaB  in 2 cases: 1ACB_E:I, 1CGI_E:I
+     unbound  3myiA  in 2 cases: 1RKE_A:B, 3H2V_A:E
+
+     bound-side chains 3   unbound-side chains 16
+     cases touched on the bound side 7   on the unbound side 27
 
 What this check does not cover
 ----------------------------------------------------------

@@ -7,6 +7,7 @@ that reports no leakage is worth nothing unless it can be shown to find
 leakage that is there, so these tests put leakage in front of it and require
 that it say so, and then take the leakage away and require that it stop.
 """
+import gzip
 import re
 import sys
 from pathlib import Path
@@ -210,3 +211,167 @@ def test_the_committed_report_found_leakage_on_the_benchmark_path():
 
 def test_the_committed_report_found_the_antigen_path_clean_at_its_unit():
     assert "THIS PATH IS CLEAN" in REPORT
+
+
+# --- which side the recurrence sits on ---------------------------------------
+
+INCREMENT_HEAD = ("feature\treading\tcase\tside\tarm\tstratum\tgenerated\n")
+
+
+def increments(tmp_path, *rows):
+    """A per-side increment table, gzipped as the committed one is."""
+    path = tmp_path / "inc.tsv.gz"
+    data = (INCREMENT_HEAD + "".join(r + "\n" for r in rows)).encode()
+    with gzip.open(path, "wb") as handle:
+        handle.write(data)
+    return path
+
+
+def test_a_bound_chain_and_an_unbound_chain_are_told_apart(tmp_path):
+    got = fold_check.benchmark_path(components(
+        tmp_path,
+        "X\tmain\t1aaa\tA\t8zzz\tQ\t0",
+        "Y\tmain\t1aaa\tA\t9yyy\tR\t0",
+        "P\tmain\t2bbb\tB\t1zzz\tQ\t0",
+        "Q\tmain\t3ccc\tC\t1zzz\tQ\t0"), "main")
+    assert got["chains_by_side"]["bound"] == [("bound", "1aaa", "A")]
+    assert got["chains_by_side"]["unbound"] == [("unbound", "1zzz", "Q")]
+    assert got["cases_by_side"]["bound"] == ["X", "Y"]
+    assert got["cases_by_side"]["unbound"] == ["P", "Q"]
+    assert got["both_sides"] == []
+
+
+def test_each_group_records_the_side_that_linked_it(tmp_path):
+    got = fold_check.benchmark_path(components(
+        tmp_path,
+        "X\tmain\t1aaa\tA\t8zzz\tQ\t0",
+        "Y\tmain\t1aaa\tA\t9yyy\tR\t0",
+        "P\tmain\t2bbb\tB\t1zzz\tQ\t0",
+        "Q\tmain\t3ccc\tC\t1zzz\tQ\t0"), "main")
+    sides = {tuple(g["cases"]): g["sides"] for g in got["groups"]}
+    assert sides[("X", "Y")] == ["bound"]
+    assert sides[("P", "Q")] == ["unbound"]
+
+
+def test_a_group_linked_on_both_sides_says_both(tmp_path):
+    got = fold_check.benchmark_path(components(
+        tmp_path,
+        "X\tmain\t1aaa\tA\t1zzz\tQ\t0",
+        "Y\tmain\t1aaa\tA\t1zzz\tQ\t0"), "main")
+    assert [g["sides"] for g in got["groups"]] == [["bound", "unbound"]]
+    assert got["both_sides"] == ["X", "Y"]
+
+
+def test_the_side_counts_do_not_double_count_a_case(tmp_path):
+    """Two recurring chains on one side touching one pair of cases.
+
+    The count asked for is of cases, not of chain-case incidences, so a case
+    that two recurring chains both belong to is one case.
+    """
+    got = fold_check.benchmark_path(components(
+        tmp_path,
+        "X\tmain\t1aaa\tAB\t8zzz\tQ\t0",
+        "Y\tmain\t1aaa\tAB\t9yyy\tR\t0"), "main")
+    assert len(got["chains_by_side"]["bound"]) == 2
+    assert got["cases_by_side"]["bound"] == ["X", "Y"]
+
+
+def test_the_report_says_the_direction_is_not_inferred(tmp_path):
+    clean_antigen = fold_check.antigen_path(antigens(
+        tmp_path, "keep\tP1\t1abc\tA\t2def\tB"), "keep")
+    bench = fold_check.benchmark_path(components(
+        tmp_path,
+        "X\tmain\t1aaa\tA\t1zzz\tQ\t0",
+        "Y\tmain\t2bbb\tB\t1zzz\tQ\t0"), "main")
+    out = tmp_path / "r.txt"
+    fold_check.report(clean_antigen, bench, out)
+    flat = re.sub(r"\s+", " ", out.read_text())
+    assert "nothing is concluded from it" in flat
+    assert "not inferred" in flat
+
+
+# --- the audit on the sets the tables report ---------------------------------
+
+def test_a_case_is_in_a_reported_set_only_when_both_readings_give_it_one(
+        tmp_path):
+    got = fold_check.reported_cases(increments(
+        tmp_path,
+        "f\tbound_single\tX\treceptor\tmain\tapo\t0",
+        "f\tfree_single\tX\treceptor\tmain\tapo\t0",
+        "f\tbound_single\tY\treceptor\tmain\tapo\t0"))
+    assert got[("f", "bound_single")] == ["X"]
+
+
+def test_a_reported_set_applies_the_designs_own_filters(tmp_path):
+    rows = []
+    for case, arm, stratum, generated in (("keep", "main", "apo", "0"),
+                                          ("arm", "antibody", "apo", "0"),
+                                          ("gen", "main", "apo", "1"),
+                                          ("str", "main", "unresolved", "0")):
+        for reading in ("bound_single", "free_single"):
+            rows.append(f"f\t{reading}\t{case}\treceptor\t{arm}\t"
+                        f"{stratum}\t{generated}")
+    got = fold_check.reported_cases(increments(tmp_path, *rows))
+    assert got[("f", "bound_single")] == ["keep"]
+
+
+def test_features_sharing_one_case_set_are_reported_as_one_set(tmp_path):
+    rows = []
+    for feature, cases in (("a", ("X", "Y")), ("b", ("X", "Y")),
+                           ("c", ("X",))):
+        for case in cases:
+            for reading in ("bound_single", "free_single"):
+                rows.append(f"{feature}\t{reading}\t{case}\treceptor\t"
+                            f"main\tapo\t0")
+    got = fold_check.named_sets(increments(tmp_path, *rows))
+    assert [(label, features) for label, features, _ in got] == [
+        ("c, 1 cases", ["c"]), ("the other 2, 2 cases", ["a", "b"])]
+
+
+def test_restricting_the_audit_to_a_set_drops_a_recurrence(tmp_path):
+    table = components(
+        tmp_path,
+        "X\tmain\t1aaa\tA\t1zzz\tQ\t0",
+        "Y\tmain\t2bbb\tB\t1zzz\tQ\t0",
+        "Z\tmain\t3ccc\tC\t4ddd\tD\t0")
+    whole = fold_check.benchmark_path(table, "main")
+    part = fold_check.benchmark_path(table, "main", keep_cases={"X", "Z"})
+    assert len(whole["recurring"]) == 1 and whole["cases"] == 3
+    assert part["recurring"] == {} and part["cases"] == 2
+
+
+def test_the_per_set_block_appears_only_when_a_set_is_given(tmp_path):
+    clean_antigen = fold_check.antigen_path(antigens(
+        tmp_path, "keep\tP1\t1abc\tA\t2def\tB"), "keep")
+    bench = fold_check.benchmark_path(components(
+        tmp_path, "X\tmain\t1aaa\tA\t1zzz\tQ\t0"), "main")
+    without, with_set = tmp_path / "a.txt", tmp_path / "b.txt"
+    fold_check.report(clean_antigen, bench, without)
+    fold_check.report(clean_antigen, bench, with_set,
+                      per_set=[("one case", bench)])
+    assert "the sets the tables report" not in without.read_text()
+    assert "the sets the tables report" in with_set.read_text()
+
+
+# --- the committed finding, on the reported sets -----------------------------
+
+def test_the_committed_report_splits_the_recurrence_by_side():
+    assert "recurring chains on the bound side     3" in REPORT
+    assert "recurring chains on the unbound side   16" in REPORT
+    assert "cases touched on the bound side        7" in REPORT
+    assert "cases touched on the unbound side      27" in REPORT
+
+
+def test_the_committed_report_counts_the_groups_by_the_side_that_linked_them():
+    assert "groups linked by an unbound chain alone  8" in REPORT
+    assert "groups linked by a bound chain alone     0" in REPORT
+    assert "groups linked on both sides              3" in REPORT
+
+
+def test_the_committed_report_audits_both_reported_sets():
+    assert "bfactor_z, 177 cases" in REPORT
+    assert "the other 10, 180 cases" in REPORT
+
+
+def test_the_committed_report_keeps_the_whole_arm_as_context_only():
+    assert "not a set any table is computed on" in FLAT

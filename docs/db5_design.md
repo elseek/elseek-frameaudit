@@ -193,6 +193,35 @@ property is inferred from the absence of a trend.
    own, and the dose-response is shown to survive without those sides.
 2. **The decile of cases with the greatest mapping loss excluded.**
 3. **The generated-assembly cases**, reported as their own set as above.
+4. **Connected components of cases as the held-out unit.** Added after the
+   leakage audit in `../analysis/db5/fold_check.txt`, not at pre-registration,
+   and said so here because the distinction matters: this is a sensitivity
+   chosen in the knowledge of what the primary table already says.
+
+   What the audit found, by identifier alone: chains outlive the case. In the
+   main arm 19 chains belong to more than one case, touching 27 cases, which
+   fall into 11 groups linked by a shared chain. On the sets the tables are
+   actually computed on the counts are 16 chains, 25 cases and 10 groups for
+   `bfactor_z`, and 19 chains, 27 cases and 11 groups for the other ten. So
+   the case, which is the unit this design fixed, is the smaller of the two
+   candidates: holding out a case leaves a recurring chain's coordinates and
+   feature values in the pool through the other cases it belongs to.
+
+   Why the addition comes now rather than then: the condition was never
+   checked before the figures existed. Adding a sensitivity is the honest
+   response to that; silently re-cutting the primary estimate would not be.
+
+   **The primary estimate does not change.** It stays the out-of-fold
+   incremental AUC fitted with the scored case held out, with its
+   cluster-robust interval clustered on the case and its exact sign test over
+   cases, exactly as specified above. The component-level figure is carried
+   beside it, with the number of cases the larger unit moves, and neither
+   figure is called the other's correction.
+
+   The result is reported whichever way it comes out. If the difference
+   survives the larger unit, that is reported. If it shrinks, vanishes or
+   reverses, that is reported in the same table with the same prominence, and
+   no estimate is restated afterwards to agree with it.
 
 ## Reporting
 

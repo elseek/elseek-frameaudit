@@ -636,6 +636,25 @@ reduced figures are reported, with the number excluded.
    be run.
 7. **The patch-level and calibrated readings** of the conditional pair, as
    declared above, if either joins.
+8. **The one chain carrying two accessions, dropped as a pair.** Added after
+   the leakage audit in `../analysis/db5/fold_check.txt`, not at
+   pre-registration, for the same reason given in the benchmark's design: the
+   condition was not checked until the figures existed.
+
+   `6ibl` chain A is the representative entry of two of the accessions in this
+   set (`../analysis/feat/population_units.txt`), so two units are read off
+   one set of coordinates. Hold either out and the other stays in the pool
+   carrying identical feature values on identical residues, with labels of its
+   own. That is the only such pair in the set; the audit found no accession
+   appearing twice and no other chain shared.
+
+   The sensitivity drops those two units and nothing else, and it is applied
+   to the committed per-antigen increments as well as to anything measured on
+   this set later. **The set is not reduced:** 389 remains the set and the
+   primary estimate remains on it, because one named pair read twice is a
+   named pair, not a reason to rebuild a population after the fact. The
+   reduced figure is reported beside the full one, with the count dropped,
+   whichever way it comes out.
 
 ## Reporting
 
