@@ -488,7 +488,8 @@ def report(found, out_path):
         add("simplified model does outside those two measures is unpublished,")
         add("and the design's record of that gap stands unchanged.")
     out.append("")
-    pathlib.Path(out_path).write_text("\n".join(out) + "\n")
+    pathlib.Path(out_path).write_text(
+        "\n".join(line.rstrip() for line in out) + "\n")
     return everything, misses
 
 

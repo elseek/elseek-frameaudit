@@ -1,0 +1,134 @@
+How much of GraphPPIS's training set we are about to score on
+==============================================================
+
+The design will not let a published predictor's scores be used here
+until this is on the record. A predictor fitted on an entry has
+already seen that entry's interface, and will do better on it for a
+reason that is not the one being measured.
+
+HOW THIS COUNTS, AND WHAT THAT COSTS. Identifiers only. An entry
+matches when the four-character code matches; a chain matches when
+the code and the chain letter both match. No sequence-identity
+threshold is applied, because a threshold would be a new free
+parameter chosen with the sets already in hand, and the design
+forbids adding one after the fact. The price is that a close
+relative of a training protein, deposited under a different code, is
+not counted here at all. SO EVERY COUNT BELOW IS A FLOOR, NOT AN
+ESTIMATE, and the true overlap at the level of sequence similarity
+is larger by an unknown amount. Nothing in this work treats these
+counts as the whole of the overlap.
+
+The sets
+--------------------------------------------------------------
+
+  the method was fitted on          335 chains in 209 entries
+  our antigens                      388 chains in 384 entries
+  the references we compare against  389 chains in 389 entries
+  benchmark main arm                190 cases; 447 bound chains, 385 unbound chains
+
+The fitted set is the method's training file, which is also what its
+cross-validation folds were cut from, so it covers both training and
+validation. The benchmark arm is the one the design adds as a second
+comparison; its bound and unbound structures are different entries
+and are counted separately.
+
+The overlap
+--------------------------------------------------------------
+
+  set compared with the fitted set      chain   entry  entry, other chain
+  our antigens                              1       1                   0
+  the references we compare against         0       0                   0
+  benchmark main arm, bound                78      45                   0
+  benchmark main arm, unbound               0       0                   0
+  the method's own Test_60                  0      49                  49
+  the method's own Test_315                 0       0                   0
+  the method's own UBtest_31                0       0                   0
+
+The last column is an entry both sets hold, on a chain only one of
+them holds: the same crystal, a different chain. It is reported
+apart because it is neither clean nor plainly contaminated, and
+because whoever reads this should decide about it rather than have
+it folded into one of the other two columns.
+
+our antigens:
+  same entry and chain: 3zkqA
+
+the references we compare against: no entry in common.
+
+benchmark main arm, bound:
+  same entry and chain: 1acbI, 1ak4A, 1ak4D, 1ay7B, 1b6cA, 1dfjE, 1dfjI, 1e4kA, 1e4kC, 1e6eA, 1e6eB, 1eerA, 1eerB, 1efnA, 1efnB, 1ewyA, 1f34A, 1f34B, 1fc2C, 1gcqB, 1gcqC, 1ghqA, 1ghqB, 1glaF, 1ib1A, 1ib1E, 1jiwI, 1jiwP, 1jmoH, 1jmoL, 1jtdB, 1k5dA, 1k5dB, 1k5dC, 1k74A, 1k74D, 1kacA, 1kklC, 1kklH, 1ktzA, 1ktzB, 1mahA, 1mahF, 1ml0A, 1n2cA, 1n2cB, 1n2cE, 1nw9A, 1nw9B, 1pxvA, 1pxvC, 1rlbA, 1rlbE, 1t6bX, 1udiE, 1udiI, 1xqsA, 1yvbI, 1z5yD, 1z5yE, 2a9kB, 2ajfA, 2ajfE, 2g77A, 2hqsA, 2hqsH, 2hrkA, 2hrkB, 2mtaA, 2mtaH, 2mtaL, 2o3bA, 2o3bB, 2o8vA, 2o8vB, 2z0eA, 2z0eB, 7ceiA
+
+benchmark main arm, unbound: no entry in common.
+
+the method's own Test_60:
+  same entry and chain: none
+  same entry, other chain: 1ay7, 1b6c, 1ewy, 1ggp, 1gl4, 1gla, 1h32, 1jmo, 1t6b, 1ta3, 1v74, 1wpx, 2apo, 2d74, 2dvw, 2ehb, 2fhz, 2g2u, 2qkl, 2y9w, 2yc2, 3cbj, 3cf4, 3cqc, 3f6q, 3fju, 3fmo, 3mcb, 3o3m, 3q87, 3s97, 3shg, 3tu3, 3uvj, 3vz9, 3zhe, 4cdg, 4e6n, 4emj, 4g6t, 4h3k, 4hlu, 4je3, 4joi, 4kbm, 4kt3, 4m70, 4nqw, 7cei
+
+the method's own Test_315: no entry in common.
+
+the method's own UBtest_31: no entry in common.
+
+An asymmetry in the benchmark arm
+--------------------------------------------------------------
+
+  bound structures sharing an entry with the fitted set    45
+  unbound structures sharing an entry with the fitted set  0
+
+THIS MATTERS AND IS NOT A DETAIL. The measurement this arm is
+for is a difference within each case, one structure against the
+other. The overlap falls entirely on one side of that
+difference. If being in the fitted set helps a structure's
+score, it helps only the side it lands on, and the difference
+inherits the help with a sign. An overlap spread evenly across
+both sides would largely cancel in a within-case difference;
+this one cannot.
+
+So for this arm the overlap-removed analysis is not a formality.
+It is reported beside the full-set result, as the design
+requires, and the direction above is stated with it so that a
+reader can see which way the full-set figure would be pushed.
+
+How the method's own split was made
+--------------------------------------------------------------
+
+For 49 of the method's first held-out set, a chain of the
+SAME crystal is in the file it was fitted on, under a different
+chain letter. The first few, held-out chain first:
+
+  1ay7A    held out,  fitted on 1ay7B
+  1b6cB    held out,  fitted on 1b6cA
+  1ewyC    held out,  fitted on 1ewyA
+  1ggpA    held out,  fitted on 1ggpB
+  1gl4A    held out,  fitted on 1gl4B
+  1glaG    held out,  fitted on 1glaF
+
+This does not break the rule such splits are usually made on. Two
+chains of one crystal are normally unrelated in sequence, so a
+split by sequence identity can separate them and still call itself
+non-redundant. What it does mean is narrower and worth saying: the
+two chains of a complex are the two faces of one interface, so for
+most of that set the model had already seen the other side of the
+very contact it was asked about.
+
+Recorded here because it bears on one thing only - whether an
+absolute figure of theirs is the right yardstick for an absolute
+figure of ours. It is a reason to keep the primary measurement a
+difference measured within one antigen, which is what the design
+already makes it, and not a reason to discount their work or to
+change anything about how it was reproduced.
+
+What follows from it
+--------------------------------------------------------------
+
+Entries of the fitted set do appear in what we score. Under the
+design the primary analysis stays on the full set and an
+overlap-removed analysis is reported beside it as a sensitivity,
+with the entries above named. Neither replaces the other and the
+full-set result is not quietly dropped in favour of the cleaner
+one.
+
+The method's own held-out sets are in the table for completeness.
+An overlap there is not a training-set problem; it would matter only
+if a published figure of theirs were being reused as though it were
+a measurement of ours, which it is not.
+

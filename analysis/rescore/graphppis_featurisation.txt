@@ -1,0 +1,153 @@
+GraphPPIS features built from coordinates, against the features shipped
+======================================================================
+
+The check beside this one used only the arrays the method
+distributes, which settles whether the shipped weights behave as
+published and settles nothing about features we build ourselves. Our
+antigens have no precomputed arrays and never will, so this is the
+check that decides whether an absolute figure of ours may stand
+beside a published one.
+
+Where the coordinates came from
+----------------------------------------------------------------------
+
+Three routes were tried in order and the first two are refusals,
+recorded as refusals:
+
+  1. The authors' script fetches coordinates from a structure
+     archive this environment's network policy refuses outright. The
+     refusal was not worked around, and no mirror or proxy was
+     looked for.
+
+  2. The GraphPPIS distribution itself ships no coordinates. Its
+     tree was searched for every coordinate format and holds none:
+     the arrays are all it publishes. So the structures cannot come
+     from the method's own release.
+
+  3. This repository's own structure cache was checked next, since
+     that is where our antigens' coordinates come from and needs no
+     network. It holds entries, but not one of this set's. A fresh
+     request to our usual source was declined by this session's
+     permission layer, so the cache could not be extended here.
+
+The coordinates used are the ones another method under consideration
+ships for its own preprocessing. Its chain list and this set are the
+same list, chain for chain, which was verified before anything was
+built rather than assumed from the counts matching.
+
+THE GAP THIS LEAVES. Those files are already cut down to one chain,
+and their chain column is blank. So the step that cuts a chain out
+of a deposited entry, and the handling of alternate locations,
+hydrogens, modified residues and heteroatoms that goes with it, is
+NOT exercised here. A chain identifier had to be written back into
+the input before either external program would accept it; that is a
+change to the input, not to the method. Everything after chain
+extraction is exercised: the distance program, the
+secondary-structure program and its parsing, the padding rule, and
+the substitution-matrix encoding.
+
+External programs, and how they differ from the published ones
+----------------------------------------------------------------------
+
+  secondary structure    mkdssp version 3.1.2
+  distance program       shipped binary, sha256 5a657d8013accf2e, 182480 bytes
+
+The authors name neither version. The secondary-structure binary
+here was built from the source tag their option letters belong to,
+and it reports a lower version than that tag: the tag and the
+string it prints disagree in the authors' upstream, not here. A
+newer line of that program is also installed in this environment and
+was not used, because it rejects these files and no longer accepts
+the options the authors' code passes. The distance program is the
+authors' own compiled binary, taken from their distribution and
+identified by digest because it carries no version string.
+
+(a) The features, built here against shipped
+----------------------------------------------------------------------
+
+  chains in the set                      60
+  coordinates not available               0
+  refused by a step of the path           0
+  built but not pairable with the labels  0
+  built and compared                      60
+
+  graph identical to the shipped one      57 of 60
+  features bit-for-bit identical          0 of 60
+  features differing only at machine
+    precision (largest 1.11e-16)        43 of 60
+  features differing materially            17 of 60
+
+Nothing sits between those last two groups: the count of chains
+whose largest difference falls between 1e-06 and 0.01 is 0.
+So the split is a property of the result and not a cutoff chosen to
+produce it. The machine-precision group differs because a sine and a
+cosine were computed again in a different build; that is not a
+disagreement about the structure. The material group is a real
+disagreement, and it is listed in full below.
+
+Every chain differing materially in its features, or at all in its
+graph, and nothing else:
+
+  chain        L    feat max   feat mean   graph max  entries  where
+  1ay7A       96    0.160000    0.000253    0.000000        0  backbone angles, exposed area
+  1r8sE      187    0.090000    0.000126    0.000000        0  backbone angles, exposed area
+  2apoB       52    1.791224    0.035755    0.000000        0  backbone angles, exposed area, secondary structure
+  2c0lA      292    0.240000    0.000095    0.000000        0  backbone angles, exposed area
+  2v9tA      107    0.066769    0.000257    0.029235      134  backbone angles, exposed area
+  2y9wA      391    1.000000    0.000424    0.000000        0  backbone angles, exposed area, secondary structure
+  3cbjA      258    1.000000    0.002294    0.000000        0  backbone angles, exposed area, secondary structure
+  3cf4A      766    0.270000    0.000089    0.000000        0  backbone angles, exposed area
+  3f6qA      169    0.140000    0.000797    0.024922      318  backbone angles, exposed area
+  3fjuA      307    0.120000    0.000109    0.000000        0  backbone angles, exposed area
+  3o3mB      373    0.100000    0.000111    0.000000        0  backbone angles, exposed area
+  3ocdB      180    0.070000    0.000168    0.000000        0  backbone angles, exposed area
+  3shgA      198    0.366809    0.000821    0.000000        0  backbone angles, exposed area
+  3tu3A      119    0.240000    0.000778    0.000000        0  backbone angles, exposed area
+  3uvjA      191    0.310000    0.000596    0.017623      424  backbone angles, exposed area
+  4g6tA      128    0.230000    0.001076    0.000000        0  backbone angles, exposed area
+  4kt3A      138    1.000000    0.011745    0.000000        0  backbone angles, exposed area, secondary structure
+
+The graph is the normalised adjacency that actually reaches the
+network, not the file on disk: the two paths store different things
+there, one raw distances and the other an already-thresholded
+matrix, and comparing the files would have compared representations
+rather than inputs. The last column before the attribution is how
+many entries of that matrix differ at all.
+
+(b) The ranking figure those features produce
+----------------------------------------------------------------------
+
+  published                                     0.768
+  from features built here                      0.7708
+  from the shipped features, same chains        0.7708
+
+  difference, built here against shipped        0.000022
+
+  difference, built here against published      0.0028
+  band, fixed in advance for a ranking measure  0.01
+  verdict                                       PASS
+
+The third line is the same model and the same chains on the
+distributed arrays. It is there so the two differences can be told
+apart: what the featurisation costs, and what this environment's
+libraries cost. Neither is inferred from the other.
+
+Every chain in the set was carried through: none missing, none
+refused by a step, none unpairable. The ranking figure is over
+the whole set, the same set the published figure is over.
+
+What this does and does not license
+----------------------------------------------------------------------
+
+Features built here from coordinates drive the model to a
+ranking figure inside the band fixed in advance. Within that
+band, and for everything after chain extraction, our
+featurisation is the authors' featurisation.
+
+It does not license a threshold-dependent figure. The features
+are not identical chain by chain, and the table above shows
+where: a secondary-structure program of a different build
+disagrees about some residues' angles, exposure and letter, and
+a handful of graphs differ by an edge. A ranking measure absorbs
+that; a measure read off one cut does not.
+

@@ -670,3 +670,88 @@ negative result is dropped, and no interval is narrowed by changing the unit
 of analysis from the antigen to the residue. Our own implementation of a step
 of a method is never reported as that method. No unpublished manuscript is
 cited.
+
+## Addition: what the gate before the measurement established
+
+**This section is an addition.** Nothing above it is altered. It was written
+after three checks that had to pass before any figure of ours was read, and
+before any figure of ours was read. Everything it fixes, it fixes now.
+
+### The second comparison, and where it does not go
+
+The docking benchmark's main arm is added as a second comparison of the same
+kind: the same method, the same measure, a different collection of proteins in
+two coordinate states. It is a replication, not a member of the family. It is
+reported in its own table, it does not enter the Holm correction, and its
+result neither confirms nor overturns the primary one by arithmetic. If the
+two disagree, both are reported and the disagreement is the finding.
+
+### Overlap with what the method was fitted on
+
+The count is on the record before any result: by identifier only, no
+sequence-identity threshold, so it is a floor and not an estimate. Where
+overlap exists the primary analysis stays on the full set and an
+overlap-removed analysis is reported beside it as a sensitivity. Neither
+replaces the other, and the full-set result is not dropped in favour of the
+cleaner one.
+
+One thing about that overlap is fixed here because it is directional. In the
+benchmark arm the overlap falls on the bound side and not at all on the
+unbound side. The measure there is a difference within each case, so a
+one-sided overlap does not cancel the way an evenly spread one would: it
+enters the difference with a sign. For that arm the overlap-removed analysis
+is therefore reported as a matter of course, and the side the overlap sits on
+is stated with it.
+
+### No threshold-dependent figure on our antigens
+
+The primary measure stays the ranking measure. No threshold-dependent figure
+is reported for our antigens: not accuracy, precision, recall, F1 or the
+correlation coefficient. The constant the method's prediction script carries
+is not used either. The reason is now measured rather than assumed: features
+built here from coordinates drive the model to a ranking figure inside the
+band fixed in advance, while the features themselves disagree chain by chain
+with the distributed ones in exposure, backbone angle and secondary-structure
+letter. A ranking measure absorbs that; a figure read off one cut does not.
+
+If an area under a precision-recall curve is reported at all, it is computed
+the way the method's authors compute theirs, as a trapezoid over the curve
+rather than as an average precision, and it is labelled as that estimator
+wherever it appears. The two are not interchangeable and a figure of ours is
+not set beside one of theirs computed the other way.
+
+### Two published results known before our analysis
+
+Recorded now so that neither can be presented later as something this work
+discovered.
+
+The method's authors report their own figures for the same proteins in two
+coordinate states: on the bound subset of their first held-out set, and on the
+unbound structures of those same proteins. Their bound-side figures are a
+correlation coefficient of 0.328 and an area of 0.395; their unbound-side
+figures are 0.280 and 0.323. The gap is theirs, it was in print before this
+work began, and this work's contribution is not the existence of such a gap.
+
+Their held-out set is split from their fitted set by chain and not by entry:
+for most of that set, a chain of the same crystal is in the file the model was
+fitted on. Two chains of one crystal are normally unrelated in sequence, so
+this does not break the rule the split was made on, but the two chains of a
+complex are the two faces of one interface. This is recorded for one purpose
+only, to settle whether an absolute figure of theirs is the right yardstick
+for an absolute figure of ours. It is a reason to keep the primary measurement
+a difference within one antigen, which is what this document already makes it.
+
+### What the featurisation check did and did not cover
+
+The equivalence of our featurisation was established on the method's own
+held-out set, from coordinates, against the features it distributes, inside
+the ranking band already fixed. It covers the distance program, the
+secondary-structure program and its parsing, the padding rule and the
+substitution-matrix encoding. It does not cover cutting a chain out of a
+deposited entry: the coordinates available to it offline were already reduced
+to one chain. That limitation is reported wherever the featurisation is
+described, and it is not narrowed by restating it more favourably.
+
+The structure archive the method's own script fetches from is refused by this
+environment's network policy. The refusal is recorded as a refusal. No mirror,
+proxy or alternative host was sought for it.
