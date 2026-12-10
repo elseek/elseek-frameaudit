@@ -1,0 +1,128 @@
+The two keep rules, counted where both can be read
+==========================================================================
+
+`featurise.chain_features` is told which copies of the antigen to keep in
+the coordinate model. Two committed scripts work that argument out
+differently: the driver of the bound column keeps the assembly chains
+whose recorded sequence matches, out of a dictionary that holds only the
+entry's passing antigen chains; `freestrat.own_copies` keeps the assembly
+chains whose entity id matches, read from the entry itself. This counts
+how often the two answers differ and what moves when they do.
+
+The population this can be counted over
+--------------------------------------------------------------------------
+
+  antigens whose committed keep set is in a held file      440
+  of those, in the subset the main estimate is taken over  389
+  entries read from cache, none fetched                   433
+
+The committed keep set of an antigen is kept in `freestrat.jsonl`, which
+holds the antigens that have a free reference. The scored set of the
+bound-only arm is larger, and the file that carries its keep sets is not
+in this container, so the count below is over this population and not over
+that one. What is missing is named at the end.
+
+Where the two rules disagree
+--------------------------------------------------------------------------
+
+  the two keep sets are identical                         428
+  they differ                                              12
+  they differ and accessibility moves                       11
+  they differ and nothing moves                             1
+  they differ inside the subset the main estimate uses      11
+
+  accession  entry chain  main  shared  moved  lower  footprint   worst  keep: entity rule / driver
+  A0A2R4KP93 8sak  B     yes     1008    290    290          0  0.6855   A,C / -
+  C6KNH7     8ut3  B     yes      486     62     62          1  0.4821   A,C / C
+  G0UYF4     8rtf  A     yes      438     57     57         10  0.6095   B,C,D / C,D
+  K4LM89     12tx  b     yes      484     65     65         20  0.5808   c / -
+  K9N5Q8     7x29  C     yes      512     62     62          0  0.6469   A,B / B
+  P12830     7stz  C     yes      213     22     22          0  0.7099   D / -
+  Q12884     9dvq  A     yes      719     53     53          0  0.5520   B / -
+  Q16552     4qhu  C     yes      108     60     60         28  0.5598   D / -
+  Q16778     7u0g  D     yes       89      0      0          0  0.0000   H / -
+  Q6ZMJ4     4dkf  A     yes      161     15     15          8  0.5165   B / -
+  Q9IH62     8k3c  B     no        34     16     16          0  0.3543   A / -
+  Q9WZ31     8tmg  D     yes      347     55     55          9  0.4422   A,B,C,E / A,B,C
+
+Every row above has the entity rule keeping a superset of what the driver
+kept, so the recomputed accessibility of a moved residue is the lower of
+the two: a copy that is in the model buries surface that is exposed
+without it. The count of moved residues that are inside the antibody
+footprint is beside the count of moved residues, because the question of
+whether the difference sits at the interface under test is not answerable
+from the total alone.
+
+  residues where accessibility moves                       757
+  of the residues the committed column holds for them      4510
+  moved residues inside the antibody footprint               76
+  footprint residues in those antigens altogether           470
+
+The largest move in the table is a difference between two readings taken
+here, both unrounded. Where one of these antigens is also named in
+`predicted_frame.txt`, that report's figure is the recomputation against
+the stored column, which is kept at four places, so the two can part by
+one unit of that precision.
+
+What else the same argument moves
+--------------------------------------------------------------------------
+
+  feature                 moved   lower   footprint    worst
+  rsa                       757     757          76   0.7099
+  cx                       1699    1699         161   4.7482
+  hse_discotope2           1515    1515         151  14.7500
+  hse_up                   1119       0         105  28.0000
+  hse_down                 1096       0         113  24.0000
+  ellipsoid_pi             3515    1483         349   0.9000
+  bfactor_z                   0       0           0   0.0000
+  emini                       0       0           0   0.0000
+  parker                      0       0           0   0.0000
+  flexibility                 0       0           0   0.0000
+  chou_fasman_turn            0       0           0   0.0000
+  kolaskar_tongaonkar         0       0           0   0.0000
+
+The committed per-residue file carries accessibility and the displacement
+parameter only, so the ten shape and exposure features are not checkable
+against it. They are read here because one argument feeds all of them, and
+a copy that buries surface also changes a neighbour count. The
+displacement parameter is per residue and does not depend on which chains
+are in the model, which is why it moves for no residue.
+
+The control, and why it reproduces
+--------------------------------------------------------------------------
+
+  antigens whose free keep set the entity rule reproduces   440 of  440
+
+The free column of the committed file was produced by the entity rule
+itself, in the script that defines it, so the agreement above is agreement
+of a rule with itself and not evidence about either rule. The same holds
+for the identical accessibility column the radius arm reports: it passes
+the keep set the record carries, which is the driver's, and reproduces the
+driver's column.
+
+What cannot be counted here, and what is not affected
+--------------------------------------------------------------------------
+
+  - The scored set of the bound-only arm is larger than the 440 antigens
+    counted above, and the two files that would settle the count for the
+    rest, the per-antigen feature table and the per-entry table it is
+    built from, are not in this container. The share of that set the
+    difference reaches is therefore not counted, and no figure here is
+    extrapolated to it.
+
+  - Why a present copy was not among the entry's passing antigen chains
+    cannot be read either, for the same reason: the field that records it
+    is in the per-entry table.
+
+  - The benchmark arm does not use either rule. It reads its coordinates
+    from files that carry no assembly declaration and no polymer sequence,
+    and the chains it keeps are the chains the file holds for that side,
+    so a copy cannot be dropped for failing an antigen filter it never
+    passes through.
+
+  - The displacement parameter, which is the feature under test, is
+    unaffected: it is a per-residue property of the entry and the count
+    above is zero for it.
+
+  - No figure of the committed arm is recomputed here. This is a count of
+    a population, not a re-estimate.
