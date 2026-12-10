@@ -77,6 +77,13 @@ MIN_NEGATIVE = 20
 #: is a committed figure divided by it, and that division is what the
 #: table carried. `analysis/corrections.txt` holds the withdrawal.
 YARDSTICK = 0.05
+
+#: What the 'of gap' column may not be used for. The column is each
+#: committed figure divided by the withdrawn standard, so it cannot be
+#: read without the meaning that was withdrawn; it stays in the
+#: repository as published, and this is printed where it is defined so
+#: that the next regeneration carries the mark with it.
+NOT_OUT = "not for a table outside this repository"
 WORKERS = int(os.environ.get("HSE_WORKERS", "4"))
 
 
@@ -430,6 +437,7 @@ def report(radii, label):
     print("  `analysis/corrections.txt`. The increment stands; the share of")
     print("  the yardstick is kept as published and carries no meaning")
     print("  outside this work.)")
+    print("  (The share of the yardstick is " + NOT_OUT + ".)")
     print(f"  [{d['lo']:+.4f},{d['hi']:+.4f}] that "
           f"{'covers' if covers else 'does not cover'} zero. Its sign test "
           f"is p {d['p']:.3f} nominal and")

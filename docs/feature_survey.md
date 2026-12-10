@@ -740,6 +740,35 @@ this section is about is argued from the measurement itself. They are listed
 beside the withdrawal in `../analysis/corrections.txt` so that the two uses of
 one source are not treated differently.
 
+**Source unverified: not carried into the manuscript.** What these quotations
+support is one statement and not a figure: that the mechanism had been named
+in words before this work measured it, which is why the measurement is
+reported as a number for something already said rather than as a new idea.
+Since the sentences cannot be checked at their source from here, they stay in
+this document and go no further. Nothing written from these documents quotes
+them, and the statement about what had already been said is to be made from a
+source that can be checked, or not made at all.
+
+Two sources already in these documents can be checked, and between them they
+carry most of what the unchecked quotations were used for. Westhof et al.
+(doi:10.1038/311123a0, PMID 6206398), the paper the displacement parameter
+itself rests on, gives the premise and the adaptive mechanism in the abstract
+its record serves: continuous antigenic determinants "correspond to those
+surface regions in the protein structure, as determined by X-ray
+crystallography, which possess a run of high-temperature factors along the
+polypeptide backbone, that is, a high segmental mobility", and "the mobility
+of an antigenic determinant may make it easier to adjust to a pre-existing
+antibody site not fashioned to fit the exact geometry of a protein". Ren et
+al. (doi:10.1186/1471-2105-16-S18-S12, PMC4682424), recorded in the next
+section, gives the bound-state half in its own words: bound structures "may
+contain unfair binding information such as bound-state B-factors and
+protrusion index which could exaggerate the epitope prediction performance".
+
+What neither of them carries is the disorder claim, that a set built from
+crystallography under-represents epitopes with a high disorder tendency. No
+checked source in these documents carries it, no measurement here rests on
+it, and it is not asserted from this work.
+
 ### What three other reports measured, and on what unit
 
 Three published reports touch the mechanism named just above. None of them

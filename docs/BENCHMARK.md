@@ -1365,6 +1365,16 @@ intervals and the tests are untouched; what the column no longer carries is a
 meaning outside this work. `../analysis/corrections.txt` holds the withdrawal
 and the internal scale read in its place.
 
+**Not for a table outside this repository.** The column stays where it was
+published, and it does not go into a table of the manuscript. Every entry in
+it is a committed drop divided by the withdrawn standard, so the column cannot
+be read without the meaning that was withdrawn, and what it was for — saying
+how large a drop is on a scale someone else had set — is exactly what the
+withdrawal takes away. The quantities it is formed from are in the columns
+beside it: the drop, its interval and its test are what a table outside this
+repository carries instead, read against the internal scale in
+`../analysis/corrections.txt`.
+
 The denominators are not the same for every row, and the difference is the
 constant-B chains above. `bfactor_z` is measured on 177 of the 180 cases, 328
 of the 359 sides and 80,671 residues; the eight features that need neither a

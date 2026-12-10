@@ -61,6 +61,13 @@ ALPHA = float(os.environ.get("ST_ALPHA", "0.05"))
 #: carried. `analysis/corrections.txt` holds the withdrawal.
 YARDSTICK = 0.05
 
+#: What the 'of gap' column may not be used for. The column is each
+#: committed figure divided by the withdrawn standard, so it cannot be
+#: read without the meaning that was withdrawn; it stays in the
+#: repository as published, and this is printed where it is defined so
+#: that the next regeneration carries the mark with it.
+NOT_OUT = "not for a table outside this repository"
+
 
 def main():
     gains = defaultdict(list)
@@ -128,6 +135,12 @@ def main():
     print("  gains and the tests are untouched; what it no longer carries is")
     print("  a meaning outside this work. The scale read instead is internal")
     print("  and is in `analysis/corrections.txt`.")
+    print("  KEPT HERE AND NOT CARRIED OUTWARD. The column stays as")
+    print("  published and is " + NOT_OUT + ":")
+    print("  each entry is a gain divided by the withdrawn standard, so it")
+    print("  cannot be read without the meaning that was withdrawn. The")
+    print("  gain, the interval and the test beside it are what is carried")
+    print("  instead.")
     big = [r for r in rows if abs(r["mean"]) >= YARDSTICK / 2]
     print(f"  features reaching half that gap: "
           f"{len(big)} ({', '.join(r['feature'] for r in big) or 'none'})")

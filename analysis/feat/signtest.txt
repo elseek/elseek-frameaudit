@@ -28,6 +28,12 @@ sign test exact and two-sided over antigens, ties excluded; Holm correction acro
   gains and the tests are untouched; what it no longer carries is
   a meaning outside this work. The scale read instead is internal
   and is in `analysis/corrections.txt`.
+  KEPT HERE AND NOT CARRIED OUTWARD. The column stays as
+  published and is not for a table outside this repository:
+  each entry is a gain divided by the withdrawn standard, so it
+  cannot be read without the meaning that was withdrawn. The
+  gain, the interval and the test beside it are what is carried
+  instead.
   features reaching half that gap: 1 (bfactor_z)
   features whose sign test survives correction: 2 (bfactor_z, cx)
   nominally significant but not after correction: 1 (hse_down)

@@ -33,6 +33,13 @@ sys.path.insert(0, str(HERE))
 
 import score as score_mod                                      # noqa: E402
 
+#: What the 'of gap' column may not be used for. The column is each
+#: committed figure divided by the withdrawn standard, so it cannot be
+#: read without the meaning that was withdrawn; it stays in the
+#: repository as published, and this is printed where it is defined so
+#: that the next regeneration carries the mark with it.
+NOT_OUT = "not for a table outside this repository"
+
 ROOT = Path(os.environ.get("EPISIEVE_WORK")
             or HERE.parents[1] / "work")
 
@@ -182,6 +189,8 @@ def main():
               "2016.")
         print("  That standard is withdrawn, its source unverified: see "
               "`analysis/corrections.txt`.")
+        print("  The column is kept as published and is "
+              + NOT_OUT + ".")
         print()
 
     print("== secondary statistics, main arm: the feature given "

@@ -66,6 +66,13 @@ BASE = "rsa"
 #: is a committed figure divided by it, and that division is what the
 #: table carried. `analysis/corrections.txt` holds the withdrawal.
 YARDSTICK = 0.05
+
+#: What the 'of gap' column may not be used for. The column is each
+#: committed figure divided by the withdrawn standard, so it cannot be
+#: read without the meaning that was withdrawn; it stays in the
+#: repository as published, and this is printed where it is defined so
+#: that the next regeneration carries the mark with it.
+NOT_OUT = "not for a table outside this repository"
 ALPHA = 0.05
 DIFFICULTY = ("Rigid-body", "Medium Difficulty", "Difficult")
 #: The three states the classification resolved. A reference entry PDBe no
@@ -509,6 +516,13 @@ def report(rows, srows, sides):
               "withdrawal and the internal")
         print("  scale read in its place. The drops and the tests are "
               "untouched by it.")
+        print("  KEPT HERE AND NOT CARRIED OUTWARD: the column is "
+              + NOT_OUT + ",")
+        print("  because each entry is a drop divided by the withdrawn "
+              "standard and")
+        print("  cannot be read without the meaning that was withdrawn. The "
+              "drop, its")
+        print("  interval and its test are what is carried instead.")
         print("  Denominators differ by feature: a chain whose B column holds "
               "one value throughout")
         print("  yields no within-chain z score, so `bfactor_z` is measured "
