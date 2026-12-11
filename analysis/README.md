@@ -233,6 +233,7 @@ build. Every command below is run from the repository root:
 | `feat/freetable.txt`, `feat/freetable_per_antigen.tsv` | `python3 analysis/feat/freetable.py` |
 | `feat/freetable_xray.txt` | `python3 analysis/feat/freexray.py` |
 | `db5/citation.txt` | `python3 analysis/db5/citation.py` |
+| `display/fig2a.tsv` to `display/fig2d.tsv`, `display/fig2_tables.txt` | `python3 analysis/display/fig2_tables.py` |
 | `claims.txt` | `python3 analysis/claims.py` |
 
 `feat/bftable.txt`, `feat/freetable.txt` and `feat/freetable_xray.txt` read an
@@ -244,6 +245,12 @@ mkdir -p work/feat
 gunzip -c analysis/feat/boundfree.jsonl.gz > work/feat/boundfree.jsonl
 gunzip -c analysis/feat/freestrat.jsonl.gz > work/feat/freestrat.jsonl
 ```
+
+The four tables under `display/` are not a measurement: each row is a value
+copied out of one of the committed outputs above, with the file and the line
+it came from beside it, assembled so that a drawing can read one table instead
+of four reports. `display/fig2_tables.txt` says which cells no committed
+output holds a figure for and what is missing from them.
 
 Each of these reproduces its committed output to the byte, apart from the line
 that prints where the output went. The minimal example checks itself against

@@ -1,0 +1,189 @@
+# read from analysis/db5/irmsd_per_case.tsv, every line of it
+# case: that file's 'case'
+# irmsd: its 'i_rmsd', the displacement of the interface
+# loss: its 'drop', the bound reading's increment less the free
+#   reading's, for the subject feature
+# band: its 'band', the band that file puts the case in, on the
+#   benchmark's own two cuts
+# source: the line of the file the row was copied from
+# the benchmark's own difficulty class is in the source file beside the
+# band and is not the same grouping: the class carries a second
+# condition the committed tables do not hold
+case	irmsd	loss	band	source
+1A2K_C:AB	1.11	0.160436	below 1.5 A	analysis/db5/irmsd_per_case.tsv:2
+1ACB_E:I	2.26	0.131912	above 2.2 A	analysis/db5/irmsd_per_case.tsv:3
+1AK4_A:D	0.87	-0.013031	below 1.5 A	analysis/db5/irmsd_per_case.tsv:4
+1ATN_A:D	3.28	0.061925	above 2.2 A	analysis/db5/irmsd_per_case.tsv:5
+1AVX_A:B	0.47	0.178094	below 1.5 A	analysis/db5/irmsd_per_case.tsv:6
+1AY7_A:B	0.54	0.103849	below 1.5 A	analysis/db5/irmsd_per_case.tsv:7
+1AZS_AB:C	0.72	0.036554	below 1.5 A	analysis/db5/irmsd_per_case.tsv:8
+1B6C_A:B	1.96	0.079186	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:9
+1BKD_R:S	2.86	0.104675	above 2.2 A	analysis/db5/irmsd_per_case.tsv:10
+1BUH_A:B	0.75	0.103439	below 1.5 A	analysis/db5/irmsd_per_case.tsv:11
+1BVN_P:T	0.87	0.067652	below 1.5 A	analysis/db5/irmsd_per_case.tsv:12
+1CGI_E:I	2.02	0.108128	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:13
+1CLV_A:I	0.86	0.004848	below 1.5 A	analysis/db5/irmsd_per_case.tsv:14
+1D6R_A:I	1.14	0.115019	below 1.5 A	analysis/db5/irmsd_per_case.tsv:15
+1DE4_AB:CF	2.59	0.167213	above 2.2 A	analysis/db5/irmsd_per_case.tsv:16
+1DFJ_E:I	1.02	0.068209	below 1.5 A	analysis/db5/irmsd_per_case.tsv:17
+1E4K_AB:C	2.60	0.149519	above 2.2 A	analysis/db5/irmsd_per_case.tsv:18
+1E6E_A:B	0.96	0.143801	below 1.5 A	analysis/db5/irmsd_per_case.tsv:19
+1E96_A:B	0.71	0.160439	below 1.5 A	analysis/db5/irmsd_per_case.tsv:20
+1EAW_A:B	0.54	0.102943	below 1.5 A	analysis/db5/irmsd_per_case.tsv:21
+1EFN_B:A	0.77	0.224478	below 1.5 A	analysis/db5/irmsd_per_case.tsv:22
+1EWY_A:C	0.80	-0.253759	below 1.5 A	analysis/db5/irmsd_per_case.tsv:23
+1EZU_C:AB	1.21	0.172101	below 1.5 A	analysis/db5/irmsd_per_case.tsv:24
+1F34_A:B	0.93	0.067026	below 1.5 A	analysis/db5/irmsd_per_case.tsv:25
+1F51_AB:E	0.74	-0.046680	below 1.5 A	analysis/db5/irmsd_per_case.tsv:26
+1F6M_A:C	4.90	-0.032212	above 2.2 A	analysis/db5/irmsd_per_case.tsv:27
+1FAK_HL:T	6.18	0.107329	above 2.2 A	analysis/db5/irmsd_per_case.tsv:28
+1FC2_C:D	1.69	0.074306	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:29
+1FCC_AB:C	0.93	0.117325	below 1.5 A	analysis/db5/irmsd_per_case.tsv:30
+1FFW_A:B	1.43	-0.006635	below 1.5 A	analysis/db5/irmsd_per_case.tsv:31
+1FLE_E:I	1.02	0.036863	below 1.5 A	analysis/db5/irmsd_per_case.tsv:32
+1FQ1_A:B	3.41	-0.020954	above 2.2 A	analysis/db5/irmsd_per_case.tsv:33
+1FQJ_A:B	0.91	0.152916	below 1.5 A	analysis/db5/irmsd_per_case.tsv:34
+1GCQ_B:C	0.92	0.085914	below 1.5 A	analysis/db5/irmsd_per_case.tsv:35
+1GHQ_A:B	0.34	0.002474	below 1.5 A	analysis/db5/irmsd_per_case.tsv:36
+1GL1_A:I	1.21	0.119104	below 1.5 A	analysis/db5/irmsd_per_case.tsv:37
+1GLA_G:F	0.98	0.052961	below 1.5 A	analysis/db5/irmsd_per_case.tsv:38
+1GP2_A:BG	1.65	0.001889	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:39
+1GPW_A:B	0.65	0.156802	below 1.5 A	analysis/db5/irmsd_per_case.tsv:40
+1GRN_A:B	1.22	0.022953	below 1.5 A	analysis/db5/irmsd_per_case.tsv:41
+1GXD_A:C	1.39	-0.121508	below 1.5 A	analysis/db5/irmsd_per_case.tsv:42
+1H1V_A:G	6.62	0.158901	above 2.2 A	analysis/db5/irmsd_per_case.tsv:43
+1H9D_A:B	1.32	-0.110577	below 1.5 A	analysis/db5/irmsd_per_case.tsv:44
+1HCF_AB:X	0.88	0.126764	below 1.5 A	analysis/db5/irmsd_per_case.tsv:45
+1HE1_C:A	0.93	0.131670	below 1.5 A	analysis/db5/irmsd_per_case.tsv:46
+1HE8_B:A	0.92	-0.003458	below 1.5 A	analysis/db5/irmsd_per_case.tsv:47
+1HIA_AB:I	1.40	0.117620	below 1.5 A	analysis/db5/irmsd_per_case.tsv:48
+1I2M_A:B	2.12	0.132834	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:49
+1I4D_D:AB	1.41	0.156661	below 1.5 A	analysis/db5/irmsd_per_case.tsv:50
+1IB1_AB:E	2.09	0.043768	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:51
+1IBR_A:B	2.54	0.167260	above 2.2 A	analysis/db5/irmsd_per_case.tsv:52
+1IJK_A:BC	0.68	0.074070	below 1.5 A	analysis/db5/irmsd_per_case.tsv:53
+1IRA_Y:X	8.38	0.007071	above 2.2 A	analysis/db5/irmsd_per_case.tsv:54
+1J2J_A:B	0.63	0.147387	below 1.5 A	analysis/db5/irmsd_per_case.tsv:55
+1JIW_P:I	2.07	0.225528	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:56
+1JK9_B:A	2.51	0.251160	above 2.2 A	analysis/db5/irmsd_per_case.tsv:57
+1JMO_A:HL	3.21	-0.118252	above 2.2 A	analysis/db5/irmsd_per_case.tsv:58
+1JTD_B:A	0.44	0.093727	below 1.5 A	analysis/db5/irmsd_per_case.tsv:59
+1JTG_B:A	0.49	0.089840	below 1.5 A	analysis/db5/irmsd_per_case.tsv:60
+1JWH_CD:A	1.27	-0.069567	below 1.5 A	analysis/db5/irmsd_per_case.tsv:61
+1JZD_AB:C	2.71	0.104690	above 2.2 A	analysis/db5/irmsd_per_case.tsv:62
+1K5D_AB:C	1.19	0.112304	below 1.5 A	analysis/db5/irmsd_per_case.tsv:63
+1K74_AB:DE	0.80	0.157321	below 1.5 A	analysis/db5/irmsd_per_case.tsv:64
+1KAC_A:B	0.95	0.065022	below 1.5 A	analysis/db5/irmsd_per_case.tsv:65
+1KLU_AB:D	0.43	0.199805	below 1.5 A	analysis/db5/irmsd_per_case.tsv:66
+1KTZ_A:B	0.39	0.147911	below 1.5 A	analysis/db5/irmsd_per_case.tsv:67
+1KXP_A:D	1.12	0.188264	below 1.5 A	analysis/db5/irmsd_per_case.tsv:68
+1LFD_B:A	1.79	0.168624	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:69
+1M10_A:B	2.10	0.088335	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:70
+1M27_AB:C	1.22	-0.103227	below 1.5 A	analysis/db5/irmsd_per_case.tsv:71
+1MAH_A:F	0.61	0.117761	below 1.5 A	analysis/db5/irmsd_per_case.tsv:72
+1MQ8_A:B	1.76	0.200830	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:73
+1N2C_ABCD:EF	2.13	-0.026028	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:74
+1NW9_B:A	1.97	-0.081588	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:75
+1OC0_A:B	1.00	0.104737	below 1.5 A	analysis/db5/irmsd_per_case.tsv:76
+1OFU_XY:A	1.10	0.042570	below 1.5 A	analysis/db5/irmsd_per_case.tsv:77
+1OPH_A:B	1.21	0.131753	below 1.5 A	analysis/db5/irmsd_per_case.tsv:78
+1OYV_A:I	0.70	-0.039454	below 1.5 A	analysis/db5/irmsd_per_case.tsv:79
+1OYV_B:I	0.47	0.017788	below 1.5 A	analysis/db5/irmsd_per_case.tsv:80
+1PPE_E:I	0.44	0.160506	below 1.5 A	analysis/db5/irmsd_per_case.tsv:81
+1PVH_A:B	0.34	0.249346	below 1.5 A	analysis/db5/irmsd_per_case.tsv:82
+1PXV_A:C	2.63	0.203295	above 2.2 A	analysis/db5/irmsd_per_case.tsv:83
+1QA9_A:B	0.73	-0.055557	below 1.5 A	analysis/db5/irmsd_per_case.tsv:84
+1R0R_E:I	0.45	0.052845	below 1.5 A	analysis/db5/irmsd_per_case.tsv:85
+1R6Q_A:C	1.67	0.001932	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:86
+1R8S_A:E	3.73	-0.035473	above 2.2 A	analysis/db5/irmsd_per_case.tsv:87
+1RKE_A:B	4.25	0.098199	above 2.2 A	analysis/db5/irmsd_per_case.tsv:88
+1RV6_VW:X	1.09	0.021153	below 1.5 A	analysis/db5/irmsd_per_case.tsv:89
+1S1Q_A:B	0.98	0.068572	below 1.5 A	analysis/db5/irmsd_per_case.tsv:90
+1SBB_A:B	0.37	0.190184	below 1.5 A	analysis/db5/irmsd_per_case.tsv:91
+1SYX_A:B	1.64	-0.024947	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:92
+1T6B_X:Y	0.62	0.074298	below 1.5 A	analysis/db5/irmsd_per_case.tsv:93
+1TMQ_A:B	0.86	0.116608	below 1.5 A	analysis/db5/irmsd_per_case.tsv:94
+1UDI_E:I	0.90	0.243300	below 1.5 A	analysis/db5/irmsd_per_case.tsv:95
+1US7_A:B	1.06	0.214790	below 1.5 A	analysis/db5/irmsd_per_case.tsv:96
+1WDW_BD:A	1.29	-0.081101	below 1.5 A	analysis/db5/irmsd_per_case.tsv:97
+1WQ1_R:G	1.16	0.149641	below 1.5 A	analysis/db5/irmsd_per_case.tsv:98
+1XD3_A:B	1.24	0.075480	below 1.5 A	analysis/db5/irmsd_per_case.tsv:99
+1XQS_A:C	1.77	0.197043	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:100
+1XU1_ABD:T	1.30	0.046438	below 1.5 A	analysis/db5/irmsd_per_case.tsv:101
+1Y64_A:B	4.69	-0.058424	above 2.2 A	analysis/db5/irmsd_per_case.tsv:102
+1YVB_A:I	0.51	0.151877	below 1.5 A	analysis/db5/irmsd_per_case.tsv:103
+1Z0K_A:B	0.53	0.085915	below 1.5 A	analysis/db5/irmsd_per_case.tsv:104
+1Z5Y_D:E	1.23	-0.014721	below 1.5 A	analysis/db5/irmsd_per_case.tsv:105
+1ZHH_A:B	1.31	0.096584	below 1.5 A	analysis/db5/irmsd_per_case.tsv:106
+1ZHI_A:B	0.68	0.230646	below 1.5 A	analysis/db5/irmsd_per_case.tsv:107
+1ZLI_A:B	2.53	0.110793	above 2.2 A	analysis/db5/irmsd_per_case.tsv:108
+1ZM4_A:B	2.11	-0.048348	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:109
+2A1A_B:A	1.35	0.056122	below 1.5 A	analysis/db5/irmsd_per_case.tsv:110
+2A5T_A:B	1.28	0.080941	below 1.5 A	analysis/db5/irmsd_per_case.tsv:111
+2A9K_A:B	0.85	0.199155	below 1.5 A	analysis/db5/irmsd_per_case.tsv:112
+2ABZ_B:E	0.90	0.169558	below 1.5 A	analysis/db5/irmsd_per_case.tsv:113
+2AJF_A:E	0.65	0.075108	below 1.5 A	analysis/db5/irmsd_per_case.tsv:114
+2AYO_A:B	1.39	0.103803	below 1.5 A	analysis/db5/irmsd_per_case.tsv:115
+2B42_B:A	0.72	0.175783	below 1.5 A	analysis/db5/irmsd_per_case.tsv:116
+2B4J_AB:C	0.99	0.173363	below 1.5 A	analysis/db5/irmsd_per_case.tsv:117
+2BTF_A:P	0.75	0.065542	below 1.5 A	analysis/db5/irmsd_per_case.tsv:118
+2C0L_A:B	2.62	0.061725	above 2.2 A	analysis/db5/irmsd_per_case.tsv:119
+2CFH_A:C	1.55	-0.047149	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:120
+2FJU_B:A	1.04	0.033642	below 1.5 A	analysis/db5/irmsd_per_case.tsv:121
+2G77_A:B	1.08	0.086809	below 1.5 A	analysis/db5/irmsd_per_case.tsv:122
+2GAF_D:A	0.69	0.129225	below 1.5 A	analysis/db5/irmsd_per_case.tsv:123
+2GTP_A:D	0.54	0.086485	below 1.5 A	analysis/db5/irmsd_per_case.tsv:124
+2H7V_A:C	1.63	-0.083716	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:125
+2HLE_A:B	1.40	0.049923	below 1.5 A	analysis/db5/irmsd_per_case.tsv:126
+2HQS_A:H	0.97	0.219653	below 1.5 A	analysis/db5/irmsd_per_case.tsv:127
+2HRK_A:B	2.03	0.153913	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:128
+2I9B_E:A	3.79	-0.089391	above 2.2 A	analysis/db5/irmsd_per_case.tsv:129
+2IDO_A:B	2.79	0.210541	above 2.2 A	analysis/db5/irmsd_per_case.tsv:130
+2J0T_A:D	1.23	-0.092256	below 1.5 A	analysis/db5/irmsd_per_case.tsv:131
+2J7P_A:D	2.67	0.120415	above 2.2 A	analysis/db5/irmsd_per_case.tsv:132
+2MTA_HL:A	0.41	0.094238	below 1.5 A	analysis/db5/irmsd_per_case.tsv:133
+2NZ8_A:B	2.13	0.180982	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:134
+2O3B_A:B	3.13	0.090119	above 2.2 A	analysis/db5/irmsd_per_case.tsv:135
+2O8V_A:B	1.37	-0.011668	below 1.5 A	analysis/db5/irmsd_per_case.tsv:136
+2OOB_A:B	0.85	0.146680	below 1.5 A	analysis/db5/irmsd_per_case.tsv:137
+2OOR_AB:C	1.42	0.149205	below 1.5 A	analysis/db5/irmsd_per_case.tsv:138
+2OT3_B:A	2.79	0.173471	above 2.2 A	analysis/db5/irmsd_per_case.tsv:139
+2OUL_A:B	0.53	0.196706	below 1.5 A	analysis/db5/irmsd_per_case.tsv:140
+2OZA_B:A	1.89	-0.058185	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:141
+2PCC_A:B	0.39	0.052048	below 1.5 A	analysis/db5/irmsd_per_case.tsv:142
+2SIC_E:I	0.36	-0.004535	below 1.5 A	analysis/db5/irmsd_per_case.tsv:143
+2SNI_E:I	0.35	0.078997	below 1.5 A	analysis/db5/irmsd_per_case.tsv:144
+2UUY_A:B	0.43	0.265495	below 1.5 A	analysis/db5/irmsd_per_case.tsv:145
+2VDB_A:B	0.47	0.093682	below 1.5 A	analysis/db5/irmsd_per_case.tsv:146
+2X9A_D:C	1.33	0.204261	below 1.5 A	analysis/db5/irmsd_per_case.tsv:147
+2YVJ_A:B	0.60	0.003659	below 1.5 A	analysis/db5/irmsd_per_case.tsv:148
+2Z0E_A:B	2.15	0.077750	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:149
+3A4S_A:D	0.72	0.117485	below 1.5 A	analysis/db5/irmsd_per_case.tsv:150
+3AAA_AB:C	1.78	0.054337	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:151
+3BIW_A:E	0.39	0.187445	below 1.5 A	analysis/db5/irmsd_per_case.tsv:152
+3BP8_AB:C	0.45	0.107944	below 1.5 A	analysis/db5/irmsd_per_case.tsv:153
+3BX7_A:C	1.63	-0.014994	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:154
+3CPH_G:A	2.12	0.111791	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:155
+3D5S_A:C	0.56	-0.113032	below 1.5 A	analysis/db5/irmsd_per_case.tsv:156
+3DAW_A:B	1.49	0.132383	below 1.5 A	analysis/db5/irmsd_per_case.tsv:157
+3F1P_A:B	2.52	0.073913	above 2.2 A	analysis/db5/irmsd_per_case.tsv:158
+3FN1_B:A	3.65	0.058201	above 2.2 A	analysis/db5/irmsd_per_case.tsv:159
+3H11_BC:A	3.79	0.059967	above 2.2 A	analysis/db5/irmsd_per_case.tsv:160
+3H2V_A:E	0.80	0.126154	below 1.5 A	analysis/db5/irmsd_per_case.tsv:161
+3K75_D:B	0.64	0.180172	below 1.5 A	analysis/db5/irmsd_per_case.tsv:162
+3L89_ABC:M	2.51	-0.066750	above 2.2 A	analysis/db5/irmsd_per_case.tsv:163
+3P57_AB:P	0.53	0.047117	below 1.5 A	analysis/db5/irmsd_per_case.tsv:164
+3P57_CD:P	0.74	0.192288	below 1.5 A	analysis/db5/irmsd_per_case.tsv:165
+3P57_IJ:P	0.91	0.105697	below 1.5 A	analysis/db5/irmsd_per_case.tsv:166
+3PC8_A:C	0.50	0.157610	below 1.5 A	analysis/db5/irmsd_per_case.tsv:167
+3SGQ_E:I	0.39	0.070861	below 1.5 A	analysis/db5/irmsd_per_case.tsv:168
+3SZK_DE:F	2.10	0.192940	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:169
+3VLB_A:B	0.51	0.126691	below 1.5 A	analysis/db5/irmsd_per_case.tsv:170
+4CPA_A:I	0.62	0.117263	below 1.5 A	analysis/db5/irmsd_per_case.tsv:171
+4FZA_A:B	2.04	-0.081102	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:172
+4GAM_AFBGCH:D	5.79	-0.156131	above 2.2 A	analysis/db5/irmsd_per_case.tsv:173
+4H03_A:B	0.68	0.028216	below 1.5 A	analysis/db5/irmsd_per_case.tsv:174
+4IZ7_A:B	1.56	0.018398	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:175
+4JCV_ADBC:E	1.62	0.062856	1.5 to 2.2 A	analysis/db5/irmsd_per_case.tsv:176
+4M76_A:B	0.43	0.241871	below 1.5 A	analysis/db5/irmsd_per_case.tsv:177
+7CEI_A:B	0.70	0.252138	below 1.5 A	analysis/db5/irmsd_per_case.tsv:178

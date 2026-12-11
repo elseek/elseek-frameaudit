@@ -1,0 +1,112 @@
+Four tables assembled for a drawing, out of committed output
+==========================================================================
+
+  Not one figure below was measured here. Each was copied, as the token
+  it was written as, out of a file this repository already holds, and
+  each row of each table names the file and the line it came from. No
+  value was rounded, reformatted, averaged or re-sorted on the way, so a
+  row can be checked against its source by reading the line the row
+  names.
+
+What was written
+--------------------------------------------------------------------------
+
+  table     rows  columns   read from
+  fig2a       33        7   analysis/feat/predicted_frame.txt
+  fig2b      303        4   analysis/feat/predicted_frame.tsv
+  fig2c       22        8   analysis/db5/db5_tables.txt
+  fig2d      177        5   analysis/db5/irmsd_per_case.tsv
+
+  The columns are the ones asked for, in the order asked for, with one
+  column added at the end of each table: the file and line the row was
+  copied from. Above the header of each table stands a block of lines
+  opening with a hash, naming the source of every column one by one.
+
+The cells left empty, and why
+--------------------------------------------------------------------------
+
+  The interval of a single frame's increment is not in any committed
+  output of this repository. What the two reports carry is the interval
+  of a difference between two readings, paired inside the unit of
+  analysis. So in fig2a and in fig2c the two interval columns are written
+  empty, and nothing was computed to fill them.
+
+  Where the intervals that do exist stand:
+
+  - For the benchmark, on the same line of the same table each fig2c row
+    already names in its source column. That line holds the difference of
+    the two readings and its interval, beside the two increments the row
+    carries.
+
+  - For the three frames, in the two tables above the one fig2a is read
+    from, headed "The difference, predicted against bound" and "The
+    difference, predicted against free". Each holds a difference and its
+    interval for the pair its heading names. There is no such pair for
+    the bound frame against the free frame in that report: its own
+    closing paragraph says that this set's bound-against-free difference
+    is not the committed estimate, and it prints neither the difference
+    nor an interval for it.
+
+  An interval for one frame's increment could be formed from the per-unit
+  files, since fig2b and fig2d are two of them, but forming one is a
+  measurement and not an assembly, and nothing here measures.
+
+The two populations, and the counts inside them
+--------------------------------------------------------------------------
+
+  fig2a and fig2b stand on the antigens of the antibody-antigen study
+  that every one of the three frames can be scored on. That is a smaller
+  set than the study's own, and the figures in it are not the study's
+  committed estimates: the report they come from says so in its own
+  limits.
+
+  fig2c and fig2d stand on the cases of the docking benchmark, in its
+  main reading. Inside it the subject feature is measured on fewer cases
+  than the other ten, for the reason the source table gives, so the count
+  is carried on the row and not in a heading.
+
+  table   unit        counts carried
+  fig2a   antigen     n_antigens, per row
+  fig2b   antigen     one row per antigen
+  fig2c   case        n_cases and n_sides, per row
+  fig2d   case        one row per case
+
+What was not carried
+--------------------------------------------------------------------------
+
+  The source tables hold more columns than these four tables do: both
+  absolute areas under the curve, the sign test and its counts, the
+  correction across features, and a column formed by dividing by a
+  standard the ledger at `../corrections.txt` withdrew. None of them was
+  asked for here and none is carried. The withdrawn one is named in that
+  ledger and is not for a table outside this repository.
+
+  The benchmark's own difficulty class is also not carried into fig2d,
+  although it stands in the source file beside the band. The class and
+  the band are not the same grouping: the class carries a second
+  condition, on the fraction of non-native contacts, that the committed
+  tables do not hold, and the source file counts the cases the two place
+  differently rather than reconciling them.
+
+Limits
+--------------------------------------------------------------------------
+
+  - A table here is only as current as the output it was copied from.
+    Nothing in it is recomputed, so a source that is regenerated and
+    moves leaves these tables behind until this script is run again. The
+    test beside it reads both and fails if they have parted.
+
+  - The increment in a frame of the antigen study and the increment in a
+    reading of the benchmark are the same quantity computed by the same
+    code on two different populations. They are not comparable as
+    numbers, and putting them in one drawing does not make them so.
+
+  - The subject feature's column in the predicted frame is the z score of
+    a model confidence estimate and not of a crystallographic
+    displacement parameter. fig2a carries it because it was asked for,
+    under the name the source gives it; what it is a figure about is in
+    the source report.
+
+  - fig2b carries the accession of each antigen, which the drawing does
+    not use. It is there so that a point can be found again.
+

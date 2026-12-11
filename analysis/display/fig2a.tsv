@@ -1,0 +1,46 @@
+# read from analysis/feat/predicted_frame.txt, the table headed
+# "The three frames side by side, on the residues all three value"
+# feature, n_antigens: that table's 'feature' and 'antigens'
+# frame: which of the three gain columns the row was taken from
+# increment: that frame's 'gain' column, copied as written
+# ci_low, ci_high: empty. That report carries an interval for the
+#   difference between two frames, paired inside the antigen, and no
+#   interval for one frame's increment alone. Nothing was computed to
+#   fill them.
+# source: the line of the report the row was copied from
+# the counts are not all equal: a feature is measured on the antigens
+# it values, and the three half-sphere features value fewer of them
+feature	frame	n_antigens	increment	ci_low	ci_high	source
+cx	bound	303	+0.0034			analysis/feat/predicted_frame.txt:180
+cx	free	303	+0.0000			analysis/feat/predicted_frame.txt:180
+cx	predicted	303	+0.0044			analysis/feat/predicted_frame.txt:180
+hse_discotope2	bound	299	+0.0051			analysis/feat/predicted_frame.txt:181
+hse_discotope2	free	299	+0.0088			analysis/feat/predicted_frame.txt:181
+hse_discotope2	predicted	299	+0.0064			analysis/feat/predicted_frame.txt:181
+hse_up	bound	299	-0.0021			analysis/feat/predicted_frame.txt:182
+hse_up	free	299	+0.0002			analysis/feat/predicted_frame.txt:182
+hse_up	predicted	299	-0.0012			analysis/feat/predicted_frame.txt:182
+hse_down	bound	299	+0.0043			analysis/feat/predicted_frame.txt:183
+hse_down	free	299	+0.0063			analysis/feat/predicted_frame.txt:183
+hse_down	predicted	299	+0.0045			analysis/feat/predicted_frame.txt:183
+ellipsoid_pi	bound	303	+0.0039			analysis/feat/predicted_frame.txt:184
+ellipsoid_pi	free	303	+0.0088			analysis/feat/predicted_frame.txt:184
+ellipsoid_pi	predicted	303	+0.0097			analysis/feat/predicted_frame.txt:184
+bfactor_z	bound	303	+0.1157			analysis/feat/predicted_frame.txt:185
+bfactor_z	free	303	+0.0008			analysis/feat/predicted_frame.txt:185
+bfactor_z	predicted	303	-0.0031			analysis/feat/predicted_frame.txt:185
+emini	bound	303	+0.0017			analysis/feat/predicted_frame.txt:186
+emini	free	303	+0.0015			analysis/feat/predicted_frame.txt:186
+emini	predicted	303	+0.0035			analysis/feat/predicted_frame.txt:186
+parker	bound	303	-0.0062			analysis/feat/predicted_frame.txt:187
+parker	free	303	-0.0067			analysis/feat/predicted_frame.txt:187
+parker	predicted	303	-0.0061			analysis/feat/predicted_frame.txt:187
+flexibility	bound	303	-0.0046			analysis/feat/predicted_frame.txt:188
+flexibility	free	303	-0.0046			analysis/feat/predicted_frame.txt:188
+flexibility	predicted	303	-0.0037			analysis/feat/predicted_frame.txt:188
+chou_fasman_turn	bound	303	-0.0010			analysis/feat/predicted_frame.txt:189
+chou_fasman_turn	free	303	-0.0017			analysis/feat/predicted_frame.txt:189
+chou_fasman_turn	predicted	303	-0.0008			analysis/feat/predicted_frame.txt:189
+kolaskar_tongaonkar	bound	303	+0.0022			analysis/feat/predicted_frame.txt:190
+kolaskar_tongaonkar	free	303	+0.0020			analysis/feat/predicted_frame.txt:190
+kolaskar_tongaonkar	predicted	303	+0.0029			analysis/feat/predicted_frame.txt:190

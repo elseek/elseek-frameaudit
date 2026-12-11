@@ -1,0 +1,37 @@
+# read from analysis/db5/db5_tables.txt, the arm headed
+# "== bound_single against free_single ==", which is the main reading: both sides
+# taken on the isolated chain
+# feature, n_cases, n_sides: that table's 'feature', 'cases' and
+#   'sides'
+# frame: which of the two reading columns the row was taken from
+# increment: that reading's column, copied as written
+# ci_low, ci_high: empty, for the reason given in fig2a. The interval
+#   that table does carry is the interval of the paired difference, on
+#   the same line this row's source names.
+# source: the line of the report the row was copied from
+# the subject feature stands on fewer cases than the other ten: a chain
+# whose displacement column holds one value throughout yields no
+# within-chain z score. Every row carries its own count for that reason.
+feature	frame	n_cases	n_sides	increment	ci_low	ci_high	source
+bfactor_z	bound	177	328	+0.0829			analysis/db5/db5_tables.txt:8
+bfactor_z	free	177	328	-0.0005			analysis/db5/db5_tables.txt:8
+ellipsoid_pi	bound	180	359	-0.0006			analysis/db5/db5_tables.txt:9
+ellipsoid_pi	free	180	359	-0.0032			analysis/db5/db5_tables.txt:9
+cx	bound	180	359	-0.0003			analysis/db5/db5_tables.txt:10
+cx	free	180	359	-0.0007			analysis/db5/db5_tables.txt:10
+emini	bound	180	359	-0.0005			analysis/db5/db5_tables.txt:11
+emini	free	180	359	-0.0009			analysis/db5/db5_tables.txt:11
+kolaskar_tongaonkar	bound	180	359	-0.0029			analysis/db5/db5_tables.txt:12
+kolaskar_tongaonkar	free	180	359	-0.0030			analysis/db5/db5_tables.txt:12
+hse_down	bound	180	359	-0.0003			analysis/db5/db5_tables.txt:13
+hse_down	free	180	359	-0.0002			analysis/db5/db5_tables.txt:13
+parker	bound	180	359	-0.0016			analysis/db5/db5_tables.txt:14
+parker	free	180	359	-0.0015			analysis/db5/db5_tables.txt:14
+flexibility	bound	180	359	+0.0000			analysis/db5/db5_tables.txt:15
+flexibility	free	180	359	+0.0009			analysis/db5/db5_tables.txt:15
+chou_fasman_turn	bound	180	359	-0.0018			analysis/db5/db5_tables.txt:16
+chou_fasman_turn	free	180	359	-0.0008			analysis/db5/db5_tables.txt:16
+hse_up	bound	180	359	-0.0110			analysis/db5/db5_tables.txt:17
+hse_up	free	180	359	-0.0093			analysis/db5/db5_tables.txt:17
+hse_discotope2	bound	180	359	-0.0113			analysis/db5/db5_tables.txt:18
+hse_discotope2	free	180	359	-0.0093			analysis/db5/db5_tables.txt:18
