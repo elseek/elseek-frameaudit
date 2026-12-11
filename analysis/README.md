@@ -234,6 +234,7 @@ build. Every command below is run from the repository root:
 | `feat/freetable_xray.txt` | `python3 analysis/feat/freexray.py` |
 | `db5/citation.txt` | `python3 analysis/db5/citation.py` |
 | `display/fig2a.tsv` to `display/fig2d.tsv`, `display/fig2_tables.txt` | `python3 analysis/display/fig2_tables.py` |
+| `display/feature_labels.tsv`, `display/feature_labels.txt` | `python3 analysis/display/feature_labels.py` |
 | `claims.txt` | `python3 analysis/claims.py` |
 
 `feat/bftable.txt`, `feat/freetable.txt` and `feat/freetable_xray.txt` read an

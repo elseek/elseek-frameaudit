@@ -1,0 +1,58 @@
+The name each feature carries in a drawing
+==========================================================================
+
+  Nothing is renamed. Every table in this repository keys on the
+  identifier and goes on keying on it. This file adds the name a drawing
+  carries beside it, so that a caption can be checked against a committed
+  file rather than against someone's memory of what the short form meant.
+
+  The source of each name is read out of the two documents that record
+  where the quantities come from and is not retyped. The last column of
+  every row names the file and the line it was read from.
+
+  identifier            label                             read from
+  rsa                   RSA                               docs/feature_survey.md:42
+  bfactor_z             B-factor z                        docs/feature_provenance.md:27
+  ellipsoid_pi          PI (ellipsoid)                    docs/feature_provenance.md:28
+  cx                    CX                                docs/feature_provenance.md:29
+  hse_up                HSE up                            docs/feature_provenance.md:30
+  hse_down              HSE down                          docs/feature_provenance.md:31
+  hse_discotope2        HSE combination (DiscoTope-2.0)   docs/feature_provenance.md:32
+  parker                Parker                            docs/feature_provenance.md:33
+  emini                 Emini                             docs/feature_provenance.md:34
+  kolaskar_tongaonkar   Kolaskar-Tongaonkar               docs/feature_provenance.md:35
+  flexibility           Flexibility (Vihinen)             docs/feature_provenance.md:36
+  chou_fasman_turn      Chou-Fasman turn                  docs/feature_provenance.md:37
+
+  Three of the labels do work the identifier does not, and that is why
+  they are not the identifier with the underscores taken out:
+
+  - The two protrusion indices share a name in the literature and measure
+    different things. One fits an ellipsoid to the whole chain and asks
+    at which percentile a residue falls outside it; the other takes a
+    sphere around the residue. A drawing that labelled either one
+    "protrusion index" would be ambiguous, so the ellipsoid one carries
+    its shape in its label.
+
+  - Two of the half-sphere features are counts and the third is a
+    weighted combination of them, published as part of a predictor rather
+    than as a measurement of its own. Labelling all three "HSE" would
+    hide that, so the combination says what it is a combination from.
+
+  - The displacement parameter is not the same quantity in every frame.
+    Its note says so, and the note is in the table rather than in this
+    record because a drawing reads the table.
+
+  What this file does not decide: the order the rows are drawn in, the
+  units on an axis, and whether a label is spelled out in full the first
+  time. The order here is the order the source documents carry, the base
+  first because every increment is measured over it.
+
+  What the two papers these labels follow do in their own drawings, read
+  from their captions and their text and not from the images, since the
+  images were not read: one lists the surface measures in a caption as
+  bare abbreviations and leaves the full phrase to the body text; the
+  other spells the phrase out and uses the abbreviation only in a table.
+  Neither uses a code-style identifier anywhere in a caption. Both are in
+  the provenance table this file reads.
+

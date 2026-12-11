@@ -347,7 +347,7 @@ stream.
       0.667        analysis/feat/bftable.txt:53, analysis/db5/db5_mechanism.tsv:21, analysis/db5/db5_mechanism.tsv:779  (+27 more)
       0.0067       analysis/db5/db5_tables.txt:74, analysis/db5/db5_tables.txt:139, analysis/db5/irmsd_confound.txt:205  (+213 more)
       219          analysis/feat/bftable.txt:53, analysis/full/trendtest.txt:13, analysis/db5/db5_mechanism.tsv:614  (+247 more)
-      0.50         analysis/db5/benchmark_page.txt:221, analysis/db5/benchmark_page.txt:969, analysis/db5/db5_tables.txt:76  (+722 more)
+      0.50         analysis/db5/benchmark_page.txt:221, analysis/db5/benchmark_page.txt:969, analysis/db5/db5_tables.txt:76  (+723 more)
 
   docs/feature_survey.md:942
     | hse_discotope2 | 0.670 | 0.666 | +0.0043 | 209/416 | 0.96 |
@@ -615,7 +615,7 @@ stream.
 
   docs/feature_survey.md:1030
     and the DiscoTope 2.0 combination, and the ellipsoid index. An earlier draft
-      2.0          analysis/db5/archive.txt:4, analysis/db5/archive.txt:24, analysis/db5/archive.txt:25  (+2833 more)
+      2.0          analysis/db5/archive.txt:4, analysis/db5/archive.txt:24, analysis/db5/archive.txt:25  (+2835 more)
 
   docs/feature_survey.md:1032
     restatement of exposure, on the strength of the unstratified 0.608. The
@@ -715,7 +715,7 @@ stream.
       0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
       0.0021       analysis/db5/db5_tables.txt:16, analysis/db5/db5_tables.txt:31, analysis/db5/db5_tables.txt:167  (+179 more)
       0.0001       analysis/db5/db5_generated_sensitivity.txt:9, analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13  (+88 more)
-      2.0          analysis/db5/archive.txt:4, analysis/db5/archive.txt:24, analysis/db5/archive.txt:25  (+2833 more)
+      2.0          analysis/db5/archive.txt:4, analysis/db5/archive.txt:24, analysis/db5/archive.txt:25  (+2835 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+29135 more)
 
   docs/BENCHMARK.md:1351
@@ -832,7 +832,7 @@ stream.
 
   docs/BENCHMARK.md:1422
     claimed — a feature that scores below 0.5 is reported below 0.5 and not
-      0.5          analysis/db5/benchmark_page.txt:221, analysis/db5/benchmark_page.txt:969, analysis/db5/db5_tables.txt:76  (+722 more)
+      0.5          analysis/db5/benchmark_page.txt:221, analysis/db5/benchmark_page.txt:969, analysis/db5/db5_tables.txt:76  (+723 more)
 
   docs/BENCHMARK.md:1427
     | `bfactor_z` | 0.377 | 0.565 | 0.289 | 0.488 | -0.249 | -0.016 |
@@ -856,7 +856,7 @@ stream.
     | `hse_discotope2` | 0.628 | 0.625 | 0.500 | 0.510 | -0.012 | -0.002 |
       0.628        analysis/db5/db5_mechanism.tsv:289, analysis/db5/db5_mechanism.tsv:474, analysis/feat/afdb_inventory.tsv:71  (+28 more)
       0.625        analysis/db5/db5_increments.tsv.gz:3128, analysis/db5/db5_increments.tsv.gz:3316, analysis/db5/db5_increments.tsv.gz:4055  (+162 more)
-      0.500        analysis/db5/benchmark_page.txt:221, analysis/db5/benchmark_page.txt:969, analysis/db5/db5_tables.txt:76  (+722 more)
+      0.500        analysis/db5/benchmark_page.txt:221, analysis/db5/benchmark_page.txt:969, analysis/db5/db5_tables.txt:76  (+723 more)
       0.510        analysis/db5/benchmark_page.txt:93, analysis/db5/benchmark_page.txt:760, analysis/db5/benchmark_page.txt:987  (+586 more)
       0.012        analysis/db5/db5_tables.txt:36, analysis/db5/fold_sensitivity.txt:98, analysis/db5/fold_sensitivity.txt:99  (+312 more)
       0.002        analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+215 more)

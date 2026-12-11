@@ -1,0 +1,13 @@
+identifier	label	source	doi	note	recorded_at
+rsa	RSA	Novotny et al., large-probe accessibility (doi:10.1073/pnas.83.2.226)	10.1073/pnas.83.2.226	the base every increment is measured over, not one of the eleven	docs/feature_survey.md:42
+bfactor_z	B-factor z	Westhof et al. 1984	10.1038/311123a0	the quantity is not the same in every frame: in the bound and the free frame it is the within-chain z score of the deposited isotropic displacement parameter, and in the predicted frame the within-chain z score of pLDDT, a model confidence estimate. A drawing that puts the three frames on one row says which column each frame's value came from.	docs/feature_provenance.md:27
+ellipsoid_pi	PI (ellipsoid)	Thornton et al. 1986	10.1002/j.1460-2075.1986.tb04226.x		docs/feature_provenance.md:28
+cx	CX	Pintar, Carugo and Pongor 2002	10.1093/bioinformatics/18.7.980		docs/feature_provenance.md:29
+hse_up	HSE up	Hamelryck 2005	10.1002/prot.20379		docs/feature_provenance.md:30
+hse_down	HSE down	Hamelryck 2005	10.1002/prot.20379		docs/feature_provenance.md:31
+hse_discotope2	HSE combination (DiscoTope-2.0)	the quantity from Hamelryck 2005, the combination `-0.5*UHS - 0.25*DHS` from Kringelum et al. 2012	10.1002/prot.20379; 10.1371/journal.pcbi.1002829		docs/feature_provenance.md:32
+parker	Parker	Parker, Guo and Hodges 1986	10.1021/bi00367a013		docs/feature_provenance.md:33
+emini	Emini	Emini et al. 1985	10.1128/jvi.55.3.836-839.1985		docs/feature_provenance.md:34
+kolaskar_tongaonkar	Kolaskar-Tongaonkar	Kolaskar and Tongaonkar 1990	10.1016/0014-5793(90)80535-q		docs/feature_provenance.md:35
+flexibility	Flexibility (Vihinen)	Vihinen, Torkkila and Riikonen 1994 (AAindex VINM940101)	10.1002/prot.340190207		docs/feature_provenance.md:36
+chou_fasman_turn	Chou-Fasman turn	Chou and Fasman 1978	10.1002/9780470122921.ch2		docs/feature_provenance.md:37
