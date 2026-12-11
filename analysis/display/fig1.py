@@ -97,6 +97,9 @@ STEPS = 8
 #: neighbouring pieces.
 BEHIND = 1.5
 BAR = 10.0
+#: A letter set outside the atoms stands this far clear of the nearest.
+CLEAR = 1.0
+TOP = 1e4
 
 #: The counts the fourth part was specified with. Each is read again
 #: from the committed report named beside it, and the run stops if the
@@ -302,7 +305,7 @@ def view_of(antigen, antibody, epitope):
 
 
 def smooth(points):
-    """A curve through every point, as a ribbon's centre line."""
+    """A curve through every point: the line a chain is drawn as."""
     if len(points) < 3:
         return points
     padded = np.vstack([2 * points[0] - points[1], points,
@@ -326,7 +329,7 @@ def pieces(spine):
     return [spine[a:b] for a, b in zip(cuts[:-1], cuts[1:]) if b - a > 1]
 
 
-def ribbon(ax, spine, colour, width, halo=0.9):
+def traced(ax, spine, colour, width, halo=0.9):
     """A chain as a line through its alpha carbons, nearer over further."""
     for part in pieces(spine):
         curve = smooth(part)
@@ -367,15 +370,44 @@ def ends(ax, spine, middle, reach=3.2):
         away = away / (np.linalg.norm(away) or 1.0)
         ax.text(at[0] + reach * away[0], at[1] + reach * away[1], mark,
                 fontsize=SMALLEST_PT, color=INK, ha="center",
-                va="center", zorder=1e4)
+                va="center", zorder=TOP)
+
+
+def clear_of(at, away, discs, radii):
+    """The first point along a direction that no drawn atom covers."""
+    point = np.array(at[:2], dtype=float)
+    while np.any(np.linalg.norm(discs - point, axis=1) < radii + CLEAR):
+        point = point + 0.5 * away
+    return point
+
+
+def ends_outside(ax, spine, flat, radii):
+    """N and C of a chain drawn as its atoms, each outside the atoms.
+
+    A letter laid on the atoms cannot be read. Each is moved straight
+    out from the middle of the chain until no atom lies under it, and a
+    short line joins it to the residue it names.
+    """
+    middle = flat[:, :2].mean(axis=0)
+    for at, mark in ((spine[0], "N"), (spine[-1], "C")):
+        away = at[:2] - middle
+        away = away / (np.linalg.norm(away) or 1.0)
+        free = clear_of(at, away, flat[:, :2], radii)
+        ax.plot([at[0], free[0]], [at[1], free[1]], color=INK,
+                linewidth=0.5, zorder=TOP)
+        ax.plot([at[0]], [at[1]], "o", color=INK, markersize=1.4,
+                markeredgewidth=0.0, zorder=TOP)
+        ax.text(free[0] + 1.6 * away[0], free[1] + 1.6 * away[1], mark,
+                fontsize=SMALLEST_PT, color=INK, ha="center",
+                va="center", zorder=TOP)
 
 
 def scale(ax, x, y):
     """A bar of stated length, since the drawing has no axes."""
     ax.plot([x, x + BAR], [y, y], color=INK, linewidth=1.0,
-            solid_capstyle="butt", zorder=1e4)
+            solid_capstyle="butt", zorder=TOP)
     ax.text(x + BAR / 2.0, y - 1.2, f"{BAR:.0f} Å", ha="center",
-            va="top", fontsize=SMALLEST_PT, color=INK, zorder=1e4)
+            va="top", fontsize=SMALLEST_PT, color=INK, zorder=TOP)
 
 
 def bare(ax):
@@ -396,10 +428,12 @@ def complex_part(ax, found, roles):
     surface(ax, atoms, flat, set(found["epitope"]), roles)
     for spine in found["partners"].values():
         drawn = (spine - middle) @ turn.T
-        ribbon(ax, drawn, roles["antibody"], 1.6)
+        traced(ax, drawn, roles["antibody"], 1.6)
         ends(ax, drawn, drawn.mean(axis=0))
     own = (found["spines"]["bound"] - middle) @ turn.T
-    ends(ax, own, own.mean(axis=0), reach=4.0)
+    radii = np.array([RADIUS.get(element, RADIUS["C"])
+                      for _, _, element, _ in atoms])
+    ends_outside(ax, own, flat, radii)
     everything = np.vstack(
         [flat] + [(s - middle) @ turn.T for s in found["partners"].values()])
     left, right = everything[:, 0].min() - 4, everything[:, 0].max() + 4
@@ -411,11 +445,11 @@ def complex_part(ax, found, roles):
     ax.legend(
         handles=[
             Patch(facecolor=roles["antigen"], edgecolor="none",
-                  label="antigen, as its atoms"),
+                  label=shared.ROLE_NAME["antigen"]),
             Patch(facecolor=roles["epitope"], edgecolor="none",
-                  label="epitope residues"),
+                  label=shared.ROLE_NAME["epitope"]),
             Line2D([], [], color=roles["antibody"], linewidth=1.6,
-                   label="antibody, as a ribbon")],
+                   label=shared.ROLE_NAME["antibody"])],
         loc="upper left", frameon=False, fontsize=SMALLEST_PT,
         handlelength=1.4, handletextpad=0.5, borderaxespad=0.0,
         labelspacing=0.3)
@@ -432,11 +466,22 @@ def frames_part(ax, found, colour):
     drawn = {frame: (found["spines"][frame] - middle) @ turn.T
              for frame in FRAMES}
     for frame in FRAMES:
-        ribbon(ax, drawn[frame], colour[frame], 1.0, halo=0.5)
+        traced(ax, drawn[frame], colour[frame], 1.0, halo=0.5)
     ends(ax, drawn["bound"], drawn["bound"].mean(axis=0), reach=3.0)
     everything = np.vstack(list(drawn.values()))
-    left, right = everything[:, 0].min() - 5, everything[:, 0].max() + 5
-    low, high = everything[:, 1].min() - 9, everything[:, 1].max() + 4
+    marked = drawn["bound"][[found["positions"].index(n)
+                             for n in found["epitope"]]]
+    ax.plot(marked[:, 0], marked[:, 1], "o", color=INK, markersize=1.9,
+            markeredgewidth=0.0, zorder=TOP)
+    named = marked[np.argmin(marked[:, 0])]
+    edge = everything[:, 0].min()
+    ax.plot([named[0], edge - 2.0], [named[1], named[1]], color=INK,
+            linewidth=0.5, zorder=TOP)
+    ax.text(edge - 2.6, named[1], "epitope\npositions", ha="right",
+            va="center", fontsize=SMALLEST_PT, color=INK, zorder=TOP,
+            linespacing=1.1)
+    left, right = edge - 15, everything[:, 0].max() + 3
+    low, high = everything[:, 1].min() - 13, everything[:, 1].max() + 4
     ax.set_xlim(left, right)
     ax.set_ylim(low, high)
     bare(ax)
@@ -447,10 +492,24 @@ def frames_part(ax, found, colour):
         loc="upper left", frameon=False, fontsize=SMALLEST_PT,
         handlelength=1.4, handletextpad=0.5, borderaxespad=0.0,
         labelspacing=0.3)
+    ax.text(1.0, 0.0, fitted(found), transform=ax.transAxes, ha="right",
+            va="bottom", fontsize=SMALLEST_PT, color=INK, linespacing=1.2)
+
+
+def fitted(found):
+    """What is written in the part about how the frames were laid.
+
+    It is a property of how the part is drawn and not a result: how
+    many atoms the frames were fitted on and what the fit left. The
+    deviations are the ones this script takes from the coordinates it
+    draws, to the hundredth.
+    """
     first, last = found["span"]
-    ax.text(1.0, 0.0, f"one antigen, residues {first} to {last}",
-            transform=ax.transAxes, ha="right", va="bottom",
-            fontsize=SMALLEST_PT, color=INK, style="italic")
+    left = found["left"]
+    return (f"residues {first} to {last}; superposed on "
+            f"{found['shared']} Cα\n"
+            f"r.m.s.d. to bound: free {left['free']:.2f} Å, "
+            f"predicted {left['predicted']:.2f} Å")
 
 
 def box(ax, x, y, width, height, text):
@@ -604,6 +663,7 @@ def gather():
             "bound_atoms": bound_atoms, "turn": turn,
             "middle": everything.mean(axis=0),
             "span": (common[0], common[-1]), "shared": len(common),
+            "positions": common,
             "outside": outside, "counts": counts(),
             "displaced": displaced, "displaced_at": displaced_at,
             "residues": {name: len(s) for name, s in others.items()}}
@@ -674,7 +734,7 @@ def record(found, palette):
          "labelled residues are seen as one patch, neither partner hides "
          "the other, and the whole fits its part of the page. This entry "
          "meets it for reasons of shape. The antibody is a single "
-         "domain, so one ribbon stands beside the antigen and not two "
+         "domain, so one line stands beside the antigen and not two "
          "chains folded over each other; the antigen is one small "
          "domain, so its atoms can be drawn one by one at this size; "
          "and it is the antigen whose three frames the second part "
@@ -691,15 +751,22 @@ def record(found, palette):
          "labelled residues toward the reader is taken. The same "
          "rotation is used in the second part. It is a rotation and not "
          "a reflection.")
-    para("The labelled residues are those of the antigen with a heavy "
-         "atom close to the antibody in this deposited complex, as the "
-         "label set defines them. That is the point of the part: the "
-         "label exists only because the complex was solved, so the label "
-         "and any feature read from this file are read from the same "
-         "atoms.")
+    para("The labelled residues are those of the antigen in contact "
+         "with the antibody or buried by it, which is the label used "
+         "throughout this work. The ones drawn are the footprint of "
+         "this entry alone; the analysis runs on the union over every "
+         "entry of an antigen. That is the point of the part: the label "
+         "exists only because the complex was solved, so the label and "
+         "any feature read from this file are read from the same atoms.")
+    para("The antigen is drawn as its atoms and the antibody as a line "
+         "through its alpha carbons. The key names the three parts and "
+         "not how each is drawn, which is for the text beside the "
+         "drawing to say.")
     para("N and C mark the first and the last residue each chain "
-         "places. On the antigen they are set beside the atoms of those "
-         "residues, which the second part shows as the ends of a line.")
+         "places. On the antigen a letter laid on the atoms could not "
+         "be read, so each is moved straight out from the middle of the "
+         "chain until no atom lies under it, and a line joins it to the "
+         "alpha carbon of the residue it names.")
 
     add("(b) Three frames of one antigen")
     add("-" * 74)
@@ -752,6 +819,22 @@ def record(found, palette):
          f"binding partner alone, after a fit on those atoms. The two "
          f"kinds of figure answer different questions and neither "
          f"stands in for the other.")
+    para(f"The part itself states how the frames were laid: the "
+         f"count of atoms fitted and the two deviations to the "
+         f"hundredth, {found['left']['free']:.2f} A and "
+         f"{found['left']['predicted']:.2f} A. They describe how the "
+         f"part is drawn and are not a result. The interface "
+         f"displacement is a result, and it is written nowhere in the "
+         f"drawing.")
+    para(f"The {len(found['epitope'])} labelled positions of the first "
+         f"part are marked on the bound line, a dot at each alpha "
+         f"carbon, and named once. Dots were kept in preference to a "
+         f"bracket outside the lines: at this size they leave the three "
+         f"lines readable beneath them, and a bracket would have to "
+         f"span stretches of chain that are not labelled. The dots and "
+         f"their name are in the ink of the lettering and not in the "
+         f"colour the first part gives the labelled residues, so the "
+         f"part holds the three colours of the frames and no fourth.")
     para("The lines are coloured by frame and by nothing else. The "
          "temperature-factor column of the three files is not drawn. It "
          "is not one quantity across the frames, and saying so is a "

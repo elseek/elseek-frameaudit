@@ -19,7 +19,7 @@ The four-part drawing of the design
   Why this complex. The only condition was that it reads: the labelled
   residues are seen as one patch, neither partner hides the other, and
   the whole fits its part of the page. This entry meets it for reasons of
-  shape. The antibody is a single domain, so one ribbon stands beside the
+  shape. The antibody is a single domain, so one line stands beside the
   antigen and not two chains folded over each other; the antigen is one
   small domain, so its atoms can be drawn one by one at this size; and it
   is the antigen whose three frames the second part draws, so a reader
@@ -37,15 +37,21 @@ The four-part drawing of the design
   rotation is used in the second part. It is a rotation and not a
   reflection.
 
-  The labelled residues are those of the antigen with a heavy atom close
-  to the antibody in this deposited complex, as the label set defines
-  them. That is the point of the part: the label exists only because the
-  complex was solved, so the label and any feature read from this file
-  are read from the same atoms.
+  The labelled residues are those of the antigen in contact with the
+  antibody or buried by it, which is the label used throughout this work.
+  The ones drawn are the footprint of this entry alone; the analysis runs
+  on the union over every entry of an antigen. That is the point of the
+  part: the label exists only because the complex was solved, so the
+  label and any feature read from this file are read from the same atoms.
+
+  The antigen is drawn as its atoms and the antibody as a line through
+  its alpha carbons. The key names the three parts and not how each is
+  drawn, which is for the text beside the drawing to say.
 
   N and C mark the first and the last residue each chain places. On the
-  antigen they are set beside the atoms of those residues, which the
-  second part shows as the ends of a line.
+  antigen a letter laid on the atoms could not be read, so each is moved
+  straight out from the middle of the chain until no atom lies under it,
+  and a line joins it to the alpha carbon of the residue it names.
 
 (b) Three frames of one antigen
 --------------------------------------------------------------------------
@@ -87,6 +93,20 @@ The four-part drawing of the design
   the residues near the binding partner alone, after a fit on those
   atoms. The two kinds of figure answer different questions and neither
   stands in for the other.
+
+  The part itself states how the frames were laid: the count of atoms
+  fitted and the two deviations to the hundredth, 0.49 A and 0.34 A. They
+  describe how the part is drawn and are not a result. The interface
+  displacement is a result, and it is written nowhere in the drawing.
+
+  The 16 labelled positions of the first part are marked on the bound
+  line, a dot at each alpha carbon, and named once. Dots were kept in
+  preference to a bracket outside the lines: at this size they leave the
+  three lines readable beneath them, and a bracket would have to span
+  stretches of chain that are not labelled. The dots and their name are
+  in the ink of the lettering and not in the colour the first part gives
+  the labelled residues, so the part holds the three colours of the
+  frames and no fourth.
 
   The lines are coloured by frame and by nothing else. The
   temperature-factor column of the three files is not drawn. It is not
@@ -240,7 +260,7 @@ The colours of the complex
   part               colour    luminance   against white
   antigen            #DADADA   0.701        1.40
   antibody           #6E6E6E   0.156        5.10
-  epitope residues   #D55E00   0.222        3.87
+  epitope            #CC79A7   0.293        3.06
 
   The colour of the labelled residues is the one a reader could take for
   a frame's, so its distance from each frame's colour is given, in the
@@ -248,18 +268,24 @@ The colours of the complex
   themselves.
 
   okabe-ito
-    condition          bound        free   predicted
-    as drawn           114.6        33.4       102.4
-    protan              93.3        26.8        35.9
-    deutan             111.7        19.6        53.1
-    greyscale            8.2        16.4         3.5
+    condition          bound        free   predicted   closest
+    as drawn            53.6        88.6        87.5      53.6
+    protan              23.7        90.0        38.9      23.7
+    deutan              45.2        83.8        19.0      19.0
+    greyscale           15.1         9.6         3.3       3.3
 
   light
-    condition          bound        free   predicted
-    as drawn           121.8        95.0        46.2
-    protan              88.8        86.4        39.7
-    deutan             105.5        92.6        37.2
-    greyscale           22.6        14.3        24.1
+    condition          bound        free   predicted   closest
+    as drawn            70.6        26.5        45.7      26.5
+    protan              26.1        16.5        46.7      16.5
+    deutan              35.9        22.4        44.6      22.4
+    greyscale           15.8         7.4        17.2       7.4
+
+  As with the frames among themselves, no figure is set here for how far
+  is far enough: the tables of the frames above are the scale. In the
+  drawing the labelled residues are discs on the antigen and the frames
+  are lines in another part, so the colour is never the only thing that
+  tells them apart.
 
 Sizes
 --------------------------------------------------------------------------

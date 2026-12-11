@@ -49,15 +49,18 @@ SMALLEST_PT = 7.0
 BODY_PT, TICK_PT, LETTER_PT = 7.5, 7.0, 9.0
 DPI = 600
 
-#: What the parts of a complex are drawn in: a quiet surface, a ribbon
+#: What the parts of a complex are drawn in: a quiet surface, a line
 #: that is not the surface's colour, and one strong colour for the
-#: labelled residues. The strong one is the vermilion of the Okabe and
-#: Ito set, which none of the frames takes in either palette.
+#: labelled residues. The strong one is the reddish purple of the Okabe
+#: and Ito set, which none of the frames takes in either palette. A
+#: colour means one thing in a drawing, so the labelled residues cannot
+#: take a colour a reader could read as a frame's, and how far this one
+#: stands from each frame's is measured and written into the record.
 ROLES = ("antigen", "antibody", "epitope")
 ROLE_NAME = {"antigen": "antigen", "antibody": "antibody",
-             "epitope": "epitope residues"}
+             "epitope": "epitope"}
 ROLE_COLOUR = {"antigen": "#DADADA", "antibody": "#6E6E6E",
-               "epitope": "#D55E00"}
+               "epitope": "#CC79A7"}
 
 #: The palettes, by name. The first is three entries of the Color
 #: Universal Design set of Okabe and Ito: blue, orange and bluish green,
@@ -499,14 +502,30 @@ def roles():
         "is given, in the same measure and under the same four "
         "conditions as the frames among themselves."))
     out.append("")
-    strong = ROLE_COLOUR["epitope"]
     for which in PALETTES:
         out.append(f"  {which}")
-        out.append("    condition          bound        free   predicted")
+        out.append("    condition          bound        free   predicted"
+                   "   closest")
+        table_of = role_separation(which)
         for condition in CONDITIONS:
-            row = [apart(strong, PALETTES[which][frame], condition)
-                   for frame in FRAMES]
+            row = table_of[condition]
             out.append(f"    {condition:<12}" + "".join(
-                f"{value:>12.1f}" for value in row))
+                f"{row[frame]:>12.1f}" for frame in FRAMES)
+                + f"{min(row.values()):>10.1f}")
         out.append("")
+    out.extend(wrap(
+        "As with the frames among themselves, no figure is set here for "
+        "how far is far enough: the tables of the frames above are the "
+        "scale. In the drawing the labelled residues are discs on the "
+        "antigen and the frames are lines in another part, so the "
+        "colour is never the only thing that tells them apart."))
+    out.append("")
     return out
+
+
+def role_separation(palette):
+    """How far the labelled residues' colour stands from each frame's."""
+    strong = ROLE_COLOUR["epitope"]
+    return {condition: {frame: apart(strong, PALETTES[palette][frame],
+                                     condition) for frame in FRAMES}
+            for condition in CONDITIONS}

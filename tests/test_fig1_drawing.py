@@ -269,3 +269,57 @@ def test_the_same_checkout_draws_the_same_bytes(palette, tmp_path):
     drawn.main(["--out", str(tmp_path), "--palette", palette, "--quiet"])
     for name in drawn.outputs(palette):
         assert (tmp_path / name).read_bytes() == (OUT / name).read_bytes()
+
+
+def test_the_key_names_the_parts_and_not_how_they_are_drawn():
+    assert shared.ROLE_NAME == {"antigen": "antigen",
+                                "antibody": "antibody",
+                                "epitope": "epitope"}
+    assert "ribbon" not in SOURCE
+    assert "ribbon" not in record()
+
+
+def test_the_labelled_colour_is_measured_against_every_frame():
+    for palette in PALETTES:
+        got = shared.role_separation(palette)
+        assert set(got) == set(shared.CONDITIONS)
+        for condition, row in got.items():
+            assert set(row) == set(shared.FRAMES)
+            for frame, value in row.items():
+                assert f"{value:.1f}" in record(), (condition, frame)
+
+
+def test_the_label_is_stated_as_the_work_defines_it():
+    text = flat()
+    assert "in contact with the antibody or buried by it" in text
+    assert "the footprint of this entry alone" in text
+    assert "the union over every entry of an antigen" in text
+
+
+def test_the_part_states_the_fit_and_never_the_displacement():
+    found = {"span": (27, 150), "shared": 124,
+             "left": {"free": 0.4931, "predicted": 0.3353}}
+    said = drawn.fitted(found)
+    assert "superposed on 124 C" in said
+    assert "free 0.49" in said and "predicted 0.34" in said
+    value, _ = drawn.interface_displacement()
+    assert value not in said
+    body = SOURCE.split("def record(", 1)[0]
+    assert "displaced" not in body.split("def gather(", 1)[0]
+
+
+def test_the_marks_of_the_second_part_are_in_ink_alone():
+    part = SOURCE.split("def frames_part(", 1)[1].split("\ndef ", 1)[0]
+    assert "epitope" in part and "ROLE_COLOUR" not in part
+    assert "roles[" not in part
+    assert "Dots were kept in preference to a bracket" in flat()
+
+
+def test_a_letter_is_moved_until_no_atom_lies_under_it():
+    numpy = pytest.importorskip("numpy")
+    discs = numpy.array([[0.0, 0.0], [2.0, 0.0], [4.0, 0.0]])
+    radii = numpy.array([1.7, 1.7, 1.7])
+    got = drawn.clear_of((0.0, 0.0, 0.0), numpy.array([1.0, 0.0]),
+                         discs, radii)
+    assert got[0] >= 4.0 + 1.7 + drawn.CLEAR
+    assert got[1] == 0.0
