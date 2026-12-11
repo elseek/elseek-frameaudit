@@ -125,7 +125,7 @@ stream.
   docs/feature_survey.md:461
     | labelled share | 6.75% | 9.00% | 10.74% | 14.08% |
       6.75         analysis/feat/cells.txt:6, analysis/feat/cells.txt:7, analysis/feat/cells.txt:8  (+15 more)
-      9.00         analysis/db5/archive.txt:59, analysis/db5/archive.txt:70, analysis/db5/benchmark_page.txt:994  (+6326 more)
+      9.00         analysis/db5/archive.txt:59, analysis/db5/archive.txt:70, analysis/db5/benchmark_page.txt:994  (+6328 more)
       10.74        analysis/feat/cells.txt:39, analysis/feat/cells.txt:40, analysis/feat/cells.txt:41  (+21 more)
       14.08        analysis/feat/cells.txt:56, analysis/feat/cells.txt:57, analysis/feat/cells.txt:58  (+32 more)
 
@@ -159,7 +159,7 @@ stream.
 
   docs/feature_survey.md:478
     0.000 exactly. The displacement
-      0.000        analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70399 more)
+      0.000        analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70401 more)
 
   docs/feature_survey.md:479
     parameter is the only one that moves at all, by 0.033 and 0.030, and it
@@ -222,8 +222,8 @@ stream.
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+224 more)
       0.984        analysis/feat/bftable.txt:24, analysis/feat/bftable.txt:25, analysis/feat/freestrat.jsonl.gz:5  (+17 more)
       0.991        analysis/feat/bftable.txt:24, analysis/feat/bftable.txt:25, analysis/feat/bftable.txt:27  (+12 more)
-      0.0017       analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:88, analysis/db5/db5_tables.txt:171  (+69 more)
-      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
+      0.0017       analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:88, analysis/db5/db5_tables.txt:171  (+71 more)
+      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+107 more)
 
   docs/feature_survey.md:913
     | emini | 440 | 0.984 | 0.991 | +0.0001 | +0.001 |
@@ -232,7 +232,7 @@ stream.
       0.984        analysis/feat/bftable.txt:24, analysis/feat/bftable.txt:25, analysis/feat/freestrat.jsonl.gz:5  (+17 more)
       0.991        analysis/feat/bftable.txt:24, analysis/feat/bftable.txt:25, analysis/feat/bftable.txt:27  (+12 more)
       0.0001       analysis/db5/db5_generated_sensitivity.txt:9, analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13  (+88 more)
-      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
+      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+107 more)
 
   docs/feature_survey.md:914
     | kolaskar_tongaonkar | 440 | 0.982 | 0.991 | +0.0000 | +0.000 |
@@ -240,7 +240,7 @@ stream.
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+224 more)
       0.982        analysis/feat/bftable.txt:27, analysis/feat/case_candidates.tsv:114, analysis/feat/emini_forms.tsv:10  (+10 more)
       0.991        analysis/feat/bftable.txt:24, analysis/feat/bftable.txt:25, analysis/feat/bftable.txt:27  (+12 more)
-      0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70399 more)
+      0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70401 more)
 
   docs/feature_survey.md:915
     | chou_fasman_turn | 440 | 0.981 | 0.989 | -0.0003 | -0.002 |
@@ -248,8 +248,8 @@ stream.
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+224 more)
       0.981        analysis/feat/bftable.txt:28, analysis/feat/afdb_inventory.tsv:38, analysis/feat/afdb_inventory.tsv:198  (+26 more)
       0.989        analysis/feat/bftable.txt:26, analysis/feat/bftable.txt:28, analysis/feat/emini_forms.tsv:499  (+18 more)
-      0.0003       analysis/db5/db5_generated_sensitivity.txt:26, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:13  (+97 more)
-      0.002        analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+215 more)
+      0.0003       analysis/db5/db5_generated_sensitivity.txt:26, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:13  (+99 more)
+      0.002        analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+216 more)
 
   docs/feature_survey.md:916
     | flexibility | 440 | 0.977 | 0.989 | -0.0000 | -0.001 |
@@ -257,8 +257,8 @@ stream.
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+224 more)
       0.977        analysis/feat/bftable.txt:26, analysis/feat/display_case/display_case_values.tsv:116, analysis/feat/emini_forms.tsv:45  (+12 more)
       0.989        analysis/feat/bftable.txt:26, analysis/feat/bftable.txt:28, analysis/feat/emini_forms.tsv:499  (+18 more)
-      0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70399 more)
-      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
+      0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70401 more)
+      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+107 more)
 
   docs/feature_survey.md:917
     | cx | 440 | 0.880 | 0.924 | -0.1689 | -0.279 |
@@ -311,7 +311,7 @@ stream.
       440          analysis/feat/bftable.txt:1, analysis/feat/bftable.txt:16, analysis/feat/bftable.txt:17  (+224 more)
       0.723        analysis/feat/bftable.txt:17, analysis/db5/db5_mechanism.tsv:464, analysis/feat/afdb_inventory.tsv:189  (+30 more)
       0.805        analysis/feat/bftable.txt:17, analysis/feat/boundfree.jsonl.gz:32, analysis/feat/boundfree.jsonl.gz:224  (+17 more)
-      0.0030       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:80  (+55 more)
+      0.0030       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:80  (+56 more)
       0.005        analysis/db5/db5_tables.txt:84, analysis/db5/db5_tables.txt:88, analysis/feat/bftable.txt:17  (+395 more)
 
   docs/feature_survey.md:923
@@ -345,7 +345,7 @@ stream.
       every figure of this line is on one output line: analysis/feat/bftable.txt:53
       0.674        analysis/feat/bftable.txt:53, analysis/db5/db5_increments.tsv.gz:10175, analysis/db5/fold_sensitivity.tsv.gz:10175  (+28 more)
       0.667        analysis/feat/bftable.txt:53, analysis/db5/db5_mechanism.tsv:21, analysis/db5/db5_mechanism.tsv:779  (+27 more)
-      0.0067       analysis/db5/db5_tables.txt:74, analysis/db5/db5_tables.txt:139, analysis/db5/irmsd_confound.txt:205  (+213 more)
+      0.0067       analysis/db5/db5_tables.txt:74, analysis/db5/db5_tables.txt:139, analysis/db5/irmsd_confound.txt:205  (+214 more)
       219          analysis/feat/bftable.txt:53, analysis/full/trendtest.txt:13, analysis/db5/db5_mechanism.tsv:614  (+247 more)
       0.50         analysis/db5/benchmark_page.txt:221, analysis/db5/benchmark_page.txt:969, analysis/db5/db5_tables.txt:76  (+723 more)
 
@@ -354,7 +354,7 @@ stream.
       every figure of this line is on one output line: analysis/feat/bftable.txt:54
       0.670        analysis/feat/bftable.txt:36, analysis/feat/bftable.txt:54, analysis/full/trendtest.txt:21  (+46 more)
       0.666        analysis/feat/bftable.txt:54, analysis/feat/cells.txt:7, analysis/feat/score_v2.txt:6  (+34 more)
-      0.0043       analysis/db5/db5_tables.txt:37, analysis/db5/db5_tables.txt:59, analysis/db5/db5_tables.txt:129  (+169 more)
+      0.0043       analysis/db5/db5_tables.txt:37, analysis/db5/db5_tables.txt:59, analysis/db5/db5_tables.txt:129  (+170 more)
       209          analysis/feat/bftable.txt:54, analysis/feat/case_candidates.txt:92, analysis/rescore/graphppis_overlap.txt:24  (+339 more)
       0.96         analysis/db5/benchmark_page.txt:403, analysis/db5/benchmark_page.txt:532, analysis/feat/bftable.txt:39  (+391 more)
 
@@ -372,7 +372,7 @@ stream.
       every figure of this line is on one output line: analysis/feat/bftable.txt:56
       0.639        analysis/feat/bftable.txt:56, analysis/feat/afdb_inventory.tsv:277, analysis/feat/case_candidates.tsv:94  (+35 more)
       0.632        analysis/feat/bftable.txt:56, analysis/feat/case_candidates.txt:66, analysis/feat/resolution_confound.txt:153  (+30 more)
-      0.0067       analysis/db5/db5_tables.txt:74, analysis/db5/db5_tables.txt:139, analysis/db5/irmsd_confound.txt:205  (+213 more)
+      0.0067       analysis/db5/db5_tables.txt:74, analysis/db5/db5_tables.txt:139, analysis/db5/irmsd_confound.txt:205  (+214 more)
       200          analysis/db5/subset_power.txt:3, analysis/db5/subset_power.txt:11, analysis/db5/subset_power.txt:12  (+406 more)
       0.28         analysis/feat/bftable.txt:56, analysis/rescore/graphppis_reproduction.txt:139, analysis/rescore/graphppis_reproduction.txt:176  (+56 more)
 
@@ -380,7 +380,7 @@ stream.
     | emini | 0.559 | 0.559 | +0.0005 | 202/423 | 0.45 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:57
       0.559        analysis/feat/bftable.txt:57, analysis/feat/cells.txt:114, analysis/feat/cells.txt:131  (+35 more)
-      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+76 more)
+      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+78 more)
       202          analysis/feat/bftable.txt:57, analysis/feat/bftable.txt:58, analysis/feat/resolution_confound.txt:154  (+252 more)
       0.45         analysis/db5/benchmark_page.txt:714, analysis/db5/benchmark_page.txt:1507, analysis/feat/bftable.txt:44  (+439 more)
 
@@ -388,7 +388,7 @@ stream.
     | flexibility | 0.550 | 0.550 | -0.0006 | 202/423 | 0.42 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:58
       0.550        analysis/feat/bftable.txt:39, analysis/feat/bftable.txt:58, analysis/feat/case_candidates.txt:69  (+145 more)
-      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+89 more)
+      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+90 more)
       202          analysis/feat/bftable.txt:57, analysis/feat/bftable.txt:58, analysis/feat/resolution_confound.txt:154  (+252 more)
       0.42         analysis/feat/bftable.txt:58, analysis/db5/db5_secondary.tsv.gz:6122, analysis/db5/db5_secondary.tsv.gz:6636  (+57 more)
 
@@ -396,7 +396,7 @@ stream.
     | chou_fasman_turn | 0.549 | 0.549 | +0.0002 | 206/423 | 0.24 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:59
       0.549        analysis/feat/bftable.txt:59, analysis/feat/bftable.txt:60, analysis/db5/db5_mechanism.tsv:699  (+34 more)
-      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+95 more)
+      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+97 more)
       206          analysis/feat/bftable.txt:38, analysis/feat/bftable.txt:59, analysis/feat/case_candidates.txt:69  (+399 more)
       0.24         analysis/feat/bftable.txt:59, analysis/feat/cells.txt:152, analysis/feat/resolution_confound.txt:154  (+69 more)
 
@@ -406,14 +406,14 @@ stream.
       0.549        analysis/feat/bftable.txt:59, analysis/feat/bftable.txt:60, analysis/db5/db5_mechanism.tsv:699  (+34 more)
       0.560        analysis/db5/benchmark_page.txt:1516, analysis/feat/bftable.txt:60, analysis/feat/freetable.txt:44  (+253 more)
       0.0112       analysis/feat/bftable.txt:60, analysis/rescore/graphppis_boundfree.txt:88, analysis/db5/db5_mechanism.tsv:511  (+41 more)
-      181          analysis/feat/bftable.txt:60, analysis/feat/freetable.txt:23, analysis/feat/hse_radius.txt:45  (+292 more)
-      0.011        analysis/db5/db5_tables.txt:17, analysis/db5/fold_sensitivity.txt:45, analysis/db5/fold_sensitivity.txt:46  (+489 more)
+      181          analysis/feat/bftable.txt:60, analysis/feat/freetable.txt:23, analysis/feat/hse_radius.txt:45  (+295 more)
+      0.011        analysis/db5/db5_tables.txt:17, analysis/db5/fold_sensitivity.txt:45, analysis/db5/fold_sensitivity.txt:46  (+490 more)
 
   docs/feature_survey.md:949
     | parker | 0.548 | 0.548 | -0.0005 | 208/423 | 0.15 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:61
       0.548        analysis/feat/bftable.txt:61, analysis/rescore/graphppis_reproduction.txt:88, analysis/db5/db5_increments.tsv.gz:17822  (+42 more)
-      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+76 more)
+      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+78 more)
       208          analysis/db5/db5_tables.txt:225, analysis/feat/bftable.txt:61, analysis/db5/db5_increments.tsv.gz:95  (+440 more)
       0.15         analysis/db5/archive.txt:44, analysis/db5/db5_mechanism_exposed.txt:40, analysis/db5/db5_mechanism_exposed.txt:41  (+69 more)
 
@@ -421,7 +421,7 @@ stream.
     | kolaskar_tongaonkar | 0.442 | 0.442 | +0.0009 | 195/423 | 1.00 |
       every figure of this line is on one output line: analysis/feat/bftable.txt:62, analysis/feat/freestrat.jsonl.gz:7
       0.442        analysis/feat/bftable.txt:23, analysis/feat/bftable.txt:62, analysis/db5/db5_mechanism.tsv:491  (+46 more)
-      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+88 more)
+      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+90 more)
       195          analysis/db5/subset_power.txt:31, analysis/feat/bftable.txt:62, analysis/feat/hse_radius.txt:44  (+291 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+29135 more)
 
@@ -536,7 +536,7 @@ stream.
     | incremental AUC over RSA | +0.0997 | +0.0031 | -0.0966 |
       every figure of this line is on one output line: analysis/feat/freetable.txt:10, analysis/feat/freetable_xray.txt:52
       0.0997       analysis/feat/concentrate.txt:14, analysis/feat/freetable.txt:10, analysis/feat/freetable_xray.txt:52  (+58 more)
-      0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+194 more)
+      0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+195 more)
       0.0966       analysis/feat/freetable.txt:10, analysis/feat/freetable_xray.txt:52, analysis/feat/keep_sensitivity.txt:33  (+62 more)
 
   docs/feature_survey.md:1003
@@ -560,7 +560,7 @@ stream.
       389          analysis/db5/fold_check.txt:21, analysis/db5/fold_check.txt:23, analysis/feat/afdb_fetch.txt:4  (+178 more)
       0.5236       analysis/feat/freetable.txt:8, analysis/feat/freetable_xray.txt:50, analysis/feat/pair_sensitivity.txt:43  (+33 more)
       0.0223       analysis/feat/freetable.txt:9, analysis/feat/freetable_xray.txt:51, analysis/feat/pair_sensitivity.txt:46  (+59 more)
-      0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+194 more)
+      0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+195 more)
       52.7         analysis/feat/freetable.txt:12, analysis/feat/freetable_xray.txt:54, analysis/feat/freestrat.jsonl.gz:16  (+23 more)
 
   docs/feature_survey.md:1016
@@ -568,7 +568,7 @@ stream.
       234          analysis/feat/freetable.txt:16, analysis/feat/freetable.txt:23, analysis/feat/keep_sensitivity.txt:40  (+339 more)
       0.5172       analysis/feat/freetable.txt:19, analysis/feat/freestrat.jsonl.gz:7, analysis/feat/freestrat.jsonl.gz:10  (+36 more)
       0.0183       analysis/feat/freetable.txt:20, analysis/db5/db5_increments.tsv.gz:124, analysis/db5/db5_increments.tsv.gz:599  (+156 more)
-      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+76 more)
+      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+78 more)
       53.4         analysis/feat/freetable.txt:23, analysis/feat/freestrat.jsonl.gz:5, analysis/feat/freestrat.jsonl.gz:7  (+21 more)
 
   docs/feature_survey.md:1017
@@ -584,7 +584,7 @@ stream.
       309          analysis/feat/freetable.txt:38, analysis/feat/freetable.txt:45, analysis/feat/freetable_xray.txt:10  (+288 more)
       0.5215       analysis/feat/freetable.txt:41, analysis/feat/freetable_xray.txt:61, analysis/feat/freestrat.jsonl.gz:6  (+36 more)
       0.0187       analysis/feat/freetable.txt:42, analysis/feat/freetable_xray.txt:62, analysis/db5/db5_mechanism.tsv:382  (+238 more)
-      0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
+      0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+107 more)
       52.1         analysis/feat/concentrate.txt:7, analysis/feat/freetable.txt:45, analysis/feat/freetable_xray.txt:65  (+30 more)
 
   docs/feature_survey.md:1019
@@ -593,7 +593,7 @@ stream.
       276          analysis/db5/db5_tables.txt:223, analysis/feat/freetable.txt:49, analysis/feat/freetable.txt:56  (+395 more)
       0.5171       analysis/feat/freetable.txt:52, analysis/feat/freetable_xray.txt:72, analysis/feat/freestrat.jsonl.gz:60  (+34 more)
       0.0150       analysis/feat/cells.txt:10, analysis/feat/freetable.txt:53, analysis/feat/freetable_xray.txt:73  (+85 more)
-      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+95 more)
+      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+97 more)
       53.3         analysis/feat/freetable.txt:56, analysis/feat/freetable_xray.txt:76, analysis/feat/freestrat.jsonl.gz:78  (+17 more)
 
   docs/feature_survey.md:1027
@@ -603,14 +603,14 @@ stream.
   docs/feature_survey.md:1028
     correlation 0.0223, out-of-sample gain over RSA +0.0031 holding for 52.7% of
       0.0223       analysis/feat/freetable.txt:9, analysis/feat/freetable_xray.txt:51, analysis/feat/pair_sensitivity.txt:46  (+59 more)
-      0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+194 more)
+      0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+195 more)
       52.7         analysis/feat/freetable.txt:12, analysis/feat/freetable_xray.txt:54, analysis/feat/freestrat.jsonl.gz:16  (+23 more)
 
   docs/feature_survey.md:1029
     antigens. Those are the figures CX returns (0.528, 0.024, +0.0009, 53.8%),
       0.528        analysis/feat/cells.txt:10, analysis/feat/cells.txt:44, analysis/feat/cells.txt:56  (+58 more)
       0.024        analysis/db5/irmsd_confound.txt:118, analysis/feat/cells.txt:33, analysis/feat/cells.txt:56  (+258 more)
-      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+88 more)
+      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+90 more)
       53.8         analysis/feat/concentrate.txt:11, analysis/feat/increment.txt:3, analysis/feat/increment.txt:21  (+25 more)
 
   docs/feature_survey.md:1030
@@ -626,12 +626,12 @@ stream.
 
   docs/BENCHMARK.md:1338
     excluded in advance, 180 cases.
-      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+886 more)
+      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+929 more)
 
   docs/BENCHMARK.md:1342
     | `bfactor_z` | +0.0829 | -0.0005 | **+0.0833** | +0.0695, +0.0972 | +167% | 143/34 | 4.61e-16 |
-      0.0829       analysis/db5/db5_tables.txt:8, analysis/db5/fold_sensitivity.txt:57, analysis/db5/fold_sensitivity.txt:58  (+41 more)
-      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+76 more)
+      0.0829       analysis/db5/db5_tables.txt:8, analysis/db5/fold_sensitivity.txt:57, analysis/db5/fold_sensitivity.txt:58  (+42 more)
+      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+78 more)
       0.0833       analysis/db5/db5_generated_sensitivity.txt:21, analysis/db5/db5_tables.txt:8, analysis/db5/fold_sensitivity.txt:57  (+135 more)
       0.0695       analysis/db5/db5_tables.txt:8, analysis/db5/fold_sensitivity.txt:57, analysis/db5/fold_sensitivity.txt:58  (+39 more)
       0.0972       analysis/db5/db5_tables.txt:8, analysis/db5/fold_sensitivity.txt:57, analysis/db5/irmsd_confound.txt:100  (+121 more)
@@ -642,10 +642,10 @@ stream.
   docs/BENCHMARK.md:1343
     | `ellipsoid_pi` | -0.0006 | -0.0032 | +0.0026 | +0.0012, +0.0040 | +5.2% | 113/67 | 7.51e-03 |
       every figure of this line is on one output line: analysis/db5/db5_tables.txt:9
-      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+89 more)
-      0.0032       analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:118, analysis/db5/db5_tables.txt:137  (+41 more)
+      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+90 more)
+      0.0032       analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:118, analysis/db5/db5_tables.txt:137  (+42 more)
       0.0026       analysis/db5/db5_generated_sensitivity.txt:19, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:35  (+310 more)
-      0.0012       analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:34  (+63 more)
+      0.0012       analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:34  (+64 more)
       0.0040       analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:80, analysis/db5/db5_tables.txt:82  (+216 more)
       5.2          analysis/db5/db5_tables.txt:9, analysis/feat/boundfree.txt:6, analysis/full/trendtest.txt:87  (+6 more)
       113          analysis/db5/archive.txt:112, analysis/db5/archive.txt:115, analysis/db5/db5_tables.txt:9  (+506 more)
@@ -653,88 +653,88 @@ stream.
 
   docs/BENCHMARK.md:1344
     | `cx` | -0.0003 | -0.0007 | +0.0004 | -0.0003, +0.0010 | +0.7% | 101/79 | 0.94 |
-      0.0003       analysis/db5/db5_generated_sensitivity.txt:26, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:13  (+97 more)
-      0.0007       analysis/db5/db5_generated_sensitivity.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:29  (+56 more)
+      0.0003       analysis/db5/db5_generated_sensitivity.txt:26, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:13  (+99 more)
+      0.0007       analysis/db5/db5_generated_sensitivity.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:29  (+57 more)
       0.0004       analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:35  (+73 more)
-      0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
+      0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+107 more)
       0.7          analysis/db5/benchmark_page.txt:687, analysis/db5/benchmark_page.txt:1026, analysis/db5/db5_tables.txt:10  (+445 more)
       101          analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:29, analysis/db5/db5_tables.txt:224  (+416 more)
       0.94         analysis/feat/freestrat.jsonl.gz:40, analysis/feat/freestrat.jsonl.gz:66, analysis/feat/freestrat.jsonl.gz:99  (+27 more)
 
   docs/BENCHMARK.md:1345
     | `emini` | -0.0005 | -0.0009 | +0.0004 | -0.0005, +0.0012 | +0.7% | 96/84 | 1.00 |
-      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+76 more)
-      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+88 more)
+      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+78 more)
+      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+90 more)
       0.0004       analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:35  (+73 more)
-      0.0012       analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:34  (+63 more)
+      0.0012       analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:34  (+64 more)
       0.7          analysis/db5/benchmark_page.txt:687, analysis/db5/benchmark_page.txt:1026, analysis/db5/db5_tables.txt:10  (+445 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+29135 more)
 
   docs/BENCHMARK.md:1346
     | `kolaskar_tongaonkar` | -0.0029 | -0.0030 | +0.0001 | -0.0006, +0.0008 | +0.2% | 91/89 | 1.00 |
-      0.0029       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:58, analysis/db5/db5_tables.txt:103  (+182 more)
-      0.0030       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:80  (+55 more)
+      0.0029       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:58, analysis/db5/db5_tables.txt:103  (+184 more)
+      0.0030       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:80  (+56 more)
       0.0001       analysis/db5/db5_generated_sensitivity.txt:9, analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13  (+88 more)
-      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+89 more)
-      0.0008       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:16  (+88 more)
+      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+90 more)
+      0.0008       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:16  (+91 more)
       0.2          analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:14  (+76 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+29135 more)
 
   docs/BENCHMARK.md:1347
     | `hse_down` | -0.0003 | -0.0002 | -0.0001 | -0.0005, +0.0003 | -0.2% | 92/88 | 1.00 |
-      0.0003       analysis/db5/db5_generated_sensitivity.txt:26, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:13  (+97 more)
-      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+95 more)
+      0.0003       analysis/db5/db5_generated_sensitivity.txt:26, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:13  (+99 more)
+      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+97 more)
       0.0001       analysis/db5/db5_generated_sensitivity.txt:9, analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13  (+88 more)
-      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+76 more)
+      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+78 more)
       0.2          analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:14  (+76 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+29135 more)
 
   docs/BENCHMARK.md:1348
     | `parker` | -0.0016 | -0.0015 | -0.0001 | -0.0010, +0.0008 | -0.2% | 85/95 | 1.00 |
-      0.0016       analysis/db5/db5_generated_sensitivity.txt:27, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:28  (+50 more)
-      0.0015       analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:34, analysis/db5/db5_tables.txt:52  (+62 more)
+      0.0016       analysis/db5/db5_generated_sensitivity.txt:27, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:28  (+51 more)
+      0.0015       analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:34, analysis/db5/db5_tables.txt:52  (+64 more)
       0.0001       analysis/db5/db5_generated_sensitivity.txt:9, analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13  (+88 more)
-      0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
-      0.0008       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:16  (+88 more)
+      0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+107 more)
+      0.0008       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:16  (+91 more)
       0.2          analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:14  (+76 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+29135 more)
 
   docs/BENCHMARK.md:1349
     | `flexibility` | +0.0000 | +0.0009 | -0.0009 | -0.0024, +0.0006 | -1.7% | 85/95 | 1.00 |
-      0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70399 more)
-      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+88 more)
+      0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70401 more)
+      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+90 more)
       0.0024       analysis/db5/db5_tables.txt:15, analysis/db5/db5_tables.txt:69, analysis/db5/db5_tables.txt:95  (+293 more)
-      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+89 more)
+      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+90 more)
       1.7          analysis/db5/db5_tables.txt:15, analysis/feat/hse_radius.txt:44, analysis/feat/boundfree.jsonl.gz:44  (+21 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+29135 more)
 
   docs/BENCHMARK.md:1350
     | `chou_fasman_turn` | -0.0018 | -0.0008 | -0.0010 | -0.0021, +0.0001 | -2.0% | 80/100 | 1.00 |
-      0.0018       analysis/db5/db5_tables.txt:16, analysis/db5/db5_tables.txt:29, analysis/db5/db5_tables.txt:31  (+65 more)
-      0.0008       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:16  (+88 more)
-      0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
-      0.0021       analysis/db5/db5_tables.txt:16, analysis/db5/db5_tables.txt:31, analysis/db5/db5_tables.txt:167  (+179 more)
+      0.0018       analysis/db5/db5_tables.txt:16, analysis/db5/db5_tables.txt:29, analysis/db5/db5_tables.txt:31  (+66 more)
+      0.0008       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:16  (+91 more)
+      0.0010       analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+107 more)
+      0.0021       analysis/db5/db5_tables.txt:16, analysis/db5/db5_tables.txt:31, analysis/db5/db5_tables.txt:167  (+180 more)
       0.0001       analysis/db5/db5_generated_sensitivity.txt:9, analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:13  (+88 more)
       2.0          analysis/db5/archive.txt:4, analysis/db5/archive.txt:24, analysis/db5/archive.txt:25  (+2835 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+29135 more)
 
   docs/BENCHMARK.md:1351
     | `hse_up` | -0.0110 | -0.0093 | -0.0017 | -0.0035, +0.0002 | -3.3% | 81/99 | 1.00 |
-      0.0110       analysis/db5/db5_tables.txt:17, analysis/db5/fold_sensitivity.txt:45, analysis/db5/fold_sensitivity.txt:46  (+489 more)
-      0.0093       analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:18, analysis/db5/fold_sensitivity.txt:45  (+311 more)
-      0.0017       analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:88, analysis/db5/db5_tables.txt:171  (+69 more)
-      0.0035       analysis/db5/db5_tables.txt:17, analysis/db5/fold_sensitivity.txt:45, analysis/db5/fold_sensitivity.txt:46  (+50 more)
-      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+95 more)
+      0.0110       analysis/db5/db5_tables.txt:17, analysis/db5/fold_sensitivity.txt:45, analysis/db5/fold_sensitivity.txt:46  (+490 more)
+      0.0093       analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:18, analysis/db5/fold_sensitivity.txt:45  (+313 more)
+      0.0017       analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:88, analysis/db5/db5_tables.txt:171  (+71 more)
+      0.0035       analysis/db5/db5_tables.txt:17, analysis/db5/fold_sensitivity.txt:45, analysis/db5/fold_sensitivity.txt:46  (+51 more)
+      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+97 more)
       3.3          analysis/db5/db5_tables.txt:17, analysis/db5/hse_radius.txt:19, analysis/full/trendtest.txt:162  (+12 more)
       1.00         analysis/db5/archive.txt:28, analysis/db5/archive.txt:33, analysis/db5/archive.txt:52  (+29135 more)
 
   docs/BENCHMARK.md:1352
     | `hse_discotope2` | -0.0113 | -0.0093 | -0.0020 | -0.0036, -0.0003 | -3.9% | 72/108 | 0.08 |
-      0.0113       analysis/db5/db5_tables.txt:18, analysis/db5/fold_sensitivity.txt:53, analysis/db5/fold_sensitivity.txt:54  (+246 more)
-      0.0093       analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:18, analysis/db5/fold_sensitivity.txt:45  (+311 more)
-      0.0020       analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+215 more)
+      0.0113       analysis/db5/db5_tables.txt:18, analysis/db5/fold_sensitivity.txt:53, analysis/db5/fold_sensitivity.txt:54  (+247 more)
+      0.0093       analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:18, analysis/db5/fold_sensitivity.txt:45  (+313 more)
+      0.0020       analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+216 more)
       0.0036       analysis/db5/db5_generated_sensitivity.txt:21, analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:144  (+298 more)
-      0.0003       analysis/db5/db5_generated_sensitivity.txt:26, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:13  (+97 more)
+      0.0003       analysis/db5/db5_generated_sensitivity.txt:26, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:13  (+99 more)
       3.9          analysis/db5/db5_tables.txt:18, analysis/db5/hse_radius.txt:15, analysis/feat/boundfree.jsonl.gz:127  (+12 more)
       0.08         analysis/feat/cells.txt:58, analysis/feat/cells.txt:78, analysis/feat/cells.txt:94  (+113 more)
 
@@ -753,20 +753,20 @@ stream.
   docs/BENCHMARK.md:1379
     constant-B chains above. `bfactor_z` is measured on 177 of the 180 cases, 328
       every figure of this line is on one output line: analysis/feat/freestrat.jsonl.gz:5, analysis/feat/freestrat.jsonl.gz:6
-      177          analysis/db5/citation.txt:182, analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96  (+878 more)
-      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+886 more)
-      328          analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96, analysis/db5/db5_mechanism_exposed.txt:98  (+402 more)
+      177          analysis/db5/citation.txt:182, analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96  (+882 more)
+      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+929 more)
+      328          analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96, analysis/db5/db5_mechanism_exposed.txt:98  (+406 more)
 
   docs/BENCHMARK.md:1380
     of the 359 sides and 80,671 residues; the eight features that need neither a
-      359          analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11  (+250 more)
+      359          analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11  (+290 more)
       80,671       analysis/db5/db5_mechanism_exposed.txt:31, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:27  (+1 more)
 
   docs/BENCHMARK.md:1381
     temperature factor nor a half-sphere count are measured on all 180 cases, 359
       every figure of this line is on one output line: analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10
-      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+886 more)
-      359          analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11  (+250 more)
+      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+929 more)
+      359          analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11  (+290 more)
 
   docs/BENCHMARK.md:1382
     sides and 83,978 residues; `hse_up`, `hse_down` and `hse_discotope2` on the
@@ -775,8 +775,8 @@ stream.
   docs/BENCHMARK.md:1383
     same 180 cases and 359 sides but 83,968 residues, ten of the residues having no
       every figure of this line is on one output line: analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17
-      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+886 more)
-      359          analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11  (+250 more)
+      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+929 more)
+      359          analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11  (+290 more)
       83,968       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:18  (+21 more)
 
   docs/BENCHMARK.md:1388
@@ -785,7 +785,7 @@ stream.
 
   docs/BENCHMARK.md:1389
     read from the bound complex and **nothing at all** — -0.0005, an interval that
-      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+76 more)
+      0.0005       analysis/db5/db5_generated_sensitivity.txt:7, analysis/db5/db5_tables.txt:8, analysis/db5/db5_tables.txt:11  (+78 more)
 
   docs/BENCHMARK.md:1394
     features come from. Every other feature moves by at most 0.0026, and the
@@ -802,7 +802,7 @@ stream.
   docs/BENCHMARK.md:1403
     the bound coordinates, -0.0006 from the free ones and a drop of **+0.0934**
       every figure of this line is on one output line: analysis/db5/db5_tables.txt:50, analysis/db5/irmsd_confound.txt:186
-      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+89 more)
+      0.0006       analysis/db5/db5_generated_sensitivity.txt:13, analysis/db5/db5_generated_sensitivity.txt:16, analysis/db5/db5_tables.txt:9  (+90 more)
       0.0934       analysis/db5/db5_tables.txt:50, analysis/db5/db5_tables.txt:85, analysis/db5/irmsd_confound.txt:186  (+72 more)
 
   docs/BENCHMARK.md:1404
@@ -859,7 +859,7 @@ stream.
       0.500        analysis/db5/benchmark_page.txt:221, analysis/db5/benchmark_page.txt:969, analysis/db5/db5_tables.txt:76  (+723 more)
       0.510        analysis/db5/benchmark_page.txt:93, analysis/db5/benchmark_page.txt:760, analysis/db5/benchmark_page.txt:987  (+586 more)
       0.012        analysis/db5/db5_tables.txt:36, analysis/db5/fold_sensitivity.txt:98, analysis/db5/fold_sensitivity.txt:99  (+312 more)
-      0.002        analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+215 more)
+      0.002        analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+216 more)
 
   docs/BENCHMARK.md:1430
     | `ellipsoid_pi` | 0.593 | 0.597 | 0.472 | 0.490 | -0.051 | -0.030 |
@@ -928,7 +928,7 @@ stream.
 
   docs/BENCHMARK.md:1455
     readings over the 177 cases that carry an increment in both, and prints
-      177          analysis/db5/citation.txt:182, analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96  (+878 more)
+      177          analysis/db5/citation.txt:182, analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96  (+882 more)
 
   docs/BENCHMARK.md:1456
     0.3773 bound against 0.5655 free on that one denominator. **The paired figure
@@ -938,23 +938,23 @@ stream.
 
   docs/BENCHMARK.md:1458
     the drop, its interval and its sign test are all the paired 177-case
-      177          analysis/db5/citation.txt:182, analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96  (+878 more)
+      177          analysis/db5/citation.txt:182, analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96  (+882 more)
 
   docs/BENCHMARK.md:1462
     paths have identical denominators, 180 cases and 359 sides in both readings,
       every figure of this line is on one output line: analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10
-      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+886 more)
-      359          analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11  (+250 more)
+      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+929 more)
+      359          analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10, analysis/db5/db5_tables.txt:11  (+290 more)
 
   docs/BENCHMARK.md:1466
     inside the paired 177 cases the bound reading has 353 sides and the free one
       every figure of this line is on one output line: analysis/feat/freestrat.jsonl.gz:5, analysis/feat/freestrat.jsonl.gz:6
-      177          analysis/db5/citation.txt:182, analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96  (+878 more)
+      177          analysis/db5/citation.txt:182, analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96  (+882 more)
       353          analysis/db5/irmsd_confound.txt:91, analysis/db5/db5_mechanism.tsv:892, analysis/db5/db5_mechanism.tsv:893  (+174 more)
 
   docs/BENCHMARK.md:1467
     328, the 25 that are bound-only being the sides whose free entry gives no
-      328          analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96, analysis/db5/db5_mechanism_exposed.txt:98  (+402 more)
+      328          analysis/db5/db5_mechanism_exposed.txt:95, analysis/db5/db5_mechanism_exposed.txt:96, analysis/db5/db5_mechanism_exposed.txt:98  (+406 more)
 
   docs/BENCHMARK.md:1480
     | feature | rigid-body (112) | medium (35-37) | difficult (30-31) |
@@ -976,25 +976,25 @@ stream.
     | `ellipsoid_pi` | +0.0025 (+0.001, +0.004) | +0.0009 (-0.001, +0.003) | +0.0049 (+0.002, +0.008) |
       every figure of this line is on one output line: analysis/db5/db5_tables.txt:80
       0.0025       analysis/db5/db5_generated_sensitivity.txt:20, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:67  (+194 more)
-      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
+      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+107 more)
       0.004        analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:80, analysis/db5/db5_tables.txt:82  (+216 more)
-      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+88 more)
-      0.003        analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:80  (+55 more)
+      0.0009       analysis/db5/db5_generated_sensitivity.txt:23, analysis/db5/db5_tables.txt:11, analysis/db5/db5_tables.txt:15  (+90 more)
+      0.003        analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:80  (+56 more)
       0.0049       analysis/db5/db5_generated_sensitivity.txt:28, analysis/db5/db5_tables.txt:80, analysis/db5/hse_radius.txt:34  (+91 more)
-      0.002        analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+215 more)
+      0.002        analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+216 more)
       0.008        analysis/db5/db5_tables.txt:80, analysis/db5/db5_tables.txt:84, analysis/db5/db5_tables.txt:135  (+473 more)
 
   docs/BENCHMARK.md:1484
     | `hse_discotope2` | -0.0020 (-0.004, +0.000) | -0.0042 (-0.008, -0.001) | +0.0008 (-0.003, +0.005) |
       every figure of this line is on one output line: analysis/db5/db5_tables.txt:84
-      0.0020       analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+215 more)
+      0.0020       analysis/db5/db5_tables.txt:18, analysis/db5/db5_tables.txt:60, analysis/db5/db5_tables.txt:80  (+216 more)
       0.004        analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:80, analysis/db5/db5_tables.txt:82  (+216 more)
-      0.000        analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70399 more)
+      0.000        analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70401 more)
       0.0042       analysis/db5/db5_generated_sensitivity.txt:17, analysis/db5/db5_generated_sensitivity.txt:24, analysis/db5/db5_tables.txt:68  (+244 more)
       0.008        analysis/db5/db5_tables.txt:80, analysis/db5/db5_tables.txt:84, analysis/db5/db5_tables.txt:135  (+473 more)
-      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+106 more)
-      0.0008       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:16  (+88 more)
-      0.003        analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:80  (+55 more)
+      0.001        analysis/db5/db5_generated_sensitivity.txt:8, analysis/db5/db5_generated_sensitivity.txt:14, analysis/db5/db5_tables.txt:10  (+107 more)
+      0.0008       analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:14, analysis/db5/db5_tables.txt:16  (+91 more)
+      0.003        analysis/db5/db5_tables.txt:12, analysis/db5/db5_tables.txt:51, analysis/db5/db5_tables.txt:80  (+56 more)
       0.005        analysis/db5/db5_tables.txt:84, analysis/db5/db5_tables.txt:88, analysis/feat/bftable.txt:17  (+395 more)
 
   docs/BENCHMARK.md:1488
@@ -1039,7 +1039,7 @@ stream.
     | hetero, listed not pooled | +0.0557 | +0.0002, +0.1112 | 12 | 12 | 3,340 |
       every figure of this line is on one output line: analysis/db5/db5_tables.txt:126
       0.0557       analysis/db5/db5_tables.txt:126, analysis/db5/db5_mechanism.tsv:450, analysis/feat/freestrat.jsonl.gz:55  (+26 more)
-      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+95 more)
+      0.0002       analysis/db5/db5_tables.txt:13, analysis/db5/db5_tables.txt:17, analysis/db5/db5_tables.txt:28  (+97 more)
       0.1112       analysis/db5/db5_tables.txt:126, analysis/db5/db5_mechanism.tsv:173, analysis/db5/db5_mechanism.tsv:185  (+45 more)
       3,340        analysis/db5/db5_tables.txt:126
 
@@ -1078,7 +1078,7 @@ stream.
       every figure of this line is on one output line: analysis/feat/freetable.txt:10, analysis/feat/freetable_xray.txt:52
       0.0966       analysis/feat/freetable.txt:10, analysis/feat/freetable_xray.txt:52, analysis/feat/keep_sensitivity.txt:33  (+62 more)
       0.0997       analysis/feat/concentrate.txt:14, analysis/feat/freetable.txt:10, analysis/feat/freetable_xray.txt:52  (+58 more)
-      0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+194 more)
+      0.0031       analysis/db5/db5_generated_sensitivity.txt:22, analysis/db5/db5_tables.txt:28, analysis/db5/db5_tables.txt:54  (+195 more)
 
   docs/BENCHMARK.md:1523
     over its 389 comparable antigen chains, with a label definition and a set of
@@ -1133,11 +1133,11 @@ stream.
 
   docs/BENCHMARK.md:1575
     references this pipeline chose. On 180 cases of a benchmark assembled by other
-      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+886 more)
+      180          analysis/db5/citation.txt:95, analysis/db5/db5_tables.txt:9, analysis/db5/db5_tables.txt:10  (+929 more)
 
   docs/BENCHMARK.md:1582
     either reading: the largest bound increment among them is +0.0000 for
-      0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70399 more)
+      0.0000       analysis/db5/archive.txt:21, analysis/db5/archive.txt:50, analysis/db5/archive.txt:67  (+70401 more)
 
 What the lookup found
 ----------------------------------------------------------------------

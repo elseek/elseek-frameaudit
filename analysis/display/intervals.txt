@@ -1,0 +1,128 @@
+An interval on each single reading, measured after the fact
+==========================================================================
+
+  READ THIS BEFORE THE FIGURES. What the two designs fix, and what every
+  committed table carries an interval for, is the difference between two
+  readings, paired inside the unit of analysis. A single reading's
+  increment is printed in those tables as a mean with nothing beside it.
+  The intervals below are on those single readings, and they were
+  computed after the primary analysis was committed, because a drawing of
+  the means wants them. They are an addition to the record and not a
+  revision of it: no interval below bears on any claim the designs fix.
+
+  The estimator is not new either. It is `featscore.cluster_mean`, the
+  one every committed interval in this work is formed with: the sandwich
+  for an intercept-only weighted regression, which under that weighting
+  is the sample variance of the cluster means with the usual small-sample
+  factor. The clustering is each design's own, the antigen in one path
+  and the case in the other. No resampling is used anywhere here, and no
+  test is formed.
+
+What was measured
+--------------------------------------------------------------------------
+
+  table     rows      unit   read from
+  fig2a       33   antigen   analysis/feat/predicted_frame.txt
+  fig2c       22      case   analysis/db5/db5_tables.txt
+
+What did not move
+--------------------------------------------------------------------------
+
+  Every mean below was recomputed and compared, as a string at the
+  precision the committed report prints, against what that report
+  printed. All of them agree, and the counts agree too. The largest
+  distance between a recomputed mean and its printed figure is 0.000049,
+  at kolaskar_tongaonkar free, which is inside the last place the report
+  carries.
+
+  The run stops and writes nothing if a mean or a count differs, so a
+  reader who holds this file knows that the figures beside these
+  intervals are the committed ones and not a second reading of them.
+
+The intervals
+--------------------------------------------------------------------------
+
+  == fig2a ==
+  feature               frame        increment                  95% CI      n  clusters
+  cx                    bound        +0.003410  [+0.000595, +0.006226]    303       303
+  cx                    free         +0.000034  [-0.000338, +0.000407]    303       303
+  cx                    predicted    +0.004354  [+0.001064, +0.007643]    303       303
+  hse_discotope2        bound        +0.005132  [-0.000574, +0.010839]    299       299
+  hse_discotope2        free         +0.008795  [+0.001573, +0.016017]    299       299
+  hse_discotope2        predicted    +0.006370  [+0.000102, +0.012638]    299       299
+  hse_up                bound        -0.002053  [-0.005951, +0.001846]    299       299
+  hse_up                free         +0.000203  [-0.005007, +0.005414]    299       299
+  hse_up                predicted    -0.001219  [-0.004603, +0.002166]    299       299
+  hse_down              bound        +0.004281  [-0.000469, +0.009031]    299       299
+  hse_down              free         +0.006286  [+0.001590, +0.010982]    299       299
+  hse_down              predicted    +0.004485  [-0.001583, +0.010553]    299       299
+  ellipsoid_pi          bound        +0.003858  [-0.000905, +0.008622]    303       303
+  ellipsoid_pi          free         +0.008795  [+0.000075, +0.017515]    303       303
+  ellipsoid_pi          predicted    +0.009685  [+0.001598, +0.017773]    303       303
+  bfactor_z             bound        +0.115676  [+0.097809, +0.133543]    303       303
+  bfactor_z             free         +0.000810  [-0.004618, +0.006238]    303       303
+  bfactor_z             predicted    -0.003074  [-0.005050, -0.001099]    303       303
+  emini                 bound        +0.001688  [-0.004191, +0.007566]    303       303
+  emini                 free         +0.001536  [-0.004845, +0.007917]    303       303
+  emini                 predicted    +0.003497  [-0.002796, +0.009789]    303       303
+  parker                bound        -0.006165  [-0.011708, -0.000623]    303       303
+  parker                free         -0.006717  [-0.012971, -0.000463]    303       303
+  parker                predicted    -0.006074  [-0.012272, +0.000124]    303       303
+  flexibility           bound        -0.004647  [-0.009498, +0.000205]    303       303
+  flexibility           free         -0.004591  [-0.010112, +0.000931]    303       303
+  flexibility           predicted    -0.003675  [-0.009228, +0.001877]    303       303
+  chou_fasman_turn      bound        -0.001043  [-0.007531, +0.005445]    303       303
+  chou_fasman_turn      free         -0.001664  [-0.008888, +0.005560]    303       303
+  chou_fasman_turn      predicted    -0.000767  [-0.007404, +0.005871]    303       303
+  kolaskar_tongaonkar   bound        +0.002187  [-0.002244, +0.006618]    303       303
+  kolaskar_tongaonkar   free         +0.002049  [-0.003505, +0.007603]    303       303
+  kolaskar_tongaonkar   predicted    +0.002859  [-0.001726, +0.007444]    303       303
+
+  == fig2c ==
+  feature               frame        increment                  95% CI      n  clusters
+  bfactor_z             bound        +0.082870  [+0.069115, +0.096624]    328       177
+  bfactor_z             free         -0.000475  [-0.001052, +0.000101]    328       177
+  ellipsoid_pi          bound        -0.000559  [-0.000782, -0.000335]    359       180
+  ellipsoid_pi          free         -0.003166  [-0.004674, -0.001659]    359       180
+  cx                    bound        -0.000318  [-0.001080, +0.000444]    359       180
+  cx                    free         -0.000690  [-0.001298, -0.000082]    359       180
+  emini                 bound        -0.000535  [-0.002533, +0.001464]    359       180
+  emini                 free         -0.000885  [-0.002897, +0.001126]    359       180
+  kolaskar_tongaonkar   bound        -0.002887  [-0.004515, -0.001259]    359       180
+  kolaskar_tongaonkar   free         -0.002997  [-0.004822, -0.001172]    359       180
+  hse_down              bound        -0.000318  [-0.000728, +0.000091]    359       180
+  hse_down              free         -0.000228  [-0.000325, -0.000130]    359       180
+  parker                bound        -0.001624  [-0.004042, +0.000794]    359       180
+  parker                free         -0.001525  [-0.003791, +0.000741]    359       180
+  flexibility           bound        +0.000028  [-0.005618, +0.005674]    359       180
+  flexibility           free         +0.000893  [-0.004801, +0.006587]    359       180
+  chou_fasman_turn      bound        -0.001768  [-0.004588, +0.001052]    359       180
+  chou_fasman_turn      free         -0.000790  [-0.004006, +0.002426]    359       180
+  hse_up                bound        -0.010982  [-0.014015, -0.007949]    359       180
+  hse_up                free         -0.009330  [-0.012571, -0.006089]    359       180
+  hse_discotope2        bound        -0.011296  [-0.014335, -0.008258]    359       180
+  hse_discotope2        free         -0.009337  [-0.012591, -0.006082]    359       180
+
+Limits
+--------------------------------------------------------------------------
+
+  - An interval on one reading and an interval on the difference of two
+    readings answer different questions. The readings of a row are paired
+    inside the unit, so the two intervals below do not combine into the
+    interval on their difference, and that difference's own interval is
+    the one the committed tables carry.
+
+  - The two halves of this file stand on two populations, as the tables
+    they are drawn beside do. An interval of one is not comparable with
+    an interval of the other.
+
+  - The antibody-antigen half reads a file the repository does not
+    commit, because it holds coordinates for every frame. The benchmark
+    half reads a committed archive and needs nothing else.
+
+  - Nothing here is corrected for having been measured eleven or
+    twenty-two times. The committed tables carry a Holm correction across
+    the features of a comparison, and that correction is on the
+    difference, which is the quantity tested. These are intervals, no
+    test is formed from them, and a correction is not applied to them.
+

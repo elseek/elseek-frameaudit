@@ -185,6 +185,9 @@ feature and comparison, with the sign of the unrounded difference in its own
 column, and `feat/predicted_plddt.tsv` the confidence of every model kept;
 `feat/predicted_frame.py` rebuilds its whole report from
 `work/feat/three_frames.jsonl` alone, with no coordinates and no network.
+`display/intervals.py` reads that same file for the half of its own table
+that stands on antigens; the other half stands on the benchmark's committed
+per-side increments and needs nothing fetched.
 `feat/case_candidates.py` needs the coordinates as well, because the
 displacement and the interface it measures are not in any committed file, and
 it reads them from `work/feat/tfcif/`. `feat/keep_sensitivity.py` reads a
@@ -259,11 +262,11 @@ that prints where the output went. The minimal example checks itself against
 `tests/test_claims.py` fails when a number in it is unaccounted for.
 
 **Regenerable once coordinates are fetched again.** Every other output in
-`feat/` and `db5/` is in this state. What each needs is a cache of the table
-above, or, for `feat/hse_radius.py`, the entries named in
-`feat/freestrat.jsonl.gz` refetched one at a time; either way the source is
-still served, and either way it is network time, up to hours and about 20 GB
-of disk for a full cache. A script in this state refuses when its input is
+`feat/` and `db5/`, and `display/intervals.tsv` with its record, is in this
+state. What each needs is a cache of the table above, or, for
+`feat/hse_radius.py`, the entries named in `feat/freestrat.jsonl.gz` refetched
+one at a time; either way the source is still served, and either way it is
+network time, up to hours and about 20 GB of disk for a full cache. A script in this state refuses when its input is
 absent and names what to build, because the alternative is worse than an
 error: `db5/score.py --reuse` reads the two committed per-side tables instead
 of recomputing them, but every table it prints also prints side, residue and
