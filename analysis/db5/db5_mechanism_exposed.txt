@@ -1,0 +1,199 @@
+The mechanism comparison against the exposed part of the chain
+==========================================================================
+
+  The committed comparison splits a side's residues by the benchmark's
+  contact label and compares the two groups. The group it compares
+  against is every residue that is not in contact, and nothing in the
+  code keeps a buried residue out of it. This reads the same comparison
+  against the exposed residues alone, at two published thresholds, under
+  both readings, and prints the committed figures beside it. No committed
+  figure changes.
+
+What the committed comparison holds
+--------------------------------------------------------------------------
+
+  - The group is every residue the shared set keeps that carries no
+    contact label. `score.frames` keeps a residue where accessibility and
+    the feature are finite in both readings, and `mechanism.py` splits
+    that set with the label alone, so exposure enters neither step.
+
+  - The standardised B column is standardised within the chain over every
+    modelled residue of it, not over the exposed ones:
+    `episieve/featurise.py` takes the mean and the standard deviation
+    over the residues whose raw column is finite. So the scale of the
+    feature carries the core of the protein as well.
+
+  - The committed cross-check area is the area of the feature on the same
+    label, averaged over cases with the interval clustered on the case.
+    It is read here from the committed per-side table rather than
+    retyped.
+
+   residues in the committed comparison        80671
+     in contact                                 7309
+     not in contact                            73362
+     not in contact, unbound accessibility 0    7780
+
+   below a threshold, of the residues in the comparison
+   threshold       frame  in contact  not in contact
+        0.10     unbound         917           26397
+        0.10   own bound         835           26318
+        0.15     unbound        1397           31662
+        0.15   own bound        1300           31697
+
+  So the group the interface is compared against is between a third and a
+  little under a half buried, depending on the threshold, and a tenth of
+  it has no unbound accessibility at all. That is the reason for the
+  reading below.
+
+Where the two thresholds come from
+--------------------------------------------------------------------------
+
+   episieve/benchset.py
+     "A residue is on the surface when this much of it is accessible
+       unbound."
+
+   analysis/feat/freetable.py
+     "GATE = float(os.environ.get("FS_GATE", "0.10"))"
+
+   docs/CHANGELOG.md
+     "The absence of a PubMed Central deposit is confirmed as well, so
+       the full text is still unreachable from this environment and its
+       numbers are still not quoted: a record confirmed in an index is
+       not a figure read in a paper."
+
+   docs/feature_survey.md
+     "is recorded as supplied and was not checked at its source"
+
+  The first threshold, 0.10, is the one this work already gates on in the
+  antigen arm, and the module that sets it attributes every threshold it
+  carries to Cia, Pucci and Rooman 2023, doi:10.1093/bib/bbac567, PMID
+  36611255. That record is confirmed in the bibliographic index and its
+  full text is not served to this environment, so the attribution is
+  recorded and the paper's own sentence is not quoted, which is the rule
+  this repository already applies to it.
+
+  The second, 0.15, was supplied for this work as the value used by the
+  preprint this repository records as supplied and unchecked at its
+  source. It is used here for the same reason the first is, that it was
+  published rather than chosen here, and it carries the same standing it
+  carries elsewhere in this repository: supplied, not read at its source.
+  Reporting both is what makes the exposure cut a sensitivity.
+
+  Neither threshold was chosen by looking at these data, and no third
+  value is introduced. The design pre-registered no exposure cut for this
+  arm, so this reading was chosen in the knowledge of what the committed
+  table says, and is reported as that rather than as a correction of it.
+
+The comparison
+--------------------------------------------------------------------------
+
+  The set column names the frame the exposure is read in, the threshold,
+  and whether the gate is on the comparison group alone, written rest
+  only, or on both groups.
+
+   set                             reading        cases sides  in contact     rest  interface      rest  difference   95% CI of the difference     area     95% CI of the area
+   as committed                    bound_single     177   328        7309    73362    -0.3439   +0.0102     -0.3900 [    -0.4400,     -0.3399]   0.3791 [   0.3626,    0.3956]
+   as committed                    free_single      177   328        7309    73362    +0.1943   -0.0380     +0.2240 [    +0.1615,     +0.2865]   0.5655 [   0.5479,    0.5831]
+
+   unbound frame, 0.10, rest only  bound_single     177   328        7309    46965    -0.3439   +0.2831     -0.6557 [    -0.7084,     -0.6031]   0.2974 [   0.2810,    0.3138]
+   unbound frame, 0.10, rest only  free_single      177   328        7309    46965    +0.1943   +0.2466     -0.0485 [    -0.1132,     +0.0163]   0.4764 [   0.4575,    0.4952]
+
+   unbound frame, 0.10, both       bound_single     177   328        6392    46965    -0.2900   +0.2831     -0.5965 [    -0.6506,     -0.5424]   0.3168 [   0.3000,    0.3335]
+   unbound frame, 0.10, both       free_single      177   328        6392    46965    +0.2877   +0.2466     +0.0395 [    -0.0248,     +0.1038]   0.5049 [   0.4865,    0.5232]
+
+   unbound frame, 0.15, rest only  bound_single     177   328        7309    41700    -0.3439   +0.3405     -0.7128 [    -0.7665,     -0.6591]   0.2825 [   0.2660,    0.2989]
+   unbound frame, 0.15, rest only  free_single      177   328        7309    41700    +0.1943   +0.3105     -0.1140 [    -0.1798,     -0.0481]   0.4566 [   0.4374,    0.4757]
+
+   unbound frame, 0.15, both       bound_single     177   328        5912    41700    -0.2634   +0.3405     -0.6244 [    -0.6802,     -0.5685]   0.3107 [   0.2936,    0.3277]
+   unbound frame, 0.15, both       free_single      177   328        5912    41700    +0.3298   +0.3105     +0.0131 [    -0.0527,     +0.0788]   0.4964 [   0.4778,    0.5149]
+
+   own frame, 0.10, rest only      bound_single     177   328        7309    47044    -0.3439   +0.2899     -0.6637 [    -0.7165,     -0.6109]   0.2950 [   0.2786,    0.3115]
+   own frame, 0.10, rest only      free_single      177   328        7309    46965    +0.1943   +0.2466     -0.0485 [    -0.1132,     +0.0163]   0.4764 [   0.4575,    0.4952]
+
+   own frame, 0.10, both           bound_single     177   328        6474    47044    -0.2920   +0.2899     -0.6082 [    -0.6625,     -0.5540]   0.3130 [   0.2961,    0.3298]
+   own frame, 0.10, both           free_single      177   328        6392    46965    +0.2877   +0.2466     +0.0395 [    -0.0248,     +0.1038]   0.5049 [   0.4865,    0.5232]
+
+   own frame, 0.15, rest only      bound_single     177   328        7309    41665    -0.3439   +0.3514     -0.7246 [    -0.7783,     -0.6709]   0.2801 [   0.2636,    0.2965]
+   own frame, 0.15, rest only      free_single      177   328        7309    41700    +0.1943   +0.3105     -0.1140 [    -0.1798,     -0.0481]   0.4566 [   0.4374,    0.4757]
+
+   own frame, 0.15, both           bound_single     177   328        6009    41665    -0.2624   +0.3514     -0.6378 [    -0.6936,     -0.5820]   0.3077 [   0.2907,    0.3247]
+   own frame, 0.15, both           free_single      177   328        5912    41700    +0.3298   +0.3105     +0.0131 [    -0.0527,     +0.0788]   0.4964 [   0.4778,    0.5149]
+
+  The difference is the mean of the interface minus the mean of the group
+  compared against, one value per side, averaged with the interval
+  clustered on the case. The area is the area under the curve of the
+  feature on the same two groups, per side, averaged the same way. Half
+  is chance for the area and zero is no separation for the difference.
+
+The committed figures, for the record
+--------------------------------------------------------------------------
+
+   bound_single   difference   -0.3900 [-0.4400, -0.3399]  interface   -0.3439  rest    0.0102  residues 7309/73362
+   free_single    difference    0.2240 [0.1615, 0.2865]  interface    0.1943  rest   -0.0380  residues 7309/73362
+
+   bound_single   cross-check area 0.3772 [0.3615, 0.3929]  cases 178  sides 355
+   free_single    cross-check area 0.5650 [0.5476, 0.5825]  cases 179  sides 332
+
+  The two blocks are the committed difference, read from
+  `db5_mechanism.tsv`, and the committed cross-check area, recomputed
+  from `db5_secondary.tsv.gz` by the scoring module's own function. The
+  first row of the table above is the same comparison on the same
+  residues as the committed difference and reproduces it, figure for
+  figure. The committed area is not a row of that table: it runs on its
+  own keep rule, which needs the two columns finite in one reading rather
+  than in both, so it covers a case or two more on each side, as the
+  counts beside it show.
+
+What moves when the buried residues go
+--------------------------------------------------------------------------
+
+  - As committed, the free reading separates the two groups: +0.2240
+    [+0.1615, +0.2865], an interval that excludes zero, and an area of
+    0.5655 [0.5479, 0.5831], above a half.
+
+  - With the comparison group cut to the residues at or above 0.10
+    unbound accessibility, the free reading gives -0.0485 [-0.1132,
+    +0.0163], an interval that covers zero, and an area of 0.4764
+    [0.4575, 0.4952], below a half.
+
+  - With the comparison group cut to the residues at or above 0.15
+    unbound accessibility, the free reading gives -0.1140 [-0.1798,
+    -0.0481], an interval that excludes zero, and an area of 0.4566
+    [0.4374, 0.4757], below a half.
+
+  - So the free reading's separation does not survive the removal of the
+    buried residues. At the lower threshold it sits at zero, and at the
+    higher one its sign is the other way round from the committed figure.
+    The area follows it below a half. Both are reported as they come out
+    and neither is a correction of the committed figure, which is a
+    figure of a different comparison group.
+
+  - The bound reading moves the other way: -0.3900 [-0.4400, -0.3399], an
+    interval that excludes zero, and an area of 0.3791 [0.3626, 0.3956],
+    below a half as committed, and -0.6557 [-0.7084, -0.6031], an
+    interval that excludes zero, and an area of 0.2974 [0.2810, 0.3138],
+    below a half at 0.10. Its direction is unchanged and its separation
+    is larger on the exposed residues alone. The feature ranks an
+    interface residue below the rest of the chain in the complex, which
+    is why its area is reported below a half rather than reversed.
+
+  - Gating both groups rather than the comparison group alone leaves the
+    same picture, and reading the exposure in each frame's own
+    coordinates rather than the unbound ones changes the counts by a few
+    dozen residues and no figure of the comparison materially. Both are
+    in the table.
+
+What this is, and what it is not
+--------------------------------------------------------------------------
+
+  - These are the mechanism section's quantities: the separation between
+    two groups of residues under one reading, and the area under the
+    curve of that separation. The headline of this work is a different
+    quantity, the out-of-fold incremental area over accessibility, and no
+    figure here is comparable with one of those. A reader who takes a
+    number from this file into the headline's table is comparing two
+    different things.
+
+  - The committed figures stand. This reading is a sensitivity on the
+    comparison group, reported beside them, and it changes no committed
+    number.

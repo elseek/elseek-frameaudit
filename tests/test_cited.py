@@ -158,6 +158,17 @@ def test_the_committed_index_sends_the_headline_row_to_its_own_table():
     assert "analysis/feat/increment.txt:7" in INDEX
 
 
+def test_the_committed_index_opens_with_its_own_first_line():
+    """The script writes the file, so its summary must not land in it.
+
+    Redirecting the run into its own output truncates the file, lets the
+    script rewrite it and then prints the summary over the first line,
+    which leaves an index whose opening line is a count.
+    """
+    assert INDEX.splitlines()[0] == (
+        "Where each figure the prose states was read from")
+
+
 def test_the_committed_index_states_what_a_location_is_not():
     assert "not a proof of where the prose took it from" in FLAT
     assert "the sign is not part of it" in FLAT
