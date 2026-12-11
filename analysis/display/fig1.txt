@@ -1,0 +1,305 @@
+The four-part drawing of the design
+==========================================================================
+
+  This file records what was drawn, from where, and the choices that are
+  not forced. The drawing shows how the work is set up and carries no
+  result: where a label comes from, what the three frames of an antigen
+  are, what is measured, and where the sets get smaller.
+
+(a) The complex the label is read from
+--------------------------------------------------------------------------
+
+  entry                      2p45
+  antigen                    chain A, P61823, 951 atoms drawn
+  antibody                   chain B (116 residues placed)
+  labelled residues drawn    16, the footprint of this entry alone
+  read from                  column curated of
+                             analysis/feat/display_case/display_case_values.tsv
+
+  Why this complex. The only condition was that it reads: the labelled
+  residues are seen as one patch, neither partner hides the other, and
+  the whole fits its part of the page. This entry meets it for reasons of
+  shape. The antibody is a single domain, so one ribbon stands beside the
+  antigen and not two chains folded over each other; the antigen is one
+  small domain, so its atoms can be drawn one by one at this size; and it
+  is the antigen whose three frames the second part draws, so a reader
+  sees one molecule in both parts and in one orientation.
+
+  No increment, rank or other outcome was read in choosing it, and none
+  is read by this script. Whether another entry would have looked more or
+  less favourable to the work was not asked.
+
+  The view is set by rule and not by eye. The line from the antibody to
+  the antigen lies across the page, so neither stands in front of the
+  other. About that line the complex is turned until its widest remaining
+  extent runs up the page, and of the two ways round that leaves, the one
+  that turns the labelled residues toward the reader is taken. The same
+  rotation is used in the second part. It is a rotation and not a
+  reflection.
+
+  The labelled residues are those of the antigen with a heavy atom close
+  to the antibody in this deposited complex, as the label set defines
+  them. That is the point of the part: the label exists only because the
+  complex was solved, so the label and any feature read from this file
+  are read from the same atoms.
+
+  N and C mark the first and the last residue each chain places. On the
+  antigen they are set beside the atoms of those residues, which the
+  second part shows as the ends of a line.
+
+(b) Three frames of one antigen
+--------------------------------------------------------------------------
+
+  bound       2p45 chain A, as deposited
+  free        9fyw chain A, superposed on the bound frame
+  predicted   AF-P61823-F1 version 6, superposed on the bound frame
+
+  positions drawn, each frame        124, residues 27 to 150
+  left out of the bound frame        none
+  left out of the free frame         none
+  left out of the predicted frame    26, residues 1 to 26
+
+  Only the positions all three frames hold are drawn. The predicted model
+  places the residues before position 27 as well; they are the signal
+  peptide of the precursor, which the mature protein of the experimental
+  entries does not have. Drawn, they would show as a difference between
+  the frames that is a difference of what was modelled and not of where
+  the shared residues are.
+
+  The superposition
+
+    fitted on                          the alpha carbons of the 124
+                                       positions all three frames hold
+    deviation left, free on bound      0.493 A
+    deviation left, predicted on bound 0.335 A
+    as recorded in
+      analysis/feat/display_case/display_case.txt
+
+  The superposition is the one the display files were written in; this
+  script moves nothing. It takes the two deviations again from the
+  coordinates it draws and stops if they differ from the recorded ones at
+  the precision recorded.
+
+  These are deviations of a whole-chain superposition. They are not the
+  interface displacement of this antigen, which is 0.384 A
+  (analysis/feat/case_candidates.tsv:4) and is a different quantity: it
+  is taken between the bound and the free frame on the alpha carbons of
+  the residues near the binding partner alone, after a fit on those
+  atoms. The two kinds of figure answer different questions and neither
+  stands in for the other.
+
+  The lines are coloured by frame and by nothing else. The
+  temperature-factor column of the three files is not drawn. It is not
+  one quantity across the frames, and saying so is a finding of the work,
+  not part of its design.
+
+(c) The quantity
+--------------------------------------------------------------------------
+
+  A schematic with no data in it. Accessibility alone gives a score and
+  the score an area under the curve; accessibility with one descriptor
+  added gives a second; the increment is the second less the first. Each
+  score is out of fold: the combination that scores a unit is fitted on
+  every other unit. The unit left out is the accession on the antigen
+  path and the case in the benchmark.
+
+(d) Where the sets get smaller
+--------------------------------------------------------------------------
+
+  set                                   count  read from
+  antigens scored on the complex         1055  feat/pair_sensitivity.txt:69
+  of those, with a value of bfactor_z    1054  feat/pair_sensitivity.txt:68
+  with an antibody-free structure         389  feat/freetable.txt:5
+  scorable in all three frames            303  feat/predicted_frame.txt:29
+  benchmark cases, main arm by design     190  db5/crosstab.txt:43
+  less the generated assemblies           180  db5/db5_tables.txt:9
+  less chains with one B value            177  db5/db5_tables.txt:8
+
+  Each file is named from `analysis/`.
+
+  Each count is read from the line named and compared with the number the
+  drawing was specified with; the run stops if they differ. The counts
+  taken away at each step are the differences of the counts above and are
+  not read separately.
+
+  Two of the counts belong to one descriptor and not to the set. On the
+  antigen path, bfactor_z has a value on one antigen fewer than the other
+  descriptors. In the benchmark, the last step removes the cases in which
+  a chain's B column holds one value throughout, which yields no
+  within-chain z score; the other descriptors are measured on the count
+  before it. The drawing says so beside both.
+
+  Each stream is drawn against its own first count. The bars of the
+  benchmark are close in length because the counts are.
+
+The colours and the marker shapes
+--------------------------------------------------------------------------
+
+  This drawing is in the palette named "okabe-ito". Three entries of the
+  Color Universal Design set of Okabe and Ito, a published palette whose
+  entries are chosen to stay distinguishable under the common forms of
+  colour-vision deficiency. Blue, orange and bluish green are the three
+  that set's own guidance pairs when red against green cannot be relied
+  on. They were not sampled from any published drawing.
+
+  series       colour    luminance   against white   marker
+  bound        #0072B2   0.152        5.19           o
+  free         #E69F00   0.416        2.25           s
+  predicted    #009E73   0.257        3.42           ^
+
+  Every drawing of this work gives a frame the same colour and the same
+  shape. They are held in one place, `palette.py`, and each drawing
+  script reads them from there.
+
+  Why this palette
+
+  A drawing is made in "okabe-ito" unless another palette is named. That
+  was not the first decision. The drawing was first settled in "light",
+  this measurement was then taken, and the measurement reversed it. The
+  figures in the tables below are the ones that were read; none was
+  changed to fit the choice.
+
+  Two of them decided it. First, bound against free is the contrast the
+  drawings exist to show, and under the two red-green renderings that
+  pair of "light" closes to 13.2 and 13.7, from 47.0 as drawn. The same
+  pair of "okabe-ito" stands at 112.7 and 126.8.
+
+  Second, in greyscale the bound and the predicted series of "light"
+  stand at 1.4, which is one grey. The same pair of "okabe-ito" stands at
+  11.8.
+
+  The marker shapes tell the series apart in both cases, and that was the
+  ground for keeping the light hues at first. It was not enough: where
+  the colours fail, they fail on the very comparison a reader comes to
+  the drawing for, and a shape three points across carries less than a
+  colour does at a glance.
+
+  How far apart the series stand
+
+  The marker shape is the same in every palette: a circle, a square and a
+  triangle are told apart with no colour at all. So what follows measures
+  how much the colours add to that, not whether the series can be told
+  apart.
+
+  The distance between two colours is the CIE 1976 colour difference in
+  CIELAB, a larger figure being further apart. It is taken four times: as
+  drawn; as the simulation of Vienot, Brettel and Mollon renders the
+  colours for the two red-green forms of colour-vision deficiency; and in
+  greyscale, where only luminance is left. No figure is set here for how
+  far apart is far enough. The palettes are printed side by side, and
+  each is the other's scale.
+
+  okabe-ito  (this drawing)
+    condition     bound-free   bound-predicted   free-predicted   closest
+    as drawn          120.2              70.1             88.7      70.1
+    protan            112.7              62.0             51.4      51.4
+    deutan            126.8              59.8             67.8      59.8
+    greyscale          24.6              11.8             12.9      11.8
+
+  light
+    condition     bound-free   bound-predicted   free-predicted   closest
+    as drawn           47.0              80.6             57.7      47.0
+    protan             13.2              54.4             56.3      13.2
+    deutan             13.7              75.3             63.7      13.7
+    greyscale           8.4               1.4              9.8       1.4
+
+  - As drawn, the closest pair of this palette is bound and predicted, at
+    70.1; the closest pair of "light" is bound and free, at 47.0. This
+    palette's closest pair is the further apart of the two.
+
+  - Under the protan rendering, the closest pair of this palette is free
+    and predicted, at 51.4; the closest pair of "light" is bound and
+    free, at 13.2. This palette's closest pair is the further apart of
+    the two.
+
+  - Under the deutan rendering, the closest pair of this palette is bound
+    and predicted, at 59.8; the closest pair of "light" is bound and
+    free, at 13.7. This palette's closest pair is the further apart of
+    the two.
+
+  - In greyscale, the closest pair of this palette is bound and
+    predicted, at 11.8; the closest pair of "light" is bound and
+    predicted, at 1.4. This palette's closest pair is the further apart
+    of the two.
+
+  - So against "light" the colours of this palette separate the series at
+    least as well in every condition looked at, and the marker shape
+    separates them besides.
+
+  Against white paper, the last column but one of the first table is the
+  luminance contrast of each colour with the page, as a ratio. A light
+  colour stands closer to the page than a dark one, and a thin interval
+  bar in it is fainter than its marker.
+
+The colours of the complex
+--------------------------------------------------------------------------
+
+  The drawing of the complex uses three colours that belong to no frame,
+  and they are the same in every palette.
+
+  part               colour    luminance   against white
+  antigen            #DADADA   0.701        1.40
+  antibody           #6E6E6E   0.156        5.10
+  epitope residues   #D55E00   0.222        3.87
+
+  The colour of the labelled residues is the one a reader could take for
+  a frame's, so its distance from each frame's colour is given, in the
+  same measure and under the same four conditions as the frames among
+  themselves.
+
+  okabe-ito
+    condition          bound        free   predicted
+    as drawn           114.6        33.4       102.4
+    protan              93.3        26.8        35.9
+    deutan             111.7        19.6        53.1
+    greyscale            8.2        16.4         3.5
+
+  light
+    condition          bound        free   predicted
+    as drawn           121.8        95.0        46.2
+    protan              88.8        86.4        39.7
+    deutan             105.5        92.6        37.2
+    greyscale           22.6        14.3        24.1
+
+Sizes
+--------------------------------------------------------------------------
+
+  width                 183 mm, a full page across
+  height                150 mm
+  smallest lettering    7 pt
+  body lettering        7.5 pt
+  part letters          9 pt, bold
+  raster resolution     600 dots per inch
+
+  The drawing is written at the size it is meant to be printed at, so a
+  size in points here is a size in points on the page and nothing is
+  scaled afterwards. A reader who scales it down breaks the floor on the
+  lettering.
+
+Limits
+--------------------------------------------------------------------------
+
+  - Nothing in this drawing is a result. The first two parts are
+    coordinates, the third is a schematic, and the fourth is counts the
+    committed reports already carry.
+
+  - One complex is drawn. It was chosen because it reads, and it stands
+    for no other: the antigens of this work differ in size, in how many
+    antibodies have been solved against them, and in how far the labelled
+    residues are spread.
+
+  - The three frames of one antigen are drawn, and how alike they look
+    here says nothing of how alike the frames of another are. The
+    deviations above belong to this antigen.
+
+  - The antigen is drawn as discs of van der Waals radius, nearer over
+    further, shaded by depth. It is not a computed molecular surface, and
+    no accessibility can be read from it.
+
+  - The fourth part draws each stream against its own first count, so a
+    length in one stream cannot be compared with a length in the other.
+
+  - The lettering is Inter, which is what this environment sets a drawing
+    in. A production setting may want a different face; the size floor
+    above is what matters for reading and is met whatever the face.
+

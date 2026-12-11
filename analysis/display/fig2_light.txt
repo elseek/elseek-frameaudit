@@ -263,7 +263,7 @@ Limits
     own difficulty classes, which carry a second condition this
     repository's committed tables do not hold.
 
-  - The lettering is DejaVu Sans, which is what this environment carries.
-    A production setting may want a different face; the size floor above
-    is what matters for reading and is met whatever the face.
+  - The lettering is Inter, which is what this environment sets a drawing
+    in. A production setting may want a different face; the size floor
+    above is what matters for reading and is met whatever the face.
 

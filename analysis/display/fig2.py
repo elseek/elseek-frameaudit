@@ -77,15 +77,13 @@ FRAME_NAME = shared.FRAME_NAME
 INK = shared.INK
 BASE = "fig2"
 
-#: A full page across, in millimetres, and the height the four parts
-#: need at that width. The figure is written at its printed size, so a
-#: size in points here is a size in points on the page.
-WIDTH_MM, HEIGHT_MM = 183.0, 152.0
-MM = 25.4
-#: No lettering in the output falls below this, in points.
-SMALLEST_PT = 7.0
-BODY_PT, TICK_PT, LETTER_PT = 7.5, 7.0, 9.0
-DPI = 600
+#: The page and the lettering are the ones every drawing of this work
+#: is made on, read from the same place as the colours. The height is
+#: this drawing's own: what its four parts need at that width.
+WIDTH_MM, MM, DPI = shared.WIDTH_MM, shared.MM, shared.DPI
+SMALLEST_PT = shared.SMALLEST_PT
+BODY_PT, TICK_PT, LETTER_PT = shared.BODY_PT, shared.TICK_PT, shared.LETTER_PT
+HEIGHT_MM = 152.0
 
 #: The horizontal range both interval plots are drawn on.
 GAIN_RANGE = (-0.02, 0.14)
@@ -208,10 +206,7 @@ def stacked(label, longest=17):
     return label[:at] + "\n" + label[at + 1:]
 
 
-def letter(ax, mark):
-    """A part's letter, outside its frame at the upper left."""
-    ax.text(-0.01, 1.0, mark, transform=ax.transAxes, fontsize=LETTER_PT,
-            fontweight="bold", color=INK, ha="right", va="bottom")
+letter = shared.letter
 
 
 def forest(ax, rows, order, frames, name, offsets, colour):
@@ -367,10 +362,6 @@ LIMITS = (
     "bands the benchmark defines, and the bands are not the benchmark's "
     "own difficulty classes, which carry a second condition this "
     "repository's committed tables do not hold.",
-    "The lettering is DejaVu Sans, which is what this environment "
-    "carries. A production setting may want a different face; the size "
-    "floor above is what matters for reading and is met whatever the "
-    "face.",
 )
 
 
@@ -494,20 +485,7 @@ def record(found, built, palette, shares, means, correlated):
 
     out.extend(shared.section(palette))
 
-    add("Sizes")
-    add("-" * 74)
-    add()
-    add(f"  width                 {WIDTH_MM:.0f} mm, a full page across")
-    add(f"  height                {HEIGHT_MM:.0f} mm")
-    add(f"  smallest lettering    {SMALLEST_PT:.0f} pt")
-    add(f"  body lettering        {BODY_PT:.1f} pt")
-    add(f"  part letters          {LETTER_PT:.0f} pt, bold")
-    add(f"  raster resolution     {DPI} dots per inch")
-    add()
-    para("The drawing is written at the size it is meant to be printed "
-         "at, so a size in points here is a size in points on the page "
-         "and nothing is scaled afterwards. A reader who scales it down "
-         "breaks the floor on the lettering.")
+    out.extend(shared.sizes(HEIGHT_MM))
 
     add("What the text beside the drawing has to say")
     add("-" * 74)
@@ -520,7 +498,7 @@ def record(found, built, palette, shares, means, correlated):
     add("Limits")
     add("-" * 74)
     add()
-    for text in LIMITS:
+    for text in LIMITS + (shared.lettering(),):
         bullet(text)
     return out
 
@@ -549,17 +527,7 @@ def draw(name, palette=None):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    plt.rcParams.update({
-        "font.size": BODY_PT, "axes.labelsize": BODY_PT,
-        "xtick.labelsize": TICK_PT, "ytick.labelsize": TICK_PT,
-        "axes.edgecolor": INK, "axes.labelcolor": INK,
-        "xtick.color": INK, "ytick.color": INK, "text.color": INK,
-        "axes.linewidth": 0.6, "xtick.major.width": 0.6,
-        "ytick.major.width": 0.6, "xtick.major.size": 2.2,
-        "ytick.major.size": 2.2, "axes.spines.top": False,
-        "axes.spines.right": False, "pdf.fonttype": 42,
-        "ps.fonttype": 42, "savefig.transparent": False,
-    })
+    plt.rcParams.update(shared.style())
 
     frames = table("fig2a.tsv", copied.FIG2A)
     pairs = table("fig2b.tsv", copied.FIG2B)
@@ -569,7 +537,7 @@ def draw(name, palette=None):
     cuts, spans = edges_of({row["band"] for row in per_case})
     order = order_of(frames)
 
-    fig = plt.figure(figsize=(WIDTH_MM / MM, HEIGHT_MM / MM))
+    fig = plt.figure(figsize=shared.page(HEIGHT_MM))
     grid = fig.add_gridspec(2, 2, left=0.155, right=0.985, bottom=0.075,
                             top=0.965, wspace=0.42, hspace=0.30,
                             width_ratios=(1.0, 0.92))
@@ -623,12 +591,7 @@ def main(argv=None):
     written = []
     image, vector, text_name = outputs(args.palette)
     for stem in (image, vector):
-        path = args.out / stem
-        extra = dict(writer.file_metadata(path))
-        if path.suffix.lower() == ".pdf":
-            # No clock reaches a file this repository commits.
-            extra["CreationDate"] = None
-        fig.savefig(path, dpi=DPI, metadata=extra)
+        path = shared.save(fig, args.out / stem, writer.file_metadata)
         written.append(path)
     text = record(found, built, args.palette, shares, means, correlated)
     path = args.out / text_name

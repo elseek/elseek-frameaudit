@@ -215,6 +215,15 @@ record of what was written are committed; the coordinate files are not,
 because this repository commits no coordinates, and the rule and its reason
 are in `.gitignore`. One command writes them again.
 
+`display/fig1.py` draws the design of the work from those coordinate files and
+from the cached entry of the complex: the complex a label is read from, the
+three frames of that antigen over the positions all of them hold, a schematic
+of the quantity, and the counts of the sets, each read from the committed
+report that carries it. It maps no value onto a coordinate and holds no
+result. It is written with `python3 analysis/display/fig1.py`, and with
+`--palette light` in the other palette; the two drawings and their records are
+committed, and writing them again needs the coordinate files above.
+
 ## What a clean checkout can regenerate
 
 A committed output here is in one of three states, and which one it is in
@@ -281,6 +290,9 @@ beside it under its own. The module measures how far apart the colours of each
 stand, as drawn, under the two red-green forms of colour-vision deficiency and
 in greyscale, and every record a drawing writes carries those figures and the
 reason they settled which palette is used.
+The width of the page, the lettering sizes and the way a drawing is saved are
+held in the same module for the same reason, as are the three colours a
+drawing of a complex uses that belong to no frame.
 
 Each of these reproduces its committed output to the byte, apart from the line
 that prints where the output went. The minimal example checks itself against

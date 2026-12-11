@@ -18,6 +18,18 @@ its answer wherever a drawing is.
 
 Nothing here says how far apart is far enough. The palettes are printed
 side by side and each is the other's scale.
+
+The page is held here for the same reason the colours are. Every drawing
+is written at the width of a full page and at the size it is printed at,
+with one floor under its lettering, so the width, the lettering sizes,
+the part letters and the way a file is saved are read from here and a
+drawing cannot drift from its neighbours in any of them.
+
+Three colours that are not a frame's are held here as well: the ones a
+drawing of a complex gives the antigen, the antibody and the labelled
+residues. They are the same in every palette, and the record of a drawing
+that uses them states how far the strongest of them stands from each
+frame's colour.
 """
 
 #: The frames, in the order a drawing lists them.
@@ -27,6 +39,25 @@ FRAME_NAME = {"bound": "bound", "free": "free", "predicted": "predicted"}
 #: palette cannot change what tells the series apart without colour.
 FRAME_MARKER = {"bound": "o", "free": "s", "predicted": "^"}
 INK = "black"
+
+#: A full page across, in millimetres. A drawing is written at its
+#: printed size, so a size in points is a size in points on the page.
+WIDTH_MM = 183.0
+MM = 25.4
+#: No lettering in any drawing falls below this, in points.
+SMALLEST_PT = 7.0
+BODY_PT, TICK_PT, LETTER_PT = 7.5, 7.0, 9.0
+DPI = 600
+
+#: What the parts of a complex are drawn in: a quiet surface, a ribbon
+#: that is not the surface's colour, and one strong colour for the
+#: labelled residues. The strong one is the vermilion of the Okabe and
+#: Ito set, which none of the frames takes in either palette.
+ROLES = ("antigen", "antibody", "epitope")
+ROLE_NAME = {"antigen": "antigen", "antibody": "antibody",
+             "epitope": "epitope residues"}
+ROLE_COLOUR = {"antigen": "#DADADA", "antibody": "#6E6E6E",
+               "epitope": "#D55E00"}
 
 #: The palettes, by name. The first is three entries of the Color
 #: Universal Design set of Okabe and Ito: blue, orange and bluish green,
@@ -359,4 +390,123 @@ def section(palette=None):
          "as a ratio. A light colour stands closer to the page than a "
          "dark one, and a thin interval bar in it is fainter than its "
          "marker.")
+    return out
+
+
+def style():
+    """The settings every drawing is made under."""
+    return {
+        "font.size": BODY_PT, "axes.labelsize": BODY_PT,
+        "xtick.labelsize": TICK_PT, "ytick.labelsize": TICK_PT,
+        "axes.edgecolor": INK, "axes.labelcolor": INK,
+        "xtick.color": INK, "ytick.color": INK, "text.color": INK,
+        "axes.linewidth": 0.6, "xtick.major.width": 0.6,
+        "ytick.major.width": 0.6, "xtick.major.size": 2.2,
+        "ytick.major.size": 2.2, "axes.spines.top": False,
+        "axes.spines.right": False, "pdf.fonttype": 42,
+        "ps.fonttype": 42, "savefig.transparent": False,
+    }
+
+
+def face():
+    """The typeface the lettering is set in, as this environment finds it.
+
+    A record that names the face has to name the one used, and which one
+    that is depends on what the machine carries, so it is asked for and
+    not written down.
+    """
+    from matplotlib import font_manager, rcParams
+    wanted = font_manager.FontProperties(family=rcParams["font.family"])
+    found = font_manager.findfont(wanted)
+    return font_manager.FontProperties(fname=found).get_name()
+
+
+def lettering():
+    """What a record says of the typeface, the same in every drawing."""
+    return (f"The lettering is {face()}, which is what this environment "
+            f"sets a drawing in. A production setting may want a "
+            f"different face; the size floor above is what matters for "
+            f"reading and is met whatever the face.")
+
+
+def page(height_mm):
+    """The size of a drawing in inches: a full page across, this high."""
+    return (WIDTH_MM / MM, height_mm / MM)
+
+
+def letter(ax, mark, x=-0.01, y=1.0):
+    """A part's letter, outside its frame at the upper left."""
+    ax.text(x, y, mark, transform=ax.transAxes, fontsize=LETTER_PT,
+            fontweight="bold", color=INK, ha="right", va="bottom")
+
+
+def save(fig, path, metadata_of):
+    """Write a drawing with its author in it and no clock.
+
+    `metadata_of` is the function that says what a written file of this
+    work carries, given its path. The portable document format would add
+    the moment of writing by itself, and is told not to.
+    """
+    extra = dict(metadata_of(path))
+    if str(path).lower().endswith(".pdf"):
+        extra["CreationDate"] = None
+    fig.savefig(path, dpi=DPI, metadata=extra)
+    return path
+
+
+def sizes(height_mm):
+    """The part of a drawing's record that is about its size."""
+    out = ["Sizes", "-" * 74, "",
+           f"  width                 {WIDTH_MM:.0f} mm, a full page across",
+           f"  height                {height_mm:.0f} mm",
+           f"  smallest lettering    {SMALLEST_PT:.0f} pt",
+           f"  body lettering        {BODY_PT:.1f} pt",
+           f"  part letters          {LETTER_PT:.0f} pt, bold",
+           f"  raster resolution     {DPI} dots per inch",
+           ""]
+    out.extend(wrap(
+        "The drawing is written at the size it is meant to be printed "
+        "at, so a size in points here is a size in points on the page "
+        "and nothing is scaled afterwards. A reader who scales it down "
+        "breaks the floor on the lettering."))
+    out.append("")
+    return out
+
+
+def roles():
+    """The part of a record about the colours that are not a frame's.
+
+    How far the strongest of them stands from each frame's colour is
+    measured the way the frames are measured against each other, in
+    both palettes, so that a reader can see it is not a frame's colour
+    under any of the four conditions.
+    """
+    out = ["The colours of the complex", "-" * 74, ""]
+    out.extend(wrap(
+        "The drawing of the complex uses three colours that belong to "
+        "no frame, and they are the same in every palette."))
+    out.append("")
+    out.append("  part               colour    luminance   against white")
+    for role in ROLES:
+        colour = ROLE_COLOUR[role]
+        out.append(f"  {ROLE_NAME[role]:<18} {colour}   "
+                   f"{luminance(colour):.3f}       "
+                   f"{on_the_page(colour):>5.2f}")
+    out.append("")
+    out.extend(wrap(
+        "The colour of the labelled residues is the one a reader could "
+        "take for a frame's, so its distance from each frame's colour "
+        "is given, in the same measure and under the same four "
+        "conditions as the frames among themselves."))
+    out.append("")
+    strong = ROLE_COLOUR["epitope"]
+    for which in PALETTES:
+        out.append(f"  {which}")
+        out.append("    condition          bound        free   predicted")
+        for condition in CONDITIONS:
+            row = [apart(strong, PALETTES[which][frame], condition)
+                   for frame in FRAMES]
+            out.append(f"    {condition:<12}" + "".join(
+                f"{value:>12.1f}" for value in row))
+        out.append("")
     return out
