@@ -10,10 +10,11 @@ that the lettering floor holds, and that the same checkout draws the
 same bytes twice.
 
 The drawing exists in more than one palette, and every test that reads
-an output reads each of them. What is not tested is whether a palette is
-good: the record measures how far apart its colours stand and compares
-the palettes with each other, and the tests hold the record to that
-measurement and the measurement to the definitions it rests on.
+an output reads each of them. The palettes themselves, the measurement
+of how far apart their colours stand and the reason one is used when
+none is named are held in `palette.py` and tested beside it; what is
+tested here is that this drawing reads them from there and that its
+record carries that module's section whole.
 """
 import importlib.util
 import re
@@ -31,7 +32,6 @@ from episieve import __author__                                 # noqa: E402
 
 OUT = ROOT / "analysis" / "display"
 FEATURES = 11
-GIVEN = {"bound": "#0CCEFC", "free": "#B29DD9", "predicted": "#FCB08D"}
 
 
 def load(name, relative):
@@ -43,12 +43,12 @@ def load(name, relative):
 
 
 drawn = load("display_fig2", "analysis/display/fig2.py")
-PALETTES = sorted(drawn.PALETTES)
+shared = drawn.shared
+PALETTES = sorted(shared.PALETTES)
 each_palette = pytest.mark.parametrize("palette", PALETTES)
 
 
 def record(palette=None):
-    palette = drawn.DEFAULT_PALETTE if palette is None else palette
     return (OUT / drawn.outputs(palette)[2]).read_text(encoding="utf-8")
 
 
@@ -58,22 +58,37 @@ def rows(name, header):
 
 def test_the_drawing_asked_for_is_the_one_named_plainly():
     assert drawn.outputs() == ("fig2.png", "fig2.pdf", "fig2.txt")
-    assert drawn.outputs("okabe-ito") == (
-        "fig2_okabe-ito.png", "fig2_okabe-ito.pdf", "fig2_okabe-ito.txt")
+    assert drawn.outputs(shared.DEFAULT_PALETTE) == drawn.outputs()
+    assert drawn.outputs("light") == (
+        "fig2_light.png", "fig2_light.pdf", "fig2_light.txt")
     names = [drawn.outputs(p) for p in PALETTES]
     assert len({n for group in names for n in group}) == 3 * len(PALETTES)
 
 
-def test_a_palette_nobody_named_stops_the_run():
-    with pytest.raises(SystemExit):
-        drawn.stem_of("no such palette")
-
-
-def test_the_given_values_are_held_as_given():
-    assert drawn.PALETTES[drawn.DEFAULT_PALETTE] == GIVEN
+def test_the_plain_name_is_the_palette_used_when_none_is_named():
     text = record()
-    for frame, colour in GIVEN.items():
+    assert f"palette named \"{shared.DEFAULT_PALETTE}\"" in " ".join(
+        text.split())
+    for frame, colour in shared.colours().items():
         assert re.search(rf"^\s+{frame}\s+{colour}\s", text, re.M), frame
+
+
+def test_no_drawing_is_left_under_a_name_no_palette_gives():
+    """A renamed palette must not leave its old files behind."""
+    expected = {n for p in PALETTES for n in drawn.outputs(p)}
+    here = {path.name for path in OUT.glob("fig2*")
+            if path.suffix in drawn.SUFFIXES
+            and not path.name.startswith("fig2_tables")}
+    assert here == expected
+
+
+def test_the_encoding_is_read_from_the_shared_module():
+    assert drawn.FRAMES is shared.FRAMES
+    assert drawn.FRAME_MARKER is shared.FRAME_MARKER
+    assert drawn.FRAME_NAME is shared.FRAME_NAME
+    assert drawn.INK is shared.INK
+    for name in ("PALETTES", "DEFAULT_PALETTE", "separation", "seen"):
+        assert not hasattr(drawn, name), name
 
 
 @each_palette
@@ -267,103 +282,11 @@ def test_a_moved_report_stops_the_run(tmp_path):
 
 
 @each_palette
-def test_each_series_has_a_colour_and_a_shape_of_its_own(palette):
-    colour = drawn.PALETTES[palette]
-    assert set(colour) == set(drawn.FRAMES) == set(drawn.FRAME_MARKER)
-    assert len(set(colour.values())) == len(colour)
-    assert len(set(drawn.FRAME_MARKER.values())) == len(drawn.FRAMES)
-    for value in colour.values():
-        assert re.fullmatch(r"#[0-9A-F]{6}", value), value
-
-
-def test_the_shapes_are_the_same_in_every_palette():
-    """One mapping for all of them, so a palette cannot change a shape."""
-    assert [drawn.FRAME_MARKER[f] for f in drawn.FRAMES] == ["o", "s", "^"]
-
-
-def test_the_simulation_leaves_white_and_blue_where_they_are():
-    """What the construction is defined by, and so what checks the copy.
-
-    The rebuilt cone response is chosen so that two colours come through
-    unchanged. Constants that had drifted from the published ones would
-    move one of them.
-    """
-    for kind in drawn.REBUILT:
-        for rgb in ([1.0, 1.0, 1.0], [0.0, 0.0, 1.0], [0.2, 0.2, 0.2]):
-            got = drawn.seen(rgb, kind)
-            assert got == pytest.approx(rgb, abs=2e-4), (kind, rgb)
-
-
-def test_the_simulation_moves_a_colour_the_missing_cone_would_tell():
-    red, green = [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]
-    for kind in drawn.REBUILT:
-        assert drawn.seen(red, kind) != pytest.approx(red, abs=1e-3)
-        assert drawn.seen(green, kind) != pytest.approx(green, abs=1e-3)
-
-
-def test_the_colour_space_stands_on_its_definitions():
-    assert drawn.lab([1.0, 1.0, 1.0]) == pytest.approx(
-        (100.0, 0.0, 0.0), abs=1e-3)
-    assert drawn.lab([0.0, 0.0, 0.0]) == pytest.approx(
-        (0.0, 0.0, 0.0), abs=1e-9)
-    assert drawn.luminance("#FFFFFF") == pytest.approx(1.0, abs=1e-6)
-    assert drawn.luminance("#000000") == 0.0
-    assert drawn.on_the_page("#FFFFFF") == pytest.approx(1.0, abs=1e-6)
-    assert drawn.on_the_page("#000000") == pytest.approx(21.0)
-    assert drawn.apart("#123456", "#123456", "as drawn") == 0.0
-
-
-def test_greyscale_keeps_the_luminance_and_nothing_else():
-    for colour in GIVEN.values():
-        grey = drawn.seen(drawn.linear(colour), "greyscale")
-        assert len(set(grey)) == 1
-        assert grey[0] == pytest.approx(drawn.luminance(colour))
-        tone = drawn.lab(grey)
-        assert tone[1] == pytest.approx(0.0, abs=1e-3)
-        assert tone[2] == pytest.approx(0.0, abs=1e-3)
-
-
-@each_palette
-def test_each_record_prints_the_separation_of_every_palette(palette):
+def test_each_record_carries_the_shared_section_whole(palette):
     text = record(palette)
-    for which in PALETTES:
-        measured = drawn.separation(which)
-        for condition in drawn.CONDITIONS:
-            row = measured[condition]
-            line = (f"    {condition:<12}"
-                    f"{row[('bound', 'free')]:>11.1f}"
-                    f"{row[('bound', 'predicted')]:>18.1f}"
-                    f"{row[('free', 'predicted')]:>17.1f}"
-                    f"{min(row.values()):>10.1f}")
-            assert line in text, (which, condition)
-    assert f"  {palette}  (this drawing)" in text
-
-
-@each_palette
-def test_each_record_reads_its_palette_against_the_others(palette):
-    text = " ".join(record(palette).split())
-    for sentence in drawn.compared(palette):
-        assert " ".join(sentence.split()) in text
-    assert " ".join(drawn.PALETTE_NOTE[palette].split()) in text
-    assert "No figure is set here for how far apart is far enough" in text
-    assert "told apart with no colour at all" in text
-
-
-def test_the_comparison_is_formed_from_the_measurement():
-    for palette in PALETTES:
-        for other in PALETTES:
-            if other == palette:
-                continue
-            nearer = [c for c in drawn.CONDITIONS
-                      if drawn.closest(palette, c)[1]
-                      < drawn.closest(other, c)[1]]
-            last = [s for s in drawn.compared(palette)
-                    if s.startswith("So against")]
-            assert len(last) == len(PALETTES) - 1
-            if nearer:
-                assert f"{len(nearer)} of the" in last[0]
-            else:
-                assert "at least as well in every condition" in last[0]
+    section = "\n".join(shared.section(palette))
+    assert section in text
+    assert "Why this palette" in text
 
 
 @each_palette

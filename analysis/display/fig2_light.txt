@@ -104,67 +104,95 @@ The displacement axis
 The colours and the marker shapes
 --------------------------------------------------------------------------
 
-  This drawing is in the palette named "okabe-ito". Three entries of the
-  Color Universal Design set of Okabe and Ito, a published palette whose
-  entries are chosen to stay distinguishable under the common forms of
-  colour-vision deficiency. Blue, orange and bluish green are the three
-  that set's own guidance pairs when red against green cannot be relied
-  on. They were not sampled from any published drawing.
+  This drawing is in the palette named "light". Three light hues, held as
+  the values they were given as. They are kept as the alternative the
+  other palette was measured against, and a drawing is made in them only
+  when they are named.
 
   series       colour    luminance   against white   marker
-  bound        #0072B2   0.152        5.19           o
-  free         #E69F00   0.416        2.25           s
-  predicted    #009E73   0.257        3.42           ^
+  bound        #0CCEFC   0.512        1.87           o
+  free         #B29DD9   0.386        2.41           s
+  predicted    #FCB08D   0.537        1.79           ^
 
-  The marker shape is the same in every palette, and it is what a reader
-  can rely on: a circle, a square and a triangle are told apart with no
-  colour at all. So what follows measures how much the colours add to
-  that, not whether the series can be told apart.
+  Every drawing of this work gives a frame the same colour and the same
+  shape. They are held in one place, `palette.py`, and each drawing
+  script reads them from there.
+
+  Why this palette
+
+  A drawing is made in "okabe-ito" unless another palette is named. That
+  was not the first decision. The drawing was first settled in "light",
+  this measurement was then taken, and the measurement reversed it. The
+  figures in the tables below are the ones that were read; none was
+  changed to fit the choice.
+
+  Two of them decided it. First, bound against free is the contrast the
+  drawings exist to show, and under the two red-green renderings that
+  pair of "light" closes to 13.2 and 13.7, from 47.0 as drawn. The same
+  pair of "okabe-ito" stands at 112.7 and 126.8.
+
+  Second, in greyscale the bound and the predicted series of "light"
+  stand at 1.4, which is one grey. The same pair of "okabe-ito" stands at
+  11.8.
+
+  The marker shapes tell the series apart in both cases, and that was the
+  ground for keeping the light hues at first. It was not enough: where
+  the colours fail, they fail on the very comparison a reader comes to
+  the drawing for, and a shape three points across carries less than a
+  colour does at a glance.
+
+  How far apart the series stand
+
+  The marker shape is the same in every palette: a circle, a square and a
+  triangle are told apart with no colour at all. So what follows measures
+  how much the colours add to that, not whether the series can be told
+  apart.
 
   The distance between two colours is the CIE 1976 colour difference in
   CIELAB, a larger figure being further apart. It is taken four times: as
   drawn; as the simulation of Vienot, Brettel and Mollon renders the
   colours for the two red-green forms of colour-vision deficiency; and in
   greyscale, where only luminance is left. No figure is set here for how
-  far apart is far enough. The two palettes are printed side by side, and
+  far apart is far enough. The palettes are printed side by side, and
   each is the other's scale.
 
-  okabe-ito  (this drawing)
-    condition     bound-free   bound-predicted   free-predicted   closest
-    as drawn          120.2              70.1             88.7      70.1
-    protan            112.7              62.0             51.4      51.4
-    deutan            126.8              59.8             67.8      59.8
-    greyscale          24.6              11.8             12.9      11.8
-
-  light
+  light  (this drawing)
     condition     bound-free   bound-predicted   free-predicted   closest
     as drawn           47.0              80.6             57.7      47.0
     protan             13.2              54.4             56.3      13.2
     deutan             13.7              75.3             63.7      13.7
     greyscale           8.4               1.4              9.8       1.4
 
-  - As drawn, the closest pair of this palette is bound and predicted, at
-    70.1; the closest pair of "light" is bound and free, at 47.0. This
-    palette's closest pair is the further apart of the two.
+  okabe-ito
+    condition     bound-free   bound-predicted   free-predicted   closest
+    as drawn          120.2              70.1             88.7      70.1
+    protan            112.7              62.0             51.4      51.4
+    deutan            126.8              59.8             67.8      59.8
+    greyscale          24.6              11.8             12.9      11.8
 
-  - Under the protan rendering, the closest pair of this palette is free
-    and predicted, at 51.4; the closest pair of "light" is bound and
-    free, at 13.2. This palette's closest pair is the further apart of
-    the two.
+  - As drawn, the closest pair of this palette is bound and free, at
+    47.0; the closest pair of "okabe-ito" is bound and predicted, at
+    70.1. This palette's closest pair is the nearer of the two.
+
+  - Under the protan rendering, the closest pair of this palette is bound
+    and free, at 13.2; the closest pair of "okabe-ito" is free and
+    predicted, at 51.4. This palette's closest pair is the nearer of the
+    two.
 
   - Under the deutan rendering, the closest pair of this palette is bound
-    and predicted, at 59.8; the closest pair of "light" is bound and
-    free, at 13.7. This palette's closest pair is the further apart of
-    the two.
+    and free, at 13.7; the closest pair of "okabe-ito" is bound and
+    predicted, at 59.8. This palette's closest pair is the nearer of the
+    two.
 
   - In greyscale, the closest pair of this palette is bound and
-    predicted, at 11.8; the closest pair of "light" is bound and
-    predicted, at 1.4. This palette's closest pair is the further apart
-    of the two.
+    predicted, at 1.4; the closest pair of "okabe-ito" is bound and
+    predicted, at 11.8. This palette's closest pair is the nearer of the
+    two.
 
-  - So against "light" the colours of this palette separate the series at
-    least as well in every condition looked at, and the marker shape
-    separates them besides.
+  - So against "okabe-ito" the colours of this palette separate the
+    series less well in 4 of the 4 conditions looked at (as drawn,
+    protan, deutan, greyscale). Where they close up, the marker shape is
+    what tells the series apart, and it does so in every condition.
 
   Against white paper, the last column but one of the first table is the
   luminance contrast of each colour with the page, as a ratio. A light

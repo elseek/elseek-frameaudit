@@ -1,0 +1,362 @@
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
+"""The colour and the marker shape a coordinate frame has in every drawing.
+
+A frame that is blue in one drawing and orange in the next asks the
+reader to learn the key again, and a reader who does not will read one
+frame's result as another's. So the encoding is held once, here, and
+every drawing script reads it from here: one colour and one shape for
+the bound frame, one for the free, one for the predicted.
+
+More than one palette is held and a drawing is made in the one named.
+Which one is used when none is named was settled by measurement and not
+by eye, and the measurement is kept beside the choice: how far apart the
+three colours of each palette stand as drawn, as a published simulation
+renders the two red-green forms of colour-vision deficiency, and in
+greyscale. Every record a drawing writes carries those figures and the
+reason they decided it, so that the question of why these colours has
+its answer wherever a drawing is.
+
+Nothing here says how far apart is far enough. The palettes are printed
+side by side and each is the other's scale.
+"""
+
+#: The frames, in the order a drawing lists them.
+FRAMES = ("bound", "free", "predicted")
+FRAME_NAME = {"bound": "bound", "free": "free", "predicted": "predicted"}
+#: One shape for each frame, and the same in every palette, so that a
+#: palette cannot change what tells the series apart without colour.
+FRAME_MARKER = {"bound": "o", "free": "s", "predicted": "^"}
+INK = "black"
+
+#: The palettes, by name. The first is three entries of the Color
+#: Universal Design set of Okabe and Ito: blue, orange and bluish green,
+#: which that set's own guidance pairs when a reader may be unable to
+#: separate red from green. The second is three light hues, kept as the
+#: alternative the first was measured against.
+PALETTES = {
+    "okabe-ito": {"bound": "#0072B2", "free": "#E69F00",
+                  "predicted": "#009E73"},
+    "light": {"bound": "#0CCEFC", "free": "#B29DD9",
+              "predicted": "#FCB08D"},
+}
+#: The palette a drawing is made in when none is named.
+DEFAULT_PALETTE = "okabe-ito"
+PALETTE_NOTE = {
+    "okabe-ito": (
+        "Three entries of the Color Universal Design set of Okabe and "
+        "Ito, a published palette whose entries are chosen to stay "
+        "distinguishable under the common forms of colour-vision "
+        "deficiency. Blue, orange and bluish green are the three that "
+        "set's own guidance pairs when red against green cannot be "
+        "relied on. They were not sampled from any published drawing."),
+    "light": (
+        "Three light hues, held as the values they were given as. They "
+        "are kept as the alternative the other palette was measured "
+        "against, and a drawing is made in them only when they are "
+        "named."),
+}
+
+#: Linear sRGB to the tristimulus values of the sRGB definition, and
+#: the daylight white those values are scaled by on the way to CIELAB.
+TO_XYZ = ((0.4124564, 0.3575761, 0.1804375),
+          (0.2126729, 0.7151522, 0.0721750),
+          (0.0193339, 0.1191920, 0.9503041))
+WHITE_POINT = (0.95047, 1.0, 1.08883)
+#: Linear RGB to cone responses, and the response a dichromat lacks
+#: rebuilt from the two that remain, as Vienot, Brettel and Mollon set
+#: them for their simulation of the two red-green forms. The constants
+#: are checked rather than trusted: the construction leaves white and
+#: blue where they are, and a test holds this copy of it to that.
+TO_CONES = ((17.8824, 43.5161, 4.11935),
+            (3.45565, 27.1554, 3.86714),
+            (0.0299566, 0.184309, 1.46709))
+REBUILT = {"protan": (0, (0.0, 2.02344, -2.52581)),
+           "deutan": (1, (0.494207, 0.0, 1.24827))}
+#: The conditions a palette is looked at under, in the order printed.
+CONDITIONS = ("as drawn", "protan", "deutan", "greyscale")
+OPENING = {"as drawn": "As drawn", "protan": "Under the protan rendering",
+           "deutan": "Under the deutan rendering",
+           "greyscale": "In greyscale"}
+
+
+def stem_of(base, palette=None):
+    """The name a drawing in one palette is written under.
+
+    The palette used when none is named takes the plain name, and any
+    other is written beside it under its own, so that two renderings of
+    one drawing can be laid side by side and neither overwrites the
+    other.
+    """
+    palette = DEFAULT_PALETTE if palette is None else palette
+    if palette not in PALETTES:
+        raise SystemExit(f"no palette is named {palette!r}; the palettes "
+                         f"are " + ", ".join(sorted(PALETTES)))
+    return base if palette == DEFAULT_PALETTE else f"{base}_{palette}"
+
+
+def colours(palette=None):
+    """The colour of each frame in one palette."""
+    palette = DEFAULT_PALETTE if palette is None else palette
+    stem_of("", palette)
+    return dict(PALETTES[palette])
+
+
+def linear(colour):
+    """A hex colour as linear sRGB, each channel from nought to one."""
+    raw = [int(colour[i:i + 2], 16) / 255.0 for i in (1, 3, 5)]
+    return [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+            for c in raw]
+
+
+def times(matrix, vector):
+    return [sum(a * b for a, b in zip(row, vector)) for row in matrix]
+
+
+def inverse(matrix):
+    """The inverse of a three by three matrix, by its cofactors."""
+    (a, b, c), (d, e, f), (g, h, i) = matrix
+    det = a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+    return (((e * i - f * h) / det, (c * h - b * i) / det,
+             (b * f - c * e) / det),
+            ((f * g - d * i) / det, (a * i - c * g) / det,
+             (c * d - a * f) / det),
+            ((d * h - e * g) / det, (b * g - a * h) / det,
+             (a * e - b * d) / det))
+
+
+FROM_CONES = inverse(TO_CONES)
+
+
+def luminance(colour):
+    """Relative luminance of a hex colour, on the sRGB definition."""
+    return times(TO_XYZ, linear(colour))[1]
+
+
+def seen(rgb, condition):
+    """A linear colour as it stands under one viewing condition.
+
+    Greyscale keeps the luminance and nothing else. The two red-green
+    forms replace the missing cone response with the one the simulation
+    rebuilds from the other two, and bring the result back to linear
+    RGB, held inside the range a display can show.
+    """
+    if condition == "as drawn":
+        return list(rgb)
+    if condition == "greyscale":
+        grey = times(TO_XYZ, rgb)[1]
+        return [grey, grey, grey]
+    at, row = REBUILT[condition]
+    cones = times(TO_CONES, rgb)
+    cones[at] = sum(a * b for a, b in zip(row, cones))
+    return [min(1.0, max(0.0, c)) for c in times(FROM_CONES, cones)]
+
+
+def lab(rgb):
+    """A linear sRGB colour in CIELAB."""
+    scaled = [v / w for v, w in zip(times(TO_XYZ, rgb), WHITE_POINT)]
+    f = [s ** (1.0 / 3.0) if s > 216.0 / 24389.0
+         else (24389.0 / 27.0 * s + 16.0) / 116.0 for s in scaled]
+    return (116.0 * f[1] - 16.0, 500.0 * (f[0] - f[1]),
+            200.0 * (f[1] - f[2]))
+
+
+def apart(one, other, condition):
+    """The CIE 1976 colour difference of two hex colours, as seen."""
+    a = lab(seen(linear(one), condition))
+    b = lab(seen(linear(other), condition))
+    return sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+
+
+def separation(palette):
+    """Every pair of a palette's series, under every condition.
+
+    Returns {condition: {(series, series): difference}}. Nothing here
+    says how large a difference has to be: the figures of the palettes
+    are printed side by side and compared with each other.
+    """
+    colour = PALETTES[palette]
+    pairs = [(a, b) for i, a in enumerate(FRAMES) for b in FRAMES[i + 1:]]
+    return {condition: {(a, b): apart(colour[a], colour[b], condition)
+                        for a, b in pairs}
+            for condition in CONDITIONS}
+
+
+def on_the_page(colour):
+    """Luminance contrast of a colour against white paper, as a ratio."""
+    return 1.05 / (luminance(colour) + 0.05)
+
+
+def closest(palette, condition):
+    """The pair of a palette that stands nearest, and how near."""
+    row = separation(palette)[condition]
+    pair = min(row, key=row.get)
+    return pair, row[pair]
+
+
+def compared(palette):
+    """One palette read against the others, a sentence per condition.
+
+    Every sentence is formed from the measured distances, so a palette
+    whose values change is described as it then stands and not as it
+    stood when this was written.
+    """
+    out = []
+    for other in sorted(n for n in PALETTES if n != palette):
+        nearer = []
+        for condition in CONDITIONS:
+            (a, b), here = closest(palette, condition)
+            (c, d), there = closest(other, condition)
+            side = "nearer" if here < there else "further apart"
+            if here < there:
+                nearer.append(condition)
+            out.append(
+                f"{OPENING[condition]}, the closest pair of this palette "
+                f"is {a} and {b}, at {here:.1f}; the closest pair of "
+                f"\"{other}\" is {c} and {d}, at {there:.1f}. This "
+                f"palette's closest pair is the {side} of the two.")
+        if nearer:
+            out.append(
+                f"So against \"{other}\" the colours of this palette "
+                f"separate the series less well in "
+                f"{len(nearer)} of the {len(CONDITIONS)} conditions "
+                f"looked at ({', '.join(nearer)}). Where they close up, "
+                f"the marker shape is what tells the series apart, and "
+                f"it does so in every condition.")
+        else:
+            out.append(
+                f"So against \"{other}\" the colours of this palette "
+                f"separate the series at least as well in every "
+                f"condition looked at, and the marker shape separates "
+                f"them besides.")
+    return out
+
+
+def decided():
+    """Why the drawings are in the palette they are in, with the figures.
+
+    The drawing was first settled in the light hues and then moved, and
+    this is the record of what moved it. The two figures that did are
+    quoted from the measurement, beside the same pair in the palette
+    that took its place, so the reason can be checked against the table
+    it was read from and does not rest on anyone's recollection of it.
+    """
+    kept, left = DEFAULT_PALETTE, "light"
+    was, now = separation(left), separation(kept)
+    central, greys = ("bound", "free"), ("bound", "predicted")
+    return (
+        f"A drawing is made in \"{kept}\" unless another palette is "
+        f"named. That was not the first decision. The drawing was first "
+        f"settled in \"{left}\", this measurement was then taken, and "
+        f"the measurement reversed it. The figures in the tables below "
+        f"are the ones that were read; none was changed to fit the "
+        f"choice.",
+        f"Two of them decided it. First, bound against free is the "
+        f"contrast the drawings exist to show, and under the two "
+        f"red-green renderings that pair of \"{left}\" closes to "
+        f"{was['protan'][central]:.1f} and {was['deutan'][central]:.1f}, "
+        f"from {was['as drawn'][central]:.1f} as drawn. The same pair of "
+        f"\"{kept}\" stands at {now['protan'][central]:.1f} and "
+        f"{now['deutan'][central]:.1f}.",
+        f"Second, in greyscale the bound and the predicted series of "
+        f"\"{left}\" stand at {was['greyscale'][greys]:.1f}, which is "
+        f"one grey. The same pair of \"{kept}\" stands at "
+        f"{now['greyscale'][greys]:.1f}.",
+        "The marker shapes tell the series apart in both cases, and "
+        "that was the ground for keeping the light hues at first. It "
+        "was not enough: where the colours fail, they fail on the very "
+        "comparison a reader comes to the drawing for, and a shape "
+        "three points across carries less than a colour does at a "
+        "glance.",
+    )
+
+
+def wrap(text, indent="  ", width=74):
+    out, line = [], indent
+    for word in str(text).split():
+        if line.strip() and len(line) + len(word) + 1 > width:
+            out.append(line.rstrip())
+            line = indent
+        line += word + " "
+    if line.strip():
+        out.append(line.rstrip())
+    return out
+
+
+def section(palette=None):
+    """The part of a drawing's record that is about its colours.
+
+    Every drawing writes this same section, so the figures and the
+    reason stand beside each of them and not beside one.
+    """
+    palette = DEFAULT_PALETTE if palette is None else palette
+    stem_of("", palette)
+    out = []
+
+    def add(text=""):
+        out.append(text)
+
+    def para(text):
+        out.extend(wrap(text))
+        add()
+
+    def bullet(text):
+        body = wrap(text, indent="    ")
+        body[0] = "  - " + body[0].strip()
+        out.extend(body)
+        add()
+
+    add("The colours and the marker shapes")
+    add("-" * 74)
+    add()
+    para(f"This drawing is in the palette named \"{palette}\". "
+         f"{PALETTE_NOTE[palette]}")
+    add("  series       colour    luminance   against white   marker")
+    for frame in FRAMES:
+        colour = PALETTES[palette][frame]
+        add(f"  {FRAME_NAME[frame]:<12} {colour}   "
+            f"{luminance(colour):.3f}       {on_the_page(colour):>5.2f}"
+            f"           {FRAME_MARKER[frame]}")
+    add()
+    para("Every drawing of this work gives a frame the same colour and "
+         "the same shape. They are held in one place, `palette.py`, and "
+         "each drawing script reads them from there.")
+    add("  Why this palette")
+    add()
+    for text in decided():
+        para(text)
+    add("  How far apart the series stand")
+    add()
+    para("The marker shape is the same in every palette: a circle, a "
+         "square and a triangle are told apart with no colour at all. So "
+         "what follows measures how much the colours add to that, not "
+         "whether the series can be told apart.")
+    para("The distance between two colours is the CIE 1976 colour "
+         "difference in CIELAB, a larger figure being further apart. It "
+         "is taken four times: as drawn; as the simulation of Vienot, "
+         "Brettel and Mollon renders the colours for the two red-green "
+         "forms of colour-vision deficiency; and in greyscale, where "
+         "only luminance is left. No figure is set here for how far "
+         "apart is far enough. The palettes are printed side by side, "
+         "and each is the other's scale.")
+    for which in sorted(PALETTES, key=lambda n: n != palette):
+        mark = "  (this drawing)" if which == palette else ""
+        add(f"  {which}{mark}")
+        add("    condition     bound-free   bound-predicted   "
+            "free-predicted   closest")
+        table_of = separation(which)
+        for condition in CONDITIONS:
+            row = table_of[condition]
+            add(f"    {condition:<12}"
+                f"{row[('bound', 'free')]:>11.1f}"
+                f"{row[('bound', 'predicted')]:>18.1f}"
+                f"{row[('free', 'predicted')]:>17.1f}"
+                f"{min(row.values()):>10.1f}")
+        add()
+    for text in compared(palette):
+        bullet(text)
+    para("Against white paper, the last column but one of the first "
+         "table is the luminance contrast of each colour with the page, "
+         "as a ratio. A light colour stands closer to the page than a "
+         "dark one, and a thin interval bar in it is fainter than its "
+         "marker.")
+    return out

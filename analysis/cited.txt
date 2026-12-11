@@ -52,9 +52,9 @@ stream.
   docs/feature_survey.md:451
     | emini | 0.561 | 0.533 | 0.565 | 0.537 |
       0.561        analysis/feat/cells.txt:11, analysis/feat/cells.txt:27, analysis/feat/freetable.txt:44  (+43 more)
-      0.533        analysis/display/fig2.txt:56, analysis/display/fig2_okabe-ito.txt:56, analysis/feat/cells.txt:28  (+48 more)
+      0.533        analysis/display/fig2.txt:56, analysis/display/fig2_light.txt:56, analysis/feat/cells.txt:28  (+48 more)
       0.565        analysis/db5/db5_mechanism_exposed.txt:135, analysis/db5/db5_tables.txt:70, analysis/feat/cells.txt:44  (+38 more)
-      0.537        analysis/display/fig2.txt:114, analysis/feat/bftable.txt:42, analysis/feat/cells.txt:8  (+60 more)
+      0.537        analysis/display/fig2_light.txt:115, analysis/feat/bftable.txt:42, analysis/feat/cells.txt:8  (+60 more)
 
   docs/feature_survey.md:452
     | parker | 0.557 | 0.526 | 0.562 | 0.531 |
@@ -872,7 +872,7 @@ stream.
 
   docs/BENCHMARK.md:1431
     | `emini` | 0.506 | 0.504 | 0.466 | 0.468 | -0.039 | -0.038 |
-      0.506        analysis/display/fig2.txt:58, analysis/display/fig2_okabe-ito.txt:58, analysis/db5/db5_secondary.tsv.gz:18703  (+51 more)
+      0.506        analysis/display/fig2.txt:58, analysis/display/fig2_light.txt:58, analysis/db5/db5_secondary.tsv.gz:18703  (+51 more)
       0.504        analysis/feat/cells.txt:151, analysis/feat/maskcell.txt:36, analysis/feat/score_v2.txt:157  (+38 more)
       0.466        analysis/feat/freestrat.jsonl.gz:2, analysis/feat/freestrat.jsonl.gz:5, analysis/feat/freestrat.jsonl.gz:16  (+34 more)
       0.468        analysis/feat/maskcell.txt:37, analysis/db5/db5_increments.tsv.gz:11654, analysis/db5/db5_secondary.tsv.gz:2480  (+80 more)
