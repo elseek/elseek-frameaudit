@@ -11,10 +11,10 @@ printed at four can differ in the last place and a comparison by value
 would hide the reformatting a comparison by string catches.
 
 Two more things are pinned. The counts have to differ by feature,
-because the denominators do; and the interval columns have to be empty,
-because no committed output holds an interval for one reading's
-increment and a filled cell there would be a figure this repository
-never measured.
+because the denominators do; and an interval has to have been measured
+on the row it stands in, which is checked against the figure the
+interval file says it was measured beside, not merely joined on the
+feature's name.
 """
 import importlib.util
 import re
@@ -49,7 +49,9 @@ ASKED = {
               "ci_low", "ci_high"),
     "fig2d": ("case", "irmsd", "loss", "band"),
 }
-ROWS = {"fig2a": 33, "fig2b": 303, "fig2c": 22, "fig2d": 177}
+EXTRA = {"fig2a": ("source", "ci_source"), "fig2b": ("source",),
+         "fig2c": ("source", "ci_source"), "fig2d": ("source",)}
+ROWS = {"fig2a": 33, "fig2b": 389, "fig2c": 22, "fig2d": 177}
 FEATURES = 11
 HALF_SPHERE = ("hse_up", "hse_down", "hse_discotope2")
 
@@ -92,7 +94,7 @@ def same(stored, printed, places):
 def test_the_asked_for_columns_open_the_table_in_order(name):
     _, header, _ = read(name)
     assert header[:len(ASKED[name])] == ASKED[name]
-    assert header[len(ASKED[name]):] == ("source",)
+    assert header[len(ASKED[name]):] == EXTRA[name]
 
 
 @pytest.mark.parametrize("name", sorted(ROWS))
@@ -102,22 +104,34 @@ def test_the_table_holds_the_rows_it_was_asked_for(name):
 
 
 @pytest.mark.parametrize("name", sorted(ASKED))
-def test_every_row_has_a_value_in_every_column_it_can(name):
+def test_every_row_has_a_value_in_every_column(name):
     _, header, rows = read(name)
-    empty = {"ci_low", "ci_high"}
     for row in rows:
         assert len(row) == len(header)
         for column, value in zip(header, row):
-            if column in empty:
-                continue
             assert value.strip(), f"{name}: {column} is empty"
 
 
 @pytest.mark.parametrize("name", ("fig2a", "fig2c"))
-def test_the_interval_is_empty_and_nothing_stands_in_for_it(name):
+def test_the_interval_was_measured_on_the_row_it_stands_in(name):
+    held = built.intervals(name)
     for row in keyed(name):
-        assert row["ci_low"] == ""
-        assert row["ci_high"] == ""
+        low, high, committed, n, clusters, source = held[
+            (row["feature"], row["frame"])]
+        assert (row["ci_low"], row["ci_high"]) == (low, high)
+        assert row["ci_source"] == source
+        assert committed == row["increment"]
+        units = row.get("n_antigens") or row["n_cases"]
+        assert units in (n, clusters)
+
+
+@pytest.mark.parametrize("name", ("fig2a", "fig2c"))
+def test_the_interval_covers_the_increment_it_stands_beside(name):
+    for row in keyed(name):
+        low, high = Decimal(row["ci_low"]), Decimal(row["ci_high"])
+        assert low < high, row
+        half = Decimal(1).scaleb(-4) / 2
+        assert low - half <= Decimal(row["increment"]) <= high + half, row
 
 
 @pytest.mark.parametrize("name", sorted(ASKED))
@@ -186,18 +200,36 @@ def test_every_increment_stands_on_the_line_its_row_names():
                 name, column, row["source"])
 
 
-def test_fig2b_is_the_committed_per_antigen_file_unchanged():
+def test_fig2b_is_the_paired_measurement_unchanged():
     want = []
-    for number, field in built.rows_of(built.FRAME_ROWS,
-                                       built.FRAME_ROWS_HEADER):
+    for number, field in built.rows_of(built.PAIRED,
+                                       built.PAIRED_HEADER):
+        got = dict(zip(built.PAIRED_HEADER, field))
+        want.append((got["accession"], got["bound"], got["free"],
+                     f"{built.rel(built.PAIRED)}:{number}"))
+    _, _, rows = read("fig2b")
+    assert rows == want
+
+
+def test_fig2b_is_not_the_three_frame_pair():
+    """The set swapped, and the swap has to be visible in the table.
+
+    The three-frame set's bound and free columns are still committed
+    and are a different population. If fig2b reverted to them, the
+    accessions would be the 303 of that set and its two columns would
+    average to that set's figures, so both are checked.
+    """
+    held = {row["accession"] for row in keyed("fig2b")}
+    assert len(held) == ROWS["fig2b"]
+    three = set()
+    for _, field in built.rows_of(built.FRAME_ROWS,
+                                  built.FRAME_ROWS_HEADER):
         got = dict(zip(built.FRAME_ROWS_HEADER, field))
         if (got["comparison"] == built.SIDE_BY_SIDE
                 and got["feature"] == built.SUBJECT):
-            want.append((got["antigen"], got["gain_first"],
-                         got["gain_second"],
-                         f"{built.rel(built.FRAME_ROWS)}:{number}"))
-    _, _, rows = read("fig2b")
-    assert rows == want
+            three.add(got["antigen"])
+    assert len(three) == 303
+    assert held != three
 
 
 def test_fig2d_is_the_committed_per_case_file_unchanged():
@@ -233,14 +265,21 @@ def test_the_benchmark_counts_are_not_one_count():
     assert rest == {("180", "359")}
 
 
-def test_fig2b_averages_to_the_two_figures_fig2a_carries():
+def test_fig2b_averages_to_the_committed_paired_figures():
+    """The means of the two columns are the committed table's own.
+
+    Read out of the report that prints them rather than written here,
+    so a report that moved takes this test with it.
+    """
     rows = keyed("fig2b")
     assert len(rows) == ROWS["fig2b"]
-    printed = {row["frame"]: row["increment"] for row in keyed("fig2a")
-               if row["feature"] == built.SUBJECT}
+    measured = load("display_paired_gains",
+                    "analysis/display/paired_gains.py")
+    want = measured.committed()
+    assert want["n"] == str(len(rows))
     for frame in ("bound", "free"):
         total = sum(Decimal(row[frame]) for row in rows)
-        assert same(total / len(rows), printed[frame], 4), frame
+        assert same(total / len(rows), want[frame], 4), frame
 
 
 def test_fig2d_averages_to_the_committed_benchmark_estimate():
@@ -285,14 +324,16 @@ def test_the_record_names_every_table_and_its_row_count():
     for name, count in sorted(ROWS.items()):
         assert re.search(rf"^  {name}\s+{count}\s", record,
                          re.MULTILINE), name
-    assert "nothing here measures" in record
+    assert "This script copies" in record
 
 
-def test_the_record_says_why_the_interval_columns_are_empty():
-    record = (OUT / "fig2_tables.txt").read_text(encoding="utf-8")
-    assert ("The interval of a single frame's increment is not in any"
-            in " ".join(record.split()))
-    assert "nothing was computed to fill them" in " ".join(record.split())
+def test_the_record_says_which_quantity_the_intervals_are_on():
+    record = " ".join((OUT / "fig2_tables.txt").read_text(
+        encoding="utf-8").split())
+    assert "The interval in fig2a and in fig2c is on a single" in record
+    assert "not the quantity either design fixes" in record
+    assert "No cell of either table is empty" in record
+    assert "fig2b stands on a different and larger set" in record
 
 
 def test_a_source_whose_heading_moved_stops_the_assembly(monkeypatch):

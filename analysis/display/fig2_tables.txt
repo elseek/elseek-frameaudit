@@ -12,9 +12,9 @@ What was written
 --------------------------------------------------------------------------
 
   table     rows  columns   read from
-  fig2a       33        7   analysis/feat/predicted_frame.txt
-  fig2b      303        4   analysis/feat/predicted_frame.tsv
-  fig2c       22        8   analysis/db5/db5_tables.txt
+  fig2a       33        8   analysis/feat/predicted_frame.txt
+  fig2b      389        4   analysis/display/paired_gains.tsv
+  fig2c       22        9   analysis/db5/db5_tables.txt
   fig2d      177        5   analysis/db5/irmsd_per_case.tsv
 
   The columns are the ones asked for, in the order asked for, with one
@@ -22,16 +22,28 @@ What was written
   copied from. Above the header of each table stands a block of lines
   opening with a hash, naming the source of every column one by one.
 
-The cells left empty, and why
+The intervals, and which quantity they are on
 --------------------------------------------------------------------------
 
-  The interval of a single frame's increment is not in any committed
-  output of this repository. What the two reports carry is the interval
-  of a difference between two readings, paired inside the unit of
-  analysis. So in fig2a and in fig2c the two interval columns are written
-  empty, and nothing was computed to fill them.
+  READ THIS BEFORE DRAWING AN ERROR BAR. The interval in fig2a and in
+  fig2c is on a single reading's increment. That is not the quantity
+  either design fixes: what both designs fix, and what every committed
+  table carries an interval for, is the difference between two readings,
+  paired inside the unit of analysis. The single-reading intervals were
+  measured after the primary analysis, for a drawing of the means, by the
+  estimator every committed interval in this work uses and clustered as
+  each design clusters. They are an addition to the record and not a
+  revision of it. `intervals.txt` is their record and states the same.
 
-  Where the intervals that do exist stand:
+  No cell of either table is empty. The increment of a row comes from the
+  committed report and its interval from the file that measured one, and
+  the two are checked against each other before the row is written: that
+  file carries the figure each interval was measured beside and the
+  counts it was measured on, and a row whose increment or count differs
+  stops the run.
+
+  Where the intervals on the difference stand, which is the
+  pre-registered quantity:
 
   - For the benchmark, on the same line of the same table each fig2c row
     already names in its source column. That line holds the difference of
@@ -47,29 +59,41 @@ The cells left empty, and why
     is not the committed estimate, and it prints neither the difference
     nor an interval for it.
 
-  An interval for one frame's increment could be formed from the per-unit
-  files, since fig2b and fig2d are two of them, but forming one is a
-  measurement and not an assembly, and nothing here measures.
+  Neither interval column was formed here. This script copies; the
+  measurement is in `intervals.py`, whose output these two columns are
+  read from, and the per-antigen columns of fig2b are read from
+  `paired_gains.py`'s output in the same way. Each of those scripts
+  checks its figures against the committed table it belongs to and writes
+  nothing if one has moved.
 
 The two populations, and the counts inside them
 --------------------------------------------------------------------------
 
-  fig2a and fig2b stand on the antigens of the antibody-antigen study
-  that every one of the three frames can be scored on. That is a smaller
-  set than the study's own, and the figures in it are not the study's
-  committed estimates: the report they come from says so in its own
-  limits.
+  fig2a stands on the antigens of the antibody-antigen study that every
+  one of the three frames can be scored on. That is a smaller set than
+  the study's own, and the figures in it are not the study's committed
+  estimates: the report they come from says so in its own limits.
+
+  fig2b stands on a different and larger set: the antigens of that study
+  with an antibody-free reference, which is the set the committed paired
+  comparison is about. Its two columns are therefore not fig2a's bound
+  and free columns, and the difference a reader takes between its two
+  axes is the committed one. The three-frame set's own bound and free
+  columns are still in the report fig2a is read from and are not carried
+  here, because that set's bound-against-free difference is not a
+  committed estimate and a scatter of two axes invites exactly that
+  subtraction.
 
   fig2c and fig2d stand on the cases of the docking benchmark, in its
   main reading. Inside it the subject feature is measured on fewer cases
   than the other ten, for the reason the source table gives, so the count
   is carried on the row and not in a heading.
 
-  table   unit        counts carried
-  fig2a   antigen     n_antigens, per row
-  fig2b   antigen     one row per antigen
-  fig2c   case        n_cases and n_sides, per row
-  fig2d   case        one row per case
+  table   unit      set           counts carried
+  fig2a   antigen   three frames  n_antigens, per row
+  fig2b   antigen   paired        one row per antigen
+  fig2c   case      benchmark     n_cases and n_sides, per row
+  fig2d   case      benchmark     one row per case
 
 What was not carried
 --------------------------------------------------------------------------
@@ -109,4 +133,9 @@ Limits
 
   - fig2b carries the accession of each antigen, which the drawing does
     not use. It is there so that a point can be found again.
+
+  - The interval of a single reading and the interval of the paired
+    difference do not combine into one another, because the readings of a
+    row are paired inside the unit. A drawing that shows both says which
+    is which.
 

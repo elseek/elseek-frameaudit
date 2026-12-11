@@ -238,11 +238,12 @@ build. Every command below is run from the repository root:
 | `db5/citation.txt` | `python3 analysis/db5/citation.py` |
 | `display/fig2a.tsv` to `display/fig2d.tsv`, `display/fig2_tables.txt` | `python3 analysis/display/fig2_tables.py` |
 | `display/feature_labels.tsv`, `display/feature_labels.txt` | `python3 analysis/display/feature_labels.py` |
+| `display/paired_gains.tsv`, `display/paired_gains.txt` | `python3 analysis/display/paired_gains.py` |
 | `claims.txt` | `python3 analysis/claims.py` |
 
-`feat/bftable.txt`, `feat/freetable.txt` and `feat/freetable_xray.txt` read an
-uncompressed file under the work directory rather than the archive committed
-here, so one step comes first:
+`feat/bftable.txt`, `feat/freetable.txt`, `feat/freetable_xray.txt` and
+`display/paired_gains.tsv` read an uncompressed file under the work directory
+rather than the archive committed here, so one step comes first:
 
 ```sh
 mkdir -p work/feat
@@ -250,11 +251,19 @@ gunzip -c analysis/feat/boundfree.jsonl.gz > work/feat/boundfree.jsonl
 gunzip -c analysis/feat/freestrat.jsonl.gz > work/feat/freestrat.jsonl
 ```
 
-The four tables under `display/` are not a measurement: each row is a value
-copied out of one of the committed outputs above, with the file and the line
-it came from beside it, assembled so that a drawing can read one table instead
-of four reports. `display/fig2_tables.txt` says which cells no committed
-output holds a figure for and what is missing from them.
+The four tables under `display/` are mostly copies: each row carries the file
+and the line its value was copied from, assembled so that a drawing can read
+one table instead of four reports. Two things in them are not copies. The
+interval beside each increment is measured by `display/intervals.py`, on the
+single reading its row stands on, which no committed report prints; and the
+per-antigen table of the paired set is measured by `display/paired_gains.py`,
+because the committed table of that set prints the means and not the values
+behind them. Each checks itself against the committed figure before it writes
+anything and stops if that figure or its count has moved, and each record says
+it was computed after the primary analysis and adds nothing to it.
+`display/feature_labels.tsv` holds the name each feature is given in a
+drawing, beside the work each name is read from, and marks the one feature
+whose quantity is not the same in every frame.
 
 Each of these reproduces its committed output to the byte, apart from the line
 that prints where the output went. The minimal example checks itself against

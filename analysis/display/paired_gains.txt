@@ -1,0 +1,79 @@
+The subject feature per antigen, on the paired set
+==========================================================================
+
+  The set is the committed subset "every comparable antigen": the
+  antigens that both readings can be scored on, by the committed rule of
+  at least five labelled and at least twenty unlabelled residues inside
+  that reading's own surface mask. The committed table prints its means
+  and its improved counts; this file holds the value behind each of them,
+  one line per antigen.
+
+What was checked before anything was written
+--------------------------------------------------------------------------
+
+  figure                       committed       this run   read from
+  mean increment, bound          0.0997         0.0997   analysis/feat/freetable.txt:10
+  mean increment, free           0.0031         0.0031   analysis/feat/freetable.txt:10
+  antigens improved, bound          292            292   analysis/feat/freetable.txt:12
+  antigens improved, free           205            205   analysis/feat/freetable.txt:12
+  antigens in the set                389            389   analysis/feat/freetable.txt:5
+
+  The run stops and writes nothing if any of these differs. So a reader
+  who holds this file knows the per-antigen values in it are the ones the
+  committed means were taken of, and not a second reading of the same
+  data.
+
+The difference, with an interval and a test the table lacks
+--------------------------------------------------------------------------
+
+  READ THIS BEFORE THE FIGURES. The committed table prints this
+  difference as a number with nothing beside it. The interval and the
+  test below were computed after that table was committed, for a drawing
+  of it, and they are an addition to the record rather than a revision of
+  it. The estimator is `featscore.cluster_mean`, clustered on the
+  antigen, and the test is the exact two-sided sign test over antigens
+  with ties set aside, which are the two instruments the designs of this
+  work already fix for this kind of comparison.
+
+  orientation          mean           95% CI        antigens
+  free less bound  -0.096644  [-0.115254, -0.078035]       389
+  bound less free  +0.096644  [+0.078035, +0.115254]       389
+
+  The committed table takes free less bound and prints -0.0966, which the
+  first line reproduces at the precision it carries. The second line is
+  the same quantity in the orientation the benchmark tables and the
+  per-case table use, the loss on substituting the coordinates, and it is
+  the first line with its ends exchanged and their signs turned.
+
+  antigens whose bound reading gains more       285
+  antigens whose free reading gains more        104
+  antigens where the two gain the same            0
+  exact two-sided sign test over antigens     1.39e-20
+
+  A tie here is an exact equality of the two unrounded gains and not a
+  difference too small to print. The three counts are of the unrounded
+  difference, so they are the counts the test was formed from.
+
+Limits
+--------------------------------------------------------------------------
+
+  - The increment of each antigen is fitted with that antigen held out
+    and every other antigen of its own reading pooled, which is the
+    committed rule. So a value in this file is not a property of its
+    antigen alone: it depends on the set, and a subset of these lines is
+    not the same measurement on a smaller set.
+
+  - The two readings differ in the coordinates and in nothing else: one
+    antigen set, one set of labels, one set of shared residues. What they
+    do not control is the assembly, because an antibody-free reference is
+    not always a monomer of the same oligomeric state, and the committed
+    report subsets by reference state for that reason.
+
+  - This set is not the set the survey's headline stands on, and not the
+    three-frame set either. Its mean is a figure about antigens that have
+    an antibody-free reference, which is a condition on the antigen.
+
+  - The interval and the test below the table are on the difference.
+    Neither reading's own increment is given an interval here: those are
+    in `intervals.tsv`, for the two tables that need them.
+
