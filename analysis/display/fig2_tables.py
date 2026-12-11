@@ -85,6 +85,13 @@ READINGS = ("bound", "free")
 SUBJECT = "bfactor_z"
 SIDE_BY_SIDE = "all three frames side by side"
 
+#: The two headings the record sends a reader to for the intervals the
+#: three-frame report does carry. They are quoted rather than described,
+#: so a report that renamed them stops this script instead of leaving a
+#: pointer that goes nowhere.
+ELSEWHERE = ("The difference, predicted against bound",
+             "The difference, predicted against free")
+
 #: The column header of the per-antigen file and of the per-case file,
 #: checked before either is read.
 FRAME_ROWS_HEADER = ("comparison", "feature", "antigen", "gain_first",
@@ -108,8 +115,16 @@ EMPTY = ""
 
 
 def rel(path):
-    """A source file, named as this repository's own tree names it."""
-    return path.relative_to(ROOT).as_posix()
+    """A source file, named as this repository's own tree names it.
+
+    A path from outside the tree is given whole. Nothing this script
+    reads is outside it, so that is for a message about a file passed
+    in from somewhere else, which is where it would otherwise fail.
+    """
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
 
 
 def where(path, line):
@@ -247,6 +262,20 @@ def per_case():
         out.append((got["case"], got["i_rmsd"], got["drop"], got["band"],
                     where(CASE_ROWS, line)))
     return out
+
+
+def quotations(path=None, quoted=ELSEWHERE):
+    """Check that the headings the record points at are still there."""
+    path = FRAME_REPORT if path is None else path
+    text = path.read_text(encoding="utf-8").splitlines()
+    standing = {line.strip() for line in text}
+    missing = [heading for heading in quoted if heading not in standing]
+    if missing:
+        for heading in missing:
+            print(f"not in {rel(path)}: \"{heading}\"")
+        raise SystemExit("this record points at a heading its file no "
+                         "longer carries")
+    return len(quoted)
 
 
 def write_table(path, columns, rows, note):
@@ -509,6 +538,7 @@ def parser():
 def main(argv=None):
     args = parser().parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
+    quotations()
     note = notes()
     built = []
     for name, columns, rows in (("fig2a", FIG2A, three_frames()),

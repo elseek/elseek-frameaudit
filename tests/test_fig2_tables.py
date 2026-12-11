@@ -312,3 +312,19 @@ def test_a_per_unit_file_whose_columns_moved_stops_the_assembly(tmp_path):
     other.write_text("case\tloss\n1A2K_C:AB\t0.1\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         built.rows_of(other, built.CASE_ROWS_HEADER)
+
+
+def test_the_record_points_only_at_headings_that_stand():
+    assert built.quotations() == len(built.ELSEWHERE)
+    record = (OUT / "fig2_tables.txt").read_text(encoding="utf-8")
+    for heading in built.ELSEWHERE:
+        assert heading in " ".join(record.split()), heading
+
+
+def test_a_heading_the_record_points_at_and_that_moved_stops_the_run(
+        tmp_path):
+    other = tmp_path / "moved.txt"
+    other.write_text("a report with none of those headings\n",
+                     encoding="utf-8")
+    with pytest.raises(SystemExit):
+        built.quotations(other)
