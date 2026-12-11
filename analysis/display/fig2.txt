@@ -1,0 +1,173 @@
+The four-part drawing of what each descriptor adds
+==========================================================================
+
+  This file records what was drawn, from where, and the choices that are
+  not forced by the data. The drawing itself carries no measurement: each
+  of its four parts reads one assembled table in this directory, and
+  those tables carry the committed report and line behind every value in
+  them.
+
+What each part draws
+--------------------------------------------------------------------------
+
+  part  rows  unit     set                      read from
+  a       33  antigen  three frames             fig2a.tsv
+  b      389  antigen  paired                   fig2b.tsv
+  c       22  case     benchmark                fig2c.tsv
+  d      177  case     benchmark                fig2d.tsv
+
+  The count beside each letter is the rows drawn, which are the rows of
+  the table named at the end of that line. Where a row of an interval
+  plot stands on fewer units than its neighbours, the table it came from
+  carries that count on the row itself, and the text beside the drawing
+  states both.
+
+The two interval plots
+--------------------------------------------------------------------------
+
+  Both are drawn on one horizontal range, [-0.02, 0.14] of incremental
+  AUC, which holds every interval end in both tables. A marker's distance
+  from the reference line therefore means the same in both, which is the
+  comparison the drawing is for: the same eleven descriptors, measured
+  once on antigens and once on cases.
+
+  Both are drawn in one row order, the order the antigen path's bound
+  reading gives, descending. The alternative, sorting each by its own
+  bound reading, would put a descriptor at two heights and invite a
+  reader to compare rows that are not the same row. The order is stated
+  here because it is a choice and not a property of either table.
+
+  the order, top to bottom
+     1  B-factor z
+     2  HSE combination (DiscoTope-2.0)
+     3  HSE down
+     4  PI (ellipsoid)
+     5  CX
+     6  Kolaskar-Tongaonkar
+     7  Emini
+     8  Chou-Fasman turn
+     9  HSE up
+    10  Flexibility (Vihinen)
+    11  Parker
+
+The displacement axis
+--------------------------------------------------------------------------
+
+  Logarithmic, on the distribution. Of the cases drawn, 0.746 of them
+  fall in the left fifth of the range on a linear axis and 0.209 in the
+  left fifth on a logarithmic one. On the linear axis three quarters of
+  the cases are pressed into a fifth of the width and the band the
+  benchmark cuts first cannot be read; on the logarithmic axis the cases
+  are spread across it.
+
+  The quantity annotated on that axis is a rank correlation, which is
+  unchanged by any increasing transform of either variable. So the
+  logarithmic axis does not change the figure the annotation carries, and
+  the annotation is the committed one rather than a second measurement.
+
+  rank correlation, as committed   -0.195 [-0.340,-0.047] on 177 cases
+  read from                        analysis/db5/irmsd_confound.txt:57
+
+  band                 cases   mean loss
+  below 1.5 A            118   +0.0928
+  1.5 to 2.2 A            29   +0.0589
+  above 2.2 A             30   +0.0698
+
+  The band cuts drawn as broken vertical lines are the benchmark's own.
+  They are not written in this script: they are read out of the band
+  names the copied table carries, and the two open bands have to agree
+  with the closed one or the run stops.
+
+The colours and the marker shapes
+--------------------------------------------------------------------------
+
+  Each series carries a colour and a marker shape, and either alone
+  separates it. That redundancy, and not the choice of hues, is what
+  makes the drawing readable to a reader with colour-vision deficiency,
+  and it is also what makes it readable in a monochrome print.
+
+  series       colour    luminance   marker
+  bound        #0072B2   0.152       o
+  free         #E69F00   0.416       s
+  predicted    #009E73   0.257       ^
+
+  The hues are three entries of the Color Universal Design set of Okabe
+  and Ito, a published palette whose entries are chosen to stay
+  distinguishable under the common forms of colour-vision deficiency.
+  Blue, orange and bluish green are the three that set's own guidance
+  pairs when red against green cannot be relied on. They were not sampled
+  from any published drawing: no such drawing is in this repository, and
+  a colour read off a printed figure is not the colour its author set.
+
+  The three differ in luminance as well as in hue, by the sRGB definition
+  quoted above, so they separate in a greyscale reproduction in the same
+  order they separate in colour.
+
+Sizes
+--------------------------------------------------------------------------
+
+  width                 183 mm, a full page across
+  height                152 mm
+  smallest lettering    7 pt
+  body lettering        7.5 pt
+  part letters          9 pt, bold
+  raster resolution     600 dots per inch
+
+  The drawing is written at the size it is meant to be printed at, so a
+  size in points here is a size in points on the page and nothing is
+  scaled afterwards. A reader who scales it down breaks the floor on the
+  lettering.
+
+What the text beside the drawing has to say
+--------------------------------------------------------------------------
+
+  Four things cannot be left to the drawing, because a marker cannot
+  carry them:
+
+  - The set each part stands on, and its count. The four parts stand on
+    three different sets, and two of them carry a smaller count on some
+    rows than on others.
+
+  - That every interval is a cluster-robust interval, clustered on the
+    unit of analysis, and that none of them is a resampling interval.
+
+  - That the interval on a single reading was measured after the primary
+    analysis, for the drawing, and that the quantity the designs fix is
+    the difference between two readings.
+
+  - That one row of the interval plots is not one quantity in all three
+    frames: where there are coordinates it is the within-chain z score of
+    the deposited isotropic displacement parameter, and in the predicted
+    frame the within-chain z score of a model confidence estimate.
+
+Limits
+--------------------------------------------------------------------------
+
+  - Nothing in this drawing is a measurement. Every value in it is read
+    from a table that names the committed report and the line each of its
+    own values came from, and the rank correlation is read from the
+    committed report itself. A reader who wants the figure rather than
+    the picture should read those files.
+
+  - The three sets drawn are three different sets, and the drawing cannot
+    be read across them. The antigen path's two readings stand on the
+    antigens an antibody-free reference exists for; the three frames
+    stand on the antigens all three frames can be scored on, which is a
+    smaller set; the benchmark stands on cases, not antigens. The text
+    beside the drawing carries each count.
+
+  - The interval on a single reading is a quantity neither design fixes.
+    What both designs fix is the difference between two readings, which
+    is what every committed interval is on. The single readings were
+    given intervals after the primary analysis, for this drawing, and the
+    record of that measurement says so in its first paragraph.
+
+  - The band means drawn across the displacement axis are means inside
+    bands the benchmark defines, and the bands are not the benchmark's
+    own difficulty classes, which carry a second condition this
+    repository's committed tables do not hold.
+
+  - The lettering is DejaVu Sans, which is what this environment carries.
+    A production setting may want a different face; the size floor above
+    is what matters for reading and is met whatever the face.
+

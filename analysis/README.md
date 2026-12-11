@@ -239,6 +239,7 @@ build. Every command below is run from the repository root:
 | `display/fig2a.tsv` to `display/fig2d.tsv`, `display/fig2_tables.txt` | `python3 analysis/display/fig2_tables.py` |
 | `display/feature_labels.tsv`, `display/feature_labels.txt` | `python3 analysis/display/feature_labels.py` |
 | `display/paired_gains.tsv`, `display/paired_gains.txt` | `python3 analysis/display/paired_gains.py` |
+| `display/fig2.png`, `display/fig2.pdf`, `display/fig2.txt` | `python3 analysis/display/fig2.py` |
 | `claims.txt` | `python3 analysis/claims.py` |
 
 `feat/bftable.txt`, `feat/freetable.txt`, `feat/freetable_xray.txt` and
@@ -263,7 +264,11 @@ anything and stops if that figure or its count has moved, and each record says
 it was computed after the primary analysis and adds nothing to it.
 `display/feature_labels.tsv` holds the name each feature is given in a
 drawing, beside the work each name is read from, and marks the one feature
-whose quantity is not the same in every frame.
+whose quantity is not the same in every frame. `display/fig2.py` draws the
+four tables with those names, takes the one quantity it annotates that they
+do not carry from the committed benchmark report, and writes the drawing at
+the size it is meant to be printed at, with a record of what it drew and of
+the choices that are not forced by the data.
 
 Each of these reproduces its committed output to the byte, apart from the line
 that prints where the output went. The minimal example checks itself against
