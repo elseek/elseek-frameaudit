@@ -323,3 +323,35 @@ def test_a_letter_is_moved_until_no_atom_lies_under_it():
                          discs, radii)
     assert got[0] >= 4.0 + 1.7 + drawn.CLEAR
     assert got[1] == 0.0
+
+
+def test_the_reason_for_the_colour_claims_only_what_was_measured():
+    """The gain is as drawn; the worst case under deficiency is not."""
+    purple = shared.nearest(shared.ROLE_COLOUR["epitope"],
+                            shared.DEFAULT_PALETTE)
+    other = shared.nearest(shared.REST_OF_SET["vermilion"],
+                           shared.DEFAULT_PALETTE)
+    assert purple["as drawn"] > other["as drawn"]
+    text = flat()
+    assert (f"vermilion stands {other['as drawn']:.1f} from the nearest "
+            f"frame's colour and this colour {purple['as drawn']:.1f}"
+            in text)
+    assert "That is the whole of the gain" in text
+    assert "nothing here says the colour is easier to tell" in text
+    assert "never stand in one part" in text
+
+
+def test_the_rest_of_the_set_is_shown_as_it_measures():
+    assert shared.ROLE_COLOUR["epitope"].upper() not in {
+        c.upper() for c in shared.REST_OF_SET.values()}
+    lines = record().splitlines()
+    for palette in PALETTES:
+        for name, colour in shared.REST_OF_SET.items():
+            got = shared.nearest(colour, palette)
+            row = "".join(f"{got[c]:>7.1f}     "
+                          for c in shared.ASKED_UNDER).rstrip()
+            assert any(line.strip().startswith(name) and row in line
+                       for line in lines), (palette, name)
+            keeps = min(got.values()) >= shared.ASKED
+            assert keeps == (min(got.values()) >= 25.0)
+    assert shared.ASKED_UNDER == shared.CONDITIONS[:3]

@@ -280,11 +280,58 @@ The colours of the complex
     deutan              35.9        22.4        44.6      22.4
     greyscale           15.8         7.4        17.2       7.4
 
-  As with the frames among themselves, no figure is set here for how far
-  is far enough: the tables of the frames above are the scale. In the
-  drawing the labelled residues are discs on the antigen and the frames
-  are lines in another part, so the colour is never the only thing that
-  tells them apart.
+  Why this colour
+
+  A distance of 25 is what is asked of series that have to be told apart
+  inside one part of a drawing, as drawn and under the two renderings of
+  red-green deficiency. This colour does not keep it from every frame's
+  colour under those renderings, as the tables above show, and it is used
+  all the same, for the reason that follows.
+
+  The colour of the labelled residues and the colours of the frames never
+  stand in one part. The part that draws the complex holds no frame's
+  colour, and the part that draws the frames marks the labelled positions
+  in the ink of the lettering. Each of the two parts carries a key of its
+  own and explains itself. So the distance that bears on a reader is the
+  one across parts, as drawn.
+
+  The alternative was the vermilion of the same set. In the palette named
+  "okabe-ito", as drawn, vermilion stands 33.4 from the nearest frame's
+  colour and this colour 53.6. That is the whole of the gain. Under the
+  two renderings the worst case is all but unchanged, 19.6 for vermilion
+  and 19.0 for this colour, and nothing here says the colour is easier to
+  tell from a frame's under either deficiency.
+
+  What the other entries of the set that no frame takes would have stood
+  at, nearest frame colour under each condition:
+
+  okabe-ito
+    entry             as drawn      protan      deutan   closest
+    black                    61.9        63.6        56.7      56.7
+    sky blue                 26.4        25.6        25.0      25.0
+    yellow                   35.1        22.4        17.2      17.2
+    vermilion                33.4        26.8        19.6      19.6
+    reddish purple (used)    53.6        23.7        19.0      19.0
+
+  light
+    entry             as drawn      protan      deutan   closest
+    black                    76.4        74.7        74.8      74.7
+    sky blue                 15.7         5.0         6.4       5.0
+    yellow                   60.4        54.6        45.6      45.6
+    vermilion                46.2        39.7        37.2      37.2
+    reddish purple (used)    26.5        16.5        22.4      16.5
+
+  which of them keep 25 under all three conditions
+    black       both palettes
+    sky blue    okabe-ito only
+    yellow      light only
+    vermilion   light only
+
+  Black is the ink of the lettering and of the marks on the frames, so it
+  cannot also be the labelled residues. Where another entry keeps the
+  distance under all three conditions, its distance as drawn is in the
+  table beside the one this colour stands at, which is the distance that
+  bears on a reader here.
 
 Sizes
 --------------------------------------------------------------------------

@@ -56,6 +56,17 @@ DPI = 600
 #: colour means one thing in a drawing, so the labelled residues cannot
 #: take a colour a reader could read as a frame's, and how far this one
 #: stands from each frame's is measured and written into the record.
+#: The entries of the same set that no frame takes and the labelled
+#: residues were not given, held so that the record can show what each
+#: of them would have stood at. Black is among them and is the ink.
+REST_OF_SET = {"black": "#000000", "sky blue": "#56B4E9",
+               "yellow": "#F0E442", "vermilion": "#D55E00"}
+#: The distance asked of a colour that has to be told from a frame's
+#: inside one part of a drawing, as drawn and under the two renderings
+#: of red-green deficiency. Greyscale is not among the conditions it
+#: is asked under.
+ASKED = 25.0
+ASKED_UNDER = ("as drawn", "protan", "deutan")
 ROLES = ("antigen", "antibody", "epitope")
 ROLE_NAME = {"antigen": "antigen", "antibody": "antibody",
              "epitope": "epitope"}
@@ -513,13 +524,91 @@ def roles():
                 f"{row[frame]:>12.1f}" for frame in FRAMES)
                 + f"{min(row.values()):>10.1f}")
         out.append("")
-    out.extend(wrap(
-        "As with the frames among themselves, no figure is set here for "
-        "how far is far enough: the tables of the frames above are the "
-        "scale. In the drawing the labelled residues are discs on the "
-        "antigen and the frames are lines in another part, so the "
-        "colour is never the only thing that tells them apart."))
+    out.extend(why_this_colour())
+    return out
+
+
+def nearest(colour, palette):
+    """The closest frame colour to a colour, under each asked condition."""
+    return {condition: min(apart(colour, PALETTES[palette][frame],
+                                 condition) for frame in FRAMES)
+            for condition in ASKED_UNDER}
+
+
+def why_this_colour():
+    """Why the labelled residues are the colour they are, with figures.
+
+    Every figure in it is taken here from the colours themselves, the
+    alternative's included, so the reason cannot drift from the
+    measurement it rests on.
+    """
+    out = []
+
+    def para(text):
+        out.extend(wrap(text))
+        out.append("")
+
+    strong = ROLE_COLOUR["epitope"]
+    other = REST_OF_SET["vermilion"]
+    here = nearest(strong, DEFAULT_PALETTE)
+    there = nearest(other, DEFAULT_PALETTE)
+    hard = [c for c in ASKED_UNDER if c != "as drawn"]
+    out.append("  Why this colour")
     out.append("")
+    para(f"A distance of {ASKED:.0f} is what is asked of series that "
+         f"have to be told apart inside one part of a drawing, as drawn "
+         f"and under the two renderings of red-green deficiency. This "
+         f"colour does not keep it from every frame's colour under "
+         f"those renderings, as the tables above show, and it is used "
+         f"all the same, for the reason that follows.")
+    para("The colour of the labelled residues and the colours of the "
+         "frames never stand in one part. The part that draws the "
+         "complex holds no frame's colour, and the part that draws the "
+         "frames marks the labelled positions in the ink of the "
+         "lettering. Each of the two parts carries a key of its own and "
+         "explains itself. So the distance that bears on a reader is "
+         "the one across parts, as drawn.")
+    para(f"The alternative was the vermilion of the same set. In the "
+         f"palette named \"{DEFAULT_PALETTE}\", as drawn, vermilion "
+         f"stands {there['as drawn']:.1f} from the nearest frame's "
+         f"colour and this colour {here['as drawn']:.1f}. That is the "
+         f"whole of the gain. Under the two renderings the worst case "
+         f"is all but unchanged, "
+         f"{min(there[c] for c in hard):.1f} for vermilion and "
+         f"{min(here[c] for c in hard):.1f} for this colour, and "
+         f"nothing here says the colour is easier to tell from a "
+         f"frame's under either deficiency.")
+    para("What the other entries of the set that no frame takes would "
+         "have stood at, nearest frame colour under each condition:")
+    for which in PALETTES:
+        out.append(f"  {which}")
+        out.append("    entry             as drawn      protan      deutan"
+                   "   closest")
+        rows = dict(REST_OF_SET)
+        rows["reddish purple (used)"] = strong
+        for name, colour in rows.items():
+            got = nearest(colour, which)
+            out.append(f"    {name:<22}" + "".join(
+                f"{got[c]:>7.1f}     " for c in ASKED_UNDER).rstrip()
+                + f"{min(got.values()):>10.1f}")
+        out.append("")
+    kept = {name: [w for w in PALETTES
+                   if min(nearest(colour, w).values()) >= ASKED]
+            for name, colour in REST_OF_SET.items()}
+    out.append(f"  which of them keep {ASKED:.0f} under all three "
+               f"conditions")
+    for name, where in kept.items():
+        said = ("neither palette" if not where else
+                "both palettes" if len(where) == len(PALETTES) else
+                f"{where[0]} only")
+        out.append(f"    {name:<12}{said}")
+    out.append("")
+    para("Black is the ink of the lettering and of the marks on the "
+         "frames, so it cannot also be the labelled residues. Where "
+         "another entry keeps the distance under all three conditions, "
+         "its distance as drawn is in the table beside the one this "
+         "colour stands at, which is the distance that bears on a "
+         "reader here.")
     return out
 
 
