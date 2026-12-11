@@ -52,20 +52,28 @@ sizes are what the runs behind the published figures actually used.
 | `full/accession_walk.json` | the reference search, one record per accession | within the 30 MB | `full/apo2.py` |
 | `feat/antigens.jsonl` | the per-antigen feature table, 1,122 antigens | 142 MB with its siblings | `feat/build_features.py` |
 | `feat/boundfree.jsonl`, `feat/freestrat.jsonl` | the bound and free readings of every shared position | within the 142 MB | `feat/boundfree.py`, `feat/freestrat.py` |
+| `feat/tfcif/` | PDBe `_updated.cif` of the bound and the antibody-free entry of every antigen in the three-frame pairing, 663 entries | 974 MB | fetched by `feat/three_frames.py` |
+| `feat/afdb/` | the predicted model the AlphaFold database serves for each antigen that has one, 334 models with the metadata record of each, every model kept both as served and uncompressed | 191 MB | `feat/afdb_fetch.py` |
+| `feat/three_frames.jsonl` | all eleven features in three coordinate frames, one record per antigen, with the committed bound and free columns beside the recomputation | 26 MB | `feat/three_frames.py` |
 | `gate/contacts.jsonl` | the contact-residue table the gate sweep reads, 9,358 rows | 5.9 MB | `gate/sweep.py` |
 | `abdb/sabdab_summary_all.csv` | the SAbDab summary, downloaded once | 18 MB | fetched by `full/sabdab.py` |
 | `db5/cif/` | PDBe entries of the docking benchmark's unbound structures, 480 entries | 366 MB | `db5/classify.py` |
 | `db5/structures/` | the coordinate files of Docking Benchmark 5.5 as its own archive distributes them, 1,084 files for 271 cases | 184 MB | downloaded, not built |
 | `db5/features.*.jsonl` | the per-residue features and contact labels of all 514 sides in four coordinate readings, written in four shards | 48 MB | `db5/features.py` |
 
-About 19 GB in all, nearly all of it coordinates, and about 9 GB of that is
+About 20 GB in all, nearly all of it coordinates, and about 9 GB of that is
 the reference cache that only the bound-against-free comparison needs. The
-two caches are separate because they were built by different walks and a
-single directory would have hidden which entries came from which.
+caches are separate because they were built by different walks and a single
+directory would have hidden which entries came from which. The three-frame
+pairing names 661 distinct entries over its 333 antigens rather than two each,
+because a deposited entry that serves two antigens is cached once.
 
 Build order, since each stage reads the one before: `full/build.py`, then
 `feat/build_features.py`, then `gate/sweep.py` and `full/apo2.py`, then
-`feat/boundfree.py` and `feat/freestrat.py`. The docking-benchmark stage is
+`feat/boundfree.py` and `feat/freestrat.py`. The three-frame stage comes after
+those and reads `feat/freestrat.jsonl`: `feat/afdb_fetch.py` for the models,
+then `feat/three_frames.py`, which fetches the deposited entries it needs into
+`feat/tfcif/` as it goes. The docking-benchmark stage is
 independent of all of them and needs only `db5/structures/`: `db5/features.py`
 four times with `--shards 4 --shard 0..3`, then `db5/score.py`, and
 `db5/archive.py` for the counts about the archive itself. `db5/classify.py`
@@ -168,6 +176,42 @@ which means walking and downloading the references again; everything in
 recomputed from them without touching the network. Every archive here is written with no file name
 and no modification time in its gzip header, so none carries a build time.
 
+The three-frame stage is the one the headline comparison is read from, and its
+derived file is not committed here: `work/feat/three_frames.jsonl` is 26 MB of
+per-residue values and is rebuilt by `feat/three_frames.py` from the two
+coordinate caches above. What is committed is what that file was reduced to.
+`feat/predicted_frame.tsv` holds every antigen's gain in each frame for each
+feature and comparison, with the sign of the unrounded difference in its own
+column, and `feat/predicted_plddt.tsv` the confidence of every model kept;
+`feat/predicted_frame.py` rebuilds its whole report from
+`work/feat/three_frames.jsonl` alone, with no coordinates and no network.
+`feat/case_candidates.py` needs the coordinates as well, because the
+displacement and the interface it measures are not in any committed file, and
+it reads them from `work/feat/tfcif/`. `feat/keep_sensitivity.py` reads a
+second copy of the three-frame file, `work/feat/three_frames_driver.jsonl`,
+which is the same reading with the other of the two keep rules.
+
+The whole three-frame stage, from a checkout that already holds
+`work/feat/freestrat.jsonl`, is four commands run from the repository root:
+
+```sh
+python3 analysis/feat/afdb_fetch.py
+python3 analysis/feat/three_frames.py
+python3 analysis/feat/predicted_frame.py
+python3 analysis/feat/case_candidates.py
+python3 analysis/feat/display_case.py --accession P61823
+```
+
+The first two need the network and take hours; the third needs neither and
+takes seconds; the fourth and fifth need the cache the second built. Each
+takes the paths above as options, so a cache somewhere else is passed rather
+than moved. The last writes the three coordinate frames of one antigen into
+`feat/display_case/`, superposed on the complex, with the labels and the
+committed per-position values in a table beside them. The table and the
+record of what was written are committed; the coordinate files are not,
+because this repository commits no coordinates, and the rule and its reason
+are in `.gitignore`. One command writes them again.
+
 ## What a clean checkout can regenerate
 
 A committed output here is in one of three states, and which one it is in
@@ -210,7 +254,7 @@ that prints where the output went. The minimal example checks itself against
 `feat/` and `db5/` is in this state. What each needs is a cache of the table
 above, or, for `feat/hse_radius.py`, the entries named in
 `feat/freestrat.jsonl.gz` refetched one at a time; either way the source is
-still served, and either way it is network time, up to hours and about 19 GB
+still served, and either way it is network time, up to hours and about 20 GB
 of disk for a full cache. A script in this state refuses when its input is
 absent and names what to build, because the alternative is worse than an
 error: `db5/score.py --reuse` reads the two committed per-side tables instead

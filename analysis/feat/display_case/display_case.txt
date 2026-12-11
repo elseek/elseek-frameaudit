@@ -1,0 +1,91 @@
+The three coordinate frames of P61823, in one orientation
+==========================================================================
+
+  Three files, one per frame, each holding the subject chain alone
+  with its residues renumbered to the antigen's own UniProt
+  positions. The antibody-free entry and the predicted model are
+  superposed on the complex; the complex itself is written as
+  deposited, moved by nothing.
+
+What each file is
+--------------------------------------------------------------------------
+
+   p61823_bound.pdb                    2p45 chain A, as deposited, 124 residues
+   p61823_free.pdb                     9fyw chain A, superposed, 124 residues
+   p61823_predicted.pdb                AF-P61823-F1, superposed, 150 residues
+
+   the table beside them                display_case_values.tsv
+
+The frames
+--------------------------------------------------------------------------
+
+   accession                       P61823
+   bound, the complex              2p45 chain A, X-ray diffraction
+   free, the reference             9fyw chain A, X-ray diffraction, state apo
+   predicted, the model            AF-P61823-F1 version 6, mean pLDDT 94.06
+   served at                       https://alphafold.ebi.ac.uk/files/AF-P61823-F1-model_v6.cif
+   the model's own chain and start chain A, UniProt 1 to 150
+
+  Every chain above is written under the name `A`, because the
+  format carries one character. The entry's own chain name is in
+  the line for that frame.
+
+The superposition
+--------------------------------------------------------------------------
+
+   positions all three frames hold               124
+   C-alpha deviation left, the free frame      0.493 A
+   C-alpha deviation left, the predicted frame   0.335 A
+
+  The deviation is over the positions all three frames hold, which
+  is the set the committed three-frame reading runs on. It is the
+  deviation of a whole-chain superposition and is not the interface
+  displacement of the benchmark's definition, which is measured on
+  the interface residues alone and is in `case_candidates.tsv`.
+
+  What each file holds outside that set, which is what a drawing
+  of the three together has to leave out or account for:
+
+   p61823_bound.pdb                    nothing: every residue it places is in the shared set
+   p61823_free.pdb                     nothing: every residue it places is in the shared set
+   p61823_predicted.pdb                26 residues, at 1 to 26
+
+  Where an entry models an atom in two alternate positions, the
+  conformer the feature reading was taken on is the one written,
+  so each file holds one atom per name. How many of each frame's
+  atoms or residues that reached:
+
+   p61823_bound.pdb                       16
+   p61823_free.pdb                        40
+   p61823_predicted.pdb                    0
+
+What is in the table
+--------------------------------------------------------------------------
+
+   positions written                             124
+   labelled, the completed set                    19
+   labelled, the curated set                      16
+   held by all three frames                      124
+
+  The completed set is the label the main arm of this work runs on
+  and is the union over every entry of this antigen; the curated
+  set is the footprint of the representative entry alone. Both are
+  read from the committed three-frame reading, as are the
+  accessibility and displacement columns beside them.
+
+What this is not
+--------------------------------------------------------------------------
+
+  - No measurement. Every value in the table is the committed
+    one, and the coordinates are the cached entries moved by a
+    rigid motion, which changes no distance within a frame.
+
+  - The predicted file's temperature-factor column is pLDDT, the
+    model's confidence in its own prediction. It is not a
+    crystallographic displacement parameter and the two are not
+    comparable; anything drawn from that column has to say which
+    of the two it is.
+
+  - The reuse terms of the predicted model are the serving
+    database's. They are not restated here, because no record in
+    this repository carries them.
