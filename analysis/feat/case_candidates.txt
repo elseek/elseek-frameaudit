@@ -1,0 +1,143 @@
+Candidates for the display case of the three-frame comparison
+==========================================================================
+
+  Every antigen the three-frame table scores is measured on four
+  properties and ranked on all four. No cut is applied to any of
+  them. The ten below are the ten the ranking puts first; the
+  whole ranked set is beside this record at `case_candidates.tsv`
+  so that a reader who wants a cut can apply it there.
+
+What each property is
+--------------------------------------------------------------------------
+
+  displacement   the interface RMSD between the bound and the
+                 antibody-free frame of the antigen component, by
+                 the benchmark's own definition: the C-alpha atoms
+                 of the residues with any atom within 10 A of any
+                 atom of the binding partner, after the optimal
+                 rigid superposition of those atoms. The sentence
+                 that sets it is quoted from Vreven et al. 2015 in
+                 `../db5/irmsd_confound.txt` and is checked before
+                 this runs.
+  confidence     the mean pLDDT the database reports, read from
+                 the committed `predicted_plddt.tsv`.
+  size           the residues the bound antigen chain models, and
+                 the positions all three frames score.
+  concentration  the radius of gyration of the labelled positions
+                 over that of every scored position, in the bound
+                 frame, with the number of runs of consecutive
+                 labelled positions beside it.
+
+  The labels are the completed set, which is the set the main arm
+  of this work runs on. The partner, for the 10 A rule, is every
+  chain the committed pairing detaches, which is the entry's
+  chains other than the antigen and its own copies.
+
+How the ten were ordered
+--------------------------------------------------------------------------
+
+  Each of the four properties is ranked over the candidates, 1 for
+  the best: displacement and modelled residues ascending, mean
+  pLDDT descending, the radius ratio ascending. The four ranks are
+  summed with equal weight and the sum orders the table. That
+  weighting is a presentation choice and is not a measurement of
+  anything; the four columns it is built from are printed beside
+  it so that another ordering can be read off the same rows.
+
+  candidates measured                        301
+  candidates with no measurement               2
+
+The ten, as the ranking puts them
+--------------------------------------------------------------------------
+
+   accession   bound      free       state          AFDB entry            chain  scored  labelled  within 10 A
+   P00004      1wej F     6suv AaA   apo            AF-P00004-F1           104     104        13           42
+   P0AA04      2jel P     3ccd A     homo_oligomer  AF-P0AA04-F1            85      85        16           42
+   P61823      2p45 A     9fyw A     apo            AF-P61823-F1           124     124        19           39
+   Q6YGZ0      9uaq G     3lvc A     homo_oligomer  AF-Q6YGZ0-F1           224     223        19           52
+   P00702      1jhl A     1ghl A     apo            AF-P00702-F1           129     129        15           39
+   P62942      9pj1 C     6vcu A     apo            AF-P62942-F1           107     107        13           53
+   P00700      1bql Y     1dkk A     apo            AF-P00700-F1           129     129        18           44
+   Q15843      8caf F     1ndd A     homo_oligomer  AF-Q15843-F1            76      74         8           52
+   P06396      6h1f B     3ffn A     apo            AF-P06396-F1           102     102        16           38
+   P00746      4d9r A     6qmr A     apo            AF-P00746-F1           228     228        18           39
+
+   accession   I-RMSD  pairs  mean pLDDT  radius ratio  segments   increment: bound     free  predicted   rank sum
+   P00004       0.274     42       98.00         0.632         7             +0.1836  +0.0429    -0.0244        142
+   P0AA04       0.262     42       96.62         0.691         8             +0.3438  +0.0134    +0.0175        163
+   P61823       0.384     39       94.06         0.619         7             +0.2941  -0.0919    +0.0089        192
+   Q6YGZ0       0.410     52       96.62         0.550         8             +0.2091  -0.0458    +0.0041        206
+   P00702       0.385     39       93.94         0.654         6             +0.0395  -0.0284    +0.0005        211
+   P62942       0.767     53       96.25         0.536         4             +0.0464  -0.0094    -0.0092        215
+   P00700       0.575     44       98.06         0.629         7             +0.1414  +0.0352    -0.0047        217
+   Q15843       0.679     50       89.94         0.497         4             +0.1953  -0.0500    +0.0025        217
+   P06396       0.413     38       89.12         0.637         8             +0.3850  -0.0426    +0.0220        236
+   P00746       0.315     39       91.00         0.543         7             +0.2533  -0.0154    +0.0065        239
+
+  The increment is that antigen's own out-of-fold gain over
+  accessibility in each frame, read from `predicted_frame.tsv`.
+  It is one line of a mean over 303 antigens and is not an
+  estimate of its own; the means it belongs to are in
+  `predicted_frame.txt`.
+
+Where the candidates fall in the published bands
+--------------------------------------------------------------------------
+
+  The benchmark's two displacement thresholds, applied to the
+  antigen component's own displacement. The benchmark's classes
+  are not these bands: a class is a property of the two-body
+  complex and carries a second condition on the fraction of
+  non-native contacts, so no class is assigned here.
+
+     below 1.5 A         209
+     1.5 to 2.2 A         38
+     above 2.2 A          54
+
+  The database's own confidence bands, quoted in the design of
+  this reading at `../../docs/rescore_design.md`: a mean of 90 or
+  more is the very high band, 90 down to 70 the confident band.
+  The boundaries are inclusive at 90 and at 70, as that sentence
+  writes them.
+
+     very high, pLDDT >= 90           88
+     confident, 90 > pLDDT >= 70     213
+     below the confident band          0
+
+  The last of those three is empty by construction and not by
+  measurement: the arm admits no model whose mean falls below
+  the confident band, which is `MIN_GLOBAL_PLDDT` in
+  `../../episieve/predicted.py`, set at that band edge before
+  any of these figures existed. The models the inventory
+  obtained below it are in `afdb_inventory.tsv` and are not
+  candidates; there are 29 of them.
+
+  Both tables describe the set. Neither selects a candidate.
+
+What had no measurement, and why
+--------------------------------------------------------------------------
+
+     P0AA25      no chain of the entry is a binding partner
+     P61812      the free frame models no interface position
+
+What this record is not
+--------------------------------------------------------------------------
+
+  - It chooses nothing. It measures four properties and orders
+    the rows by a stated weighting of their ranks. Which case a
+    reader is shown is a decision this record informs and does
+    not make.
+
+  - The displacement here is one component's. The benchmark's
+    own quantity superposes both unbound components onto the
+    bound complex, and its classes carry a second condition this
+    repository's tables do not hold, so no case here is called
+    rigid-body, medium or difficult.
+
+  - The concentration measures are ratios and counts, not cuts.
+    A distance cut would have made a threshold this work has not
+    published, so none is used and neither measure needs one.
+
+  - No figure here revises anything. The pairing, the labels and
+    the increments are the committed ones, read and not
+    recomputed, and the coordinates are the cache the three-frame
+    reading already ran on.
