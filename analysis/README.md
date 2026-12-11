@@ -240,6 +240,7 @@ build. Every command below is run from the repository root:
 | `display/feature_labels.tsv`, `display/feature_labels.txt` | `python3 analysis/display/feature_labels.py` |
 | `display/paired_gains.tsv`, `display/paired_gains.txt` | `python3 analysis/display/paired_gains.py` |
 | `display/fig2.png`, `display/fig2.pdf`, `display/fig2.txt` | `python3 analysis/display/fig2.py` |
+| `display/fig2_okabe-ito.png`, `display/fig2_okabe-ito.pdf`, `display/fig2_okabe-ito.txt` | `python3 analysis/display/fig2.py --palette okabe-ito` |
 | `claims.txt` | `python3 analysis/claims.py` |
 
 `feat/bftable.txt`, `feat/freetable.txt`, `feat/freetable_xray.txt` and
@@ -268,7 +269,12 @@ whose quantity is not the same in every frame. `display/fig2.py` draws the
 four tables with those names, takes the one quantity it annotates that they
 do not carry from the committed benchmark report, and writes the drawing at
 the size it is meant to be printed at, with a record of what it drew and of
-the choices that are not forced by the data.
+the choices that are not forced by the data. It holds two palettes and draws
+in the one named: the same marks in the same places, the series coloured
+differently. Each record measures how far apart the colours of both stand, as
+drawn, under the two red-green forms of colour-vision deficiency and in
+greyscale, so the two drawings can be chosen between on a figure rather than
+by eye.
 
 Each of these reproduces its committed output to the byte, apart from the line
 that prints where the output went. The minimal example checks itself against

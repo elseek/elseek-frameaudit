@@ -50,6 +50,24 @@ The two interval plots
     10  Flexibility (Vihinen)
     11  Parker
 
+The paired comparison
+--------------------------------------------------------------------------
+
+  Both axes are drawn on one range, [-0.533, +0.430], which is what puts
+  the line of equality at forty-five degrees. The range is read off the
+  points: they span [-0.506, +0.402] across the two readings together,
+  and 0.03 of that extent is left clear on each side so that no marker is
+  cut by the frame.
+
+  This range is far wider than the one the interval plots are drawn on,
+  and the two are not meant to match. An interval plot shows a mean over
+  antigens; this plot shows the antigens themselves, and an antigen moves
+  much further than a mean of them does.
+
+  antigens whose bound reading is the higher    285
+  antigens whose free reading is the higher     104
+  antigens drawn                                389
+
 The displacement axis
 --------------------------------------------------------------------------
 
@@ -68,10 +86,15 @@ The displacement axis
   rank correlation, as committed   -0.195 [-0.340,-0.047] on 177 cases
   read from                        analysis/db5/irmsd_confound.txt:57
 
-  band                 cases   mean loss
-  below 1.5 A            118   +0.0928
-  1.5 to 2.2 A            29   +0.0589
-  above 2.2 A             30   +0.0698
+  band                 cases   mean loss   bar from     to
+  below 1.5 A            118   +0.0928       0.34   1.49
+  1.5 to 2.2 A            29   +0.0589       1.55   2.15
+  above 2.2 A             30   +0.0698       2.26   8.38
+
+  Each bar is drawn across the cases it is the mean of and no further:
+  from the smallest displacement in its band to the largest. None is
+  carried on to a cut or to the frame, because that stretch of the axis
+  holds no case.
 
   The band cuts drawn as broken vertical lines are the benchmark's own.
   They are not written in this script: they are read out of the band
@@ -81,27 +104,70 @@ The displacement axis
 The colours and the marker shapes
 --------------------------------------------------------------------------
 
-  Each series carries a colour and a marker shape, and either alone
-  separates it. That redundancy, and not the choice of hues, is what
-  makes the drawing readable to a reader with colour-vision deficiency,
-  and it is also what makes it readable in a monochrome print.
+  This drawing is in the palette named "light". Three light hues, given
+  as values for this drawing and held as given. This script read them
+  from no file, and nothing in this repository was sampled for them.
 
-  series       colour    luminance   marker
-  bound        #0072B2   0.152       o
-  free         #E69F00   0.416       s
-  predicted    #009E73   0.257       ^
+  series       colour    luminance   against white   marker
+  bound        #0CCEFC   0.512        1.87           o
+  free         #B29DD9   0.386        2.41           s
+  predicted    #FCB08D   0.537        1.79           ^
 
-  The hues are three entries of the Color Universal Design set of Okabe
-  and Ito, a published palette whose entries are chosen to stay
-  distinguishable under the common forms of colour-vision deficiency.
-  Blue, orange and bluish green are the three that set's own guidance
-  pairs when red against green cannot be relied on. They were not sampled
-  from any published drawing: no such drawing is in this repository, and
-  a colour read off a printed figure is not the colour its author set.
+  The marker shape is the same in every palette, and it is what a reader
+  can rely on: a circle, a square and a triangle are told apart with no
+  colour at all. So what follows measures how much the colours add to
+  that, not whether the series can be told apart.
 
-  The three differ in luminance as well as in hue, by the sRGB definition
-  quoted above, so they separate in a greyscale reproduction in the same
-  order they separate in colour.
+  The distance between two colours is the CIE 1976 colour difference in
+  CIELAB, a larger figure being further apart. It is taken four times: as
+  drawn; as the simulation of Vienot, Brettel and Mollon renders the
+  colours for the two red-green forms of colour-vision deficiency; and in
+  greyscale, where only luminance is left. No figure is set here for how
+  far apart is far enough. The two palettes are printed side by side, and
+  each is the other's scale.
+
+  light  (this drawing)
+    condition     bound-free   bound-predicted   free-predicted   closest
+    as drawn           47.0              80.6             57.7      47.0
+    protan             13.2              54.4             56.3      13.2
+    deutan             13.7              75.3             63.7      13.7
+    greyscale           8.4               1.4              9.8       1.4
+
+  okabe-ito
+    condition     bound-free   bound-predicted   free-predicted   closest
+    as drawn          120.2              70.1             88.7      70.1
+    protan            112.7              62.0             51.4      51.4
+    deutan            126.8              59.8             67.8      59.8
+    greyscale          24.6              11.8             12.9      11.8
+
+  - As drawn, the closest pair of this palette is bound and free, at
+    47.0; the closest pair of "okabe-ito" is bound and predicted, at
+    70.1. This palette's closest pair is the nearer of the two.
+
+  - Under the protan rendering, the closest pair of this palette is bound
+    and free, at 13.2; the closest pair of "okabe-ito" is free and
+    predicted, at 51.4. This palette's closest pair is the nearer of the
+    two.
+
+  - Under the deutan rendering, the closest pair of this palette is bound
+    and free, at 13.7; the closest pair of "okabe-ito" is bound and
+    predicted, at 59.8. This palette's closest pair is the nearer of the
+    two.
+
+  - In greyscale, the closest pair of this palette is bound and
+    predicted, at 1.4; the closest pair of "okabe-ito" is bound and
+    predicted, at 11.8. This palette's closest pair is the nearer of the
+    two.
+
+  - So against "okabe-ito" the colours of this palette separate the
+    series less well in 4 of the 4 conditions looked at (as drawn,
+    protan, deutan, greyscale). Where they close up, the marker shape is
+    what tells the series apart, and it does so in every condition.
+
+  Against white paper, the last column but one of the first table is the
+  luminance contrast of each colour with the page, as a ratio. A light
+  colour stands closer to the page than a dark one, and a thin interval
+  bar in it is fainter than its marker.
 
 Sizes
 --------------------------------------------------------------------------
