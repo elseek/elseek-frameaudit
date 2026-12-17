@@ -1,0 +1,255 @@
+The four-part drawing of what the frame does to a predictor
+==========================================================================
+
+  This file records what was drawn, from where, and the choices that are
+  not forced. Nothing in the drawing is measured by the script that draws
+  it: every value is read from the tables named below, which carry the
+  report and the heading each of their values was copied from.
+
+What each part draws
+--------------------------------------------------------------------------
+
+  part  rows  unit     set                      read from
+  a        8  measure  reproduction check       fig3a.tsv
+  b      389  antigen  ScanNet                  fig3b.tsv
+  c      389  antigen  GraphPPIS                fig3c.tsv
+  d        4  set      the overlap arms         fig3d.tsv, over the antigens of the two above
+
+The reproduction checks
+--------------------------------------------------------------------------
+
+  Each row is one published measure of one tool. The marker is this
+  installation's figure less the published one, so the vertical line is
+  the published figure itself and a marker on it is an exact
+  reproduction. The bar behind each marker is the band that measure was
+  checked within, which was fixed before either figure existed.
+
+  The figures themselves are not drawn. Seven of the eight measures
+  belong to one tool and one to the other, and they stand on different
+  scales, so a plot of the figures would put an AUCPR of 0.178 beside an
+  accuracy of 0.776 and compare nothing. The distance from the published
+  figure is the one quantity every row shares.
+
+  The widest band drawn is 0.020, and the axis is held at a quarter again
+  of it on each side so that no bar meets the frame. A ranking measure is
+  checked within 0.01 and a measure that rests on a threshold within
+  0.02; both bands are drawn at their own width and neither is scaled to
+  the other.
+
+  tool and measure          published        here   difference
+  ScanNet  AUCPR                 0.178      0.1732      -0.0048
+  GraphPPIS  AUROC               0.786      0.7856      -0.0004
+  GraphPPIS  AUPRC               0.429      0.4299      +0.0009
+  GraphPPIS  MCC                 0.333      0.3329      -0.0001
+  GraphPPIS  F1                  0.451      0.4513      +0.0003
+  GraphPPIS  precision           0.368      0.3679      -0.0001
+  GraphPPIS  recall              0.584      0.5836      -0.0004
+  GraphPPIS  accuracy            0.776      0.7759      -0.0001
+
+The two paired parts
+--------------------------------------------------------------------------
+
+  Both are drawn on one range, [-0.008, +1.014], which is what puts the
+  line of equality at forty-five degrees. The range is read off the
+  points of both parts together: they span [+0.021, +0.985], and 0.03 of
+  that extent is left clear on each side.
+
+  One range serves both so that a point's distance from the line means
+  the same thing in the two parts. Had each been drawn on its own range,
+  the method whose antigens spread less would have been drawn larger, and
+  a reader would have had to undo that before comparing them.
+
+  ScanNet
+    antigens whose bound reading is the higher     241
+    antigens whose free reading is the higher      148
+    antigens drawn                                 389
+  GraphPPIS
+    antigens whose bound reading is the higher     189
+    antigens whose free reading is the higher      200
+    antigens drawn                                 389
+
+  The counts in this record and in the corners of the drawing are
+  antigens on either side of the line of equality. They are not the sign
+  test: that test is on the same quantity and is reported in the fourth
+  part and in the report, and a tie falls out of it where here it falls
+  on the line.
+
+
+The distribution of the drop
+--------------------------------------------------------------------------
+
+  One histogram for each method, drawn as an outline so that neither
+  hides the other, over bins of 0.025 of AUC. The drops span [-0.607,
+  +0.701] and the bins run from -0.625 to +0.725. The tallest bin holds
+  41 antigens.
+
+  Above the histograms, on an axis of its own, stands the mean of each
+  method with its interval. The two intervals together run from -0.0009
+  to +0.0976, which is a fiftieth of the width the histograms need. Drawn
+  on the histograms' axis they would be two dots, and whether an interval
+  holds nought is the one thing this part is for, so they are given the
+  scale that shows it and the axis above them says what that scale is.
+  The mean is the cluster-robust mean over antigens and the interval its
+  ninety-five per cent interval, both copied from the report.
+
+  method      set                           n     drop            95% CI     drop/rise          p
+  ScanNet     every antigen              389  +0.0482  [+0.0337, +0.0627]    241/148    2.79e-06
+  ScanNet     antigens it was fitted on   128  +0.0711  [+0.0447, +0.0976]     87/41     5.88e-05
+  ScanNet     those antigens removed     261  +0.0369  [+0.0199, +0.0540]    154/107    4.32e-03
+  GraphPPIS   every antigen              389  +0.0140  [-0.0009, +0.0288]    189/200    6.12e-01
+
+  Four sets are drawn and not two. A method was fitted on structures, and
+  some of them are the bound side of our pairs; the measurement is a
+  difference taken inside each antigen, so an advantage that falls on the
+  bound side only does not cancel but is added to the drop. The set is
+  therefore split, and the row with those antigens removed is the row
+  that overlap cannot push.
+
+  The second method is drawn on its full set alone. One antigen of the
+  389 carries an entry it was fitted on, and a split that moves one
+  antigen is not a split.
+
+The series and how they are told apart
+--------------------------------------------------------------------------
+
+  The series of this drawing are two methods, and a method is not a
+  frame. The colours this work holds belong to the frames, so giving one
+  of them to a method would make a colour mean two things across the
+  drawings. The methods are therefore told apart by line style, a solid
+  outline and a dashed one, which survives greyscale and needs no colour
+  at all.
+
+  The frame colours appear in one place: the axis labels of the two
+  paired parts, where they name which frame each axis holds. Nothing is
+  encoded by them that the label does not already say in words.
+
+The colours and the marker shapes
+--------------------------------------------------------------------------
+
+  This drawing is in the palette named "light". Three light hues, held as
+  the values they were given as. They are kept as the alternative the
+  other palette was measured against, and a drawing is made in them only
+  when they are named.
+
+  series       colour    luminance   against white   marker
+  bound        #0CCEFC   0.512        1.87           o
+  free         #B29DD9   0.386        2.41           s
+  predicted    #FCB08D   0.537        1.79           ^
+
+  Every drawing of this work gives a frame the same colour and the same
+  shape. They are held in one place, `palette.py`, and each drawing
+  script reads them from there.
+
+  Why this palette
+
+  A drawing is made in "okabe-ito" unless another palette is named. That
+  was not the first decision. The drawing was first settled in "light",
+  this measurement was then taken, and the measurement reversed it. The
+  figures in the tables below are the ones that were read; none was
+  changed to fit the choice.
+
+  Two of them decided it. First, bound against free is the contrast the
+  drawings exist to show, and under the two red-green renderings that
+  pair of "light" closes to 13.2 and 13.7, from 47.0 as drawn. The same
+  pair of "okabe-ito" stands at 112.7 and 126.8.
+
+  Second, in greyscale the bound and the predicted series of "light"
+  stand at 1.4, which is one grey. The same pair of "okabe-ito" stands at
+  11.8.
+
+  The marker shapes tell the series apart in both cases, and that was the
+  ground for keeping the light hues at first. It was not enough: where
+  the colours fail, they fail on the very comparison a reader comes to
+  the drawing for, and a shape three points across carries less than a
+  colour does at a glance.
+
+  How far apart the series stand
+
+  The marker shape is the same in every palette: a circle, a square and a
+  triangle are told apart with no colour at all. So what follows measures
+  how much the colours add to that, not whether the series can be told
+  apart.
+
+  The distance between two colours is the CIE 1976 colour difference in
+  CIELAB, a larger figure being further apart. It is taken four times: as
+  drawn; as the simulation of Vienot, Brettel and Mollon renders the
+  colours for the two red-green forms of colour-vision deficiency; and in
+  greyscale, where only luminance is left. No figure is set here for how
+  far apart is far enough. The palettes are printed side by side, and
+  each is the other's scale.
+
+  light  (this drawing)
+    condition     bound-free   bound-predicted   free-predicted   closest
+    as drawn           47.0              80.6             57.7      47.0
+    protan             13.2              54.4             56.3      13.2
+    deutan             13.7              75.3             63.7      13.7
+    greyscale           8.4               1.4              9.8       1.4
+
+  okabe-ito
+    condition     bound-free   bound-predicted   free-predicted   closest
+    as drawn          120.2              70.1             88.7      70.1
+    protan            112.7              62.0             51.4      51.4
+    deutan            126.8              59.8             67.8      59.8
+    greyscale          24.6              11.8             12.9      11.8
+
+  - As drawn, the closest pair of this palette is bound and free, at
+    47.0; the closest pair of "okabe-ito" is bound and predicted, at
+    70.1. This palette's closest pair is the nearer of the two.
+
+  - Under the protan rendering, the closest pair of this palette is bound
+    and free, at 13.2; the closest pair of "okabe-ito" is free and
+    predicted, at 51.4. This palette's closest pair is the nearer of the
+    two.
+
+  - Under the deutan rendering, the closest pair of this palette is bound
+    and free, at 13.7; the closest pair of "okabe-ito" is bound and
+    predicted, at 59.8. This palette's closest pair is the nearer of the
+    two.
+
+  - In greyscale, the closest pair of this palette is bound and
+    predicted, at 1.4; the closest pair of "okabe-ito" is bound and
+    predicted, at 11.8. This palette's closest pair is the nearer of the
+    two.
+
+  - So against "okabe-ito" the colours of this palette separate the
+    series less well in 4 of the 4 conditions looked at (as drawn,
+    protan, deutan, greyscale). Where they close up, the marker shape is
+    what tells the series apart, and it does so in every condition.
+
+  Against white paper, the last column but one of the first table is the
+  luminance contrast of each colour with the page, as a ratio. A light
+  colour stands closer to the page than a dark one, and a thin interval
+  bar in it is fainter than its marker.
+
+
+Sizes
+--------------------------------------------------------------------------
+
+  width                 183 mm, a full page across
+  height                150 mm
+  smallest lettering    7 pt
+  body lettering        7.5 pt
+  part letters          9 pt, bold
+  raster resolution     600 dots per inch
+
+  The drawing is written at the size it is meant to be printed at, so a
+  size in points here is a size in points on the page and nothing is
+  scaled afterwards. A reader who scales it down breaks the floor on the
+  lettering.
+
+  The lettering is Inter, which is what this environment sets a drawing
+  in. A production setting may want a different face; the size floor
+  above is what matters for reading and is met whatever the face.
+
+Limits
+--------------------------------------------------------------------------
+
+  The drawing shows two methods. Two cannot separate what the split
+  between them follows, and the report says so where the split is read.
+  Nothing in the drawing is offered as a demonstration of why one method
+  moves and the other does not.
+
+  The second method sits near one half in both frames. A method with
+  little discrimination to lose cannot be shown to have lost any, and its
+  part of this drawing is to be read with that in view.
+

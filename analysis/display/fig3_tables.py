@@ -1,0 +1,185 @@
+# Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
+"""Four tables for the drawing of what the frame does to a published predictor.
+
+Nothing here measures anything. Every value is copied as the token it
+was written as, out of the re-scoring report and the per-antigen table
+this repository already holds, and the record written beside these
+tables names the file and the heading each was read from.
+
+The four tables, and where each is read from:
+
+  fig3a  the reproduction checks, one row per published measure, from
+         the table headed by `CHECKS` in `../rescore/rescore_tables.txt`
+  fig3b  one line per antigen: ScanNet's AUC in each frame, from
+         `../rescore/rescore_per_antigen.tsv`
+  fig3c  the same for GraphPPIS, from the same file
+  fig3d  one line per method: the drop, its interval and its test, from
+         the table headed by `FRAMES` in the same report
+
+A table is found by its heading and read from the column header under
+it. If the report no longer carries the heading or the header quoted
+below, this script stops rather than read a table it cannot recognise.
+"""
+import argparse
+import csv
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+REPORT = ROOT / "analysis" / "rescore" / "rescore_tables.txt"
+ROWS = ROOT / "analysis" / "rescore" / "rescore_per_antigen.tsv"
+
+#: The headings of the two tables read out of the report, and the
+#: column header under each. The header is quoted whole: the report
+#: carries four tables and a row of the wrong one would otherwise go
+#: unnoticed.
+CHECKS = "== the reproduction checks =="
+CHECKS_HEADER = ("method measure published here difference band outcome")
+FRAMES = "== the training overlap =="
+FRAMES_HEADER = ("method set n bound free drop 95% CI of drop +/-/tie p")
+#: The rows of that table the drawing carries, in the order it draws
+#: them. The full set of each method, and for the method with a
+#: one-sided overlap the two sets that overlap is split into. A set of
+#: one antigen is not drawn: an interval cannot be taken on it.
+DRAWN = (("scannet", "every antigen"),
+         ("scannet", "antigens it was fitted on"),
+         ("scannet", "those antigens removed"),
+         ("graphppis", "every antigen"))
+
+METHOD_OF = {"ScanNet": "scannet", "GraphPPIS": "graphppis"}
+
+
+def table(heading, header):
+    """The rows under one heading of the report, as tokens.
+
+    The heading is found, the column header under it is checked whole,
+    and the rows are taken until a line that is not a row. A line that
+    begins with two spaces and then a letter is a footnote, not a row,
+    and ends the table.
+    """
+    if not REPORT.exists():
+        raise SystemExit(f"{REPORT} is not there; "
+                         f"`analysis/rescore/rescore_tables.py` writes it")
+    lines = REPORT.read_text().splitlines()
+    try:
+        at = lines.index(heading)
+    except ValueError:
+        raise SystemExit(f"{REPORT.name} carries no line {heading!r}; the "
+                         f"report has moved and this script will not guess "
+                         f"which table it meant")
+    found = " ".join(lines[at + 1].split())
+    if found != " ".join(header.split()):
+        raise SystemExit(
+            f"under {heading!r} the column header is\n  {found}\nand this "
+            f"script was written against\n  {' '.join(header.split())}\n"
+            f"so the table has changed shape and is not read")
+    out = []
+    for line in lines[at + 2:]:
+        if not line.strip():
+            break
+        fields = line.split()
+        if fields[0] not in METHOD_OF:
+            break
+        out.append(line)
+    return out
+
+
+#: An interval and a sign count are written with brackets and slashes
+#: that a split on whitespace would break apart, so each is taken off
+#: the line whole.
+INTERVAL = re.compile(r"\[\s*([-+][\d.]+)\s*,\s*([-+][\d.]+)\s*\]")
+COUNTS = re.compile(r"(\d+)\s*/\s*(\d+)\s*/\s*(\d+)")
+NUMBER = re.compile(r"[-+]?\d+\.\d+(?:e[-+]\d+)?")
+
+
+def checks():
+    """One row per published measure: what it is, and what was got."""
+    rows = []
+    for line in table(CHECKS, CHECKS_HEADER):
+        fields = line.split()
+        band = INTERVAL.search(line.replace("[", "[+").replace(", ", ", +"))
+        low, high = (fields[5] + fields[6]).strip("[]").split(",")
+        rows.append({"method": METHOD_OF[fields[0]], "method_name": fields[0],
+                     "measure": fields[1], "published": fields[2],
+                     "here": fields[3], "difference": fields[4],
+                     "low": low.strip(), "high": high.strip(),
+                     "outcome": fields[-1],
+                     "source": f"{REPORT.name}, {CHECKS}"})
+    return rows
+
+
+#: A row of the overlap table: the method, the set it names in words,
+#: then the counts and figures.
+OVERLAP_ROW = re.compile(
+    r"^\s*(\S+)\s+(.+?)\s+(\d+)\s+([\d.]+)\s+([\d.]+)\s+([-+][\d.]+)\s+"
+    r"\[\s*([-+][\d.]+)\s*,\s*([-+][\d.]+)\s*\]\s+"
+    r"(\d+)\s*/\s*(\d+)\s*/\s*(\d+)\s+([\d.e+-]+)\s*$")
+
+
+def frames():
+    """One row per set drawn: the drop, its interval, its test."""
+    found = {}
+    for line in table(FRAMES, FRAMES_HEADER):
+        got = OVERLAP_ROW.match(line)
+        if got is None:
+            continue                      # a set an interval cannot be taken on
+        name, said = got.group(1), got.group(2).strip()
+        found[(METHOD_OF[name], said)] = {
+            "method": METHOD_OF[name], "method_name": name, "set": said,
+            "antigens": got.group(3), "bound": got.group(4),
+            "free": got.group(5), "drop": got.group(6),
+            "low": got.group(7), "high": got.group(8),
+            "dropped": got.group(9), "rose": got.group(10),
+            "tied": got.group(11), "p": got.group(12),
+            "source": f"{REPORT.name}, {FRAMES}"}
+    rows = []
+    for key in DRAWN:
+        if key not in found:
+            raise SystemExit(
+                f"{REPORT.name} carries no row for {key[0]} and the set "
+                f"{key[1]!r} under {FRAMES}; the sets it carries are "
+                + "; ".join(f"{a} {b!r}" for a, b in sorted(found)))
+        rows.append(found[key])
+    return rows
+
+
+def per_antigen(method):
+    """One line per antigen of one method, as the committed table holds it."""
+    if not ROWS.exists():
+        raise SystemExit(f"{ROWS} is not there")
+    with ROWS.open() as fh:
+        rows = [r for r in csv.DictReader(fh, delimiter="\t")
+                if r["method"] == method]
+    if not rows:
+        raise SystemExit(f"{ROWS.name} carries no row for {method!r}")
+    return [{"accession": r["accession"], "bound": r["auc_bound"],
+             "free": r["auc_free"], "drop": r["drop"],
+             "n_mapped": r["n_mapped"], "source": ROWS.name} for r in rows]
+
+
+def write(path, rows):
+    columns = list(rows[0])
+    with Path(path).open("w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=columns, delimiter="\t",
+                                lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    return len(rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--out", default=str(HERE))
+    args = parser.parse_args()
+    out = Path(args.out)
+    for name, rows in (("fig3a", checks()),
+                       ("fig3b", per_antigen("scannet")),
+                       ("fig3c", per_antigen("graphppis")),
+                       ("fig3d", frames())):
+        n = write(out / f"{name}.tsv", rows)
+        print(f"{name}.tsv  {n} rows")
+
+
+if __name__ == "__main__":
+    main()

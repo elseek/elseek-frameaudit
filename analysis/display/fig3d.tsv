@@ -1,0 +1,5 @@
+method	method_name	set	antigens	bound	free	drop	low	high	dropped	rose	tied	p	source
+scannet	ScanNet	every antigen	389	0.6532	0.6050	+0.0482	+0.0337	+0.0627	241	148	0	2.79e-06	rescore_tables.txt, == the training overlap ==
+scannet	ScanNet	antigens it was fitted on	128	0.7037	0.6325	+0.0711	+0.0447	+0.0976	87	41	0	5.88e-05	rescore_tables.txt, == the training overlap ==
+scannet	ScanNet	those antigens removed	261	0.6284	0.5915	+0.0369	+0.0199	+0.0540	154	107	0	4.32e-03	rescore_tables.txt, == the training overlap ==
+graphppis	GraphPPIS	every antigen	389	0.5687	0.5547	+0.0140	-0.0009	+0.0288	189	200	0	6.12e-01	rescore_tables.txt, == the training overlap ==
