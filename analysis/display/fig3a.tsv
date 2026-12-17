@@ -7,3 +7,5 @@ graphppis	GraphPPIS	F1	0.451	0.4513	+0.0003	0.431	0.471	pass	rescore_tables.txt,
 graphppis	GraphPPIS	precision	0.368	0.3679	-0.0001	0.348	0.388	pass	rescore_tables.txt, == the reproduction checks ==
 graphppis	GraphPPIS	recall	0.584	0.5836	-0.0004	0.564	0.604	pass	rescore_tables.txt, == the reproduction checks ==
 graphppis	GraphPPIS	accuracy	0.776	0.7759	-0.0001	0.756	0.796	pass	rescore_tables.txt, == the reproduction checks ==
+graphppis	GraphPPIS*	AUROC	0.768	0.7708	+0.0028	0.758	0.778	pass	rescore_tables.txt, == the reproduction checks ==
+graphppis	GraphPPIS*	AUPRC	0.388	0.3949	+0.0069	0.368	0.408	pass	rescore_tables.txt, == the reproduction checks ==

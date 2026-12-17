@@ -1,5 +1,7 @@
-method	method_name	set	antigens	bound	free	drop	low	high	dropped	rose	tied	p	source
-scannet	ScanNet	every antigen	389	0.6532	0.6050	+0.0482	+0.0337	+0.0627	241	148	0	2.79e-06	rescore_tables.txt, == the training overlap ==
-scannet	ScanNet	antigens it was fitted on	128	0.7037	0.6325	+0.0711	+0.0447	+0.0976	87	41	0	5.88e-05	rescore_tables.txt, == the training overlap ==
-scannet	ScanNet	those antigens removed	261	0.6284	0.5915	+0.0369	+0.0199	+0.0540	154	107	0	4.32e-03	rescore_tables.txt, == the training overlap ==
-graphppis	GraphPPIS	every antigen	389	0.5687	0.5547	+0.0140	-0.0009	+0.0288	189	200	0	6.12e-01	rescore_tables.txt, == the training overlap ==
+method	method_name	set	antigens	bound	free	drop	low	high	dropped	rose	tied	p	source	unit	labels
+scannet	ScanNet	every antigen	389	0.6532	0.6050	+0.0482	+0.0337	+0.0627	241	148	0	2.79e-06	rescore_tables.txt, == the training overlap ==	antigen	epitope
+scannet	ScanNet	antigens it was fitted on	128	0.7037	0.6325	+0.0711	+0.0447	+0.0976	87	41	0	5.88e-05	rescore_tables.txt, == the training overlap ==	antigen	epitope
+scannet	ScanNet	those antigens removed	261	0.6284	0.5915	+0.0369	+0.0199	+0.0540	154	107	0	4.32e-03	rescore_tables.txt, == the training overlap ==	antigen	epitope
+graphppis	GraphPPIS	the antigens, every unit	383	0.5854	0.5705	+0.0149	+0.0024	+0.0274	201	182	0	3.58e-01	rescore_tables.txt, == the second predictor, from the run that measured it ==	antigen	epitope
+graphppis	GraphPPIS	the benchmark, every case	177	0.7161	0.6797	+0.0364	+0.0237	+0.0490	118	59	0	1.09e-05	rescore_tables.txt, == the second predictor, from the run that measured it ==	case	interface
+graphppis	GraphPPIS	the benchmark, fitted-on cases out	136	0.6821	0.6538	+0.0282	+0.0135	+0.0429	86	50	0	2.56e-03	rescore_tables.txt, == the second predictor, from the run that measured it ==	case	interface

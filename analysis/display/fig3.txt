@@ -10,10 +10,10 @@ What each part draws
 --------------------------------------------------------------------------
 
   part  rows  unit     set                      read from
-  a        8  measure  reproduction check       fig3a.tsv
+  a       10  measure  reproduction check       fig3a.tsv
   b      389  antigen  ScanNet                  fig3b.tsv
-  c      389  antigen  GraphPPIS                fig3c.tsv
-  d        4  set      the overlap arms         fig3d.tsv, over the antigens of the two above
+  c      383  antigen  GraphPPIS                fig3c.tsv
+  d        6  set      every set measured       fig3d.tsv
 
 The reproduction checks
 --------------------------------------------------------------------------
@@ -24,11 +24,16 @@ The reproduction checks
   reproduction. The bar behind each marker is the band that measure was
   checked within, which was fixed before either figure existed.
 
-  The figures themselves are not drawn. Seven of the eight measures
-  belong to one tool and one to the other, and they stand on different
-  scales, so a plot of the figures would put an AUCPR of 0.178 beside an
-  accuracy of 0.776 and compare nothing. The distance from the published
-  figure is the one quantity every row shares.
+  The figures themselves are not drawn. They stand on different scales,
+  so a plot of the figures would put an AUCPR of 0.178 beside an accuracy
+  of 0.776 and compare nothing. The distance from the published figure is
+  the one quantity every row shares.
+
+  The last two rows are the second tool's simplified model, which is the
+  model this work measures with and the one its distribution runs by
+  default; the rows above them are its full model, whose figures are the
+  ones the field quotes. Both are checked, because a check of the full
+  model would not cover the model that produced the measurement.
 
   The widest band drawn is 0.020, and the axis is held at a quarter again
   of it on each side so that no bar meets the frame. A ranking measure is
@@ -45,13 +50,15 @@ The reproduction checks
   GraphPPIS  precision           0.368      0.3679      -0.0001
   GraphPPIS  recall              0.584      0.5836      -0.0004
   GraphPPIS  accuracy            0.776      0.7759      -0.0001
+  GraphPPIS*  AUROC              0.768      0.7708      +0.0028
+  GraphPPIS*  AUPRC              0.388      0.3949      +0.0069
 
 The two paired parts
 --------------------------------------------------------------------------
 
-  Both are drawn on one range, [-0.008, +1.014], which is what puts the
+  Both are drawn on one range, [+0.062, +1.012], which is what puts the
   line of equality at forty-five degrees. The range is read off the
-  points of both parts together: they span [+0.021, +0.985], and 0.03 of
+  points of both parts together: they span [+0.088, +0.985], and 0.03 of
   that extent is left clear on each side.
 
   One range serves both so that a point's distance from the line means
@@ -64,9 +71,9 @@ The two paired parts
     antigens whose free reading is the higher      148
     antigens drawn                                 389
   GraphPPIS
-    antigens whose bound reading is the higher     189
-    antigens whose free reading is the higher      200
-    antigens drawn                                 389
+    antigens whose bound reading is the higher     201
+    antigens whose free reading is the higher      182
+    antigens drawn                                 383
 
   The counts in this record and in the corners of the drawing are
   antigens on either side of the line of equality. They are not the sign
@@ -75,39 +82,42 @@ The two paired parts
   on the line.
 
 
-The distribution of the drop
+The mean of every set
 --------------------------------------------------------------------------
 
-  One histogram for each method, drawn as an outline so that neither
-  hides the other, over bins of 0.025 of AUC. The drops span [-0.607,
-  +0.701] and the bins run from -0.625 to +0.725. The tallest bin holds
-  41 antigens.
+  One row for each set measured, with its ninety-five per cent interval.
+  The intervals together run from +0.0024 to +0.0976. The mean is the
+  cluster-robust mean over the units of that set and the interval is that
+  mean's, both copied from the report; neither is obtained by resampling.
 
-  Above the histograms, on an axis of its own, stands the mean of each
-  method with its interval. The two intervals together run from -0.0009
-  to +0.0976, which is a fiftieth of the width the histograms need. Drawn
-  on the histograms' axis they would be two dots, and whether an interval
-  holds nought is the one thing this part is for, so they are given the
-  scale that shows it and the axis above them says what that scale is.
-  The mean is the cluster-robust mean over antigens and the interval its
-  ninety-five per cent interval, both copied from the report.
+  The drop of a single unit is not drawn again here. It is already in the
+  two paired parts, where a point's distance from the line of equality is
+  that unit's drop, so a histogram of the same quantity would put one
+  number on the page twice.
 
-  method      set                           n     drop            95% CI     drop/rise          p
-  ScanNet     every antigen              389  +0.0482  [+0.0337, +0.0627]    241/148    2.79e-06
-  ScanNet     antigens it was fitted on   128  +0.0711  [+0.0447, +0.0976]     87/41     5.88e-05
-  ScanNet     those antigens removed     261  +0.0369  [+0.0199, +0.0540]    154/107    4.32e-03
-  GraphPPIS   every antigen              389  +0.0140  [-0.0009, +0.0288]    189/200    6.12e-01
+  method      set                           n     drop            95% CI     drop/rise          p   unit     labels
+  ScanNet     every antigen               389  +0.0482  [+0.0337, +0.0627]    241/148   2.79e-06   antigen  epitope
+  ScanNet     antigens it was fitted on   128  +0.0711  [+0.0447, +0.0976]      87/41   5.88e-05   antigen  epitope
+  ScanNet     those antigens removed      261  +0.0369  [+0.0199, +0.0540]    154/107   4.32e-03   antigen  epitope
+  GraphPPIS   the antigens, every unit    383  +0.0149  [+0.0024, +0.0274]    201/182   3.58e-01   antigen  epitope
+  GraphPPIS   the benchmark, every case   177  +0.0364  [+0.0237, +0.0490]     118/59   1.09e-05   case     interface
+  GraphPPIS   the benchmark, fitted-on cases out 136  +0.0282  [+0.0135, +0.0429]      86/50   2.56e-03   case     interface
 
-  Four sets are drawn and not two. A method was fitted on structures, and
-  some of them are the bound side of our pairs; the measurement is a
-  difference taken inside each antigen, so an advantage that falls on the
-  bound side only does not cancel but is added to the drop. The set is
-  therefore split, and the row with those antigens removed is the row
-  that overlap cannot push.
+  Six rows and not two. A method was fitted on structures, and some of
+  them are the bound side of our pairs; the measurement is a difference
+  taken inside each unit, so an advantage that falls on the bound side
+  only does not cancel but is added to the drop. Each set is therefore
+  split where the overlap is large enough to split it, and the row with
+  those units removed is the row the overlap cannot push.
 
-  The second method is drawn on its full set alone. One antigen of the
-  389 carries an entry it was fitted on, and a split that moves one
-  antigen is not a split.
+  The last two rows are not antigens and not epitopes. They are the
+  benchmark's cases, read against protein-protein interfaces, which is
+  the quantity that tool was fitted on. They stand here because the same
+  tool, read against antibody contacts, sits so near one half that it has
+  no discrimination to lose; a tool cannot be shown to lose what it does
+  not have, and the benchmark rows are where it has it. The two sets are
+  read apart and are never pooled.
+
 
 The series and how they are told apart
 --------------------------------------------------------------------------
@@ -227,7 +237,7 @@ Sizes
 --------------------------------------------------------------------------
 
   width                 183 mm, a full page across
-  height                150 mm
+  height                118 mm
   smallest lettering    7 pt
   body lettering        7.5 pt
   part letters          9 pt, bold

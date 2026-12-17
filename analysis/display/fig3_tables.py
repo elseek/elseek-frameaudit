@@ -38,16 +38,47 @@ CHECKS = "== the reproduction checks =="
 CHECKS_HEADER = ("method measure published here difference band outcome")
 FRAMES = "== the training overlap =="
 FRAMES_HEADER = ("method set n bound free drop 95% CI of drop +/-/tie p")
-#: The rows of that table the drawing carries, in the order it draws
-#: them. The full set of each method, and for the method with a
-#: one-sided overlap the two sets that overlap is split into. A set of
-#: one antigen is not drawn: an interval cannot be taken on it.
+#: The second predictor was measured by another run and its rows stand
+#: under their own heading, in a table of a different shape: no method
+#: column, because every row is that one predictor, and no tie column.
+SECOND = "== the second predictor, from the run that measured it =="
+SECOND_HEADER = ("set n bound free drop 95% CI of drop +/- p")
+
+#: The rows the drawing carries, in the order it draws them: the three
+#: sets of the first predictor, which the overlap splits, then the three
+#: of the second. A set of one or two units is not drawn, because an
+#: interval cannot be taken on it.
 DRAWN = (("scannet", "every antigen"),
          ("scannet", "antigens it was fitted on"),
          ("scannet", "those antigens removed"),
-         ("graphppis", "every antigen"))
+         ("graphppis", "the antigens, every unit"),
+         ("graphppis", "the benchmark, every case"),
+         ("graphppis", "the benchmark, fitted-on cases out"))
 
-METHOD_OF = {"ScanNet": "scannet", "GraphPPIS": "graphppis"}
+#: What one row of each set counts. The two predictors are not read on
+#: one set of units, and the drawing says so rather than letting a
+#: reader take them for one.
+UNIT_OF = {"every antigen": "antigen",
+           "antigens it was fitted on": "antigen",
+           "those antigens removed": "antigen",
+           "the antigens, every unit": "antigen",
+           "the benchmark, every case": "case",
+           "the benchmark, fitted-on cases out": "case"}
+
+#: What labels each set was read against.
+LABEL_OF = {"the benchmark, every case": "interface",
+            "the benchmark, fitted-on cases out": "interface"}
+
+METHOD_OF = {"ScanNet": "scannet", "GraphPPIS": "graphppis",
+             "GraphPPIS*": "graphppis"}
+
+#: The per-antigen table of each predictor. The first was measured by the
+#: run this report belongs to; the second by the run named beside it, whose
+#: table is committed under the feature study.
+PER_ANTIGEN = {
+    "scannet": ROOT / "analysis" / "rescore" / "rescore_per_antigen.tsv",
+    "graphppis": ROOT / "analysis" / "feat" / "graphppis_per_antigen.tsv",
+}
 
 
 def table(heading, header):
@@ -117,6 +148,41 @@ OVERLAP_ROW = re.compile(
     r"(\d+)\s*/\s*(\d+)\s*/\s*(\d+)\s+([\d.e+-]+)\s*$")
 
 
+SECOND_ROW = re.compile(
+    r"^\s{2}(\S.*?)\s{2,}(\d+)\s+([\d.]+)\s+([\d.]+)\s+([-+][\d.]+)\s+"
+    r"\[\s*([-+][\d.]+),\s*([-+][\d.]+)\]\s+"
+    r"(\d+)\s*/\s*(\d+)\s+([\d.e+-]+)\s*$")
+
+
+def second_table():
+    """The rows the other run measured, under their own heading."""
+    lines = REPORT.read_text().splitlines()
+    try:
+        at = lines.index(SECOND)
+    except ValueError:
+        raise SystemExit(f"{REPORT.name} carries no line {SECOND!r}")
+    found = " ".join(lines[at + 1].split())
+    if found != " ".join(SECOND_HEADER.split()):
+        raise SystemExit(
+            f"under {SECOND!r} the column header is\n  {found}\nand this "
+            f"script was written against\n  {' '.join(SECOND_HEADER.split())}")
+    out = {}
+    for line in lines[at + 2:]:
+        if not line.strip():
+            break
+        got = SECOND_ROW.match(line)
+        if got is None:
+            break
+        out[("graphppis", got.group(1).strip())] = {
+            "method": "graphppis", "method_name": "GraphPPIS",
+            "set": got.group(1).strip(), "antigens": got.group(2),
+            "bound": got.group(3), "free": got.group(4), "drop": got.group(5),
+            "low": got.group(6), "high": got.group(7),
+            "dropped": got.group(8), "rose": got.group(9), "tied": "0",
+            "p": got.group(10), "source": f"{REPORT.name}, {SECOND}"}
+    return out
+
+
 def frames():
     """One row per set drawn: the drop, its interval, its test."""
     found = {}
@@ -133,6 +199,7 @@ def frames():
             "dropped": got.group(9), "rose": got.group(10),
             "tied": got.group(11), "p": got.group(12),
             "source": f"{REPORT.name}, {FRAMES}"}
+    found.update(second_table())
     rows = []
     for key in DRAWN:
         if key not in found:
@@ -140,22 +207,36 @@ def frames():
                 f"{REPORT.name} carries no row for {key[0]} and the set "
                 f"{key[1]!r} under {FRAMES}; the sets it carries are "
                 + "; ".join(f"{a} {b!r}" for a, b in sorted(found)))
-        rows.append(found[key])
+        row = dict(found[key])
+        row["unit"] = UNIT_OF[key[1]]
+        row["labels"] = LABEL_OF.get(key[1], "epitope")
+        rows.append(row)
     return rows
 
 
 def per_antigen(method):
-    """One line per antigen of one method, as the committed table holds it."""
-    if not ROWS.exists():
-        raise SystemExit(f"{ROWS} is not there")
-    with ROWS.open() as fh:
-        rows = [r for r in csv.DictReader(fh, delimiter="\t")
-                if r["method"] == method]
+    """One line per antigen of one method, as its committed table holds it."""
+    path = PER_ANTIGEN[method]
+    if not path.exists():
+        raise SystemExit(f"{path} is not there")
+    with path.open() as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    if "method" in (rows[0] if rows else {}):
+        rows = [r for r in rows if r["method"] == method]
     if not rows:
-        raise SystemExit(f"{ROWS.name} carries no row for {method!r}")
-    return [{"accession": r["accession"], "bound": r["auc_bound"],
-             "free": r["auc_free"], "drop": r["drop"],
-             "n_mapped": r["n_mapped"], "source": ROWS.name} for r in rows]
+        raise SystemExit(f"{path.name} carries no row for {method!r}")
+    out = []
+    for r in rows:
+        drop = r.get("drop")
+        if drop is None:                      # the other run names it so
+            drop = "%+.4f" % -float(r["difference"])
+        mapped = r.get("n_mapped")
+        if mapped is None:                    # and counts the sides instead
+            mapped = str(int(r["n_positive_bound"]) + int(r["n_negative_bound"]))
+        out.append({"accession": r["accession"], "bound": r["auc_bound"],
+                    "free": r["auc_free"], "drop": drop,
+                    "n_mapped": mapped, "source": path.name})
+    return out
 
 
 def write(path, rows):

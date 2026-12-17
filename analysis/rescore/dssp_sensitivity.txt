@@ -1,0 +1,125 @@
+A later build of the secondary-structure program, and what it does to GraphPPIS
+==========================================================================
+
+  Read with the files named beside each figure. Nothing here
+  is measured by this script.
+
+  3.1 build   mkdssp 3.1.2, the line the predictor's own path pins
+              figures copied from graphppis_boundfree.txt
+  4.6 build   mkdssp 4.6.1, translated to the older option style by a wrapper
+              figures copied from rescore_tables.txt and the benchmark run beside it
+
+What each build gives
+--------------------------------------------------------------------------
+
+  set                          build      n   bound    free     drop            95% CI    +/-          p
+  the antigens, every unit     3.1    383  0.5854  0.5705  +0.0149  [+0.0024,+0.0274]  201/182   3.58e-01
+  the antigens, every unit     4.6    389  0.5687  0.5547  +0.0140  [-0.0009,+0.0288]  189/200   6.12e-01
+
+  the benchmark, every case    3.1    177  0.7161  0.6797  +0.0364  [+0.0237,+0.0490]  118/59    1.09e-05
+  the benchmark, every case    4.6    177  0.6864  0.6689  +0.0175  [+0.0001,+0.0349]  104/73    2.39e-02
+
+  the benchmark, overlap out   3.1    136  0.6821  0.6538  +0.0282  [+0.0135,+0.0429]   86/50    2.56e-03
+  the benchmark, overlap out   4.6    136  0.6620  0.6474  +0.0146  [-0.0055,+0.0346]   75/61    2.65e-01
+
+  The sets are the same sets and the labels are the same
+  labels. Between the two rows of a pair only the build of the
+  secondary-structure program differs.
+
+What the difference amounts to
+--------------------------------------------------------------------------
+
+  On the antigens the two builds agree to 0.001. That
+  agreement is not evidence that the build does not matter:
+  the predictor sits near one half on that set in both frames,
+  so there is little discrimination for a changed input to
+  move. The benchmark is the set where it discriminates, and
+  there the drop halves, from +0.0364 to +0.0175.
+
+  The row that decides a conclusion moves further. With the
+  fitted-on cases removed the 3.1 build gives an interval that
+  excludes nought and a test at 2.56e-03; the 4.6 build gives
+  an interval that covers nought and a test at 2.65e-01. The
+  two builds do not disagree about a decimal place. They
+  disagree about whether anything was shown.
+
+Why
+--------------------------------------------------------------------------
+
+  The fault is in the predictor's own encoder. It holds eight
+  secondary-structure classes as a string, finds a class by searching that
+  string, and writes a one at the position the search returns:
+
+      SS_type = "HBEGITSC"
+      SS_vec = np.zeros(9)        # the ninth position is "missing residue"
+      SS_vec[SS_type.find(SS)] = 1
+
+  A class the string does not hold makes the search return -1, and position
+  -1 is the last position, which is the one that means a missing residue.
+  The 4.6 build assigns a class for the polyproline II helix that the 3.1
+  build does not, and that class is not in the string. So every residue the
+  newer build calls a polyproline II helix reaches the network as a residue
+  that is not there. Nothing is raised and nothing is printed.
+
+  Counted over the chains this arm prepared:
+
+    chains with a reading                     810
+    chains carrying at least one              533
+    residues in all                        171099
+    residues the newer build so assigns      2988   1.75%
+
+  Two residues in every hundred reach the network as residues
+  that are not there, in two chains out of three.
+
+What the published check does and does not cover
+--------------------------------------------------------------------------
+
+  the full model, on the arrays the authors distribute
+    result   all seven published figures returned within 0.001
+    covers   the weights and the inference path. The secondary-structure
+             program is never called, so no build of it is tested.
+
+  the simplified model, on the arrays the authors distribute
+    result   AUROC 0.7708 against 0.768 published, AUPRC 0.3949 against
+             0.388
+    covers   the model the measurement runs. The program is still never
+             called.
+
+  the simplified model, on coordinates
+    result   no published figure exists to check it against
+    covers   nothing. This is the path the measurement uses, and the one
+             the build reaches.
+
+  A check made on distributed arrays tests the weights and the
+  code that runs them. It cannot test the step that turns
+  coordinates into those arrays, because it does not run that
+  step. Every figure this work reports for this predictor is
+  produced by that step, so the check is necessary and is not
+  sufficient, and this report is what stands in the gap.
+
+Which run this work reports
+--------------------------------------------------------------------------
+
+  The 3.1 run. The predictor names its own secondary-structure program by
+  a path that pins a 3.1 build: `DSSP = Software_path +
+  "dssp-3.1.4/mkdssp"`, GraphPPIS_predict.py:14
+
+  A reproduction is of a method as its authors ran it, and a
+  build that assigns a class the method cannot encode is not
+  that method. The newer build reads more chains, which looked
+  like better coverage before the cause was known; it is not,
+  because the chains it adds are read with the same encoder
+  fault as the rest.
+
+  The 4.6 run is kept and is reported here. It is not an error
+  to be hidden but the measurement of how far this predictor's
+  figures move under a change its own published check cannot
+  see.
+
+  The other predictor of this work is not affected. Its one
+  path to a secondary-structure program is an unedited
+  placeholder that names no file, its only callers are the
+  handcrafted-feature baseline and a branch that asks for
+  secondary structure, and its own pipeline asks for neither.
+  Had it called the program, every chain would have failed;
+  none did.

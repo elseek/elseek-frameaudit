@@ -71,7 +71,7 @@ BASE = "fig3"
 WIDTH_MM, MM, DPI = shared.WIDTH_MM, shared.MM, shared.DPI
 SMALLEST_PT = shared.SMALLEST_PT
 BODY_PT, TICK_PT, LETTER_PT = shared.BODY_PT, shared.TICK_PT, shared.LETTER_PT
-HEIGHT_MM = 150.0
+HEIGHT_MM = 118.0
 
 #: The two subjects, in the order every part lists them, and how each
 #: is drawn where both stand in one part.
@@ -144,70 +144,56 @@ def paired(ax, rows, held, colour, title):
     return higher, lower
 
 
-#: How each set of the overlap table is named beside its interval.
+#: How each set is named beside its interval. A set of the benchmark is
+#: named for the labels it was read against, because those are interface
+#: residues and not epitopes, and the reader is not to take the six rows
+#: for six readings of one thing.
 SET_NAME = {"every antigen": "all",
             "antigens it was fitted on": "fitted on",
-            "those antigens removed": "never fitted on"}
+            "those antigens removed": "not fitted on",
+            "the antigens, every unit": "all",
+            "the benchmark, every case": "interfaces, all",
+            "the benchmark, fitted-on cases out": "interfaces, not fitted on"}
 
 
-def spread(ax, strip, drops, summary, arms):
-    """The drop of every antigen, and the mean the test was made on.
+def intervals(ax, arms):
+    """The mean drop of every set, each with its 95% interval.
 
-    Two plots stand one above the other. The lower is the drop of every
-    antigen, one outlined histogram for each method so that neither
-    hides the other. The upper is the mean of each method with its
-    interval, on an axis of its own.
+    One row for each set, grouped by predictor and in the order the table
+    gives them. The quantity is the same in every row -- the mean, over the
+    units of that set, of the difference taken inside a unit -- but the
+    units are not: the first predictor's rows and the second's first row
+    are antigens read against antibody contacts, and the second's remaining
+    rows are benchmark cases read against protein-protein interfaces. The
+    row names say which, and the record says it again.
 
-    The upper is not drawn on the lower's axis, though both are in AUC.
-    The spread of the antigens runs across more than a whole unit of
-    AUC and an interval is a few hundredths wide, so on one axis the
-    intervals are two dots and a reader cannot see which of them holds
-    nought. That is the one thing the part exists to show, so the
-    interval is given the scale it needs and the axis says what that
-    scale is.
+    The drop of a single antigen is not drawn here. It is already in the
+    two paired parts, where a point's distance from the line of equality
+    is that antigen's drop, so a histogram of the same quantity would put
+    one number on the page twice.
     """
-    every = [v for values in drops.values() for v in values]
-    low, high = min(every), max(every)
-    edges = np.arange(np.floor(low / BIN) * BIN,
-                      np.ceil(high / BIN) * BIN + BIN, BIN)
-    tallest = 0
-    for method in METHODS:
-        counts, _ = np.histogram(drops[method], bins=edges)
-        tallest = max(tallest, int(counts.max()))
-        ax.step(np.append(edges, edges[-1]), np.append(np.append(0, counts), 0),
-                where="pre", color=INK, linewidth=0.8,
-                linestyle=METHOD_LINE[method], zorder=3,
-                label=summary[method]["method_name"])
-    ax.legend(loc="upper left", frameon=False, fontsize=SMALLEST_PT,
-              handlelength=2.4, borderaxespad=0.1, labelspacing=0.25,
-              handletextpad=0.5)
-    ax.axvline(0.0, color=INK, linewidth=0.6, alpha=0.5, zorder=2)
-    ax.set_xlim(low - (high - low) * 0.03, high + (high - low) * 0.03)
-    ax.set_ylim(0, tallest * 1.08)
-    ax.set_xlabel("drop in AUC, bound minus free, one antigen")
-    ax.set_ylabel("antigens")
-
     ends = [float(row[w]) for row in arms for w in ("low", "high")]
     widest = max(max(ends) - 0.0, 0.0 - min(ends))
-    strip.axvline(0.0, color=INK, linewidth=0.6, alpha=0.5, zorder=2)
+    ax.axvline(0.0, color=INK, linewidth=0.6, alpha=0.5, zorder=2)
     for n, row in enumerate(arms):
         place = len(arms) - 1 - n
-        strip.plot([float(row["low"]), float(row["high"])], [place, place],
-                   color=INK, linewidth=1.0, solid_capstyle="butt", zorder=4)
-        strip.plot([float(row["drop"])], [place], "o", markersize=3.0,
-                   markerfacecolor=INK, markeredgecolor=INK, zorder=5)
-    strip.set_yticks(range(len(arms)))
-    strip.set_yticklabels([f"{row['method_name']}, {SET_NAME[row['set']]}"
-                           f" {row['antigens']}" for row in arms[::-1]])
-    strip.set_ylim(-0.7, len(arms) - 0.3)
-    strip.set_xlim(min(ends) - widest * 0.30, max(ends) + widest * 0.30)
-    strip.tick_params(axis="x", pad=1.5)
-    strip.set_xlabel("mean drop, and its 95% interval", labelpad=1.5)
-    strip.xaxis.set_label_position("top")
-    strip.xaxis.tick_top()
-    strip.spines["bottom"].set_visible(False)
-    strip.spines["top"].set_visible(True)
-    return edges, tallest, (min(ends), max(ends))
+        ax.plot([float(row["low"]), float(row["high"])], [place, place],
+                color=INK, linewidth=1.0, solid_capstyle="butt", zorder=4,
+                linestyle=METHOD_LINE[row["method"]])
+        ax.plot([float(row["drop"])], [place], "o", markersize=3.2,
+                markerfacecolor=INK, markeredgecolor=INK, zorder=5)
+    ax.set_yticks(range(len(arms)))
+    ax.set_yticklabels(
+        [f"{row['method_name']}, {SET_NAME[row['set']]}  {row['antigens']}"
+         for row in arms[::-1]])
+    ax.set_ylim(-0.6, len(arms) - 0.4)
+    ax.set_xlim(min(ends) - widest * 0.22, max(ends) + widest * 0.22)
+    ax.set_xlabel("mean drop in AUC, bound minus antibody-free, "
+                  "with its 95% interval")
+    ax.tick_params(axis="y", length=0)
+    for side in ("left", "right", "top"):
+        ax.spines[side].set_visible(False)
+    return (min(ends), max(ends))
 
 
 def labels_of(summary):
@@ -225,61 +211,60 @@ def draw(palette=None):
     checked = table("fig3a.tsv")
     per = {"scannet": table("fig3b.tsv"), "graphppis": table("fig3c.tsv")}
     arms = table("fig3d.tsv")
-    summary = {row["method"]: row for row in arms
-               if row["set"] == "every antigen"}
-    if set(summary) != set(METHODS):
-        raise SystemExit("fig3d.tsv carries no full-set row for each of "
-                         + ", ".join(METHODS))
+    #: The row of each predictor that stands for its whole antigen set,
+    #: which is the row the paired parts are drawn from.
+    WHOLE = {"scannet": "every antigen", "graphppis": "the antigens, every unit"}
+    summary = {m: next(r for r in arms
+                       if r["method"] == m and r["set"] == WHOLE[m])
+               for m in METHODS}
 
     every = [float(row[w]) for method in METHODS for row in per[method]
              for w in ("bound", "free")]
     held = held_range(every)
-    drops = {m: [float(row["drop"]) for row in per[m]] for m in METHODS}
 
     fig = plt.figure(figsize=shared.page(HEIGHT_MM))
-    # The fourth part names a method and a set on every row, so its
-    # lettering reaches further left than any other part's and the
-    # columns are set wide enough apart to hold it.
-    grid = fig.add_gridspec(2, 2, left=0.145, right=0.985, bottom=0.075,
-                            top=0.945, wspace=0.78, hspace=0.42,
-                            width_ratios=(1.0, 0.86))
-    top_left = fig.add_subplot(grid[0, 0])
-    top_right = fig.add_subplot(grid[0, 1])
-    low_left = fig.add_subplot(grid[1, 0])
-    #: The fourth part is two plots of one quantity at two scales, so
-    #: its cell is split and both keep the one letter.
-    split = grid[1, 1].subgridspec(2, 1, height_ratios=(1.0, 2.6), hspace=0.52)
-    strip = fig.add_subplot(split[0])
-    low_right = fig.add_subplot(split[1])
+    # The three paired parts stand in one row and the fourth below them,
+    # across the page: its rows name a predictor and a set, and that
+    # lettering does not fit beside another part.
+    # Two grids and not one. The first part names a tool and a measure on
+    # every row and the fourth names a tool and a set, and the two want
+    # different room on the left; one grid would give the wider of them to
+    # the paired parts as well, which need none.
+    upper = fig.add_gridspec(1, 3, left=0.155, right=0.985, bottom=0.545,
+                             top=0.955, wspace=0.42)
+    lower = fig.add_gridspec(1, 1, left=0.285, right=0.985, bottom=0.095,
+                             top=0.425)
+    top_left = fig.add_subplot(upper[0, 0])
+    top_mid = fig.add_subplot(upper[0, 1])
+    top_right = fig.add_subplot(upper[0, 2])
+    foot = fig.add_subplot(lower[0, 0])
 
     widest = checks(top_left, checked)
     counts = {}
-    counts["scannet"] = paired(top_right, per["scannet"], held, colour,
+    counts["scannet"] = paired(top_mid, per["scannet"], held, colour,
                                summary["scannet"]["method_name"])
-    counts["graphppis"] = paired(low_left, per["graphppis"], held, colour,
+    counts["graphppis"] = paired(top_right, per["graphppis"], held, colour,
                                  summary["graphppis"]["method_name"])
-    edges, tallest, ends = spread(low_right, strip, drops, summary, arms)
+    ends = intervals(foot, arms)
 
-    for ax, mark in ((top_left, "a"), (top_right, "b"),
-                     (low_left, "c"), (strip, "d")):
+    for ax, mark in ((top_left, "a"), (top_mid, "b"),
+                     (top_right, "c"), (foot, "d")):
         shared.letter(ax, mark)
 
     found = {"held": held, "widest": widest, "counts": counts, "ends": ends,
-             "edges": (float(edges[0]), float(edges[-1])), "tallest": tallest,
-             "extent": (min(every), max(every)),
-             "drop_extent": (min(v for d in drops.values() for v in d),
-                             max(v for d in drops.values() for v in d))}
+             "extent": (min(every), max(every))}
     built = (("a", len(checked), "measure", "reproduction check", "fig3a.tsv"),
              ("b", len(per["scannet"]), "antigen", "ScanNet", "fig3b.tsv"),
              ("c", len(per["graphppis"]), "antigen", "GraphPPIS", "fig3c.tsv"),
-             ("d", len(arms), "set", "the overlap arms",
-              "fig3d.tsv, over the antigens of the two above"))
+             ("d", len(arms), "set", "every set measured", "fig3d.tsv"))
     return fig, found, built, checked, arms
 
 
 def record(found, built, palette, checked, arms):
-    summary = {row["method"]: row for row in arms
-               if row["set"] == "every antigen"}
+    WHOLE = {"scannet": "every antigen", "graphppis": "the antigens, every unit"}
+    summary = {m: next(r for r in arms
+                       if r["method"] == m and r["set"] == WHOLE[m])
+               for m in METHODS}
     out = []
 
     def add(text=""):
@@ -317,12 +302,16 @@ def record(found, built, palette, checked, arms):
          "it is an exact reproduction. The bar behind each marker is "
          "the band that measure was checked within, which was fixed "
          "before either figure existed.")
-    para("The figures themselves are not drawn. Seven of the eight "
-         "measures belong to one tool and one to the other, and they "
-         "stand on different scales, so a plot of the figures would put "
-         "an AUCPR of 0.178 beside an accuracy of 0.776 and compare "
-         "nothing. The distance from the published figure is the one "
-         "quantity every row shares.")
+    para("The figures themselves are not drawn. They stand on different "
+         "scales, so a plot of the figures would put an AUCPR of 0.178 "
+         "beside an accuracy of 0.776 and compare nothing. The distance "
+         "from the published figure is the one quantity every row shares.")
+    para("The last two rows are the second tool's simplified model, which "
+         "is the model this work measures with and the one its "
+         "distribution runs by default; the rows above them are its full "
+         "model, whose figures are the ones the field quotes. Both are "
+         "checked, because a check of the full model would not cover the "
+         "model that produced the measurement.")
     para(f"The widest band drawn is {found['widest']:.3f}, and the axis "
          f"is held at a quarter again of it on each side so that no bar "
          f"meets the frame. A ranking measure is checked within 0.01 "
@@ -365,44 +354,44 @@ def record(found, built, palette, checked, arms):
          "falls out of it where here it falls on the line.")
     add()
 
-    add("The distribution of the drop")
+    add("The mean of every set")
     add("-" * 74)
     add()
-    para(f"One histogram for each method, drawn as an outline so that "
-         f"neither hides the other, over bins of {BIN:.3f} of AUC. The "
-         f"drops span "
-         f"[{found['drop_extent'][0]:+.3f}, {found['drop_extent'][1]:+.3f}] "
-         f"and the bins run from {found['edges'][0]:+.3f} to "
-         f"{found['edges'][1]:+.3f}. The tallest bin holds "
-         f"{found['tallest']} antigens.")
-    para(f"Above the histograms, on an axis of its own, stands the mean "
-         f"of each method with its interval. The two intervals together "
-         f"run from {found['ends'][0]:+.4f} to {found['ends'][1]:+.4f}, "
-         f"which is a fiftieth of the width the histograms need. Drawn "
-         f"on the histograms' axis they would be two dots, and whether "
-         f"an interval holds nought is the one thing this part is for, "
-         f"so they are given the scale that shows it and the axis above "
-         f"them says what that scale is. The mean is the cluster-robust "
-         f"mean over antigens and the interval its ninety-five per cent "
-         f"interval, both copied from the report.")
+    para(f"One row for each set measured, with its ninety-five per cent "
+         f"interval. The intervals together run from "
+         f"{found['ends'][0]:+.4f} to {found['ends'][1]:+.4f}. The mean is "
+         f"the cluster-robust mean over the units of that set and the "
+         f"interval is that mean's, both copied from the report; neither "
+         f"is obtained by resampling.")
+    para("The drop of a single unit is not drawn again here. It is "
+         "already in the two paired parts, where a point's distance from "
+         "the line of equality is that unit's drop, so a histogram of the "
+         "same quantity would put one number on the page twice.")
     add("  method      set                           n     drop"
-        "            95% CI     drop/rise          p")
+        "            95% CI     drop/rise          p   unit     labels")
     for row in arms:
-        add(f"  {row['method_name']:<11} {row['set']:<24}"
-            f"{row['antigens']:>6}{row['drop']:>9}  "
-            f"[{row['low']}, {row['high']}]{row['dropped']:>7}/"
-            f"{row['rose']:<5}{row['p']:>10}")
+        add(f"  {row['method_name']:<11} {row['set']:<27}"
+            f"{row['antigens']:>4}  {row['drop']:>7}"
+            f"  [{row['low']}, {row['high']}]"
+            f"{row['dropped'] + '/' + row['rose']:>11}"
+            f"{row['p']:>11}   {row['unit']:<8} {row['labels']}")
     add()
-    para("Four sets are drawn and not two. A method was fitted on "
-         "structures, and some of them are the bound side of our pairs; "
-         "the measurement is a difference taken inside each antigen, so "
-         "an advantage that falls on the bound side only does not "
-         "cancel but is added to the drop. The set is therefore split, "
-         "and the row with those antigens removed is the row that "
-         "overlap cannot push.")
-    para("The second method is drawn on its full set alone. One antigen "
-         "of the 389 carries an entry it was fitted on, and a split "
-         "that moves one antigen is not a split.")
+    para("Six rows and not two. A method was fitted on structures, and "
+         "some of them are the bound side of our pairs; the measurement "
+         "is a difference taken inside each unit, so an advantage that "
+         "falls on the bound side only does not cancel but is added to "
+         "the drop. Each set is therefore split where the overlap is "
+         "large enough to split it, and the row with those units removed "
+         "is the row the overlap cannot push.")
+    para("The last two rows are not antigens and not epitopes. They are "
+         "the benchmark's cases, read against protein-protein interfaces, "
+         "which is the quantity that tool was fitted on. They stand here "
+         "because the same tool, read against antibody contacts, sits so "
+         "near one half that it has no discrimination to lose; a tool "
+         "cannot be shown to lose what it does not have, and the "
+         "benchmark rows are where it has it. The two sets are read apart "
+         "and are never pooled.")
+    add()
 
     add("The series and how they are told apart")
     add("-" * 74)

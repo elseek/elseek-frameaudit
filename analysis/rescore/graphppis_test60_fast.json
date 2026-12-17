@@ -1,0 +1,10 @@
+{
+ "model": "simplified (BLOSUM62 in place of the profiles)",
+ "weights": "Model/GraphPPIS_fast.pkl",
+ "features": "BLOSUM by the method's own embedding; secondary structure and distance arrays as shipped",
+ "n_chains": 60,
+ "n_residues": 13144,
+ "n_pos": 2075,
+ "roc_auc": 0.7708,
+ "pr_auc": 0.3949
+}

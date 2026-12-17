@@ -14,10 +14,12 @@ Holm correction over the methods that passed their reproduction check, which is 
   GraphPPIS  precision       0.368      0.3679      -0.0001  [0.348, 0.388]  pass
   GraphPPIS  recall          0.584      0.5836      -0.0004  [0.564, 0.604]  pass
   GraphPPIS  accuracy        0.776      0.7759      -0.0001  [0.756, 0.796]  pass
+  GraphPPIS* AUROC           0.768      0.7708      +0.0028  [0.758, 0.778]  pass
+  GraphPPIS* AUPRC           0.388      0.3949      +0.0069  [0.368, 0.408]  pass
 
   ScanNet: Tubiana, Schneidman-Duhovny and Wolfson, Nat. Methods 19:730-739 (2022), Fig. 5a
     3756 chains of 3756 listed, 0 failed preprocessing, 1284742 residues, 152865 positive
-  GraphPPIS: Yuan, Chen, Xiong, Shen and Zhang, Bioinformatics 38:125-132 (2022), Table 1
+  GraphPPIS: Yuan, Chen, Zhao, Zhou and Yang, Bioinformatics 38:125-132 (2022), Tables 2 and 3
     60 chains, 13144 residues, 2075 positive, threshold 0.18
   A ranking measure is checked within 0.01 and a measure that depends on a
   threshold within 0.02. The bands were fixed before either figure existed and
@@ -26,7 +28,6 @@ Holm correction over the methods that passed their reproduction check, which is 
 == the two frames ==
   method       bound     free     drop        95% CI of drop          +/-/tie          p     p Holm  antigens
   ScanNet      0.6532   0.6050  +0.0482  [ +0.0337,  +0.0627]    241/ 148/   0   2.79e-06   5.58e-06 *     389
-  GraphPPIS    0.5687   0.5547  +0.0140  [ -0.0009,  +0.0288]    189/ 200/   0   6.12e-01   1.00e+00       389
   The AUC columns are the mean over antigens of each tool's own AUC in that
   frame, and the drop is the mean of the per-antigen difference, which is not
   the difference of the two means. The sign count is antigens that drop,
@@ -38,9 +39,6 @@ Holm correction over the methods that passed their reproduction check, which is 
   ScanNet    every antigen             389   0.6532   0.6050  +0.0482  [  +0.0337,  +0.0627]    241/ 148/   0   2.79e-06
   ScanNet    antigens it was fitted on  128   0.7037   0.6325  +0.0711  [  +0.0447,  +0.0976]     87/  41/   0   5.88e-05
   ScanNet    those antigens removed    261   0.6284   0.5915  +0.0369  [  +0.0199,  +0.0540]    154/ 107/   0   4.32e-03
-  GraphPPIS  every antigen             389   0.5687   0.5547  +0.0140  [  -0.0009,  +0.0288]    189/ 200/   0   6.12e-01
-  GraphPPIS  antigens it was fitted on    1   0.5506   0.6627  -0.1121  [           -       ]      0/   1/   0   1.00e+00
-  GraphPPIS  those antigens removed    388   0.5687   0.5544  +0.0143  [  -0.0006,  +0.0292]    189/ 199/   0   6.48e-01
 
   ScanNet was fitted on 2033 entries, read from the five folds of its own B-cell epitope set.
     of our 389 antigens, 128 carry one of them on the bound side and 5 on the free side
@@ -52,17 +50,33 @@ Holm correction over the methods that passed their reproduction check, which is 
   with those antigens removed is the row the overlap cannot push. All three
   rows are reported; none is hidden and none is called the primary here.
 
+== the second predictor, from the run that measured it ==
+  set                                   n    bound     free     drop        95% CI of drop      +/-          p
+  the antigens, every unit            383   0.5854   0.5705  +0.0149  [ +0.0024,  +0.0274]   201/182    3.58e-01
+  the antigens, fitted-on unit out    382   0.5855   0.5703  +0.0152  [ +0.0027,  +0.0278]   201/181    3.31e-01
+  the benchmark, every case           177   0.7161   0.6797  +0.0364  [ +0.0237,  +0.0490]   118/59     1.09e-05
+  the benchmark, fitted-on cases out  136   0.6821   0.6538  +0.0282  [ +0.0135,  +0.0429]    86/50     2.56e-03
+
+  Copied from graphppis_boundfree.txt, under its headings for the antigen
+  arm and the benchmark arm.
+  That run built this predictor's input with the build of the
+  secondary-structure program the predictor's own source pins. This
+  run used a later build, which assigns a class the predictor cannot
+  encode and so reaches it as a missing residue; the two readings and
+  what separates them are in dssp_sensitivity.txt. The rows above are
+  what this work reports for this predictor. Its benchmark rows are
+  on the benchmark's own interface labels, which is the quantity it
+  was fitted on, and its antigen rows are on antibody contacts, which
+  is not; the two are read apart and not pooled.
+
 == what the drop looks like over antigens ==
   method      median      25%      75%       5%      95%   >0.05   >0.10
   ScanNet     +0.0358  -0.0437  +0.1379  -0.1576  +0.2861     177     123
-  GraphPPIS   -0.0020  -0.0706  +0.0868  -0.2059  +0.2804     130      86
   The last two columns are antigens whose drop is larger than that figure.
 
   method     threshold   bound   free   lost   of bound
   ScanNet         0.70     160    113     47        29%
   ScanNet         0.75     118     82     36        31%
-  GraphPPIS       0.70     116     99     17        15%
-  GraphPPIS       0.75      80     73      7         9%
   Antigens whose AUC in that frame is above the threshold. Nothing here says
   a figure above it is good; it is a round mark the spread is counted either
   side of, and two are given so the count does not rest on one.
@@ -70,7 +84,6 @@ Holm correction over the methods that passed their reproduction check, which is 
 == coverage ==
   method     antigens   of     residues       of   chains  failed
   ScanNet         389  389       109917   110085      777       0
-  GraphPPIS       389  389       110085   110085      777       0
   Residues of the committed set the tool valued on both sides, against the
   committed set itself. No chain failed for either tool.
 
@@ -79,6 +92,7 @@ Read from
   graphppis check      graphppis_test60.json
   graphppis result     measure_graphppis.json
   graphppis rows       measure_graphppis_per_antigen.tsv
+  graphppis simplified check graphppis_test60_fast.json
   scannet check        scannet_bce_gate.json
   scannet result       measure_scannet.json
   scannet rows         measure_scannet_per_antigen.tsv
@@ -89,3 +103,7 @@ Read from
     The variant that installs in this environment is the one without it, so that figure is what it is checked against.
   GraphPPIS, trained on protein-protein interfaces.
     The figures are those of the full model on Test_60, with the repository's own threshold of 0.18 for the calls the threshold-dependent measures rest on.
+    The two areas stand in the paper's feature-ablation table and the seven-measure row in its comparison table; its first table holds the sizes of the sets and no performance at all.
+    The same ablation table carries the simplified model, written GraphPPIS*, which replaces the sequence profiles with a substitution-matrix encoding: AUROC 0.768 and AUPRC 0.388 on the same set.
+    That model, and not the full one, is what this work measures with, because the profiles need databases this environment cannot hold, so it is checked here too.
+    Neither check runs the secondary-structure program: both are made on the feature arrays the authors distribute, and what that leaves unchecked is measured in dssp_sensitivity.txt.

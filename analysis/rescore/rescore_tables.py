@@ -38,6 +38,33 @@ DEFAULT_SOURCE = HERE
 
 #: The two subjects, in the order every table lists them.
 METHODS = ("scannet", "graphppis")
+
+#: The predictors this run measured. The second predictor of this work was
+#: measured by the run that wrote `graphppis_boundfree.txt`, under the build
+#: of the secondary-structure program its own source pins, and that run is
+#: what the work reports for it. This run's own reading of it is kept and is
+#: compared with that one in `dssp_sensitivity.txt`; it is not printed in the
+#: measurement tables below, because printing two readings of one predictor
+#: side by side under one heading would invite a reader to take either.
+MEASURED_HERE = ("scannet",)
+
+#: The second predictor's rows, copied from the report named in SECOND_SOURCE
+#: with the heading each was copied from. Nothing here is computed.
+SECOND_SOURCE = "graphppis_boundfree.txt"
+SECOND_ROWS = (
+    ("the antigens, every unit", "the antigens: the set solved twice",
+     dict(n=383, bound=0.5854, free=0.5705, drop=+0.0149,
+          lo=+0.0024, hi=+0.0274, down=201, up=182, p="3.58e-01")),
+    ("the antigens, fitted-on unit out", "the antigens: the set solved twice",
+     dict(n=382, bound=0.5855, free=0.5703, drop=+0.0152,
+          lo=+0.0027, hi=+0.0278, down=201, up=181, p="3.31e-01")),
+    ("the benchmark, every case", "the benchmark arm",
+     dict(n=177, bound=0.7161, free=0.6797, drop=+0.0364,
+          lo=+0.0237, hi=+0.0490, down=118, up=59, p="1.09e-05")),
+    ("the benchmark, fitted-on cases out", "the benchmark arm",
+     dict(n=136, bound=0.6821, free=0.6538, drop=+0.0282,
+          lo=+0.0135, hi=+0.0429, down=86, up=50, p="2.56e-03")),
+)
 METHOD_NAME = {"scannet": "ScanNet", "graphppis": "GraphPPIS"}
 TRAINED_ON = {"scannet": "antibody interfaces",
               "graphppis": "protein-protein interfaces"}
@@ -60,11 +87,24 @@ PUBLISHED = {
         "measures": (("aucpr", 0.178, 0.02),),
     },
     "graphppis": {
-        "source": ("Yuan, Chen, Xiong, Shen and Zhang, "
-                   "Bioinformatics 38:125-132 (2022), Table 1"),
+        "source": ("Yuan, Chen, Zhao, Zhou and Yang, "
+                   "Bioinformatics 38:125-132 (2022), Tables 2 and 3"),
         "note": ("The figures are those of the full model on Test_60, "
                  "with the repository's own threshold of 0.18 for the "
-                 "calls the threshold-dependent measures rest on."),
+                 "calls the threshold-dependent measures rest on. The two "
+                 "areas stand in the paper's feature-ablation table and the "
+                 "seven-measure row in its comparison table; its first table "
+                 "holds the sizes of the sets and no performance at all. "
+                 "The same ablation table carries the simplified model, "
+                 "written GraphPPIS*, which replaces the sequence profiles "
+                 "with a substitution-matrix encoding: AUROC 0.768 and "
+                 "AUPRC 0.388 on the same set. That model, and not the full "
+                 "one, is what this work measures with, because the profiles "
+                 "need databases this environment cannot hold, so it is "
+                 "checked here too. Neither check runs the "
+                 "secondary-structure program: both are made on the feature "
+                 "arrays the authors distribute, and what that leaves "
+                 "unchecked is measured in dssp_sensitivity.txt."),
         "measures": (("roc_auc", 0.786, 0.01),
                      ("pr_auc", 0.429, 0.02),
                      ("mcc", 0.333, 0.02),
@@ -81,6 +121,16 @@ MEASURE_NAME = {"aucpr": "AUCPR", "roc_auc": "AUROC", "pr_auc": "AUPRC",
 #: The file each tool's check was read from.
 CHECK_FILE = {"scannet": "scannet_bce_gate.json",
               "graphppis": "graphppis_test60.json"}
+
+#: A second check for the one tool whose measurement runs a different model
+#: from the one its headline figures describe. The simplified model is the
+#: tool's own default and the only one that runs here, so it is checked
+#: against the two figures the paper gives for it. Same file shape, same
+#: bands, same rule.
+EXTRA_CHECK = {
+    "graphppis": ("GraphPPIS*", "graphppis_test60_fast.json",
+                  (("roc_auc", 0.768, 0.01), ("pr_auc", 0.388, 0.02))),
+}
 #: Where the same measurement with the fitted-on antigens removed stands.
 OVERLAP_FILE = "training_overlap.json"
 #: Where in that file this installation's figure for a measure stands.
@@ -171,6 +221,16 @@ def lines(source):
                 f"{published:>11.3f}{here:>12.4f}{here - published:>+13.4f}"
                 f"{'  [%.3f, %.3f]' % (published - tol, published + tol):>16}"
                 f"  {'pass' if ok else 'FAIL'}")
+        if method in EXTRA_CHECK:
+            label, name, measures = EXTRA_CHECK[method]
+            extra, files[method + " simplified check"] = read_json(source, name)
+            for measure, published, tol in measures:
+                here = extra[measure]
+                ok = abs(here - published) <= tol
+                add(f"  {label:<10} {MEASURE_NAME[measure]:<10}"
+                    f"{published:>11.3f}{here:>12.4f}{here - published:>+13.4f}"
+                    f"{'  [%.3f, %.3f]' % (published - tol, published + tol):>16}"
+                    f"  {'pass' if ok else 'FAIL'}")
     add()
     for method in METHODS:
         got = checks[method]
@@ -192,7 +252,7 @@ def lines(source):
     add("== the two frames ==")
     add("  method       bound     free     drop        95% CI of drop"
         "          +/-/tie          p     p Holm  antigens")
-    for method in METHODS:
+    for method in MEASURED_HERE:
         r = results[method]
         drop = -r["difference_free_minus_bound"]
         lo, hi = -r["hi"], -r["lo"]
@@ -219,7 +279,7 @@ def lines(source):
     add("== the training overlap ==")
     add("  method     set                           n    bound     free"
         "     drop        95% CI of drop         +/-/tie          p")
-    for method in METHODS:
+    for method in MEASURED_HERE:
         got = overlap[method]
         for which, said in (("every", "every antigen"),
                             ("touched", "antigens it was fitted on"),
@@ -255,10 +315,31 @@ def lines(source):
         "here.")
     add()
 
+    add("== the second predictor, from the run that measured it ==")
+    add("  set                                   n    bound     free"
+        "     drop        95% CI of drop      +/-          p")
+    for said, heading, r in SECOND_ROWS:
+        add(f"  {said:<34}{r['n']:>5}{r['bound']:>9.4f}{r['free']:>9.4f}"
+            f"{r['drop']:>+9.4f}  [{r['lo']:>+8.4f}, {r['hi']:>+8.4f}]"
+            f"{r['down']:>6}/{r['up']:<5}{r['p']:>10}")
+    add()
+    add(f"  Copied from {SECOND_SOURCE}, under its headings for the antigen")
+    add("  arm and the benchmark arm.")
+    add("  That run built this predictor's input with the build of the")
+    add("  secondary-structure program the predictor's own source pins. This")
+    add("  run used a later build, which assigns a class the predictor cannot")
+    add("  encode and so reaches it as a missing residue; the two readings and")
+    add("  what separates them are in dssp_sensitivity.txt. The rows above are")
+    add("  what this work reports for this predictor. Its benchmark rows are")
+    add("  on the benchmark's own interface labels, which is the quantity it")
+    add("  was fitted on, and its antigen rows are on antibody contacts, which")
+    add("  is not; the two are read apart and not pooled.")
+    add()
+
     add("== what the drop looks like over antigens ==")
     add("  method      median      25%      75%       5%      95%"
         "   >0.05   >0.10")
-    for method in METHODS:
+    for method in MEASURED_HERE:
         d = drop_of(rows[method])
         over = sum(1 for v in d if v > 0.05)
         far = sum(1 for v in d if v > 0.10)
@@ -270,7 +351,7 @@ def lines(source):
         "figure.")
     add()
     add("  method     threshold   bound   free   lost   of bound")
-    for method in METHODS:
+    for method in MEASURED_HERE:
         for level in USABLE:
             b = sum(1 for r in rows[method] if float(r["auc_bound"]) > level)
             f = sum(1 for r in rows[method] if float(r["auc_free"]) > level)
@@ -286,7 +367,7 @@ def lines(source):
 
     add("== coverage ==")
     add("  method     antigens   of     residues       of   chains  failed")
-    for method in METHODS:
+    for method in MEASURED_HERE:
         r = results[method]
         mapped = sum(int(x["n_mapped"]) for x in rows[method])
         lost = sum(int(x["n_lost"]) for x in rows[method])
