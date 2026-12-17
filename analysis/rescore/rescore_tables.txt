@@ -1,0 +1,91 @@
+Two published predictors read off bound and antibody-free coordinates
+labels: the same labels the feature study uses, on the same committed residues
+input: the antigen chain alone, the antibody never parsed, the assembly off
+intervals: cluster-robust on the antigen; sign test exact and two-sided over antigens, ties excluded
+Holm correction over the methods that passed their reproduction check, which is 2
+
+== the reproduction checks ==
+  method     measure      published        here   difference            band  outcome
+  ScanNet    AUCPR           0.178      0.1732      -0.0048  [0.158, 0.198]  pass
+  GraphPPIS  AUROC           0.786      0.7856      -0.0004  [0.776, 0.796]  pass
+  GraphPPIS  AUPRC           0.429      0.4299      +0.0009  [0.409, 0.449]  pass
+  GraphPPIS  MCC             0.333      0.3329      -0.0001  [0.313, 0.353]  pass
+  GraphPPIS  F1              0.451      0.4513      +0.0003  [0.431, 0.471]  pass
+  GraphPPIS  precision       0.368      0.3679      -0.0001  [0.348, 0.388]  pass
+  GraphPPIS  recall          0.584      0.5836      -0.0004  [0.564, 0.604]  pass
+  GraphPPIS  accuracy        0.776      0.7759      -0.0001  [0.756, 0.796]  pass
+
+  ScanNet: Tubiana, Schneidman-Duhovny and Wolfson, Nat. Methods 19:730-739 (2022), Fig. 5a
+    3756 chains of 3756 listed, 0 failed preprocessing, 1284742 residues, 152865 positive
+  GraphPPIS: Yuan, Chen, Xiong, Shen and Zhang, Bioinformatics 38:125-132 (2022), Table 1
+    60 chains, 13144 residues, 2075 positive, threshold 0.18
+  A ranking measure is checked within 0.01 and a measure that depends on a
+  threshold within 0.02. The bands were fixed before either figure existed and
+  are not widened here. A method that misses its band is not used.
+
+== the two frames ==
+  method       bound     free     drop        95% CI of drop          +/-/tie          p     p Holm  antigens
+  ScanNet      0.6532   0.6050  +0.0482  [ +0.0337,  +0.0627]    241/ 148/   0   2.79e-06   5.58e-06 *     389
+  GraphPPIS    0.5687   0.5547  +0.0140  [ -0.0009,  +0.0288]    189/ 200/   0   6.12e-01   1.00e+00       389
+  The AUC columns are the mean over antigens of each tool's own AUC in that
+  frame, and the drop is the mean of the per-antigen difference, which is not
+  the difference of the two means. The sign count is antigens that drop,
+  antigens that rise, antigens tied. * survives the Holm correction at alpha
+  0.05 over the family of 2.
+
+== the training overlap ==
+  method     set                           n    bound     free     drop        95% CI of drop         +/-/tie          p
+  ScanNet    every antigen             389   0.6532   0.6050  +0.0482  [  +0.0337,  +0.0627]    241/ 148/   0   2.79e-06
+  ScanNet    antigens it was fitted on  128   0.7037   0.6325  +0.0711  [  +0.0447,  +0.0976]     87/  41/   0   5.88e-05
+  ScanNet    those antigens removed    261   0.6284   0.5915  +0.0369  [  +0.0199,  +0.0540]    154/ 107/   0   4.32e-03
+  GraphPPIS  every antigen             389   0.5687   0.5547  +0.0140  [  -0.0009,  +0.0288]    189/ 200/   0   6.12e-01
+  GraphPPIS  antigens it was fitted on    1   0.5506   0.6627  -0.1121  [           -       ]      0/   1/   0   1.00e+00
+  GraphPPIS  those antigens removed    388   0.5687   0.5544  +0.0143  [  -0.0006,  +0.0292]    189/ 199/   0   6.48e-01
+
+  ScanNet was fitted on 2033 entries, read from the five folds of its own B-cell epitope set.
+    of our 389 antigens, 128 carry one of them on the bound side and 5 on the free side
+  GraphPPIS was fitted on 209 entries, read from its training set, Train_335.
+    of our 389 antigens, 1 carry one of them on the bound side and 0 on the free side
+  The measure is a difference inside each antigen, bound minus free, so an
+  advantage that falls on one side only does not cancel. Where the overlap is
+  one-sided and lands on the bound side it pushes the drop UP, and the row
+  with those antigens removed is the row the overlap cannot push. All three
+  rows are reported; none is hidden and none is called the primary here.
+
+== what the drop looks like over antigens ==
+  method      median      25%      75%       5%      95%   >0.05   >0.10
+  ScanNet     +0.0358  -0.0437  +0.1379  -0.1576  +0.2861     177     123
+  GraphPPIS   -0.0020  -0.0706  +0.0868  -0.2059  +0.2804     130      86
+  The last two columns are antigens whose drop is larger than that figure.
+
+  method     threshold   bound   free   lost   of bound
+  ScanNet         0.70     160    113     47        29%
+  ScanNet         0.75     118     82     36        31%
+  GraphPPIS       0.70     116     99     17        15%
+  GraphPPIS       0.75      80     73      7         9%
+  Antigens whose AUC in that frame is above the threshold. Nothing here says
+  a figure above it is good; it is a round mark the spread is counted either
+  side of, and two are given so the count does not rest on one.
+
+== coverage ==
+  method     antigens   of     residues       of   chains  failed
+  ScanNet         389  389       109917   110085      777       0
+  GraphPPIS       389  389       110085   110085      777       0
+  Residues of the committed set the tool valued on both sides, against the
+  committed set itself. No chain failed for either tool.
+
+Read from
+--------------------------------------------------------------------------
+  graphppis check      graphppis_test60.json
+  graphppis result     measure_graphppis.json
+  graphppis rows       measure_graphppis_per_antigen.tsv
+  scannet check        scannet_bce_gate.json
+  scannet result       measure_scannet.json
+  scannet rows         measure_scannet_per_antigen.tsv
+  training overlap     training_overlap.json
+
+  ScanNet, trained on antibody interfaces.
+    The paper reports one figure for this task, for the model trained with evolutionary information, and states that the model performed equally well without it.
+    The variant that installs in this environment is the one without it, so that figure is what it is checked against.
+  GraphPPIS, trained on protein-protein interfaces.
+    The figures are those of the full model on Test_60, with the repository's own threshold of 0.18 for the calls the threshold-dependent measures rest on.

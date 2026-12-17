@@ -1,0 +1,48 @@
+{
+ "task": "B-cell epitope, five-fold cross-validation",
+ "measure": "aucpr",
+ "published": 0.178,
+ "here": 0.1732,
+ "tolerance": 0.02,
+ "lo": 0.158,
+ "hi": 0.198,
+ "pass": true,
+ "legend": "Cross-validation (AUCPR= 0.173)",
+ "n_chains": 3756,
+ "n_listed": 3756,
+ "n_failed": 0,
+ "n_residues": 1284742,
+ "n_positive": 152865,
+ "folds": [
+  {
+   "fold": 1,
+   "chains": 990,
+   "residues": 434416,
+   "positive": 51848
+  },
+  {
+   "fold": 2,
+   "chains": 580,
+   "residues": 144242,
+   "positive": 19754
+  },
+  {
+   "fold": 3,
+   "chains": 760,
+   "residues": 260201,
+   "positive": 27347
+  },
+  {
+   "fold": 4,
+   "chains": 927,
+   "residues": 307845,
+   "positive": 38094
+  },
+  {
+   "fold": 5,
+   "chains": 499,
+   "residues": 138038,
+   "positive": 15822
+  }
+ ]
+}

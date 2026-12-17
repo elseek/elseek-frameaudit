@@ -1,0 +1,104 @@
+{
+ "scannet": {
+  "name": "ScanNet",
+  "fitted_on": "the five folds of its own B-cell epitope set",
+  "entries_listed": 2033,
+  "read_from": [
+   "labels_fold1.txt",
+   "labels_fold2.txt",
+   "labels_fold3.txt",
+   "labels_fold4.txt",
+   "labels_fold5.txt"
+  ],
+  "bound_entries_touched": 128,
+  "free_entries_touched": 5,
+  "every": {
+   "n_antigens": 389,
+   "auc_bound": 0.6531755784061697,
+   "auc_free": 0.6049748071979434,
+   "drop": 0.04819794344473007,
+   "se": 0.007377961684818936,
+   "lo": 0.03373740425977504,
+   "hi": 0.06265848262968511,
+   "dropped": 241,
+   "rose": 148,
+   "tied": 0,
+   "p": 2.789232098754904e-06
+  },
+  "touched": {
+   "n_antigens": 128,
+   "auc_bound": 0.703665625,
+   "auc_free": 0.6325250000000001,
+   "drop": 0.07114453125,
+   "se": 0.013493689871534608,
+   "lo": 0.0446973850770329,
+   "hi": 0.09759167742296711,
+   "dropped": 87,
+   "rose": 41,
+   "tied": 0,
+   "p": 5.877404617853758e-05
+  },
+  "clean": {
+   "n_antigens": 261,
+   "auc_bound": 0.6284141762452107,
+   "auc_free": 0.5914636015325669,
+   "drop": 0.036944444444444446,
+   "se": 0.008716261454356907,
+   "lo": 0.019860885910061188,
+   "hi": 0.054028002978827705,
+   "dropped": 154,
+   "rose": 107,
+   "tied": 0,
+   "p": 0.004319137524752683
+  }
+ },
+ "graphppis": {
+  "name": "GraphPPIS",
+  "fitted_on": "its training set, Train_335",
+  "entries_listed": 209,
+  "read_from": [
+   "Train_335.fa"
+  ],
+  "bound_entries_touched": 1,
+  "free_entries_touched": 0,
+  "every": {
+   "n_antigens": 389,
+   "auc_bound": 0.5686604113110539,
+   "auc_free": 0.5546735218508998,
+   "drop": 0.013983804627249357,
+   "se": 0.007575778390889733,
+   "lo": -0.0008644481772357698,
+   "hi": 0.028832057431734483,
+   "dropped": 189,
+   "rose": 200,
+   "tied": 0,
+   "p": 0.6121976029020347
+  },
+  "touched": {
+   "n_antigens": 1,
+   "auc_bound": 0.5506,
+   "auc_free": 0.6627,
+   "drop": -0.1121,
+   "se": NaN,
+   "lo": NaN,
+   "hi": NaN,
+   "dropped": 0,
+   "rose": 1,
+   "tied": 0,
+   "p": 1.0
+  },
+  "clean": {
+   "n_antigens": 388,
+   "auc_bound": 0.5687069587628866,
+   "auc_free": 0.5543951030927835,
+   "drop": 0.014308762886597938,
+   "se": 0.007588338176222344,
+   "lo": -0.0005641066447984386,
+   "hi": 0.029181632417994315,
+   "dropped": 189,
+   "rose": 199,
+   "tied": 0,
+   "p": 0.6477948514037739
+  }
+ }
+}

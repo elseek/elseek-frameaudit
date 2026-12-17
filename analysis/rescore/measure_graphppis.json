@@ -1,0 +1,18 @@
+{
+  "feature": "graphppis",
+  "n_antigens": 389,
+  "auc_bound": 0.5686605795424338,
+  "auc_bound_sd": 0.19993943142765422,
+  "auc_free": 0.5546755140303771,
+  "auc_free_sd": 0.19578307512296242,
+  "difference_free_minus_bound": -0.013985065512056714,
+  "se": 0.007575739349516969,
+  "lo": -0.028833241796857298,
+  "hi": 0.0008631107727438709,
+  "sign_positive": 200,
+  "sign_negative": 189,
+  "sign_tied": 0,
+  "p": 0.6121976029020347,
+  "p_holm": 1.0,
+  "family": 2
+}

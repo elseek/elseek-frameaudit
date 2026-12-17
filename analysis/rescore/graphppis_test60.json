@@ -1,0 +1,13 @@
+{
+ "n_chains": 60,
+ "n_residues": 13144,
+ "n_pos": 2075,
+ "threshold": 0.18,
+ "roc_auc": 0.7856,
+ "pr_auc": 0.4299,
+ "mcc": 0.3329,
+ "f1": 0.4513,
+ "precision": 0.3679,
+ "recall": 0.5836,
+ "accuracy": 0.7759
+}
