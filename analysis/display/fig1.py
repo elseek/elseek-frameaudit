@@ -506,9 +506,9 @@ def fitted(found):
     """
     first, last = found["span"]
     left = found["left"]
-    return (f"residues {first} to {last}; superposed on "
+    return (f"residues {first} to {last}, superposed on "
             f"{found['shared']} Cα\n"
-            f"r.m.s.d. to bound: free {left['free']:.2f} Å, "
+            f"r.m.s.d. to bound: antibody-free {left['free']:.2f} Å,\n"
             f"predicted {left['predicted']:.2f} Å")
 
 

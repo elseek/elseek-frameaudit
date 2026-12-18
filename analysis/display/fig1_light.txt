@@ -336,10 +336,10 @@ The colours of the complex
 Sizes
 --------------------------------------------------------------------------
 
-  width                 183 mm, a full page across
+  width                 180 mm, a full page across
   height                150 mm
   smallest lettering    7 pt
-  body lettering        7.5 pt
+  body lettering        7.0 pt
   part letters          9 pt, bold
   raster resolution     600 dots per inch
 

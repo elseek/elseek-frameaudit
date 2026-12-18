@@ -45,13 +45,16 @@ BENCHMARK_NAME = {"bound": "bound", "free": "unbound",
 FRAME_MARKER = {"bound": "o", "free": "s", "predicted": "^"}
 INK = "black"
 
-#: A full page across, in millimetres. A drawing is written at its
-#: printed size, so a size in points is a size in points on the page.
-WIDTH_MM = 183.0
+#: The width a drawing is saved at, in millimetres. The journal sets
+#: this ceiling, and a drawing is written at its printed size, so a
+#: size in points here is a size in points on the page.
+WIDTH_MM = 180.0
 MM = 25.4
-#: No lettering in any drawing falls below this, in points.
+#: The journal asks for 5 to 7 points on the text that labels a
+#: drawing. Nothing falls below the floor, and nothing but the panel
+#: letter, which is not labelling, rises above 7.
 SMALLEST_PT = 7.0
-BODY_PT, TICK_PT, LETTER_PT = 7.5, 7.0, 9.0
+BODY_PT, TICK_PT, LETTER_PT = 7.0, 7.0, 9.0
 DPI = 600
 
 #: What the parts of a complex are drawn in: a quiet surface, a line
