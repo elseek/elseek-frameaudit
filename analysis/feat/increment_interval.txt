@@ -1,0 +1,21 @@
+The increment of each descriptor over relative solvent
+accessibility, read on the complex, with a cluster-robust
+interval on the accession.
+
+  descriptor              increment                  95% CI      n  accessions
+  bfactor_z               +0.108657  [+0.098593, +0.118721]   1054        1054
+  chou_fasman_turn        -0.002656  [-0.006302, +0.000989]   1055        1055
+  cx                      +0.000937  [+0.000548, +0.001327]   1055        1055
+  ellipsoid_pi            +0.005479  [+0.001868, +0.009090]   1055        1055
+  emini                   +0.001813  [-0.001868, +0.005494]   1055        1055
+  flexibility             -0.003046  [-0.006857, +0.000764]   1055        1055
+  hse_discotope2          +0.003670  [+0.000644, +0.006695]   1055        1055
+  hse_down                +0.001678  [+0.000528, +0.002829]   1055        1055
+  hse_up                  -0.000998  [-0.003269, +0.001272]   1055        1055
+  kolaskar_tongaonkar     +0.003276  [-0.000674, +0.007225]   1055        1055
+  parker                  -0.002059  [-0.006153, +0.002035]   1055        1055
+
+Every mean above was recomputed from the per-antigen gains and
+compared, as a string at the precision the committed report
+prints, against what that report printed. All of them agree,
+and the counts agree too.

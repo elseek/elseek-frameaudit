@@ -390,7 +390,7 @@ def figure_five(colour):
                            if k == 0 else [], fontsize=SMALLEST_PT)
         ax.set_ylim(-0.7, len(pick) - 0.3)
         ax.set_xlim(*span)
-        ax.set_xlabel("gap in AUC, bound less antibody-free",
+        ax.set_xlabel("gap in AUC, antibody-free less bound",
                       fontsize=BODY_PT, color=INK)
         ax.set_title(titles[arm], fontsize=BODY_PT, color=INK, loc="left",
                      pad=4.0)
@@ -448,12 +448,71 @@ def figure_six(colour):
     save(fig, "figs6")
 
 
+# ---------------------------------------------------------------- figs8
+
+def figure_eight(colour):
+    """The gap read within one refinement protocol."""
+    rows = table("figs8")
+    fig = start(84.0)
+    grid = fig.add_gridspec(1, 1, left=0.37, right=0.90, bottom=0.14,
+                            top=0.95)
+    ax = fig.add_subplot(grid[0, 0])
+    frame(ax)
+
+    #: The strata in reading order, each under the heading it falls below.
+    heads = (("whole", None),
+             ("program", "the refinement program"),
+             ("model", "the displacement model"),
+             ("matched", "matched on protocol"))
+    place, labels, drawn, rules = [], [], [], []
+    y = 0
+    for group, head in heads:
+        pick = [r for r in rows if r["group"] == group]
+        if head is not None:
+            rules.append((y, head))
+            y -= 1
+        for row in pick:
+            place.append(y)
+            labels.append(row["stratum"])
+            drawn.append(row)
+            y -= 1
+    span = [min(float(r["low"]) for r in rows) - 0.015,
+            max(float(r["high"]) for r in rows) + 0.075]
+
+    whole = next(r for r in rows if r["group"] == "whole")
+    ax.axvspan(float(whole["low"]), float(whole["high"]),
+               facecolor="#E8E8E8", edgecolor="none", zorder=0)
+    ax.axvline(float(whole["gap"]), color="#9A9A9A", linewidth=0.5,
+               linestyle=(0, (3, 2)), zorder=1)
+    for p, row in zip(place, drawn):
+        heavy = row["group"] in ("whole", "matched")
+        ax.plot([float(row["low"]), float(row["high"])], [p, p], color=INK,
+                linewidth=1.2 if heavy else 0.9, solid_capstyle="butt",
+                zorder=3)
+        ax.plot([float(row["gap"])], [p], "o",
+                markersize=3.6 if heavy else 2.8, markerfacecolor=INK,
+                markeredgecolor=INK, zorder=4)
+        ax.text(float(row["high"]) + 0.010, p, f"n = {row['pairs']}",
+                va="center", ha="left", fontsize=SMALLEST_PT, color=INK)
+    for p, head in rules:
+        ax.text(span[0], p, head, va="center", ha="left",
+                fontsize=SMALLEST_PT, color="#4D4D4D", style="italic",
+                zorder=4)
+    ax.set_yticks(place)
+    ax.set_yticklabels(labels, fontsize=SMALLEST_PT)
+    ax.set_ylim(min(place) - 0.7, 0.7)
+    ax.set_xlim(*span)
+    ax.set_xlabel("gap in AUC, antibody-free less bound",
+                  fontsize=BODY_PT, color=INK)
+    save(fig, "figs8")
+
+
 def main(argv):
     name = argv[1] if len(argv) > 1 else "okabe-ito"
     colour = shared.colours(name)
     print(f"the supplementary drawings, palette {name}")
     for build in (figure_one, figure_two, figure_three, figure_four,
-                  figure_five, figure_six):
+                  figure_five, figure_six, figure_eight):
         build(colour)
     return 0
 

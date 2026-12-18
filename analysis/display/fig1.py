@@ -1,5 +1,5 @@
 # Copyright (c) 2026 ELSEEK Inc. Released under the MIT License.
-"""The four-part drawing of the design: labels, frames, quantity, sets.
+"""The three-part drawing: the complex, the frames, the result.
 
 This is a drawing of how the work is set up and holds no result. Its
 four parts say where a label comes from, what the three coordinate
@@ -74,7 +74,7 @@ SMALLEST_PT, BODY_PT = shared.SMALLEST_PT, shared.BODY_PT
 wrap = shared.wrap
 
 BASE = "fig1"
-HEIGHT_MM = 150.0
+HEIGHT_MM = 126.0
 SUFFIXES = (".png", ".pdf", ".txt")
 
 WORK = ROOT / "work"
@@ -896,6 +896,82 @@ def record(found, palette):
     return out
 
 
+def headline():
+    """The three readings of the subject, and the band the controls hold.
+
+    The values are read from `fig2a.tsv`, the table Fig. 2a is drawn from,
+    which carries the report and the line each of its own values was copied
+    from. Nothing is measured here.
+    """
+    here = Path(__file__).resolve().parent
+    lines = [l for l in (here / "fig2a.tsv").read_text(encoding="utf-8")
+             .splitlines() if l.strip() and not l.startswith("#")]
+    head = lines[0].split("\t")
+    rows = [dict(zip(head, l.split("\t"))) for l in lines[1:]]
+    subject, controls, counts = {}, [], set()
+    for row in rows:
+        value = (float(row["increment"]), float(row["ci_low"]),
+                 float(row["ci_high"]))
+        if row["feature"] == "bfactor_z":
+            subject[row["frame"]] = value
+            counts.add(int(row["n_antigens"]))
+        else:
+            controls.append(value[0])
+    if sorted(subject) != ["bound", "free", "predicted"]:
+        raise SystemExit(f"fig2a.tsv holds frames {sorted(subject)}")
+    if len(counts) != 1:
+        raise SystemExit(f"the subject is read on {counts} antigens")
+    return subject, (min(controls), max(controls)), counts.pop()
+
+
+def result_part(ax, colour):
+    """What the comparison returns: one descriptor, three frames."""
+    subject, band, antigens = headline()
+    ax.set_aspect("auto")
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_visible(True)
+        ax.spines[side].set_linewidth(0.6)
+        ax.spines[side].set_color(INK)
+    ax.tick_params(direction="out", length=2.0, width=0.6, color=INK,
+                   labelsize=shared.TICK_PT, labelcolor=INK,
+                   left=False, labelleft=True, bottom=True, labelbottom=True)
+
+    order = ("bound", "free", "predicted")
+    place = {"bound": 2, "free": 1, "predicted": 0}
+    ax.axvspan(band[0], band[1], facecolor="#DBDBDB", edgecolor="#9A9A9A",
+               linewidth=0.4, zorder=1)
+    ax.axvline(0.0, color=INK, linewidth=0.5, alpha=0.5, zorder=2)
+    for frame in order:
+        value, low, high = subject[frame]
+        y = place[frame]
+        ax.plot([low, high], [y, y], color=colour[frame], linewidth=1.3,
+                solid_capstyle="butt", zorder=4)
+        ax.plot([value], [y], shared.FRAME_MARKER[frame], markersize=4.0,
+                markerfacecolor=colour[frame], markeredgecolor=colour[frame],
+                zorder=5)
+        ax.text(max(high, band[1]) + 0.005, y, f"{value:+.4f}", va="center",
+                ha="left", fontsize=shared.BODY_PT, color=INK, zorder=5)
+    ax.annotate(f"the ten control descriptors,\nevery frame "
+                f"({band[0]:+.4f} to {band[1]:+.4f})",
+                xy=(band[1], 2.52), xytext=(0.030, 2.70),
+                textcoords="data", ha="left", va="center",
+                fontsize=shared.SMALLEST_PT, color="#4D4D4D", linespacing=1.25,
+                arrowprops=dict(arrowstyle="-", linewidth=0.5,
+                                color="#9A9A9A", shrinkA=1.0, shrinkB=1.0),
+                zorder=3)
+    ax.set_yticks([place[f] for f in order])
+    ax.set_yticklabels([shared.FRAME_NAME[f] for f in order],
+                       fontsize=shared.BODY_PT)
+    ax.set_ylim(-0.55, 3.10)
+    ax.set_xlim(-0.020, 0.150)
+    ax.set_xticks([0.00, 0.03, 0.06, 0.09, 0.12, 0.15])
+    ax.set_xlabel("normalized B factor: incremental AUC over relative solvent "
+                  f"accessibility ({antigens} antigens read in all three "
+                  "frames)", fontsize=shared.BODY_PT, color=INK)
+
+
 def draw(found, palette=None):
     """The whole drawing."""
     colour = shared.colours(palette)
@@ -905,16 +981,16 @@ def draw(found, palette=None):
 
     plt.rcParams.update(shared.style())
     fig = plt.figure(figsize=shared.page(HEIGHT_MM))
-    grid = fig.add_gridspec(2, 2, left=0.035, right=0.985, bottom=0.02,
-                            top=0.965, wspace=0.10, hspace=0.10,
-                            width_ratios=(1.35, 1.0),
-                            height_ratios=(1.12, 1.0))
-    parts = [fig.add_subplot(grid[i, j]) for i in (0, 1) for j in (0, 1)]
+    top = fig.add_gridspec(1, 2, left=0.035, right=0.985, bottom=0.325,
+                           top=0.980, wspace=0.10, width_ratios=(1.35, 1.0))
+    low = fig.add_gridspec(1, 1, left=0.135, right=0.905, bottom=0.095,
+                           top=0.272)
+    parts = [fig.add_subplot(top[0, 0]), fig.add_subplot(top[0, 1]),
+             fig.add_subplot(low[0, 0])]
     complex_part(parts[0], found, shared.ROLE_COLOUR)
     frames_part(parts[1], found, colour)
-    quantity_part(parts[2])
-    sets_part(parts[3], found)
-    for ax, mark in zip(parts, "abcd"):
+    result_part(parts[2], colour)
+    for ax, mark in zip(parts, "abc"):
         shared.letter(ax, mark, x=0.0)
     return fig
 

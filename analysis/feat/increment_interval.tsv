@@ -1,0 +1,12 @@
+feature	n	clusters	increment	ci_low	ci_high	se	committed	source
+bfactor_z	1054	1054	+0.108657	+0.098593	+0.118721	0.005135	+0.1087	analysis/feat/increment.txt:7
+chou_fasman_turn	1055	1055	-0.002656	-0.006302	+0.000989	0.001860	-0.0027	analysis/feat/increment.txt:11
+cx	1055	1055	+0.000937	+0.000548	+0.001327	0.000199	+0.0009	analysis/feat/increment.txt:3
+ellipsoid_pi	1055	1055	+0.005479	+0.001868	+0.009090	0.001842	+0.0055	analysis/feat/increment.txt:6
+emini	1055	1055	+0.001813	-0.001868	+0.005494	0.001878	+0.0018	analysis/feat/increment.txt:8
+flexibility	1055	1055	-0.003046	-0.006857	+0.000764	0.001944	-0.0030	analysis/feat/increment.txt:10
+hse_discotope2	1055	1055	+0.003670	+0.000644	+0.006695	0.001544	+0.0037	analysis/feat/increment.txt:2
+hse_down	1055	1055	+0.001678	+0.000528	+0.002829	0.000587	+0.0017	analysis/feat/increment.txt:5
+hse_up	1055	1055	-0.000998	-0.003269	+0.001272	0.001158	-0.0010	analysis/feat/increment.txt:4
+kolaskar_tongaonkar	1055	1055	+0.003276	-0.000674	+0.007225	0.002015	+0.0033	analysis/feat/increment.txt:12
+parker	1055	1055	-0.002059	-0.006153	+0.002035	0.002089	-0.0021	analysis/feat/increment.txt:9

@@ -26,6 +26,7 @@ SOURCE = {
     "rescore": REPORTS / "rescore" / "rescore_tables.txt",
     "resolution": REPORTS / "feat" / "resolution_confound.txt",
     "bftable": REPORTS / "feat" / "bftable.txt",
+    "refinement": REPORTS / "feat" / "refinement.txt",
 }
 
 
@@ -207,6 +208,26 @@ def figs5():
     write("figs5", ("arm", "group", "units", "gap", "low", "high"), out)
 
 
+def figs8():
+    """The gap read within one refinement protocol."""
+    text = read("refinement")
+    out = []
+    for group, opens in (("whole", "   95% CI"),
+                         ("program", "  the refinement program"),
+                         ("model", "  the displacement model"),
+                         ("matched", "  matched on protocol")):
+        for line in block(text, opens, "refinement"):
+            m = re.match(r"\s{2}(\S.*?)\s{2,}(\d+)\s+([-+0-9.]+)\s+"
+                         r"([-+0-9.]+) to ([-+0-9.]+)\s*$", line)
+            if m:
+                out.append((group, m.group(1).strip(), int(m.group(2)),
+                            float(m.group(3)), float(m.group(4)),
+                            float(m.group(5))))
+    if len(out) != 11:
+        raise SystemExit(f"refinement: {len(out)} rows, expected 11")
+    write("figs8", ("group", "stratum", "pairs", "gap", "low", "high"), out)
+
+
 def figs6():
     """Each descriptor under the two label sets."""
     text = read("bftable")
@@ -235,7 +256,8 @@ def figs6():
 
 def main():
     print("the supplementary tables, copied from the committed reports")
-    for build in (figs1, figs2, figs3, figs4, figs5, figs6):
+    for build in (figs1, figs2, figs3, figs4, figs5, figs6,
+                  figs8):
         build()
     print("every table rebuilt from its report")
     return 0

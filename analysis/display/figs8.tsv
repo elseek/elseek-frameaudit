@@ -1,0 +1,12 @@
+group	stratum	pairs	gap	low	high
+whole	every pair	389	0.1828	0.1596	0.206
+program	the same program in both entries	163	0.1802	0.1443	0.2162
+program	a different program in each	175	0.1936	0.1632	0.224
+program	both refined in PHENIX	114	0.1835	0.1391	0.2279
+program	both refined in REFMAC	38	0.148	0.0775	0.2186
+model	TLS in neither entry	166	0.1749	0.1358	0.2139
+model	TLS in both entries	65	0.2102	0.1601	0.2604
+model	TLS in one entry only	158	0.1799	0.1459	0.2138
+model	anisotropic B in neither	156	0.17	0.1284	0.2116
+model	anisotropic B in both	75	0.1937	0.1463	0.241
+matched	same program, same TLS, both X-ray	76	0.2143	0.1645	0.2641
