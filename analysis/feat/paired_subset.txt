@@ -1,0 +1,27 @@
+The increment over relative solvent accessibility, read on the
+complex, in the antigens that have an antibody-free structure and
+in those that have none. No free reading enters either column.
+
+  descriptor                 with a free structure               without one
+  bfactor_z             +0.0970 [+0.0806,+0.1135] +0.1155 [+0.1028,+0.1282]   n 389/665
+  chou_fasman_turn      -0.0020 [-0.0080,+0.0039] -0.0030 [-0.0076,+0.0016]   n 389/666
+  cx                    +0.0009 [+0.0003,+0.0015] +0.0010 [+0.0004,+0.0015]   n 389/666
+  ellipsoid_pi          +0.0036 [-0.0022,+0.0095] +0.0066 [+0.0020,+0.0111]   n 389/666
+  emini                 -0.0020 [-0.0078,+0.0038] +0.0040 [-0.0007,+0.0088]   n 389/666
+  flexibility           -0.0087 [-0.0146,-0.0028] +0.0003 [-0.0047,+0.0052]   n 389/666
+  hse_discotope2        +0.0046 [+0.0002,+0.0091] +0.0031 [-0.0009,+0.0071]   n 389/666
+  hse_down              +0.0025 [+0.0008,+0.0043] +0.0012 [-0.0003,+0.0027]   n 389/666
+  hse_up                -0.0016 [-0.0049,+0.0017] -0.0007 [-0.0037,+0.0024]   n 389/666
+  kolaskar_tongaonkar   -0.0010 [-0.0070,+0.0050] +0.0058 [+0.0006,+0.0109]   n 389/666
+  parker                -0.0101 [-0.0166,-0.0036] +0.0026 [-0.0026,+0.0079]   n 389/666
+
+The two columns agree on which descriptor carries the result.
+The normalized B factor is the only one that adds more than +0.01
+in either column, and in the paired column it is the smaller of
+the two, so the comparison this work can make is made on the less
+favourable half.
+
+Intervals that do not overlap between the columns: parker.
+Each is a control. A control adds nothing in either column,
+and a control that takes away slightly more in one of them is
+still a control; none of them becomes informative in either.
