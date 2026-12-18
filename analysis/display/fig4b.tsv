@@ -1,0 +1,9 @@
+group	set	cases	drop	low	high	source
+all	every case	177	+0.0833	+0.0695	+0.0972	db5_tables.txt, == bound_single against free_single ==
+difficulty	Rigid-body	112	+0.0934	+0.076	+0.110	db5_tables.txt, == by difficulty class, main arm (dose-response) ==
+difficulty	Medium	35	+0.0628	+0.033	+0.093	db5_tables.txt, == by difficulty class, main arm (dose-response) ==
+difficulty	Difficult	30	+0.0698	+0.033	+0.107	db5_tables.txt, == by difficulty class, main arm (dose-response) ==
+interface	apo	170	+0.0817	+0.0659	+0.0976	db5_tables.txt, == by stratum of the unbound reference, main arm ==
+interface	homo_oligomer	50	+0.0855	+0.0525	+0.1186	db5_tables.txt, == by stratum of the unbound reference, main arm ==
+interface	hetero	12	+0.0557	+0.0002	+0.1112	db5_tables.txt, == by stratum of the unbound reference, main arm ==
+antibody	the antibody arm	61	+0.1110	+0.0860	+0.1360	db5_tables.txt, == antibody arm, for comparison with the antibody-antigen study ==

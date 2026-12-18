@@ -1,0 +1,218 @@
+The two-part drawing of what the benchmark adds to the mean
+==========================================================================
+
+  This file records what was drawn, from where, and the choices that are
+  not forced. Nothing in the drawing is measured by the script that draws
+  it: every value is read from the tables named below, which carry the
+  heading each of their values was copied from.
+
+What each part draws
+--------------------------------------------------------------------------
+
+  part  rows  unit     set                          read from
+  a      177  case     the main arm                 fig4a.tsv
+  b        8  set      the parts of the benchmark   fig4b.tsv
+
+  The eleven descriptors read in both frames on this benchmark are not
+  here. They are already drawn, in the third part of the second figure,
+  from a table read out of the same heading of the same report. Drawing
+  them again would put one measurement on the page twice, and the two
+  parts here are what that part cannot show.
+
+Every case, in both frames
+--------------------------------------------------------------------------
+
+  One point for each of the 177 cases in each frame, with a line joining
+  a case's two readings. A mean of this size can be produced by a few
+  extreme cases, and whether it is cannot be read off a mean. The lines
+  are what answer it.
+
+  frame            lowest     median    highest
+  bound           -0.2565    +0.0945    +0.2634
+  free            -0.0133    -0.0001    +0.0096
+
+  The bound readings run over 0.520 of AUC and the free readings over
+  0.023. The bound frame is the higher in 143 of the 177 cases. So the
+  two frames do not merely sit at different levels: nearly all of the
+  variation in the measurement belongs to the bound frame, and it is gone
+  when the partner is taken away.
+
+  The horizontal axis carries no quantity. It holds two frames side by
+  side, and the only thing read along it is which of a case's two
+  readings is the higher. The bar across each column is that column's
+  median.
+
+The parts of the benchmark
+--------------------------------------------------------------------------
+
+  One row for each part the design splits the benchmark by, with its
+  ninety-five per cent interval. The broken vertical line is the mean
+  over every case, +0.0833, so that a part is read against the whole and
+  not only against nought. The intervals together run from +0.0002 to
+  +0.1360.
+
+  group                set                 n     drop            95% CI
+  the whole arm        every case         177  +0.0833  [+0.0695, +0.0972]
+  by difficulty        rigid-body         112  +0.0934  [+0.076, +0.110]
+  by difficulty        medium              35  +0.0628  [+0.033, +0.093]
+  by difficulty        difficult           30  +0.0698  [+0.033, +0.107]
+  by the unbound side  apo                170  +0.0817  [+0.0659, +0.0976]
+  by the unbound side  homo-oligomer       50  +0.0855  [+0.0525, +0.1186]
+  by the unbound side  hetero              12  +0.0557  [+0.0002, +0.1112]
+  a separate arm       the antibody arm    61  +0.1110  [+0.0860, +0.1360]
+
+  The difficulty classes are properties of a complex and their counts sum
+  to the whole arm. The classes of the unbound side are properties of a
+  side, so a complex that gives two sides can enter two of them and their
+  counts sum past it. The antibody arm is not part of the whole arm at
+  all: it is the set this work's own antigens come from, scored here on
+  the benchmark's own labels, and it stands at the foot for that
+  comparison.
+
+  The intervals overlap one another and overlap the whole arm. Nothing in
+  this part is offered as a difference between parts; what it shows is
+  that no part carries the mean on its own.
+
+The colours and the marker shapes
+--------------------------------------------------------------------------
+
+  The two frames take the colours and the shapes this work gives them
+  everywhere: a circle for the bound reading and a square for the
+  antibody-free one, in the colours the record of the first drawing sets
+  out. The second part is one quantity in one colour and takes the
+  lettering's ink.
+
+The colours and the marker shapes
+--------------------------------------------------------------------------
+
+  This drawing is in the palette named "okabe-ito". Three entries of the
+  Color Universal Design set of Okabe and Ito, a published palette whose
+  entries are chosen to stay distinguishable under the common forms of
+  colour-vision deficiency. Blue, orange and bluish green are the three
+  that set's own guidance pairs when red against green cannot be relied
+  on. They were not sampled from any published drawing.
+
+  series       colour    luminance   against white   marker
+  bound        #0072B2   0.152        5.19           o
+  free         #E69F00   0.416        2.25           s
+  predicted    #009E73   0.257        3.42           ^
+
+  Every drawing of this work gives a frame the same colour and the same
+  shape. They are held in one place, `palette.py`, and each drawing
+  script reads them from there.
+
+  Why this palette
+
+  A drawing is made in "okabe-ito" unless another palette is named. That
+  was not the first decision. The drawing was first settled in "light",
+  this measurement was then taken, and the measurement reversed it. The
+  figures in the tables below are the ones that were read; none was
+  changed to fit the choice.
+
+  Two of them decided it. First, bound against free is the contrast the
+  drawings exist to show, and under the two red-green renderings that
+  pair of "light" closes to 13.2 and 13.7, from 47.0 as drawn. The same
+  pair of "okabe-ito" stands at 112.7 and 126.8.
+
+  Second, in greyscale the bound and the predicted series of "light"
+  stand at 1.4, which is one grey. The same pair of "okabe-ito" stands at
+  11.8.
+
+  The marker shapes tell the series apart in both cases, and that was the
+  ground for keeping the light hues at first. It was not enough: where
+  the colours fail, they fail on the very comparison a reader comes to
+  the drawing for, and a shape three points across carries less than a
+  colour does at a glance.
+
+  How far apart the series stand
+
+  The marker shape is the same in every palette: a circle, a square and a
+  triangle are told apart with no colour at all. So what follows measures
+  how much the colours add to that, not whether the series can be told
+  apart.
+
+  The distance between two colours is the CIE 1976 colour difference in
+  CIELAB, a larger figure being further apart. It is taken four times: as
+  drawn; as the simulation of Vienot, Brettel and Mollon renders the
+  colours for the two red-green forms of colour-vision deficiency; and in
+  greyscale, where only luminance is left. No figure is set here for how
+  far apart is far enough. The palettes are printed side by side, and
+  each is the other's scale.
+
+  okabe-ito  (this drawing)
+    condition     bound-free   bound-predicted   free-predicted   closest
+    as drawn          120.2              70.1             88.7      70.1
+    protan            112.7              62.0             51.4      51.4
+    deutan            126.8              59.8             67.8      59.8
+    greyscale          24.6              11.8             12.9      11.8
+
+  light
+    condition     bound-free   bound-predicted   free-predicted   closest
+    as drawn           47.0              80.6             57.7      47.0
+    protan             13.2              54.4             56.3      13.2
+    deutan             13.7              75.3             63.7      13.7
+    greyscale           8.4               1.4              9.8       1.4
+
+  - As drawn, the closest pair of this palette is bound and predicted, at
+    70.1; the closest pair of "light" is bound and free, at 47.0. This
+    palette's closest pair is the further apart of the two.
+
+  - Under the protan rendering, the closest pair of this palette is free
+    and predicted, at 51.4; the closest pair of "light" is bound and
+    free, at 13.2. This palette's closest pair is the further apart of
+    the two.
+
+  - Under the deutan rendering, the closest pair of this palette is bound
+    and predicted, at 59.8; the closest pair of "light" is bound and
+    free, at 13.7. This palette's closest pair is the further apart of
+    the two.
+
+  - In greyscale, the closest pair of this palette is bound and
+    predicted, at 11.8; the closest pair of "light" is bound and
+    predicted, at 1.4. This palette's closest pair is the further apart
+    of the two.
+
+  - So against "light" the colours of this palette separate the series at
+    least as well in every condition looked at, and the marker shape
+    separates them besides.
+
+  Against white paper, the last column but one of the first table is the
+  luminance contrast of each colour with the page, as a ratio. A light
+  colour stands closer to the page than a dark one, and a thin interval
+  bar in it is fainter than its marker.
+
+Sizes
+--------------------------------------------------------------------------
+
+Sizes
+--------------------------------------------------------------------------
+
+  width                 183 mm, a full page across
+  height                95 mm
+  smallest lettering    7 pt
+  body lettering        7.5 pt
+  part letters          9 pt, bold
+  raster resolution     600 dots per inch
+
+  The drawing is written at the size it is meant to be printed at, so a
+  size in points here is a size in points on the page and nothing is
+  scaled afterwards. A reader who scales it down breaks the floor on the
+  lettering.
+
+  The lettering is Inter, which is what this environment sets a drawing
+  in. A production setting may want a different face; the size floor
+  above is what matters for reading and is met whatever the face.
+
+Limits
+--------------------------------------------------------------------------
+
+  The labels of this benchmark are interface residues and not epitopes,
+  and most of its complexes are not antibody-antigen. That is the point
+  of reading it -- a result that holds here is not a property of our own
+  set -- and it is also the reason no figure here is comparable with one
+  from the antigen path.
+
+  The hetero class holds twelve cases and its interval is the widest of
+  the eight. It is drawn because leaving out the parts that are small
+  would make the agreement between the parts look firmer than it is.
+
