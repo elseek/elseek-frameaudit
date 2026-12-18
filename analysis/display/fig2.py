@@ -209,7 +209,7 @@ def stacked(label, longest=17):
 letter = shared.letter
 
 
-def forest(ax, rows, order, frames, name, offsets, colour):
+def forest(ax, rows, order, frames, name, offsets, colour, said=None):
     """Markers and interval bars, one row per feature, one per frame."""
     seen = {}
     for row in rows:
@@ -236,7 +236,7 @@ def forest(ax, rows, order, frames, name, offsets, colour):
     ax.set_xlabel("incremental AUC over RSA")
     handles = [ax.plot([], [], FRAME_MARKER[f], color=colour[f],
                        markersize=3.0, markeredgewidth=0.0,
-                       label=FRAME_NAME[f])[0] for f in frames]
+                       label=(said or FRAME_NAME)[f])[0] for f in frames]
     ax.legend(handles=handles, loc="lower right", frameon=False,
               fontsize=SMALLEST_PT, handletextpad=0.4,
               borderaxespad=0.3, labelspacing=0.3)
@@ -262,12 +262,12 @@ def paired(ax, rows):
     ax.set_ylim(*held)
     ax.set_aspect("equal", adjustable="box")
     ax.set_xlabel("incremental AUC over RSA, bound")
-    ax.set_ylabel("incremental AUC over RSA, free")
+    ax.set_ylabel("incremental AUC over RSA, antibody-free")
     higher = int(np.sum(x > y))
     lower = int(np.sum(x < y))
     ax.text(0.97, 0.06, f"bound higher, {higher}", transform=ax.transAxes,
             ha="right", va="bottom", fontsize=SMALLEST_PT, color=INK)
-    ax.text(0.04, 0.94, f"free higher, {lower}", transform=ax.transAxes,
+    ax.text(0.04, 0.94, f"antibody-free higher, {lower}", transform=ax.transAxes,
             ha="left", va="top", fontsize=SMALLEST_PT, color=INK)
     return higher, lower, len(rows), held
 
@@ -317,7 +317,7 @@ def displacement(ax, rows, cuts, spans, found):
     ax.set_xticks([0.5, 1.0, 2.0, 5.0])
     ax.set_xticklabels(["0.5", "1", "2", "5"])
     ax.set_xlabel("interface RMSD (Å)")
-    ax.set_ylabel("loss in incremental AUC, bound less free")
+    ax.set_ylabel("loss in incremental AUC, bound less unbound")
     # The report writes a negative number with the hyphen a keyboard has.
     # The axes beside this line are numbered by the drawing library, which
     # uses the minus sign, so the two would disagree inside one part. Only
@@ -570,7 +570,8 @@ def draw(name, palette=None):
            colour)
     higher, lower, paired_rows, held = paired(top_right, pairs)
     forest(low_left, cases, order, FRAMES[:2], name, (0.18, -0.18),
-           colour)
+           colour,
+           said=shared.BENCHMARK_NAME)
     means, span = displacement(low_right, per_case, cuts, spans,
                                correlated)
     for ax, mark in ((top_left, "a"), (top_right, "b"),

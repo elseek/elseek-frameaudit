@@ -104,7 +104,7 @@ def cases(ax, rows, colour):
     ax.set_ylim(low - clear, high + clear)
     ax.set_xlim(-0.42, 1.42)
     ax.set_xticks([0, 1])
-    ax.set_xticklabels(["bound", "antibody-free"])
+    ax.set_xticklabels(["bound", "unbound"])
     for tick, name in zip(ax.get_xticklabels(), ("bound", "free")):
         tick.set_color(colour[name])
     ax.set_ylabel("incremental AUC over accessibility, one case")

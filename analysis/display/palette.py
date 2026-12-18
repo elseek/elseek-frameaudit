@@ -34,7 +34,12 @@ frame's colour.
 
 #: The frames, in the order a drawing lists them.
 FRAMES = ("bound", "free", "predicted")
-FRAME_NAME = {"bound": "bound", "free": "free", "predicted": "predicted"}
+FRAME_NAME = {"bound": "bound", "free": "antibody-free",
+              "predicted": "predicted"}
+#: The same three on the docking benchmark, whose partners are not
+#: antibodies and whose own word for the second frame is unbound.
+BENCHMARK_NAME = {"bound": "bound", "free": "unbound",
+                  "predicted": "predicted"}
 #: One shape for each frame, and the same in every palette, so that a
 #: palette cannot change what tells the series apart without colour.
 FRAME_MARKER = {"bound": "o", "free": "s", "predicted": "^"}
@@ -358,7 +363,7 @@ def section(palette=None):
     add("  series       colour    luminance   against white   marker")
     for frame in FRAMES:
         colour = PALETTES[palette][frame]
-        add(f"  {FRAME_NAME[frame]:<12} {colour}   "
+        add(f"  {frame:<12} {colour}   "
             f"{luminance(colour):.3f}       {on_the_page(colour):>5.2f}"
             f"           {FRAME_MARKER[frame]}")
     add()

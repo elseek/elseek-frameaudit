@@ -133,13 +133,13 @@ def paired(ax, rows, held, colour, title):
     ax.set_ylim(*held)
     ax.set_aspect("equal", adjustable="box")
     ax.set_xlabel("AUC, bound", color=colour["bound"])
-    ax.set_ylabel("AUC, free", color=colour["free"])
+    ax.set_ylabel("AUC, antibody-free", color=colour["free"])
     ax.set_title(title, fontsize=BODY_PT, color=INK, pad=3.0)
     higher = int(np.sum(x > y))
     lower = int(np.sum(x < y))
     ax.text(0.97, 0.06, f"bound higher, {higher}", transform=ax.transAxes,
             ha="right", va="bottom", fontsize=SMALLEST_PT, color=INK)
-    ax.text(0.04, 0.94, f"free higher, {lower}", transform=ax.transAxes,
+    ax.text(0.04, 0.94, f"antibody-free\nhigher, {lower}", transform=ax.transAxes,
             ha="left", va="top", fontsize=SMALLEST_PT, color=INK)
     return higher, lower
 
