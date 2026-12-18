@@ -318,13 +318,33 @@ def displacement(ax, rows, cuts, spans, found):
     ax.set_xticklabels(["0.5", "1", "2", "5"])
     ax.set_xlabel("interface RMSD (Å)")
     ax.set_ylabel("loss in incremental AUC, bound less free")
+    # The report writes a negative number with the hyphen a keyboard has.
+    # The axes beside this line are numbered by the drawing library, which
+    # uses the minus sign, so the two would disagree inside one part. Only
+    # the glyph changes here; the digits are the report's own.
     ax.text(0.03, 0.04,
-            f"$\\rho$ = {found['rho']} ({found['lo']}, {found['hi']})",
+            f"$\\rho$ = {signed(found['rho'])} "
+            f"({signed(found['lo'])}, {signed(found['hi'])})",
             transform=ax.transAxes, ha="left", va="bottom",
             fontsize=SMALLEST_PT, color=INK,
             bbox={"facecolor": "white", "edgecolor": "none",
                   "pad": 1.5})
     return means, (left, right)
+
+
+def signed(text):
+    """A number as the report wrote it, with the minus sign for a minus.
+
+    The leading hyphen of a negative number is the one a keyboard gives
+    and not the one typesetting uses, and the drawing library numbers
+    its own axes with the latter. A hyphen inside a name, as in a
+    method's version, is left alone: only a hyphen that opens the
+    string and is followed by a digit is a minus.
+    """
+    text = str(text)
+    if text.startswith("-") and text[1:2].isdigit():
+        return "\u2212" + text[1:]
+    return text
 
 
 def spread(values):

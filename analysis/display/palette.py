@@ -408,7 +408,17 @@ def section(palette=None):
 
 
 def style():
-    """The settings every drawing is made under."""
+    """The settings every drawing is made under.
+
+    A symbol set between dollars is laid out by the mathematics engine,
+    which keeps a typeface of its own and would otherwise set that one
+    symbol in a face the rest of the drawing does not use. The face is
+    therefore handed to it as well, under the name this environment
+    resolves for the lettering, so that a rank correlation's rho is the
+    same face as the words beside it. Where a machine carries no such
+    face, both fall back together, which is the point.
+    """
+    face_name = face()
     return {
         "font.size": BODY_PT, "axes.labelsize": BODY_PT,
         "xtick.labelsize": TICK_PT, "ytick.labelsize": TICK_PT,
@@ -419,6 +429,9 @@ def style():
         "ytick.major.size": 2.2, "axes.spines.top": False,
         "axes.spines.right": False, "pdf.fonttype": 42,
         "ps.fonttype": 42, "savefig.transparent": False,
+        "mathtext.fontset": "custom", "mathtext.rm": face_name,
+        "mathtext.it": f"{face_name}:italic",
+        "mathtext.bf": f"{face_name}:bold",
     }
 
 
