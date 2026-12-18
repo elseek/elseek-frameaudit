@@ -1,0 +1,5 @@
+group	residues	note	source
+in contact	7309	the labelled interface	db5_mechanism_exposed.txt
+not in contact	73362	the group as registered	db5_mechanism_exposed.txt
+below the exposure cut	26397	of which 7780 carry no accessibility at all	db5_mechanism_exposed.txt
+exposed and not in contact	46965	the group once the cut is applied	db5_mechanism_exposed.txt, by subtraction

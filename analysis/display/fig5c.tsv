@@ -1,0 +1,7 @@
+group	frame	difference	low	high	residues_other	source
+every residue not in contact	bound	-0.3900	-0.4400	-0.3399	73362	db5_mechanism_exposed.tsv, set=as committed, gated=none
+every residue not in contact	unbound	+0.2240	+0.1615	+0.2865	73362	db5_mechanism_exposed.tsv, set=as committed, gated=none
+exposed residues only	bound	-0.6557	-0.7084	-0.6031	46965	db5_mechanism_exposed.tsv, set=exposed in the unbound frame, gated=the comparison group
+exposed residues only	unbound	-0.0485	-0.1132	+0.0163	46965	db5_mechanism_exposed.tsv, set=exposed in the unbound frame, gated=the comparison group
+exposed on both sides	bound	-0.5965	-0.6506	-0.5424	46965	db5_mechanism_exposed.tsv, set=exposed in the unbound frame, gated=both groups
+exposed on both sides	unbound	+0.0395	-0.0248	+0.1038	46965	db5_mechanism_exposed.tsv, set=exposed in the unbound frame, gated=both groups

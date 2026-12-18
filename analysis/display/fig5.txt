@@ -1,0 +1,91 @@
+The three-part drawing of what the temperature column reports
+==========================================================================
+
+  This file records what was drawn, from where, and the choices that are
+  not forced. Nothing in the drawing is measured by the script that draws
+  it: every value is read from the tables named below, which carry the
+  committed file each of their values was copied from.
+
+What each part draws
+--------------------------------------------------------------------------
+
+  part  rows  unit      set                        read from
+  a        4  group     the comparison group       fig5a.tsv
+  b      328  side      the main arm               fig5b.tsv
+  c        6  reading   three comparison groups    fig5c.tsv
+
+The group the interface is compared against
+--------------------------------------------------------------------------
+
+  The registered comparison takes the interface against every residue
+  that carries no contact label, and nothing in that rule keeps a buried
+  residue out. The first part is the count, so that a reader sees what
+  the group holds before reading what the comparison says about it.
+
+  in contact                         7,309
+  not in contact                    73,362
+  below the exposure cut            26,397
+  exposed and not in contact        46,965
+
+Every side, in both frames
+--------------------------------------------------------------------------
+
+  One point for each of the 328 sides in each frame, with a line joining
+  a side's two readings. The bar across each column is that column's
+  median. A contrast of this size can be carried by a few sides, and
+  whether it is cannot be read off a mean.
+
+  frame            lowest     median    highest
+  bound           -1.6491    -0.4116    +1.1505
+  free            -1.1434    +0.1871    +2.4644
+
+The contrast under each comparison group
+--------------------------------------------------------------------------
+
+  The interval is the 95% interval of the mean over sides clustered on
+  the case, as the committed table carries it. Neither the mean nor the
+  interval is obtained by resampling, and nothing here draws a random
+  number.
+
+  group                          frame           value        interval
+  every residue not in contact   bound           -0.3900   -0.4400 to -0.3399
+  every residue not in contact   unbound         +0.2240   +0.1615 to +0.2865
+  exposed residues only          bound           -0.6557   -0.7084 to -0.6031
+  exposed residues only          unbound         -0.0485   -0.1132 to +0.0163
+  exposed on both sides          bound           -0.5965   -0.6506 to -0.5424
+  exposed on both sides          unbound         +0.0395   -0.0248 to +0.1038
+
+Sizes
+--------------------------------------------------------------------------
+
+  width                 183 mm, a full page across
+  height                84 mm
+  smallest lettering    7 pt
+  body lettering        7.5 pt
+  part letters          9 pt, bold
+  raster resolution     600 dots per inch
+
+  The drawing is written at the size it is meant to be printed at, so a
+  size in points here is a size in points on the page and nothing is
+  scaled afterwards. A reader who scales it down breaks the floor on the
+  lettering.
+
+  The lettering is Inter, which is what this environment sets a drawing
+  in. A production setting may want a different face; the size floor
+  above is what matters for reading and is met whatever the face.
+
+Limits
+--------------------------------------------------------------------------
+
+  The exposure cut of the second and third groups was not part of the
+  registered design and was applied after the primary reading was taken.
+  Both are drawn, and the registered one is first, so that the figure
+  shows what was fixed beforehand beside what the published comparison
+  asks for.
+
+  This is the benchmark arm, whose labels are interface residues and not
+  epitopes. Its contrast is therefore not comparable with a figure from
+  the antigen path, and it is drawn because the mechanical reading needs
+  a set in which both frames carry a temperature column for the same
+  residues.
+
