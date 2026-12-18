@@ -57,9 +57,12 @@ SHOWN = {"every case": "every case",
          "Difficult": "difficult",
          "apo": "apo", "homo_oligomer": "homo-oligomer", "hetero": "hetero",
          "the antibody arm": "the antibody arm"}
-#: What each group of rows is, written beside the first row of the group.
+#: What each group of rows is. The name is set on a row of its own
+#: above the group, in italic, the way a figure that splits a set by
+#: more than one property sets it. Appended to the first row of the
+#: group instead, it is read as part of that row's own name.
 GROUP = {"all": "", "difficulty": "by difficulty",
-         "interface": "by the unbound side", "antibody": "a separate arm"}
+         "interface": "by the unbound side", "antibody": "a separate set"}
 
 #: The share of the extent left clear above and below the points of the
 #: first part, so that no marker is cut by the frame.
@@ -120,20 +123,27 @@ def parts(ax, rows):
     ax.axvline(0.0, color=INK, linewidth=0.6, alpha=0.5, zorder=2)
     ax.axvline(float(whole["drop"]), color=INK, linewidth=0.6,
                linestyle=(0, (2, 2)), alpha=0.45, zorder=2)
-    labels, seen = [], set()
-    for n, row in enumerate(rows):
-        place = len(rows) - 1 - n
+    slots, seen = [], set()
+    for row in rows:
+        said = GROUP[row["group"]]
+        if said and row["group"] not in seen:
+            slots.append((None, said))
+        seen.add(row["group"])
+        slots.append((row, f"{SHOWN[row['set']]}  {row['cases']}"))
+    for n, (row, text) in enumerate(slots):
+        if row is None:
+            continue
+        place = len(slots) - 1 - n
         ax.plot([float(row["low"]), float(row["high"])], [place, place],
                 color=INK, linewidth=1.0, solid_capstyle="butt", zorder=4)
         ax.plot([float(row["drop"])], [place], "o", markersize=3.2,
                 markerfacecolor=INK, markeredgecolor=INK, zorder=5)
-        said = GROUP[row["group"]]
-        mark = f"  {said}" if said and row["group"] not in seen else ""
-        seen.add(row["group"])
-        labels.append(f"{SHOWN[row['set']]}  {row['cases']}{mark}")
-    ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels(labels[::-1])
-    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.set_yticks(range(len(slots)))
+    ax.set_yticklabels([text for _, text in slots][::-1])
+    for label, (row, _) in zip(ax.get_yticklabels(), slots[::-1]):
+        if row is None:
+            label.set_style("italic")
+    ax.set_ylim(-0.6, len(slots) - 0.4)
     widest = max(max(ends) - 0.0, 0.0 - min(ends))
     ax.set_xlim(min(ends) - widest * 0.12, max(ends) + widest * 0.12)
     ax.set_xlabel("mean drop in AUC, bound minus unbound (95% interval)")

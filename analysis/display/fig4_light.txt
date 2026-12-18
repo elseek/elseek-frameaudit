@@ -59,7 +59,7 @@ The parts of the benchmark
   by the unbound side  apo                170  +0.0817  [+0.0659, +0.0976]
   by the unbound side  homo-oligomer       50  +0.0855  [+0.0525, +0.1186]
   by the unbound side  hetero              12  +0.0557  [+0.0002, +0.1112]
-  a separate arm       the antibody arm    61  +0.1110  [+0.0860, +0.1360]
+  a separate set       the antibody arm    61  +0.1110  [+0.0860, +0.1360]
 
   The difficulty classes are properties of a complex and their counts sum
   to the whole arm. The classes of the unbound side are properties of a
