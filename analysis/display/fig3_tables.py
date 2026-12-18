@@ -229,7 +229,21 @@ def per_antigen(method):
     for r in rows:
         drop = r.get("drop")
         if drop is None:                      # the other run names it so
-            drop = "%+.4f" % -float(r["difference"])
+            drop = "%+.4f" % float(r["difference"])
+        # Both columns are bound minus free. The name differs between the
+        # two runs and the sign does not, so neither is negated here. The
+        # check below is what keeps that true: a row whose drop does not
+        # equal its two areas subtracted, to the places the areas carry,
+        # stops the table rather than shipping a sign a reader would have
+        # to guess at.
+        gap = abs((float(r["auc_bound"]) - float(r["auc_free"]))
+                  - float(drop))
+        if gap > 0.0011:
+            raise SystemExit(
+                f"{path.name}: {r['accession']} has bound {r['auc_bound']} "
+                f"and free {r['auc_free']}, which subtract to "
+                f"{float(r['auc_bound']) - float(r['auc_free']):+.4f}, but "
+                f"its drop is {drop}")
         mapped = r.get("n_mapped")
         if mapped is None:                    # and counts the sides instead
             mapped = str(int(r["n_positive_bound"]) + int(r["n_negative_bound"]))
