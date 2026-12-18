@@ -1,0 +1,4 @@
+frame	residues	minimum	median	maximum	above 100
+bound	81615	0.0	48.75	10262.0	9231
+free	81615	0.0	44.03	522.43	12728
+predicted	81615	26.36	95.44	99.0	0

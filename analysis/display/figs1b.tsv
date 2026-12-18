@@ -1,0 +1,4 @@
+set	antigens	bound	free
+every antigen	389	0.0997	0.0031
+antibody-free by X-ray	309	0.1221	0.001
+both by X-ray	276	0.1384	0.0002

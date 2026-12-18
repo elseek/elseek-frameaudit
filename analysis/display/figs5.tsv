@@ -1,0 +1,11 @@
+arm	group	units	gap	low	high
+every pair	bound better by more than 0.5 A	105	0.1506	0.099	0.202
+every pair	bound better by up to 0.5 A	92	0.1437	0.103	0.185
+every pair	equal	6	0.1429	-0.025	0.31
+every pair	free better by up to 0.5 A	84	0.2294	0.182	0.277
+every pair	free better by more than 0.5 A	95	0.2063	0.163	0.25
+both by X-ray	bound better by more than 0.5 A	51	0.1963	0.14	0.252
+both by X-ray	bound better by up to 0.5 A	65	0.1628	0.124	0.202
+both by X-ray	equal	5	0.1906	0.02	0.361
+both by X-ray	free better by up to 0.5 A	71	0.2631	0.212	0.314
+both by X-ray	free better by more than 0.5 A	84	0.2097	0.162	0.258
