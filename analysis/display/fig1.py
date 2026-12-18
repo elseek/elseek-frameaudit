@@ -69,8 +69,10 @@ def module_from(name, relative):
 shared = module_from("palette", "analysis/display/palette.py")
 FRAMES = shared.FRAMES
 FRAME_NAME = shared.FRAME_NAME
+FRAME_MARKER = shared.FRAME_MARKER
 INK = shared.INK
 SMALLEST_PT, BODY_PT = shared.SMALLEST_PT, shared.BODY_PT
+BAND, BAND_EDGE, NOTE_INK = shared.BAND, shared.BAND_EDGE, shared.NOTE_INK
 wrap = shared.wrap
 
 BASE = "fig1"
@@ -935,12 +937,12 @@ def result_part(ax, colour):
         ax.spines[side].set_linewidth(0.6)
         ax.spines[side].set_color(INK)
     ax.tick_params(direction="out", length=2.0, width=0.6, color=INK,
-                   labelsize=shared.TICK_PT, labelcolor=INK,
+                   labelsize=SMALLEST_PT, labelcolor=INK,
                    left=False, labelleft=True, bottom=True, labelbottom=True)
 
     order = ("bound", "free", "predicted")
     place = {"bound": 2, "free": 1, "predicted": 0}
-    ax.axvspan(band[0], band[1], facecolor="#DBDBDB", edgecolor="#9A9A9A",
+    ax.axvspan(band[0], band[1], facecolor=BAND, edgecolor=BAND_EDGE,
                linewidth=0.4, zorder=1)
     ax.axvline(0.0, color=INK, linewidth=0.5, alpha=0.5, zorder=2)
     for frame in order:
@@ -948,28 +950,28 @@ def result_part(ax, colour):
         y = place[frame]
         ax.plot([low, high], [y, y], color=colour[frame], linewidth=1.3,
                 solid_capstyle="butt", zorder=4)
-        ax.plot([value], [y], shared.FRAME_MARKER[frame], markersize=4.0,
+        ax.plot([value], [y], FRAME_MARKER[frame], markersize=4.0,
                 markerfacecolor=colour[frame], markeredgecolor=colour[frame],
                 zorder=5)
         ax.text(max(high, band[1]) + 0.005, y, f"{value:+.4f}", va="center",
-                ha="left", fontsize=shared.BODY_PT, color=INK, zorder=5)
+                ha="left", fontsize=BODY_PT, color=INK, zorder=5)
     ax.annotate(f"the ten control descriptors,\nevery frame "
                 f"({band[0]:+.4f} to {band[1]:+.4f})",
                 xy=(band[1], 2.52), xytext=(0.030, 2.70),
                 textcoords="data", ha="left", va="center",
-                fontsize=shared.SMALLEST_PT, color="#4D4D4D", linespacing=1.25,
+                fontsize=SMALLEST_PT, color=NOTE_INK, linespacing=1.25,
                 arrowprops=dict(arrowstyle="-", linewidth=0.5,
-                                color="#9A9A9A", shrinkA=1.0, shrinkB=1.0),
+                                color=BAND_EDGE, shrinkA=1.0, shrinkB=1.0),
                 zorder=3)
     ax.set_yticks([place[f] for f in order])
-    ax.set_yticklabels([shared.FRAME_NAME[f] for f in order],
-                       fontsize=shared.BODY_PT)
+    ax.set_yticklabels([FRAME_NAME[f] for f in order],
+                       fontsize=BODY_PT)
     ax.set_ylim(-0.55, 3.10)
     ax.set_xlim(-0.020, 0.150)
     ax.set_xticks([0.00, 0.03, 0.06, 0.09, 0.12, 0.15])
     ax.set_xlabel("normalized B factor: incremental AUC over relative solvent "
                   f"accessibility ({antigens} antigens read in all three "
-                  "frames)", fontsize=shared.BODY_PT, color=INK)
+                  "frames)", fontsize=BODY_PT, color=INK)
 
 
 def draw(found, palette=None):

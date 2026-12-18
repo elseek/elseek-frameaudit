@@ -81,6 +81,15 @@ ROLE_NAME = {"antigen": "antigen", "antibody": "antibody",
 ROLE_COLOUR = {"antigen": "#DADADA", "antibody": "#6E6E6E",
                "epitope": "#CC79A7"}
 
+#: The three greys a drawing uses for what is not data: a band behind
+#: the marks that carries a range, the hairline that closes it, and the
+#: text of a note. They are greys and not colours, because a colour in
+#: these drawings names a frame and nothing else, and they are kept
+#: here so that one drawing cannot quietly use a grey of its own.
+BAND = "#DBDBDB"
+BAND_EDGE = "#9A9A9A"
+NOTE_INK = "#4D4D4D"
+
 #: The palettes, by name. The first is three entries of the Color
 #: Universal Design set of Okabe and Ito: blue, orange and bluish green,
 #: which that set's own guidance pairs when a reader may be unable to

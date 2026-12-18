@@ -2,9 +2,9 @@
 """The quantity that is measured, and the sets it is measured over.
 
 These two panels set out the design of the comparison. They stood beside the
-example complex in an earlier arrangement of the first drawing; the main figure now ends
-with the result, and they are kept here, where a reader who wants the design
-rather than the finding will look for them.
+example complex in an earlier arrangement of `fig1`, which now ends with the
+result; they are kept here, where a reader who wants the design rather than
+the finding will look for them.
 
 Both are drawn by `fig1.py`, from the same case record and the same set sizes,
 so nothing here is measured again.

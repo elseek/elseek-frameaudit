@@ -337,7 +337,7 @@ Sizes
 --------------------------------------------------------------------------
 
   width                 180 mm, a full page across
-  height                150 mm
+  height                126 mm
   smallest lettering    7 pt
   body lettering        7.0 pt
   part letters          9 pt, bold
