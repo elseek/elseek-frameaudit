@@ -65,6 +65,25 @@ Corrections to committed files
   withdrawn standard was applied to are differences between two
   coordinate states. The difference is named rather than smoothed over.
 
+  An external scale has since been recovered, from another source and
+  checked in that source's own table. On one recent common evaluation of
+  structure-based epitope predictors, the four highest-scoring
+  partner-agnostic methods span 0.0480 of AUC: 0.7038, 0.7245, 0.7369
+  and 0.7518 (Wu, Xuan, Leskovec, Choi and Li, Proc. 32nd ACM SIGKDD,
+  12408-12419 (2026), doi:10.1145/3770855.3818825, its Table 1, where
+  the figures are printed as percentages). That table holds eleven such
+  methods and the other seven run from 0.4385 to 0.6673, so the whole
+  table spans 0.3133; the narrower figure is the spread among the
+  methods a reader would weigh against each other, and both are given
+  because taking the four is a choice.
+
+  This recovery changes nothing that is committed. The columns headed
+  'of gap' divide by 0.05, which is neither of those two numbers, and no
+  column is recomputed: they remain a division by 0.05 and carry no
+  meaning outside this work, exactly as the withdrawal left them. What
+  the recovered scale is for is the writing, where a difference in AUC
+  has to be given a size a reader outside this work can hold it against.
+
    where the withdrawn standard stands
 
    analysis/rescore/graphppis_boundfree.txt
