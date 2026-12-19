@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "episieve"
 version = "0.3.0"
-description = "Automated epitope-centric antigen screening for respiratory viruses"
+description = "Structure reading and scoring for a study of the coordinate frame in epitope prediction"
 readme = "README.md"
 authors = [{ name = "Kwangkook Lee", email = "k.lee@elseek.bio" }]
 maintainers = [{ name = "Kwangkook Lee", email = "k.lee@elseek.bio" }]
@@ -44,7 +44,7 @@ dev = ["pytest>=7.0", "matplotlib>=3.5", "pyflakes>=3.0"]
 episieve = "episieve.cli:main"
 
 [project.urls]
-Repository = "https://github.com/elseek/elseek-episieve"
+Repository = "https://github.com/elseek/elseek-frameaudit"
 
 [tool.setuptools.packages.find]
 include = ["episieve*"]

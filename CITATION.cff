@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "EpiSieve: automated epitope-centric antigen screening for respiratory viruses"
+title: "FrameAudit and the analysis code for a study of the coordinate frame in structural epitope prediction"
 abstract: >-
-  EpiSieve screens respiratory virus antigens for conserved, surface-accessible
-  linear B-cell epitopes. It retrieves sequences from public databases, aligns
-  them, computes per-residue conservation, scores antigenic propensity with five
-  published amino-acid scales, restricts candidates to antibody-accessible
-  regions using curated membrane topology, and optionally incorporates MHC class
-  I and class II binding predictions from the IEDB.
+  An epitope label is defined by contact with an antibody, so coordinates
+  solved with that antibody bound carry the label's own cause. This repository
+  holds the pipeline that read the structures, the analysis that measured what
+  a descriptor and a published predictor lose when the same antigens are read
+  without an antibody and from a predicted model, and FrameAudit, which takes a
+  table of per-antigen areas in two frames and returns the difference taken
+  inside each antigen with its interval and its test.
 type: software
 version: "0.3.0"
 license: MIT
@@ -19,13 +20,12 @@ authors:
     affiliation: >-
       ELSEEK Inc, 1F, 48-27, Saneopdanji 1-gil, Pungsan-eup, Andong-si,
       Gyeongsangbuk-do 36618, Republic of Korea
-repository-code: "https://github.com/elseek/elseek-episieve"
+repository-code: "https://github.com/elseek/elseek-frameaudit"
 keywords:
-  - immunoinformatics
-  - reverse vaccinology
-  - B-cell epitope
-  - antigen selection
-  - respiratory virus
-  - influenza
-  - SARS-CoV-2
-  - respiratory syncytial virus
+  - B-cell epitope prediction
+  - protein interface prediction
+  - evaluation
+  - label leakage
+  - structural bioinformatics
+  - crystallographic B factor
+  - antibody-antigen complex
