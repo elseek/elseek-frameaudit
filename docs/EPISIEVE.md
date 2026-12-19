@@ -36,7 +36,7 @@ controls, and what the benchmark cannot settle.
 ## Install
 
 ```bash
-git clone <repository-url> && cd episieve
+git clone <repository-url> && cd elseek-frameaudit
 pip install -e ".[figures]"
 ```
 
