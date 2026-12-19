@@ -30,6 +30,14 @@ sys.path.insert(0, str(ROOT))
 
 FEAT = ROOT / "analysis" / "feat"
 
+#: The pairing itself is read back from the file the three-frame run leaves
+#: behind. That file is coordinates and is not committed, so on a checkout
+#: that has not been run the test says what is missing rather than failing.
+THREE_FRAMES = ROOT / "work" / "feat" / "three_frames.jsonl"
+WAS_RUN = pytest.mark.skipif(
+    not THREE_FRAMES.exists(),
+    reason="work/feat/three_frames.jsonl is written by the run, not committed")
+
 
 def load(name, relative):
     spec = importlib.util.spec_from_file_location(name, ROOT / relative)
@@ -212,6 +220,7 @@ def test_each_mean_confidence_is_the_committed_one():
         assert float(row["mean_plddt"]) == held[row["accession"]]
 
 
+@WAS_RUN
 def test_each_pairing_is_the_committed_pairing():
     held = cand.paired()
     for row in TABLE:

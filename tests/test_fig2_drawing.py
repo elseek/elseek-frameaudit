@@ -47,6 +47,24 @@ shared = drawn.shared
 PALETTES = sorted(shared.PALETTES)
 each_palette = pytest.mark.parametrize("palette", PALETTES)
 
+#: The drawing library that wrote the committed figures. Nothing in a
+#: checkout fixes it: the dependency is stated as a floor, and the fonts a
+#: machine has are its own. Bytes are therefore reproduced only where both
+#: agree, and where they do not the test says so rather than reporting a
+#: difference it was never able to rule out.
+DREW_THEM = "3.11.2"
+
+
+def drawing_library():
+    import matplotlib
+    return matplotlib.__version__
+
+
+same_library = pytest.mark.skipif(
+    drawing_library() != DREW_THEM,
+    reason=f"the committed drawings were written by matplotlib {DREW_THEM}, "
+           f"this is {drawing_library()}")
+
 
 def record(palette=None):
     return (OUT / drawn.outputs(palette)[2]).read_text(encoding="utf-8")
@@ -306,8 +324,10 @@ def test_the_record_carries_what_the_text_beside_it_must_say(palette):
     assert "is not one quantity in all three frames" in text
 
 
+@same_library
 @each_palette
 def test_the_same_checkout_draws_the_same_bytes(palette, tmp_path):
+    """The same library and the same fonts draw the same file, to the byte."""
     drawn.main(["--out", str(tmp_path), "--palette", palette, "--quiet"])
     for name in drawn.outputs(palette):
         assert (tmp_path / name).read_bytes() == (OUT / name).read_bytes()

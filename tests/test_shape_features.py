@@ -38,18 +38,67 @@ def test_the_centre_of_the_cloud_is_not_protruding():
     assert pi[-1] == pytest.approx(0.0)
 
 
+def _residues(rng, count=220):
+    """A folded chain of residues, each of several heavy atoms.
+
+    The index is read per residue from the centre of mass of its atoms,
+    which is what the two tests below turn on, so a cloud of one atom per
+    residue is not the shape the measure is used on.
+    """
+    coords, groups, start, walk = [], [], 0, np.zeros(3)
+    for _ in range(count):
+        walk = (walk + rng.normal(size=3) * 3.0) * 0.985
+        atoms = int(rng.integers(4, 10))
+        coords.extend(walk + rng.normal(size=(atoms, 3)) * 1.4)
+        groups.append(np.arange(start, start + atoms))
+        start += atoms
+    return np.asarray(coords, dtype=float), groups
+
+
+def _moved(coords, rng):
+    """The same cloud, turned and carried somewhere else."""
+    q = rng.normal(size=4)
+    w, x, y, z = q / np.linalg.norm(q)
+    rot = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                    [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                    [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+    return coords @ rot.T + rng.normal(size=3) * 30.0
+
+
 def test_the_index_does_not_move_when_the_chain_is_rotated_or_shifted():
+    """The measure reads the shape, and a rigid motion is not the shape."""
+    rng = np.random.default_rng(7)
+    coords, groups = _residues(rng)
+    base = st.ellipsoid_protrusion(coords, groups)
+    turn = np.random.default_rng(123)
+    for _ in range(50):
+        assert st.ellipsoid_protrusion(_moved(coords, turn), groups) \
+            == pytest.approx(base)
+
+
+def test_one_atom_to_a_residue_can_cross_a_step_and_no_more():
+    """Where a residue is a single atom, its radius is one of the sorted ones.
+
+    The index counts the atoms nearer the centre than the residue, and the
+    count comes from a search in the sorted radii. A residue of several
+    atoms sits at a centre of mass that is no atom's radius, so the search
+    falls between two of them and a rigid motion cannot move it. A residue
+    of one atom sits exactly on its own radius, where the search is on a
+    tie, and the arithmetic of a turned cloud can put it on the other side.
+    The count then moves by one atom, which moves the index by at most the
+    one step it is floored to. The measure is not used this way here: a
+    residue in these structures has four heavy atoms or more.
+    """
     rng = np.random.default_rng(2)
     coords = rng.normal(size=(300, 3)) * np.array([4.0, 1.0, 1.0])
     groups = _groups(len(coords))
     base = st.ellipsoid_protrusion(coords, groups)
-
-    angle = 0.7
-    rot = np.array([[math.cos(angle), -math.sin(angle), 0.0],
-                    [math.sin(angle), math.cos(angle), 0.0],
-                    [0.0, 0.0, 1.0]])
-    moved = coords @ rot.T + np.array([12.0, -5.0, 3.0])
-    assert st.ellipsoid_protrusion(moved, groups) == pytest.approx(base)
+    turn = np.random.default_rng(99)
+    worst = 0.0
+    for _ in range(50):
+        gap = np.abs(st.ellipsoid_protrusion(_moved(coords, turn), groups) - base)
+        worst = max(worst, float(gap.max()))
+    assert worst <= 1.0 / st.ELLIPSOID_STEPS + 1e-9
 
 
 def test_the_ellipsoid_stretches_with_the_shape_so_a_tip_is_not_protruding():

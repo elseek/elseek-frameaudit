@@ -74,12 +74,27 @@ def tracked_drawings():
 
 
 def every_blob():
+    """Each blob in the store, as (name, bytes).
+
+    One `--batch` stream rather than a process for each object: the store
+    holds thousands, and a drawing is only a few hundred of them.
+    """
     listing = subprocess.run(
         ["git", "cat-file", "--batch-all-objects",
          "--batch-check=%(objectname) %(objecttype)"],
         cwd=ROOT, capture_output=True, text=True, check=True).stdout
-    return [line.split()[0] for line in listing.splitlines()
-            if line.endswith(" blob")]
+    names = [line.split()[0] for line in listing.splitlines()
+             if line.endswith(" blob")]
+    stream = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT,
+                            input="\n".join(names).encode(),
+                            capture_output=True, check=True).stdout
+    at = 0
+    for name in names:
+        head = stream.index(b"\n", at)
+        size = int(stream[at:head].split()[2])
+        start = head + 1
+        yield name, stream[start:start + size]
+        at = start + size + 1
 
 
 @pytest.mark.parametrize("name", tracked_drawings())
@@ -90,9 +105,7 @@ def test_a_filed_drawing_carries_no_tool_provenance(name):
 
 def test_no_object_in_the_store_carries_tool_provenance():
     bad = []
-    for name in every_blob():
-        data = subprocess.run(["git", "cat-file", "blob", name], cwd=ROOT,
-                              capture_output=True, check=True).stdout
+    for name, data in every_blob():
         said = complaint(data)
         if said is not None:
             bad.append(f"{name} carries {said}")
