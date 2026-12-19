@@ -10,7 +10,7 @@ abstract: >-
   table of per-antigen areas in two frames and returns the difference taken
   inside each antigen with its interval and its test.
 type: software
-version: "0.3.0"
+version: "1.0.0"
 license: MIT
 authors:
   - family-names: Lee

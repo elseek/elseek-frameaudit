@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "episieve"
-version = "0.3.0"
+version = "1.0.0"
 description = "Structure reading and scoring for a study of the coordinate frame in epitope prediction"
 readme = "README.md"
 authors = [{ name = "Kwangkook Lee", email = "k.lee@elseek.bio" }]
