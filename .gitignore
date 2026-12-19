@@ -75,3 +75,10 @@ env/
 
 # The minimal example writes here; the figures it checks are committed.
 analysis/db5/minimal/work/
+
+# The manuscript-leak guard is a working check of this project, not part of
+# what the repository releases: its word list names journals, and publishing
+# the list would say more than the code it guards. The files stay on disk and
+# the check still runs here.
+tests/test_no_manuscript.py
+tests/no_manuscript_allowed.tsv
