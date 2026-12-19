@@ -277,9 +277,9 @@ def figure_four(colour):
     spread = table("figs4a")
     marks = table("figs4b")
     over = table("figs4c")
-    fig = start(58.0)
-    grid = fig.add_gridspec(1, 2, left=0.11, right=0.97, bottom=0.28,
-                            top=0.84, wspace=0.42, width_ratios=(1.3, 1.0))
+    fig = start(66.0)
+    grid = fig.add_gridspec(1, 2, left=0.11, right=0.97, bottom=0.36,
+                            top=0.86, wspace=0.42, width_ratios=(1.3, 1.0))
 
     ax = fig.add_subplot(grid[0, 0])
     frame(ax)
@@ -326,15 +326,17 @@ def figure_four(colour):
                    edgecolor=INK, linewidth=RULE, zorder=2)
             ax.text(spots[k] + shift, n + 4, f"{n}", ha="center", va="bottom",
                     fontsize=SMALLEST_PT, color=INK)
-        ax.text(spots[k], -0.17, f"\u2212{row['per cent lost']}%",
+        ax.text(spots[k], -0.17,
+                f"{row['fall below']} of {row['bound']} fall below\n"
+                f"{row['rise above']} rise above",
                 transform=ax.get_xaxis_transform(), ha="center", va="top",
-                fontsize=SMALLEST_PT, color=INK)
+                linespacing=1.35, fontsize=SMALLEST_PT, color=INK)
     ax.set_xticks(spots)
     ax.set_xticklabels([f"{float(r['mark']):.2f}" for r in marks],
                        fontsize=SMALLEST_PT)
     ax.set_xlabel("the mark an antigen is counted against", fontsize=BODY_PT,
-                  color=INK, labelpad=12.0)
-    ax.set_ylim(0, max(int(r["bound"]) for r in marks) * 1.20)
+                  color=INK, labelpad=34.0)
+    ax.set_ylim(0, max(int(r["bound"]) for r in marks) * 1.34)
     ax.set_xlim(-0.6, len(marks) - 0.4)
     ax.set_ylabel("antigens", fontsize=BODY_PT, color=INK)
     ax.set_title("antigens that clear a round mark", fontsize=BODY_PT,

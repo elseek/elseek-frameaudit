@@ -1,0 +1,975 @@
+accession	set	bound_increment	free_increment
+A0A024V5I6	every paired antigen	0.185938	-0.114585
+A0A077D153	every paired antigen	0.229323	0.046467
+A0A096ZH83	every paired antigen	0.015315	0.057984
+A0A0A7CJV4	every paired antigen	0.151685	0.067731
+A0A0M3KKW9	every paired antigen	0.098473	0.016861
+A0A0M3KL26	every paired antigen	0.148023	-0.008471
+A0A1B3TN99	every paired antigen	-0.497611	0.042777
+A0A1J0CXU0	every paired antigen	0.051683	0.083516
+A0A2D0Z8H0	every paired antigen	-0.034064	0.063627
+A0A2R4KP93	every paired antigen	0.217410	-0.004299
+A0A3G1TVH2	every paired antigen	0.087788	-0.021696
+A0A4D6I9J0	every paired antigen	0.170673	0.019073
+A0A5S4TPK8	every paired antigen	0.234921	-0.031126
+A0A6M4YP75	every paired antigen	0.206884	0.079208
+A0A7G4RNN0	every paired antigen	-0.125482	0.174596
+A0A8E4ZAK5	every paired antigen	0.134425	-0.037957
+A0A8K1VZ50	every paired antigen	0.185204	0.034688
+A0A8S0GSD4	every paired antigen	0.000000	0.007412
+A5K736	every paired antigen	-0.038561	-0.031522
+A8DS70	every paired antigen	0.246377	0.090909
+B7UCZ5	every paired antigen	-0.027791	0.060146
+C3W5S1	every paired antigen	0.036094	0.028764
+C6KNH7	every paired antigen	-0.256362	0.075475
+C6KSX0	every paired antigen	0.103689	-0.067555
+C6KSX1	every paired antigen	0.251287	-0.109518
+C7BG48	every paired antigen	0.402439	-0.003968
+C7FH46	every paired antigen	0.097470	-0.039291
+D3KU00	every paired antigen	0.266992	0.074074
+D3VV84	every paired antigen	0.219643	0.018868
+G0UYF4	every paired antigen	-0.049851	-0.020331
+G4VEV6	every paired antigen	0.322810	0.054955
+J7I6Y1	every paired antigen	0.093629	0.024242
+K0BRG7	every paired antigen	0.061260	-0.040657
+K4LM89	every paired antigen	-0.322091	0.142298
+K9N5Q8	every paired antigen	-0.430035	0.154310
+O14786	every paired antigen	0.127273	0.003659
+O14793	every paired antigen	0.232422	0.147059
+O14931	every paired antigen	0.319444	-0.011385
+O14976	every paired antigen	0.039735	-0.058980
+O15123	every paired antigen	0.317857	0.026365
+O15151	every paired antigen	0.282095	-0.024123
+O18873	every paired antigen	0.235227	0.060769
+O43602	every paired antigen	0.056373	-0.039541
+O52269	every paired antigen	0.090645	0.013781
+O66465	every paired antigen	0.151357	-0.025452
+O67776	every paired antigen	-0.154970	0.033193
+O75832	every paired antigen	0.138490	-0.105778
+O76036	every paired antigen	0.242879	-0.011183
+O89343	every paired antigen	-0.136653	0.035260
+O94762	every paired antigen	0.187207	-0.015659
+O95274	every paired antigen	0.230870	0.033260
+O95760	every paired antigen	-0.227177	0.011277
+P00004	every paired antigen	0.183575	0.056818
+P00175	every paired antigen	0.244641	-0.150273
+P00441	every paired antigen	-0.004785	-0.075284
+P00451	every paired antigen	0.169073	-0.016239
+P00630	every paired antigen	0.180019	0.038943
+P00644	every paired antigen	0.174324	-0.006757
+P00690	every paired antigen	-0.055070	-0.017534
+P00700	every paired antigen	0.132432	0.055990
+P00702	every paired antigen	0.043333	-0.041096
+P00703	every paired antigen	0.049143	0.012245
+P00704	every paired antigen	0.315821	0.013672
+P00720	every paired antigen	-0.346960	0.006878
+P00734	every paired antigen	0.012557	-0.039735
+P00746	every paired antigen	0.247448	-0.021215
+P00749	every paired antigen	0.097500	-0.089754
+P00808	every paired antigen	0.105227	0.032471
+P01009	every paired antigen	0.052979	-0.069300
+P01024	every paired antigen	-0.021724	0.100108
+P01031	every paired antigen	0.236478	-0.029060
+P01112	every paired antigen	0.205899	0.054725
+P01127	every paired antigen	0.090909	0.053929
+P01137	every paired antigen	-0.128352	-0.001096
+P01138	every paired antigen	0.306991	-0.080745
+P01375	every paired antigen	0.165957	0.067110
+P01386	every paired antigen	0.066667	0.113889
+P01391	every paired antigen	0.267943	-0.028256
+P01416	every paired antigen	0.277992	0.005495
+P01426	every paired antigen	-0.048682	0.029412
+P01468	every paired antigen	-0.051136	0.086648
+P01484	every paired antigen	0.284926	-0.035294
+P01552	every paired antigen	-0.013827	-0.004507
+P01558	every paired antigen	0.269253	0.008106
+P01563	every paired antigen	0.121945	0.010222
+P01584	every paired antigen	0.161348	0.016000
+P01732	every paired antigen	-0.023239	-0.025054
+P01854	every paired antigen	0.226083	0.085438
+P01887	every paired antigen	0.101815	0.009454
+P01901	every paired antigen	0.177995	-0.039634
+P02741	every paired antigen	0.199312	-0.124737
+P02746	every paired antigen	0.144737	-0.050824
+P02754	every paired antigen	0.149616	-0.018924
+P02768	every paired antigen	0.047050	0.000324
+P02879	every paired antigen	0.032381	-0.046495
+P02920	every paired antigen	0.003233	0.186070
+P03088	every paired antigen	0.244739	0.187721
+P03089	every paired antigen	0.231234	-0.039974
+P03135	every paired antigen	-0.245095	-0.012444
+P03205	every paired antigen	0.233766	-0.025974
+P03366	every paired antigen	0.010700	0.018305
+P03407	every paired antigen	0.080299	0.010320
+P03437	every paired antigen	0.099935	-0.024637
+P03452	every paired antigen	0.220707	-0.145718
+P03472	every paired antigen	-0.085622	0.052906
+P03950	every paired antigen	0.312941	0.047489
+P03952	every paired antigen	0.065877	-0.047976
+P04062	every paired antigen	0.134014	0.019526
+P04117	every paired antigen	-0.034074	0.067196
+P04133	every paired antigen	0.016852	0.000241
+P04141	every paired antigen	-0.029799	-0.039886
+P04156	every paired antigen	-0.154762	0.004464
+P04180	every paired antigen	0.125074	-0.066120
+P04275	every paired antigen	0.168651	0.095558
+P04439	every paired antigen	-0.022125	-0.067355
+P04637	every paired antigen	0.152916	-0.188920
+P04925	every paired antigen	0.194617	-0.074830
+P04958	every paired antigen	0.180630	-0.019099
+P05106	every paired antigen	0.015060	0.122624
+P05112	every paired antigen	0.286920	-0.012745
+P05113	every paired antigen	0.183217	-0.023636
+P05121	every paired antigen	-0.024631	0.008590
+P05161	every paired antigen	0.225439	-0.066557
+P05231	every paired antigen	0.094315	-0.009707
+P05803	every paired antigen	-0.118056	0.058637
+P05981	every paired antigen	0.038278	0.060185
+P06213	every paired antigen	0.208729	0.045313
+P06396	every paired antigen	0.369420	-0.083960
+P06654	every paired antigen	0.139860	-0.048352
+P06681	every paired antigen	0.310077	0.060322
+P06730	every paired antigen	0.322500	-0.138125
+P06869	every paired antigen	0.039482	0.087150
+P07288	every paired antigen	0.129679	-0.023434
+P07550	every paired antigen	-0.221207	0.086489
+P07700	every paired antigen	0.184881	0.092891
+P08195	every paired antigen	0.070543	0.063942
+P08246	every paired antigen	0.205079	0.047123
+P08637	every paired antigen	-0.036100	-0.129375
+P08669	every paired antigen	0.018488	-0.083264
+P09012	every paired antigen	0.005031	0.088816
+P09758	every paired antigen	0.235203	-0.013577
+P09793	every paired antigen	0.229602	0.021757
+P09958	every paired antigen	-0.360061	-0.010065
+P0A334	every paired antigen	0.132572	0.045739
+P0A4G4	every paired antigen	0.162183	0.037326
+P0A910	every paired antigen	-0.111789	0.045918
+P0AA04	every paired antigen	0.322011	0.016369
+P0AA25	every paired antigen	-0.288360	-0.125000
+P0ABQ4	every paired antigen	-0.088629	0.018841
+P0AEX9	every paired antigen	-0.000891	0.010944
+P0AEY0	every paired antigen	0.184559	-0.048999
+P0C7B7	every paired antigen	0.137457	0.013514
+P0CG48	every paired antigen	0.155000	0.055488
+P0CL66	every paired antigen	-0.005018	0.031971
+P0DJM0	every paired antigen	0.303903	-0.080144
+P0DPI0	every paired antigen	0.040320	-0.047573
+P0DTC2	every paired antigen	-0.349841	-0.028855
+P0DTC5	every paired antigen	0.099208	-0.100463
+P0DTC9	every paired antigen	0.306746	-0.086066
+P10145	every paired antigen	0.087542	0.001689
+P10600	every paired antigen	0.135101	0.036392
+P10721	every paired antigen	0.160878	-0.147258
+P10844	every paired antigen	0.026164	-0.070851
+P10903	every paired antigen	0.247302	0.115041
+P11215	every paired antigen	0.320818	-0.076316
+P11311	every paired antigen	0.093140	-0.076870
+P11672	every paired antigen	0.306316	0.012742
+P12568	every paired antigen	-0.069604	0.074564
+P12830	every paired antigen	0.222401	0.101330
+P13201	every paired antigen	0.128788	-0.103992
+P13500	every paired antigen	-0.008940	0.027972
+P13671	every paired antigen	0.249784	0.091737
+P13688	every paired antigen	0.230463	-0.040293
+P13725	every paired antigen	0.144928	0.026060
+P13726	every paired antigen	0.151793	0.007069
+P13738	every paired antigen	-0.259318	0.118164
+P14191	every paired antigen	0.282828	0.002797
+P14740	every paired antigen	-0.084461	0.094829
+P14780	every paired antigen	0.238768	0.053183
+P15247	every paired antigen	0.336310	-0.016204
+P15494	every paired antigen	0.184932	-0.062933
+P15692	every paired antigen	-0.010784	0.040281
+P16154	every paired antigen	0.260343	-0.012774
+P16330	every paired antigen	0.211171	-0.031103
+P16410	every paired antigen	0.150526	0.017126
+P16422	every paired antigen	0.363712	-0.011725
+P16871	every paired antigen	0.222878	-0.018978
+P17739	every paired antigen	0.313266	-0.047235
+P17870	every paired antigen	0.303839	0.037416
+P18013	every paired antigen	0.152544	-0.035209
+P18177	every paired antigen	0.020924	-0.006282
+P18474	every paired antigen	-0.407794	0.000000
+P18614	every paired antigen	0.139205	-0.120115
+P19235	every paired antigen	0.116788	0.026024
+P19821	every paired antigen	-0.011947	-0.007541
+P19909	every paired antigen	0.071429	-0.016835
+P20062	every paired antigen	0.038708	0.056359
+P20701	every paired antigen	0.110155	-0.035530
+P20783	every paired antigen	0.214286	-0.058462
+P21589	every paired antigen	-0.126549	-0.026731
+P21707	every paired antigen	0.179812	0.015179
+P21860	every paired antigen	0.173913	0.025629
+P21926	every paired antigen	0.111842	0.161859
+P22223	every paired antigen	-0.035360	0.039465
+P22301	every paired antigen	0.316034	0.077675
+P23528	every paired antigen	0.175188	-0.081001
+P23907	every paired antigen	0.241270	-0.005339
+P23975	every paired antigen	0.099016	-0.084582
+P25942	every paired antigen	0.040338	-0.053918
+P26332	every paired antigen	0.137798	0.063307
+P26447	every paired antigen	0.003158	0.045365
+P26718	every paired antigen	0.197826	0.056970
+P28366	every paired antigen	-0.347826	0.221992
+P28907	every paired antigen	0.212178	0.011973
+P29066	every paired antigen	0.310558	-0.012942
+P29274	every paired antigen	0.263235	0.043831
+P29317	every paired antigen	0.101270	0.104746
+P29376	every paired antigen	-0.188817	0.036221
+P29460	every paired antigen	0.164578	0.009866
+P29965	every paired antigen	0.078486	-0.028694
+P30559	every paired antigen	0.042985	0.073107
+P31645	every paired antigen	-0.098733	0.071676
+P31994	every paired antigen	0.298785	-0.025911
+P32022	every paired antigen	0.006371	0.050381
+P32447	every paired antigen	0.131738	-0.074001
+P34077	every paired antigen	0.280037	-0.046385
+P35348	every paired antigen	-0.284685	-0.150694
+P35961	every paired antigen	0.247593	-0.068661
+P37019	every paired antigen	0.204448	-0.053483
+P37028	every paired antigen	-0.038406	0.045996
+P41594	every paired antigen	0.201743	0.104048
+P41595	every paired antigen	-0.007160	-0.072585
+P42212	every paired antigen	-0.058405	0.006430
+P42866	every paired antigen	-0.008835	-0.037894
+P43214	every paired antigen	0.106394	-0.028302
+P43220	every paired antigen	0.118619	-0.153846
+P43627	every paired antigen	0.248295	0.039688
+P46531	every paired antigen	0.202328	-0.009205
+P48061	every paired antigen	0.151515	-0.101056
+P48643	every paired antigen	-0.456543	-0.072485
+P48736	every paired antigen	0.219182	-0.045565
+P49407	every paired antigen	0.120859	0.030511
+P52848	every paired antigen	0.205130	-0.059755
+P54355	every paired antigen	0.041667	-0.040341
+P54958	every paired antigen	0.034581	0.026064
+P55899	every paired antigen	0.219437	-0.069492
+P56726	every paired antigen	-0.050332	-0.015374
+P56817	every paired antigen	0.017460	0.130256
+P57764	every paired antigen	0.228923	-0.033284
+P57789	every paired antigen	0.120584	0.005066
+P59594	every paired antigen	-0.505714	0.173451
+P60010	every paired antigen	-0.037063	-0.042373
+P60033	every paired antigen	-0.007407	0.045809
+P60568	every paired antigen	-0.029842	0.018753
+P60615	every paired antigen	0.184949	0.004286
+P60752	every paired antigen	-0.026639	0.065773
+P60844	every paired antigen	-0.196782	0.090495
+P61570	every paired antigen	-0.037371	0.070608
+P61626	every paired antigen	0.313187	-0.035757
+P61812	every paired antigen	-0.053333	0.028707
+P61823	every paired antigen	0.285254	-0.130540
+P62745	every paired antigen	0.116013	0.001120
+P62942	every paired antigen	0.047619	-0.024648
+P68874	every paired antigen	0.130982	0.127949
+P78380	every paired antigen	0.228333	-0.056277
+P78383	every paired antigen	-0.021748	-0.231951
+P78504	every paired antigen	0.215121	0.056637
+P78540	every paired antigen	0.182692	0.069589
+P80428	every paired antigen	0.039357	0.043668
+P9WGU1	every paired antigen	-0.093744	-0.023432
+Q03039	every paired antigen	0.209302	0.087500
+Q03330	every paired antigen	0.239474	-0.054005
+Q03405	every paired antigen	0.211111	-0.001430
+Q04609	every paired antigen	-0.062639	-0.044040
+Q04756	every paired antigen	0.289435	-0.055395
+Q05315	every paired antigen	-0.005072	-0.025735
+Q05769	every paired antigen	0.229662	-0.031177
+Q07337	every paired antigen	0.226952	0.013784
+Q07820	every paired antigen	0.275096	-0.061538
+Q07889	every paired antigen	0.051434	-0.082345
+Q08169	every paired antigen	0.137619	0.017982
+Q08188	every paired antigen	0.041859	-0.013046
+Q08722	every paired antigen	0.098439	-0.088975
+Q0ED31	every paired antigen	0.082682	0.004190
+Q0ZME7	every paired antigen	0.265734	0.142264
+Q10741	every paired antigen	0.189806	-0.048571
+Q12154	every paired antigen	0.126765	-0.042063
+Q12884	every paired antigen	-0.484375	0.075000
+Q13421	every paired antigen	0.027333	0.011637
+Q13467	every paired antigen	0.246377	-0.024359
+Q13477	every paired antigen	-0.024052	-0.008178
+Q13507	every paired antigen	0.274726	0.174771
+Q13616	every paired antigen	0.305613	0.011257
+Q13635	every paired antigen	0.078151	0.057838
+Q14145	every paired antigen	-0.087099	0.030769
+Q14332	every paired antigen	-0.075397	-0.084027
+Q15116	every paired antigen	-0.101675	0.030303
+Q15465	every paired antigen	-0.056190	-0.001771
+Q15661	every paired antigen	0.062274	0.014366
+Q15843	every paired antigen	0.182292	-0.078571
+Q16552	every paired antigen	0.070175	-0.051821
+Q16595	every paired antigen	0.176190	0.062963
+Q16658	every paired antigen	0.322046	-0.083333
+Q16778	every paired antigen	-0.120000	-0.032581
+Q1M1K6	every paired antigen	-0.094500	-0.005842
+Q1WDM0	every paired antigen	0.148365	0.046465
+Q2G1X0	every paired antigen	0.212821	0.032696
+Q2N0S6	every paired antigen	-0.093767	-0.002083
+Q2VE61	every paired antigen	0.096320	-0.070930
+Q44977	every paired antigen	0.260069	0.085625
+Q47212	every paired antigen	0.056356	0.010246
+Q47644	every paired antigen	0.260989	0.074074
+Q495A1	every paired antigen	0.036036	-0.055952
+Q58026	every paired antigen	0.394153	-0.165493
+Q5F4T5	every paired antigen	-0.098117	0.019650
+Q5MQD0	every paired antigen	0.141848	0.064422
+Q5ZKX9	every paired antigen	-0.050767	0.031863
+Q63345	every paired antigen	0.167421	0.084163
+Q68D85	every paired antigen	0.246377	0.006698
+Q6E3N3	every paired antigen	0.116083	0.025360
+Q6MZV7	every paired antigen	-0.096517	0.087811
+Q6N882	every paired antigen	0.126061	-0.020606
+Q6NYC1	every paired antigen	0.266525	0.005123
+Q6YGZ0	every paired antigen	0.191333	-0.060169
+Q6ZMJ4	every paired antigen	0.286436	-0.057663
+Q70CQ3	every paired antigen	0.124384	0.069399
+Q786F3	every paired antigen	-0.030118	-0.038160
+Q78DX7	every paired antigen	0.161587	0.010859
+Q7A4G9	every paired antigen	0.247059	-0.050214
+Q7LC44	every paired antigen	0.323457	-0.069737
+Q80UL9	every paired antigen	0.120647	0.020576
+Q80X72	every paired antigen	0.239591	0.048113
+Q83884	every paired antigen	-0.022838	0.044633
+Q86UD5	every paired antigen	-0.018088	0.085033
+Q86WA9	every paired antigen	-0.012379	0.054100
+Q89292	every paired antigen	0.151489	-0.006173
+Q8AZ87	every paired antigen	-0.143467	0.068177
+Q8BND5	every paired antigen	0.120635	-0.010909
+Q8IFM5	every paired antigen	0.215115	-0.030488
+Q8IFM8	every paired antigen	0.008864	0.056067
+Q8JPR4	every paired antigen	0.095037	0.086781
+Q8JQF8	every paired antigen	-0.420074	-0.040351
+Q8NBP7	every paired antigen	0.159130	-0.018932
+Q8NFH5	every paired antigen	0.181661	-0.007018
+Q8TDQ0	every paired antigen	0.070938	0.032490
+Q8VSL2	every paired antigen	0.258576	0.017372
+Q8WNN6	every paired antigen	0.040827	0.018433
+Q91MA7	every paired antigen	-0.021668	0.002925
+Q92583	every paired antigen	0.186732	0.012121
+Q969H8	every paired antigen	0.213816	-0.034535
+Q96IY4	every paired antigen	-0.040128	0.052993
+Q96NY8	every paired antigen	0.254071	-0.012082
+Q96PD4	every paired antigen	0.157937	-0.025087
+Q96Q83	every paired antigen	0.257009	0.006818
+Q9AES2	every paired antigen	0.182350	0.034492
+Q9BJF5	every paired antigen	0.131849	0.033408
+Q9BRJ7	every paired antigen	0.003726	-0.036565
+Q9BYX4	every paired antigen	-0.026401	-0.037010
+Q9DU46	every paired antigen	0.212038	-0.094260
+Q9EZJ8	every paired antigen	0.271909	-0.108824
+Q9G096	every paired antigen	0.070032	0.011364
+Q9H7M9	every paired antigen	0.236472	0.007670
+Q9HAR2	every paired antigen	0.333884	0.022321
+Q9HBE5	every paired antigen	0.377778	0.037192
+Q9IGQ6	every paired antigen	-0.062847	-0.004023
+Q9IH63	every paired antigen	-0.020616	0.009604
+Q9J7C6	every paired antigen	0.147157	0.071304
+Q9JXV4	every paired antigen	-0.150283	0.039277
+Q9KR64	every paired antigen	-0.091684	-0.003184
+Q9NDH8	every paired antigen	0.075967	0.206121
+Q9NP59	every paired antigen	0.127773	-0.053903
+Q9NZQ7	every paired antigen	-0.048768	0.093641
+Q9P1W8	every paired antigen	0.235821	-0.119608
+Q9UIB8	every paired antigen	0.035088	0.077851
+Q9UKJ1	every paired antigen	0.262500	-0.044892
+Q9ULK4	every paired antigen	0.299665	-0.103307
+Q9UM47	every paired antigen	0.213027	0.031668
+Q9UNQ0	every paired antigen	0.233566	0.176072
+Q9WXS1	every paired antigen	-0.173333	-0.010190
+Q9WZ31	every paired antigen	0.203432	-0.066239
+Q9Y279	every paired antigen	0.138107	-0.020425
+Q9Y2K2	every paired antigen	0.247329	-0.037753
+Q9Y2W6	every paired antigen	0.076230	0.008191
+Q9Y5K5	every paired antigen	0.147878	0.024453
+Q9Y5Y6	every paired antigen	0.101393	0.040784
+Q9Y5Z0	every paired antigen	0.063382	0.011721
+Q9YDF8	every paired antigen	0.265979	-0.175325
+R4I4P2	every paired antigen	0.135906	0.018304
+U5WLK5	every paired antigen	0.130797	-0.086199
+A0A077D153	reference solved by diffraction	0.240977	0.013825
+A0A096ZH83	reference solved by diffraction	-0.013514	0.022162
+A0A0A7CJV4	reference solved by diffraction	0.168539	0.025157
+A0A0M3KKW9	reference solved by diffraction	0.109520	0.007480
+A0A0M3KL26	reference solved by diffraction	0.154088	-0.002747
+A0A3G1TVH2	reference solved by diffraction	0.103433	-0.013412
+A0A4D6I9J0	reference solved by diffraction	0.171955	0.005033
+A0A5S4TPK8	reference solved by diffraction	0.253651	-0.012252
+A0A8E4ZAK5	reference solved by diffraction	0.140079	-0.012043
+A0A8K1VZ50	reference solved by diffraction	0.199745	0.013342
+A0A8S0GSD4	reference solved by diffraction	-0.008301	0.001123
+A5K736	reference solved by diffraction	-0.046348	-0.012166
+C6KSX0	reference solved by diffraction	0.104187	-0.019301
+C6KSX1	reference solved by diffraction	0.270592	-0.031422
+C7BG48	reference solved by diffraction	0.432520	0.002381
+C7FH46	reference solved by diffraction	0.098363	-0.013849
+D3KU00	reference solved by diffraction	0.285714	0.024827
+D3VV84	reference solved by diffraction	0.220663	0.002621
+G0UYF4	reference solved by diffraction	-0.050037	-0.006849
+G4VEV6	reference solved by diffraction	0.359116	0.018559
+J7I6Y1	reference solved by diffraction	0.095845	0.018182
+O14786	reference solved by diffraction	0.144318	-0.004878
+O14793	reference solved by diffraction	0.239258	0.049632
+O14931	reference solved by diffraction	0.357639	-0.006641
+O14976	reference solved by diffraction	0.024283	-0.026256
+O15123	reference solved by diffraction	0.339286	0.009615
+O15151	reference solved by diffraction	0.295608	-0.013158
+O18873	reference solved by diffraction	0.251705	0.021282
+O43602	reference solved by diffraction	0.055147	-0.011480
+O52269	reference solved by diffraction	0.092374	0.002381
+O66465	reference solved by diffraction	0.167636	-0.009031
+O67776	reference solved by diffraction	-0.174201	0.016106
+O75832	reference solved by diffraction	0.144511	-0.037333
+O76036	reference solved by diffraction	0.244697	-0.003523
+O89343	reference solved by diffraction	-0.162076	0.012524
+O94762	reference solved by diffraction	0.203809	-0.003022
+O95274	reference solved by diffraction	0.253931	0.018417
+P00004	reference solved by diffraction	0.192029	0.015152
+P00175	reference solved by diffraction	0.252207	-0.066940
+P00441	reference solved by diffraction	-0.016746	-0.018466
+P00451	reference solved by diffraction	0.181231	-0.005556
+P00630	reference solved by diffraction	0.184846	0.010621
+P00644	reference solved by diffraction	0.189865	-0.000356
+P00690	reference solved by diffraction	-0.058287	-0.004693
+P00700	reference solved by diffraction	0.139640	0.016927
+P00702	reference solved by diffraction	0.040476	-0.005871
+P00703	reference solved by diffraction	0.046286	0.006997
+P00704	reference solved by diffraction	0.330149	0.004557
+P00720	reference solved by diffraction	-0.386792	0.011111
+P00734	reference solved by diffraction	0.006849	-0.009934
+P00746	reference solved by diffraction	0.261060	-0.004339
+P00749	reference solved by diffraction	0.113152	-0.034777
+P00808	reference solved by diffraction	0.116012	0.012356
+P01009	reference solved by diffraction	0.053082	-0.023348
+P01031	reference solved by diffraction	0.259119	-0.020513
+P01112	reference solved by diffraction	0.210526	0.016447
+P01127	reference solved by diffraction	0.086039	0.016949
+P01138	reference solved by diffraction	0.330091	-0.024068
+P01375	reference solved by diffraction	0.152482	0.029374
+P01391	reference solved by diffraction	0.277512	-0.006143
+P01426	reference solved by diffraction	-0.046653	0.010381
+P01468	reference solved by diffraction	-0.065341	0.026989
+P01484	reference solved by diffraction	0.297794	-0.021849
+P01552	reference solved by diffraction	-0.025122	-0.000901
+P01558	reference solved by diffraction	0.285920	0.001474
+P01563	reference solved by diffraction	0.130404	0.006444
+P01584	reference solved by diffraction	0.161348	0.004364
+P01732	reference solved by diffraction	-0.029049	-0.009804
+P01854	reference solved by diffraction	0.245716	0.026774
+P01887	reference solved by diffraction	0.132056	0.010504
+P01901	reference solved by diffraction	0.187370	-0.015886
+P02746	reference solved by diffraction	0.157895	-0.009615
+P02754	reference solved by diffraction	0.166174	-0.004731
+P02768	reference solved by diffraction	0.050143	0.001069
+P02879	reference solved by diffraction	0.035741	-0.020763
+P02920	reference solved by diffraction	-0.012751	0.050871
+P03089	reference solved by diffraction	0.255838	-0.015072
+P03205	reference solved by diffraction	0.244805	-0.015984
+P03407	reference solved by diffraction	0.098039	-0.004128
+P03472	reference solved by diffraction	-0.095753	0.015862
+P03950	reference solved by diffraction	0.342745	0.018265
+P03952	reference solved by diffraction	0.054948	-0.012894
+P04062	reference solved by diffraction	0.143537	0.008767
+P04117	reference solved by diffraction	-0.036543	0.023810
+P04141	reference solved by diffraction	-0.040194	-0.007123
+P04180	reference solved by diffraction	0.122400	-0.022092
+P04439	reference solved by diffraction	-0.042057	-0.020387
+P04958	reference solved by diffraction	0.196317	-0.006116
+P05106	reference solved by diffraction	0.009036	0.035434
+P05113	reference solved by diffraction	0.204071	0.000909
+P05121	reference solved by diffraction	-0.035232	0.005000
+P05161	reference solved by diffraction	0.241228	-0.029153
+P05231	reference solved by diffraction	0.111111	0.005678
+P05803	reference solved by diffraction	-0.127976	0.022923
+P05981	reference solved by diffraction	0.032930	0.025000
+P06396	reference solved by diffraction	0.396205	-0.020050
+P06654	reference solved by diffraction	0.118881	-0.015385
+P06681	reference solved by diffraction	0.323733	0.018503
+P06730	reference solved by diffraction	0.340833	-0.054792
+P06869	reference solved by diffraction	0.055016	0.026536
+P07288	reference solved by diffraction	0.136364	-0.007174
+P07700	reference solved by diffraction	0.204167	0.024181
+P08195	reference solved by diffraction	0.068062	0.020353
+P08246	reference solved by diffraction	0.202770	0.017932
+P08637	reference solved by diffraction	-0.046525	-0.044490
+P09012	reference solved by diffraction	-0.001258	0.029605
+P09758	reference solved by diffraction	0.244210	-0.003837
+P09793	reference solved by diffraction	0.249209	0.011084
+P09958	reference solved by diffraction	-0.405223	-0.003896
+P0A4G4	reference solved by diffraction	0.163058	0.011719
+P0AA04	reference solved by diffraction	0.351902	-0.007440
+P0AA25	reference solved by diffraction	-0.321429	-0.064286
+P0ABQ4	reference solved by diffraction	-0.097561	0.010145
+P0AEX9	reference solved by diffraction	-0.010339	0.005238
+P0AEY0	reference solved by diffraction	0.196912	-0.017445
+P0C7B7	reference solved by diffraction	0.150542	0.006237
+P0CG48	reference solved by diffraction	0.164355	0.021216
+P0CL66	reference solved by diffraction	-0.008782	0.016466
+P0DJM0	reference solved by diffraction	0.346196	-0.030216
+P0DPI0	reference solved by diffraction	0.026470	-0.015554
+P0DTC9	reference solved by diffraction	0.320635	-0.032592
+P10145	reference solved by diffraction	0.109428	-0.005068
+P10600	reference solved by diffraction	0.133838	0.001582
+P10721	reference solved by diffraction	0.164810	-0.050594
+P10844	reference solved by diffraction	0.021429	-0.028718
+P10903	reference solved by diffraction	0.255656	0.043496
+P11215	reference solved by diffraction	0.344017	-0.015789
+P11311	reference solved by diffraction	0.102146	-0.025469
+P11672	reference solved by diffraction	0.326316	-0.000554
+P12568	reference solved by diffraction	-0.120434	0.028571
+P12830	reference solved by diffraction	0.243755	0.031225
+P13500	reference solved by diffraction	-0.012771	0.019231
+P13671	reference solved by diffraction	0.274892	0.028711
+P13688	reference solved by diffraction	0.251994	-0.010989
+P13725	reference solved by diffraction	0.165459	0.007732
+P13726	reference solved by diffraction	0.163245	-0.000299
+P13738	reference solved by diffraction	-0.300889	0.035296
+P14191	reference solved by diffraction	0.303704	0.002797
+P14740	reference solved by diffraction	-0.104328	0.033841
+P14780	reference solved by diffraction	0.259783	0.023292
+P15247	reference solved by diffraction	0.346230	-0.001389
+P15494	reference solved by diffraction	0.184126	-0.018667
+P15692	reference solved by diffraction	-0.033660	0.017903
+P16330	reference solved by diffraction	0.225863	-0.009224
+P16410	reference solved by diffraction	0.178947	0.003342
+P16422	reference solved by diffraction	0.388981	-0.005366
+P16871	reference solved by diffraction	0.242647	-0.006428
+P17739	reference solved by diffraction	0.325530	-0.017281
+P17870	reference solved by diffraction	0.330637	0.009978
+P18013	reference solved by diffraction	0.166900	-0.011115
+P18474	reference solved by diffraction	-0.443465	-0.002668
+P18614	reference solved by diffraction	0.147727	-0.038506
+P19235	reference solved by diffraction	0.122940	0.010078
+P19821	reference solved by diffraction	-0.015694	-0.001082
+P20062	reference solved by diffraction	0.028458	0.015119
+P20701	reference solved by diffraction	0.109725	-0.013135
+P20783	reference solved by diffraction	0.234921	-0.018462
+P21589	reference solved by diffraction	-0.150391	-0.008266
+P21707	reference solved by diffraction	0.202347	-0.003571
+P21860	reference solved by diffraction	0.192547	0.010069
+P21926	reference solved by diffraction	0.118421	0.040064
+P22223	reference solved by diffraction	-0.041667	0.010256
+P22301	reference solved by diffraction	0.350633	0.026749
+P23528	reference solved by diffraction	0.178947	-0.033873
+P25942	reference solved by diffraction	0.035133	-0.013793
+P26332	reference solved by diffraction	0.153720	0.022538
+P26447	reference solved by diffraction	-0.002105	0.019724
+P26718	reference solved by diffraction	0.186957	0.019394
+P28366	reference solved by diffraction	-0.393720	0.068553
+P28907	reference solved by diffraction	0.237131	0.004665
+P29066	reference solved by diffraction	0.347059	-0.009661
+P29274	reference solved by diffraction	0.280204	0.016875
+P29317	reference solved by diffraction	0.106885	0.031350
+P29376	reference solved by diffraction	-0.225703	0.016464
+P29460	reference solved by diffraction	0.174966	0.004354
+P29965	reference solved by diffraction	0.085873	-0.006716
+P30559	reference solved by diffraction	0.058394	0.019275
+P31994	reference solved by diffraction	0.327530	-0.010121
+P32022	reference solved by diffraction	0.000255	0.016612
+P32447	reference solved by diffraction	0.150877	-0.022851
+P34077	reference solved by diffraction	0.294216	-0.016293
+P35961	reference solved by diffraction	0.270593	-0.028579
+P37019	reference solved by diffraction	0.209900	-0.015547
+P37028	reference solved by diffraction	-0.043841	0.014971
+P42212	reference solved by diffraction	-0.074353	0.004904
+P43214	reference solved by diffraction	0.112683	-0.012579
+P43627	reference solved by diffraction	0.276136	0.010410
+P46531	reference solved by diffraction	0.219788	-0.004683
+P48643	reference solved by diffraction	-0.477023	-0.024655
+P48736	reference solved by diffraction	0.241554	-0.016244
+P49407	reference solved by diffraction	0.133203	0.010758
+P54355	reference solved by diffraction	0.039035	-0.014915
+P54958	reference solved by diffraction	0.017458	0.011454
+P55899	reference solved by diffraction	0.229741	-0.022599
+P56817	reference solved by diffraction	-0.000265	0.043846
+P57764	reference solved by diffraction	0.248124	-0.007915
+P57789	reference solved by diffraction	0.125850	0.003546
+P60033	reference solved by diffraction	-0.007407	0.016569
+P60568	reference solved by diffraction	-0.035473	0.010480
+P60615	reference solved by diffraction	0.181122	0.012857
+P60752	reference solved by diffraction	-0.053277	0.018773
+P60844	reference solved by diffraction	-0.256188	0.039714
+P61570	reference solved by diffraction	-0.080613	0.026014
+P61626	reference solved by diffraction	0.330220	-0.005709
+P61812	reference solved by diffraction	-0.071111	0.016444
+P61823	reference solved by diffraction	0.301370	-0.045931
+P62745	reference solved by diffraction	0.124183	-0.001120
+P62942	reference solved by diffraction	0.039286	-0.002347
+P78380	reference solved by diffraction	0.247500	-0.005772
+P78504	reference solved by diffraction	0.232665	0.023894
+P78540	reference solved by diffraction	0.195275	0.030959
+P80428	reference solved by diffraction	0.033735	0.019214
+P9WGU1	reference solved by diffraction	-0.108683	-0.005709
+Q03039	reference solved by diffraction	0.213953	0.035000
+Q03330	reference solved by diffraction	0.259868	-0.022451
+Q03405	reference solved by diffraction	0.225463	0.000613
+Q04609	reference solved by diffraction	-0.080060	-0.015811
+Q04756	reference solved by diffraction	0.320387	-0.023188
+Q05315	reference solved by diffraction	-0.009420	-0.010294
+Q05769	reference solved by diffraction	0.267181	-0.010548
+Q07337	reference solved by diffraction	0.245224	0.005848
+Q07820	reference solved by diffraction	0.311111	-0.015385
+Q07889	reference solved by diffraction	0.056790	-0.021489
+Q08169	reference solved by diffraction	0.140131	0.007493
+Q08188	reference solved by diffraction	0.046483	-0.003355
+Q08722	reference solved by diffraction	0.095438	-0.036750
+Q0ED31	reference solved by diffraction	0.091893	0.003469
+Q10741	reference solved by diffraction	0.183981	-0.009524
+Q12154	reference solved by diffraction	0.131564	-0.017302
+Q12884	reference solved by diffraction	-0.560033	0.024062
+Q13421	reference solved by diffraction	0.035833	0.005941
+Q13467	reference solved by diffraction	0.260017	-0.004701
+Q13477	reference solved by diffraction	-0.033107	-0.000584
+Q13616	reference solved by diffraction	0.322245	0.005629
+Q14145	reference solved by diffraction	-0.093173	0.012587
+Q15116	reference solved by diffraction	-0.112440	0.013403
+Q15465	reference solved by diffraction	-0.091746	-0.002361
+Q15661	reference solved by diffraction	0.064341	0.009428
+Q15843	reference solved by diffraction	0.200521	-0.028571
+Q16552	reference solved by diffraction	0.072612	-0.017507
+Q16595	reference solved by diffraction	0.180952	0.014815
+Q16658	reference solved by diffraction	0.340089	-0.028875
+Q16778	reference solved by diffraction	-0.161667	0.000000
+Q1M1K6	reference solved by diffraction	-0.106493	-0.004869
+Q1WDM0	reference solved by diffraction	0.154365	0.015584
+Q2VE61	reference solved by diffraction	0.100649	-0.022093
+Q44977	reference solved by diffraction	0.269275	0.032500
+Q47212	reference solved by diffraction	0.062288	-0.000512
+Q47644	reference solved by diffraction	0.313187	0.015251
+Q495A1	reference solved by diffraction	0.037725	-0.022024
+Q58026	reference solved by diffraction	0.421515	-0.056925
+Q5F4T5	reference solved by diffraction	-0.127308	0.009106
+Q5ZKX9	reference solved by diffraction	-0.051063	0.009804
+Q63345	reference solved by diffraction	0.180995	0.029864
+Q68D85	reference solved by diffraction	0.257649	0.001576
+Q6E3N3	reference solved by diffraction	0.108758	0.010394
+Q6MZV7	reference solved by diffraction	-0.106965	0.037562
+Q6N882	reference solved by diffraction	0.133333	0.000000
+Q6NYC1	reference solved by diffraction	0.285021	0.000683
+Q6YGZ0	reference solved by diffraction	0.212222	-0.036441
+Q6ZMJ4	reference solved by diffraction	0.306999	-0.017415
+Q70CQ3	reference solved by diffraction	0.125616	0.024351
+Q7A4G9	reference solved by diffraction	0.257516	-0.022436
+Q7LC44	reference solved by diffraction	0.351852	-0.022368
+Q80UL9	reference solved by diffraction	0.118436	0.002469
+Q80X72	reference solved by diffraction	0.253470	0.017925
+Q89292	reference solved by diffraction	0.164823	-0.003125
+Q8AZ87	reference solved by diffraction	-0.148843	0.019103
+Q8BND5	reference solved by diffraction	0.124370	-0.005682
+Q8IFM5	reference solved by diffraction	0.232627	-0.009756
+Q8IFM8	reference solved by diffraction	0.008058	0.020333
+Q8JPR4	reference solved by diffraction	0.092931	0.027653
+Q8NBP7	reference solved by diffraction	0.171406	-0.006200
+Q8NFH5	reference solved by diffraction	0.181661	-0.003509
+Q8TDQ0	reference solved by diffraction	0.074371	0.014022
+Q8VSL2	reference solved by diffraction	0.280936	0.004270
+Q8WNN6	reference solved by diffraction	0.027722	0.004608
+Q92583	reference solved by diffraction	0.213759	-0.006061
+Q969H8	reference solved by diffraction	0.238670	-0.010511
+Q96IY4	reference solved by diffraction	-0.057160	0.017483
+Q96NY8	reference solved by diffraction	0.271710	-0.002843
+Q96PD4	reference solved by diffraction	0.157937	-0.004325
+Q96Q83	reference solved by diffraction	0.271028	0.002841
+Q9BJF5	reference solved by diffraction	0.142765	0.011510
+Q9BRJ7	reference solved by diffraction	0.003726	-0.013605
+Q9EZJ8	reference solved by diffraction	0.282713	-0.037255
+Q9G096	reference solved by diffraction	0.088531	0.003700
+Q9H7M9	reference solved by diffraction	0.252165	0.004830
+Q9HAR2	reference solved by diffraction	0.375207	0.008929
+Q9HBE5	reference solved by diffraction	0.397585	0.015180
+Q9IGQ6	reference solved by diffraction	-0.073308	0.002992
+Q9IH63	reference solved by diffraction	-0.041120	0.005614
+Q9J7C6	reference solved by diffraction	0.151338	0.028696
+Q9JXV4	reference solved by diffraction	-0.160648	0.016654
+Q9KR64	reference solved by diffraction	-0.102498	0.002873
+Q9NDH8	reference solved by diffraction	0.068370	0.063006
+Q9NZQ7	reference solved by diffraction	-0.054825	0.026960
+Q9P1W8	reference solved by diffraction	0.256716	-0.043137
+Q9UIB8	reference solved by diffraction	0.001847	0.023026
+Q9UKJ1	reference solved by diffraction	0.283214	-0.014706
+Q9UM47	reference solved by diffraction	0.223684	0.013604
+Q9WZ31	reference solved by diffraction	0.218509	-0.025892
+Q9Y279	reference solved by diffraction	0.142370	-0.002451
+Q9Y2K2	reference solved by diffraction	0.258226	-0.017528
+Q9Y2W6	reference solved by diffraction	0.066875	0.002849
+Q9Y5K5	reference solved by diffraction	0.171751	0.001931
+Q9Y5Y6	reference solved by diffraction	0.118421	0.014301
+Q9Y5Z0	reference solved by diffraction	0.074393	0.006301
+R4I4P2	reference solved by diffraction	0.142058	0.006994
+A0A077D153	both sides diffraction	0.240226	0.013441
+A0A096ZH83	both sides diffraction	-0.020721	0.018215
+A0A0A7CJV4	both sides diffraction	0.172552	0.022254
+A0A0M3KKW9	both sides diffraction	0.110956	0.006804
+A0A0M3KL26	both sides diffraction	0.155211	-0.002289
+A0A4D6I9J0	both sides diffraction	0.171314	0.002384
+A0A5S4TPK8	both sides diffraction	0.258413	-0.011921
+A0A8S0GSD4	both sides diffraction	-0.007427	0.001572
+A5K736	both sides diffraction	-0.047367	-0.011466
+C6KSX0	both sides diffraction	0.106181	-0.017004
+C6KSX1	both sides diffraction	0.276062	-0.029896
+D3KU00	both sides diffraction	0.290598	0.021978
+D3VV84	both sides diffraction	0.220663	0.003145
+G0UYF4	both sides diffraction	-0.049479	-0.005762
+G4VEV6	both sides diffraction	0.362273	0.014955
+J7I6Y1	both sides diffraction	0.094737	0.015152
+O14786	both sides diffraction	0.145455	-0.007317
+O14793	both sides diffraction	0.239258	0.038603
+O14931	both sides diffraction	0.368924	-0.006641
+O14976	both sides diffraction	0.022811	-0.024734
+O15123	both sides diffraction	0.339881	0.008375
+O15151	both sides diffraction	0.292230	-0.012061
+O18873	both sides diffraction	0.252841	0.019744
+O43602	both sides diffraction	0.060049	-0.007653
+O52269	both sides diffraction	0.090645	0.000938
+O67776	both sides diffraction	-0.178696	0.012465
+O75832	both sides diffraction	0.140806	-0.035556
+O76036	both sides diffraction	0.249545	-0.001991
+O89343	both sides diffraction	-0.166755	0.011561
+O94762	both sides diffraction	0.204785	-0.002656
+O95274	both sides diffraction	0.258124	0.015118
+P00004	both sides diffraction	0.194444	0.017677
+P00175	both sides diffraction	0.255990	-0.057377
+P00441	both sides diffraction	-0.023923	-0.015625
+P00451	both sides diffraction	0.182371	-0.006410
+P00630	both sides diffraction	0.184846	0.009532
+P00644	both sides diffraction	0.191892	0.000356
+P00690	both sides diffraction	-0.060815	-0.004168
+P00700	both sides diffraction	0.139640	0.016059
+P00702	both sides diffraction	0.040476	-0.002935
+P00703	both sides diffraction	0.048000	0.008163
+P00704	both sides diffraction	0.332537	0.003906
+P00720	both sides diffraction	-0.392034	0.010053
+P00734	both sides diffraction	0.005137	-0.011589
+P00746	both sides diffraction	0.266407	-0.001446
+P00749	both sides diffraction	0.114891	-0.032486
+P00808	both sides diffraction	0.117118	0.010632
+P01009	both sides diffraction	0.053082	-0.022976
+P01031	both sides diffraction	0.262893	-0.013675
+P01112	both sides diffraction	0.212840	0.010467
+P01127	both sides diffraction	0.085227	0.014638
+P01138	both sides diffraction	0.335562	-0.022516
+P01375	both sides diffraction	0.145390	0.028087
+P01391	both sides diffraction	0.279904	-0.007371
+P01426	both sides diffraction	-0.048682	0.010381
+P01468	both sides diffraction	-0.072443	0.024148
+P01484	both sides diffraction	0.297794	-0.020168
+P01552	both sides diffraction	-0.027459	-0.000901
+P01558	both sides diffraction	0.288793	0.002211
+P01563	both sides diffraction	0.136043	0.005556
+P01584	both sides diffraction	0.162924	0.003636
+P01732	both sides diffraction	-0.030501	-0.009804
+P01854	both sides diffraction	0.250238	0.022778
+P01887	both sides diffraction	0.130040	0.008403
+P01901	both sides diffraction	0.190495	-0.014923
+P02746	both sides diffraction	0.162281	-0.006868
+P02754	both sides diffraction	0.173270	-0.004731
+P02879	both sides diffraction	0.037607	-0.020408
+P02920	both sides diffraction	-0.014907	0.041994
+P03089	both sides diffraction	0.258757	-0.014198
+P03205	both sides diffraction	0.247403	-0.012987
+P03407	both sides diffraction	0.104575	-0.004128
+P03472	both sides diffraction	-0.097117	0.014286
+P03950	both sides diffraction	0.345098	0.019178
+P03952	both sides diffraction	0.054341	-0.013193
+P04062	both sides diffraction	0.143926	0.008368
+P04117	both sides diffraction	-0.037531	0.021164
+P04141	both sides diffraction	-0.040194	-0.004986
+P04180	both sides diffraction	0.119875	-0.019750
+P04439	both sides diffraction	-0.048435	-0.019097
+P05113	both sides diffraction	0.206058	0.000909
+P05121	both sides diffraction	-0.037481	0.003590
+P05161	both sides diffraction	0.241228	-0.027503
+P05231	both sides diffraction	0.116279	0.006777
+P05803	both sides diffraction	-0.128175	0.019883
+P05981	both sides diffraction	0.032086	0.024259
+P06396	both sides diffraction	0.402902	-0.015038
+P06654	both sides diffraction	0.116550	-0.017582
+P06681	both sides diffraction	0.325616	0.016678
+P06730	both sides diffraction	0.340833	-0.051875
+P06869	both sides diffraction	0.056311	0.023033
+P07288	both sides diffraction	0.136809	-0.007174
+P07700	both sides diffraction	0.207976	0.020481
+P08195	both sides diffraction	0.064341	0.016506
+P08246	both sides diffraction	0.198538	0.015013
+P08637	both sides diffraction	-0.051931	-0.042256
+P09758	both sides diffraction	0.245754	-0.003837
+P09793	both sides diffraction	0.249209	0.011084
+P09958	both sides diffraction	-0.410445	-0.003896
+P0A4G4	both sides diffraction	0.164151	0.009332
+P0AA04	both sides diffraction	0.362772	-0.008929
+P0AA25	both sides diffraction	-0.324074	-0.060714
+P0ABQ4	both sides diffraction	-0.097905	0.008696
+P0AEX9	both sides diffraction	-0.012121	0.004386
+P0AEY0	both sides diffraction	0.200735	-0.015625
+P0C7B7	both sides diffraction	0.151203	0.005544
+P0CG48	both sides diffraction	0.162742	0.020400
+P0CL66	both sides diffraction	-0.008326	0.013702
+P0DJM0	both sides diffraction	0.356868	-0.028240
+P0DPI0	both sides diffraction	0.022930	-0.014122
+P0DTC9	both sides diffraction	0.323413	-0.031030
+P10145	both sides diffraction	0.116162	-0.005068
+P10600	both sides diffraction	0.131313	0.001582
+P10721	both sides diffraction	0.165793	-0.048332
+P10844	both sides diffraction	0.020225	-0.026994
+P10903	both sides diffraction	0.258093	0.036585
+P11215	both sides diffraction	0.348291	-0.015789
+P11672	both sides diffraction	0.328947	0.000554
+P12830	both sides diffraction	0.250604	0.028002
+P13500	both sides diffraction	-0.014049	0.017483
+P13671	both sides diffraction	0.281385	0.026261
+P13688	both sides diffraction	0.254386	-0.010989
+P13725	both sides diffraction	0.169686	0.008305
+P13726	both sides diffraction	0.165838	0.000498
+P14191	both sides diffraction	0.308418	0.003497
+P14740	both sides diffraction	-0.108731	0.029739
+P14780	both sides diffraction	0.264855	0.021351
+P15247	both sides diffraction	0.348214	-0.001389
+P15494	both sides diffraction	0.184126	-0.018400
+P15692	both sides diffraction	-0.041503	0.014706
+P16330	both sides diffraction	0.226796	-0.009224
+P16410	both sides diffraction	0.184737	0.001253
+P16422	both sides diffraction	0.394780	-0.004968
+P16871	both sides diffraction	0.246986	-0.007040
+P17739	both sides diffraction	0.328874	-0.014977
+P17870	both sides diffraction	0.334500	0.007982
+P18013	both sides diffraction	0.169585	-0.010867
+P18614	both sides diffraction	0.150000	-0.035632
+P19235	both sides diffraction	0.127335	0.009856
+P19821	both sides diffraction	-0.016687	-0.000593
+P20062	both sides diffraction	0.026375	0.013992
+P20701	both sides diffraction	0.111876	-0.012705
+P20783	both sides diffraction	0.234921	-0.013846
+P21589	both sides diffraction	-0.156385	-0.007580
+P21707	both sides diffraction	0.207981	0.000893
+P21860	both sides diffraction	0.194321	0.009153
+P21926	both sides diffraction	0.125000	0.036859
+P22223	both sides diffraction	-0.041892	0.009365
+P22301	both sides diffraction	0.358228	0.024177
+P23528	both sides diffraction	0.175188	-0.029455
+P25942	both sides diffraction	0.031230	-0.011912
+P26332	both sides diffraction	0.155060	0.018949
+P26447	both sides diffraction	-0.001053	0.018738
+P26718	both sides diffraction	0.183333	0.016970
+P28907	both sides diffraction	0.242467	0.004043
+P29066	both sides diffraction	0.354600	-0.011119
+P29274	both sides diffraction	0.284276	0.015998
+P29317	both sides diffraction	0.107955	0.024131
+P29376	both sides diffraction	-0.228630	0.014438
+P29460	both sides diffraction	0.176999	0.004023
+P29965	both sides diffraction	0.089566	-0.004884
+P31994	both sides diffraction	0.332794	-0.009312
+P32447	both sides diffraction	0.154386	-0.020127
+P34077	both sides diffraction	0.295896	-0.015759
+P35961	both sides diffraction	0.275086	-0.027147
+P37019	both sides diffraction	0.210473	-0.013371
+P37028	both sides diffraction	-0.040942	0.013528
+P42212	both sides diffraction	-0.076940	0.005122
+P43214	both sides diffraction	0.106394	-0.012579
+P43627	both sides diffraction	0.280966	0.008458
+P46531	both sides diffraction	0.223554	-0.005652
+P54355	both sides diffraction	0.037865	-0.013778
+P54958	both sides diffraction	0.013597	0.011093
+P55899	both sides diffraction	0.230855	-0.020904
+P56817	both sides diffraction	-0.005291	0.039744
+P57764	both sides diffraction	0.251766	-0.008112
+P57789	both sides diffraction	0.128264	0.003546
+P60033	both sides diffraction	-0.007407	0.013645
+P60568	both sides diffraction	-0.035473	0.008825
+P60615	both sides diffraction	0.179847	0.011429
+P61626	both sides diffraction	0.336813	-0.003305
+P61812	both sides diffraction	-0.073333	0.015329
+P61823	both sides diffraction	0.302176	-0.041096
+P62745	both sides diffraction	0.119281	-0.002614
+P62942	both sides diffraction	0.039286	0.000000
+P78380	both sides diffraction	0.253333	-0.005051
+P78504	both sides diffraction	0.235171	0.022124
+P78540	both sides diffraction	0.198124	0.028767
+P80428	both sides diffraction	0.032932	0.020087
+P9WGU1	both sides diffraction	-0.113912	-0.006220
+Q03039	both sides diffraction	0.211628	0.032500
+Q03330	both sides diffraction	0.261842	-0.019417
+Q03405	both sides diffraction	0.228241	0.000204
+Q04756	both sides diffraction	0.329315	-0.021900
+Q05769	both sides diffraction	0.273494	-0.010198
+Q07337	both sides diffraction	0.255606	0.005013
+Q07820	both sides diffraction	0.319540	-0.014652
+Q07889	both sides diffraction	0.058365	-0.018738
+Q08169	both sides diffraction	0.138122	0.007992
+Q08188	both sides diffraction	0.047674	-0.002460
+Q08722	both sides diffraction	0.092437	-0.034172
+Q0ED31	both sides diffraction	0.092762	0.003920
+Q10741	both sides diffraction	0.177184	-0.006667
+Q12154	both sides diffraction	0.133540	-0.016667
+Q13421	both sides diffraction	0.037167	0.004964
+Q13467	both sides diffraction	0.259165	-0.004701
+Q13477	both sides diffraction	-0.034805	-0.000584
+Q13616	both sides diffraction	0.320166	0.005629
+Q14145	both sides diffraction	-0.093416	0.011655
+Q15116	both sides diffraction	-0.116627	0.012821
+Q15465	both sides diffraction	-0.094286	-0.002952
+Q15661	both sides diffraction	0.066925	0.009652
+Q15843	both sides diffraction	0.197917	-0.028571
+Q16552	both sides diffraction	0.073099	-0.016106
+Q16595	both sides diffraction	0.181905	0.013889
+Q16658	both sides diffraction	0.344414	-0.027482
+Q1M1K6	both sides diffraction	-0.109388	-0.005453
+Q1WDM0	both sides diffraction	0.154965	0.015584
+Q2VE61	both sides diffraction	0.099026	-0.020349
+Q44977	both sides diffraction	0.268124	0.029375
+Q47212	both sides diffraction	0.066102	-0.001537
+Q47644	both sides diffraction	0.315934	0.017429
+Q495A1	both sides diffraction	0.037725	-0.022024
+Q58026	both sides diffraction	0.424683	-0.055458
+Q5F4T5	both sides diffraction	-0.132670	0.007908
+Q5ZKX9	both sides diffraction	-0.050767	0.007003
+Q63345	both sides diffraction	0.177376	0.022624
+Q68D85	both sides diffraction	0.258857	0.001970
+Q6E3N3	both sides diffraction	0.107166	0.009285
+Q6MZV7	both sides diffraction	-0.107463	0.032587
+Q6N882	both sides diffraction	0.135758	-0.002424
+Q6NYC1	both sides diffraction	0.291389	0.002049
+Q6ZMJ4	both sides diffraction	0.309524	-0.017415
+Q70CQ3	both sides diffraction	0.124384	0.020698
+Q7A4G9	both sides diffraction	0.266667	-0.021368
+Q7LC44	both sides diffraction	0.354321	-0.019737
+Q80UL9	both sides diffraction	0.117883	0.001646
+Q80X72	both sides diffraction	0.257634	0.017925
+Q89292	both sides diffraction	0.166099	-0.002515
+Q8BND5	both sides diffraction	0.124930	-0.005909
+Q8IFM5	both sides diffraction	0.235392	-0.010366
+Q8IFM8	both sides diffraction	0.008864	0.017267
+Q8JPR4	both sides diffraction	0.088951	0.024730
+Q8NBP7	both sides diffraction	0.173582	-0.005622
+Q8NFH5	both sides diffraction	0.185121	0.001754
+Q8TDQ0	both sides diffraction	0.074943	0.014706
+Q8WNN6	both sides diffraction	0.026714	0.002560
+Q92583	both sides diffraction	0.211302	-0.003030
+Q969H8	both sides diffraction	0.243056	-0.011261
+Q96IY4	both sides diffraction	-0.061657	0.015850
+Q96PD4	both sides diffraction	0.160317	-0.005190
+Q96Q83	both sides diffraction	0.269276	0.004545
+Q9BJF5	both sides diffraction	0.144264	0.009264
+Q9BRJ7	both sides diffraction	0.007791	-0.011905
+Q9EZJ8	both sides diffraction	0.283313	-0.034314
+Q9G096	both sides diffraction	0.092230	0.002378
+Q9H7M9	both sides diffraction	0.256494	0.005966
+Q9HAR2	both sides diffraction	0.385124	0.007440
+Q9HBE5	both sides diffraction	0.400000	0.011006
+Q9IGQ6	both sides diffraction	-0.074779	0.002785
+Q9J7C6	both sides diffraction	0.155518	0.025217
+Q9JXV4	both sides diffraction	-0.163725	0.014454
+Q9KR64	both sides diffraction	-0.104630	0.002407
+Q9NDH8	both sides diffraction	0.068370	0.052655
+Q9NZQ7	both sides diffraction	-0.056913	0.024902
+Q9P1W8	both sides diffraction	0.258706	-0.040196
+Q9UIB8	both sides diffraction	0.000923	0.019737
+Q9UKJ1	both sides diffraction	0.285357	-0.015480
+Q9UM47	both sides diffraction	0.226729	0.012935
+Q9Y279	both sides diffraction	0.145780	-0.003268
+Q9Y2K2	both sides diffraction	0.260791	-0.016404
+Q9Y2W6	both sides diffraction	0.062717	0.002849
+Q9Y5K5	both sides diffraction	0.174403	0.000000
+Q9Y5Y6	both sides diffraction	0.119969	0.012447
+Q9Y5Z0	both sides diffraction	0.075946	0.005894
+R4I4P2	both sides diffraction	0.144295	0.007887

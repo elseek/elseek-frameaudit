@@ -1,3 +1,3 @@
-mark	bound	free	per cent lost
-0.7	160	113	29
-0.75	118	82	31
+mark	bound	free	per cent lost	fall below	rise above
+0.7	160	113	29	72	25
+0.75	118	82	31	58	22

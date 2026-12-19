@@ -1,0 +1,24 @@
+label completed   gate 0.1   feature bfactor_z
+
+=== every paired antigen ===
+  antigens comparable both ways 389
+  bound increment +0.0997 (+0.0836 to +0.1158)
+   free increment +0.0031 (-0.0036 to +0.0097)
+  bound minus free +0.0966 (+0.0780 to +0.1153)  n 389  median +0.1176
+  exact sign test on 389 non-zero differences  P 1.389e-20
+
+=== reference solved by diffraction ===
+  antigens comparable both ways 309
+  bound increment +0.1221 (+0.1039 to +0.1402)
+   free increment +0.0010 (-0.0012 to +0.0033)
+  bound minus free +0.1210 (+0.1022 to +0.1399)  n 309  median +0.1435
+  exact sign test on 309 non-zero differences  P 3.151e-22
+
+=== both sides diffraction ===
+  antigens comparable both ways 276
+  bound increment +0.1384 (+0.1211 to +0.1558)
+   free increment +0.0002 (-0.0020 to +0.0023)
+  bound minus free +0.1383 (+0.1204 to +0.1561)  n 276  median +0.1538
+  exact sign test on 276 non-zero differences  P 3.779e-24
+
+per-antigen rows written to analysis/feat/methodstrat_per_antigen.tsv
