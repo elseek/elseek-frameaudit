@@ -521,7 +521,8 @@ def box(ax, x, y, width, height, text):
         facecolor="white", edgecolor=INK, linewidth=0.7,
         transform=ax.transAxes, clip_on=False))
     ax.text(x + width / 2.0, y + height / 2.0, text, transform=ax.transAxes,
-            ha="center", va="center", fontsize=BODY_PT, color=INK)
+            ha="center", va="center", fontsize=BODY_PT, color=INK,
+            linespacing=1.15)
 
 
 def arrow(ax, start, end):
@@ -536,11 +537,11 @@ def quantity_part(ax):
     """What is measured: two scores, two areas, and their difference."""
     ax.set_axis_off()
     rows = ((0.68, "RSA", "RSA alone"),
-            (0.34, "RSA + one descriptor", "with the descriptor"))
+            (0.34, "RSA + one\ndescriptor", "with the descriptor"))
     for y, given, which in rows:
-        box(ax, 0.00, y, 0.31, 0.17, given)
-        arrow(ax, (0.32, y + 0.085), (0.565, y + 0.085))
-        ax.text(0.44, y + 0.105, "out of fold,\nleave-one-unit-out",
+        box(ax, 0.00, y, 0.22, 0.17, given)
+        arrow(ax, (0.24, y + 0.085), (0.56, y + 0.085))
+        ax.text(0.40, y + 0.105, "out of fold,\nleave-one-unit-out",
                 transform=ax.transAxes, ha="center", va="bottom",
                 fontsize=SMALLEST_PT, color=INK, linespacing=1.15)
         ax.text(0.585, y + 0.085, "AUC", transform=ax.transAxes,

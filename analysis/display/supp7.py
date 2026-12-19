@@ -56,7 +56,8 @@ def parser():
 def main(argv=None):
     args = parser().parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
-    found = fig1.gather()
+    #: Neither panel reads coordinates, so only the set sizes are gathered.
+    found = {"counts": fig1.counts()}
     fig = draw(found)
     written = [shared.save(fig, args.out / stem, writer.file_metadata)
                for stem in ("figs7.png", "figs7.pdf")]
