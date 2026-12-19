@@ -489,11 +489,17 @@ def save(fig, path, metadata_of):
 
     `metadata_of` is the function that says what a written file of this
     work carries, given its path. The portable document format would add
-    the moment of writing by itself, and is told not to.
+    the moment of writing by itself, and is told not to. The raster
+    writer would name itself and its own version, which belongs in a
+    drawing no more than the clock does: it would tie the bytes of a
+    figure to whichever version happened to draw it, so that the same
+    checkout differs in a header while every pixel agrees.
     """
     extra = dict(metadata_of(path))
     if str(path).lower().endswith(".pdf"):
         extra["CreationDate"] = None
+    else:
+        extra["Software"] = None
     fig.savefig(path, dpi=DPI, metadata=extra)
     return path
 
