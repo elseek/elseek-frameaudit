@@ -1,0 +1,23 @@
+gate 0.1   feature bfactor_z
+
+=== where the completed label comes from ===
+  antigens whose completed label is the representative footprint 131
+  antigens where other entries add positions                    258
+  labelled positions in the completed label                  13566
+  of them contacted in the representative entry itself       7000  (51.6%)
+
+=== label: completed ===
+  antigens comparable both ways 389
+  bound increment +0.0997 (+0.0836 to +0.1158)
+   free increment +0.0031 (-0.0036 to +0.0097)
+  bound minus free +0.0966 (+0.0780 to +0.1153)  n 389  median +0.1176
+  exact sign test on 389 non-zero differences  P 1.389e-20
+
+=== label: curated ===
+  antigens comparable both ways 370
+  bound increment +0.1474 (+0.1285 to +0.1664)
+   free increment +0.0012 (-0.0026 to +0.0051)
+  bound minus free +0.1462 (+0.1264 to +0.1660)  n 370  median +0.1753
+  exact sign test on 370 non-zero differences  P 2.771e-38
+
+per-antigen rows written to analysis/feat/labelprov_per_antigen.tsv

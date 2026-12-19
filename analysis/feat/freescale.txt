@@ -1,0 +1,23 @@
+label completed   gate 0.1   feature bfactor_z
+antigens comparable both ways 389
+
+=== released: the held-out antigen's own scale ===
+  frame   RSA alone   RSA and B   incremental AUC (95% CI)
+  bound      0.5712      0.6709      +0.0997 (+0.0836 to +0.1158)  n 389
+   free      0.5658      0.5688      +0.0031 (-0.0036 to +0.0097)  n 389
+  bound minus free +0.0966 (+0.0780 to +0.1153)  n 389  median +0.1176
+  exact sign test on 389 non-zero differences  P 1.389e-20
+
+=== the training fold's scale, carried over ===
+  frame   RSA alone   RSA and B   incremental AUC (95% CI)
+  bound      0.5712      0.6694      +0.0982 (+0.0822 to +0.1143)  n 389
+   free      0.5658      0.5693      +0.0036 (-0.0030 to +0.0101)  n 389
+  bound minus free +0.0946 (+0.0761 to +0.1132)  n 389  median +0.1163
+  exact sign test on 389 non-zero differences  P 6.281e-22
+
+=== what the scale itself moves ===
+  bound  mean +0.00150  median +0.00035  largest 0.1333  within 0.01 on 314/389
+   free  mean -0.00050  median +0.00000  largest 0.1001  within 0.01 on 342/389
+  the paired difference moves by +0.0020 when the scale is the training fold's
+
+per-antigen rows written to analysis/feat/freescale_per_antigen.tsv
