@@ -150,7 +150,7 @@ def figs3():
     write("figs3a", ("band", "share"), bands)
 
     want = (("antigens read in three frames", "a model exists"),
-            ("left after both floors", "above the confidence floor"))
+            ("left after both floors", "past both floors"))
     steps = [("a pair exists", 389)]
     for phrase, label in want:
         m = re.search(re.escape(phrase) + r"\s+(\d+)", text)
