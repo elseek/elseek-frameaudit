@@ -25,6 +25,7 @@ import numpy as np
 from analysis.display import palette as shared
 from analysis.display.palette import BODY_PT, LETTER_PT, MM, SMALLEST_PT
 from analysis.display.palette import TICK_PT, WIDTH_MM
+from episieve import report as writer
 
 HERE = pathlib.Path(__file__).resolve().parent
 INK = "#000000"
@@ -64,8 +65,20 @@ def frame(ax):
 
 
 def save(fig, stem):
+    """Write a drawing with its author in it and no clock.
+
+    The main drawings are written through `palette.save`, which takes the
+    author from the package and tells the portable document format not to
+    record the moment of writing. A supplementary drawing is written the
+    same way, so that the two carry the same thing. The raster writer
+    would name its own version, which belongs in a file no more than the
+    clock does.
+    """
     for suffix in (".pdf", ".png"):
-        fig.savefig(HERE / f"{stem}{suffix}", dpi=400,
+        path = HERE / f"{stem}{suffix}"
+        extra = dict(writer.file_metadata(path))
+        extra["CreationDate" if suffix == ".pdf" else "Software"] = None
+        fig.savefig(path, dpi=400, metadata=extra,
                     bbox_inches="tight", pad_inches=0.01)
     plt.close(fig)
     print(f"  {stem}.pdf and {stem}.png")
